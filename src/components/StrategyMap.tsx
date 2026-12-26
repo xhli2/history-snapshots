@@ -883,7 +883,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const stage = rs.encirclementStage ?? 2;
                 const color = rs.encircledColor || '#f4c95d';
                 const hasArcs = Boolean(rs.arcSegments && rs.arcSegments.length > 0);
-                const pocketR = (stage === 1 ? 24 : stage === 2 ? 20 : 17) * labelScale;
+                const progress = rs.siegeProgress ?? 1;
+                const pocketR = ((stage === 1 ? 24 : stage === 2 ? 20 : 17) + 5 * (1 - progress)) * labelScale;
+                const gap = rs.breakoutAngle;
+                const opening = 22 + 24 * progress;
                 const [elx, ely] = rs.encircledLabelOffset ?? [0, pocketR / labelScale + 14];
 
                 return (
@@ -957,7 +960,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                           const isSegHovered = hoveredArc?.id === seg.id;
                           const isParentSelected = selectedUnitId === seg.unitId;
                           const arcR = (isSiege ? pocketR : pocketR + 3.2 * labelScale);
-                          const d = describeArcPath(rs.x, rs.y, arcR, seg.startAngle, seg.endAngle);
+                          const inset = isSiege ? (seg.endAngle - seg.startAngle) * 0.28 * (1 - progress) : 0;
+                          const d = describeArcPath(rs.x, rs.y, arcR, seg.startAngle + inset, seg.endAngle - inset);
                           const midDeg = (seg.startAngle + seg.endAngle) / 2;
                           const lblPos = polarToCartesian(rs.x, rs.y, arcR + 9.5 * labelScale, midDeg);
                           const anchor =
@@ -1050,7 +1054,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     {/* Fallback dashed ring when no arcSegments are defined */}
                     {stage >= 2 && !hasArcs && (
                       <g style={{ pointerEvents: 'none' }}>
-                        <circle
+                        {gap !== undefined ? (
+                          <path d={describeArcPath(rs.x, rs.y, pocketR, gap + opening, gap + 360 - opening)}
+                            stroke={color} strokeWidth={2 * labelScale} strokeDasharray="5 3" fill="none">
+                            <title>西向突围通道（示意）</title>
+                          </path>
+                        ) : <circle
                           cx={rs.x}
                           cy={rs.y}
                           r={pocketR}
@@ -1059,7 +1068,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                           strokeWidth={(stage === 3 ? 1.8 : 2.4) / Math.sqrt(zoom)}
                           strokeDasharray="5 3"
                           className={stage === 2 ? 'encircle-ring-spin' : 'encircle-ring-fade'}
-                        />
+                        />}
                         {zoom >= 1.8 && (
                           <text
                             x={rs.x + elx * labelScale}
@@ -1303,6 +1312,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const isPeacefulTr = us.currentTransitionType === 'peaceful';
                 const isEliminating = Boolean(us.inResolutionWindow && us.unit.outcome === 'eliminated' && !isSurrendered && !isPeacefulTr);
                 const isRippleOutcome = Boolean(isUprising && us.inResolutionWindow);
+                const outcome = us.inResolutionWindow ? us.unit.outcomeLabel : undefined;
+                const badgeWidth = Math.max(44, (outcome?.length ?? 0) * 7 + 8);
                 const resP = us.resolutionProgress ?? 0;
                 const isEnclosedTarget =
                   !isEliminating &&
@@ -1336,7 +1347,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const unitFill = isGreyExit
                   ? '#6b7280'
                   : isRippleOutcome
-                  ? lerpHexColor('#2e67a3', '#c83e37', Math.min(1, resP * 1.25))
+                  ? lerpHexColor('#2e67a3', '#c83e37', 0.3 + resP * 0.7)
                   : isCovert
                   ? faction?.covertColor ?? 'rgba(200, 62, 55, 0.38)'
                   : faction?.color ?? '#c83e37';
@@ -1528,12 +1539,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                         />
                       )}
 
-                      {(isEliminating || isRippleOutcome) && us.unit.outcomeLabel && (
+                      {outcome && (
                         <g transform={`translate(0, ${-counterSize * 0.85 - 7})`} style={{ pointerEvents: 'none' }}>
                           <rect
-                            x={-22}
+                            x={-badgeWidth / 2}
                             y={-6.5}
-                            width={44}
+                            width={badgeWidth}
                             height={12}
                             rx={2}
                             fill={isRippleOutcome ? 'rgba(130, 32, 26, 0.92)' : 'rgba(20, 24, 30, 0.9)'}
@@ -1548,7 +1559,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                             fontSize="6.6"
                             fontWeight="700"
                           >
-                            {us.unit.outcomeLabel}
+                            {outcome}
                           </text>
                         </g>
                       )}

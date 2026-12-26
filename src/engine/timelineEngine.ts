@@ -318,7 +318,7 @@ export function computeWorldState(
               moving = Math.hypot(llB[0] - llA[0], llB[1] - llA[1]) > 0.04;
             }
             mission = t < 0.7 ? (a.mission ?? mission) : (b.mission ?? a.mission ?? mission);
-            encircled = Boolean(t < 0.85 ? a.encircled : b.encircled);
+            encircled = Boolean(t < 1 ? a.encircled : b.encircled);
             transferMode = a.transferMode ?? b.transferMode;
             if (typeof a.spotted === 'boolean') spotted = a.spotted;
             if (typeof a.troopsWan === 'number' && typeof b.troopsWan === 'number') {
@@ -350,7 +350,7 @@ export function computeWorldState(
     if (u.outcome && u.resolvedAt) {
       const resolvedMs = parseDateUTC(u.resolvedAt);
       const diffDays = (targetMs - resolvedMs) / MS_PER_DAY;
-      const windowDays = u.outcome === 'defected' || u.outcome === 'peaceful' ? 8 : 7;
+      const windowDays = Math.max(1, Math.min(u.outcome === 'defected' ? 8 : 7, daysBetween(u.resolvedAt, u.activeUntil)));
       if (diffDays >= 0 && diffDays <= windowDays) {
         inResolutionWindow = true;
         resolutionProgress = Math.max(0, Math.min(1, diffDays / windowDays));
@@ -439,13 +439,13 @@ export function computeWorldState(
       inResolutionWindow,
       ...(() => {
         const st = getUnitStrengthTier(troopsWan);
-        const isUprising = currentTransitionType === 'uprising' || Boolean(u.factionTransitions?.some((ft) => ft.factionId === 'cpc' && (!ft.transitionType || ft.transitionType === 'uprising')));
+        const isUprising = currentTransitionType === 'uprising';
         const isResolvedExit = Boolean(inResolutionWindow && u.outcome && !isUprising);
         const lifecycleFadeOpacity = isResolvedExit
-          ? Number(Math.max(0.18, 0.68 - resolutionProgress * 0.50).toFixed(3))
+          ? Number(Math.max(0.18, 1 - resolutionProgress * 0.82).toFixed(3))
           : 1;
         const lifecycleScale = isResolvedExit
-          ? Number(Math.max(0.85, 1 - resolutionProgress * 0.15).toFixed(3))
+          ? Number((1 - resolutionProgress * (u.outcome === 'eliminated' ? 0.48 : 0.15)).toFixed(3))
           : 1;
         return {
           strengthTier: st.tier,
@@ -597,7 +597,12 @@ export function computeWorldState(
         !movePatch ||
         daysBetween(evt.date, targetDate) >= Math.max(1, movePatch.travelDays ?? 14);
 
-      if (regState && ready) {
+      if (regState && ready && !activeStage?.pursuit) {
+        const first = activeStage?.date ?? evt.date;
+        const last = activeStage?.resultDate ?? activeStage?.endDate ?? evt.endDate ?? first;
+        const span = daysBetween(first, last);
+        regState.siegeProgress = span > 0 ? Math.min(1, daysBetween(first, targetDate) / span) : 1;
+        regState.breakoutAngle = activeStage?.breakoutAngle;
         regState.encircledLabel = activeStage
           ? targetDate < (activeStage.resultDate ?? activeStage.endDate ?? evt.endDate ?? activeStage.date)
             ? activeStage.actionLabel ?? activeStage.battleMarker?.label ?? activeStage.title

@@ -38,7 +38,8 @@
         "labelOffset": [
           38,
           -22
-        ]
+        ],
+        "breakoutAngle": 200
       },
       {
         "id": "stage_zy_pursuit",
@@ -51,7 +52,8 @@
         "labelOffset": [
           38,
           -22
-        ]
+        ],
+        "pursuit": true
       }
     ],
     "relatedEventIds": [

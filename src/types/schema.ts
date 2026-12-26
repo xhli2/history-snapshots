@@ -414,6 +414,8 @@ export interface EventPatches {
 }
 
 export interface CampaignStage {
+  breakoutAngle?: number;
+  pursuit?: boolean;
   actionLabel?: string;
   resultDate?: string;
   id: string;
@@ -495,6 +497,8 @@ export interface RegionState {
   encircledLabel?: string;
   encircledColor?: string;
   encirclementStage?: 1 | 2 | 3;
+  siegeProgress?: number;
+  breakoutAngle?: number;
   encircledLabelOffset?: [number, number];
   convergingFromPoints?: Point[];
   blockingPoint?: Point;

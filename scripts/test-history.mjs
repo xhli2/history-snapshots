@@ -13,7 +13,7 @@ try {
   const { buildCityChronicle } = await load('engine/cityChronicle')
   const { buildPlaybackIndex, stagePacing } = await load('engine/playback')
   const state = date => computeWorldState(date, dataset, start)
-  const index = buildPlaybackIndex(dataset.events)
+  const index = buildPlaybackIndex(dataset.events, dataset.units)
   const flips = [
     ['changchun','1946-05-23','cpc','kmt'],
     ['yanan','1947-03-19','cpc','kmt'],
@@ -46,6 +46,21 @@ try {
   assert.match(index.message('1950-04-18'), /向海口推进/)
   assert.doesNotMatch(index.message('1950-04-18'), /海口解放/)
   assert.match(index.message('1950-04-23'), /海口解放/)
+  const unit = (date,id) => state(date).units.find(x => x.unit.id === id)
+  assert.equal(state('1946-06-26').regions.xuanhuadian.breakoutAngle,200)
+  assert.equal(state('1946-07-08').regions.xuanhuadian.siegeProgress,1)
+  assert.equal(state('1946-07-09').regions.xuanhuadian.encircledLabel,undefined)
+  assert.equal(unit('1946-07-09','cpc_zhongyuan_1946').encircled,false)
+  assert.equal(unit('1948-11-07','hu_huaihai_jiawang_defection').currentFactionId,'kmt')
+  assert.equal(unit('1948-11-08','hu_huaihai_jiawang_defection').currentTransitionType,'uprising')
+  assert.equal(unit('1948-10-19','ls_cc_kmt_new7').currentTransitionType,'surrender')
+  assert.equal(unit('1949-01-31','pj_kmt_fu').currentTransitionType,'peaceful')
+  assert.match(index.message('1948-05-09'), /中原野战军/)
+  for (const u of dataset.units.filter(u => u.outcome && u.resolvedAt)) {
+    assert.equal(unit(u.resolvedAt,u.id).resolutionProgress,0,u.id)
+    if (u.outcome !== 'defected') assert.equal(unit(u.activeUntil,u.id).resolutionProgress,1,u.id)
+    assert.ok(index.message(u.resolvedAt).includes(u.outcomeLabel ?? ''),u.id)
+  }
   const visited = new Set()
   for (let d = start; d < end;) {
     const next = index.next(d, addDays(d,8))

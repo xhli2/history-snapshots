@@ -1,7 +1,7 @@
-import type { HistoricalEvent } from '../types/schema';
+import type { HistoricalEvent, MilitaryUnit } from '../types/schema';
 
 // Stop on each boundary even when a single tick spans several days.
-export function buildPlaybackIndex(events: HistoricalEvent[]) {
+export function buildPlaybackIndex(events: HistoricalEvent[], units: MilitaryUnit[] = []) {
   const messages = new Map<string, Set<string>>();
   function mark(date: string, text?: string) {
     const group = messages.get(date) ?? new Set<string>();
@@ -24,6 +24,13 @@ export function buildPlaybackIndex(events: HistoricalEvent[]) {
       mark(end);
       if (marker?.eliminatedNote) mark(result, label + ' · ' + marker.eliminatedNote);
     }
+  }
+  for (const u of units) {
+    if (u.resolvedAt && u.outcome) mark(u.resolvedAt, u.outcomeLabel ? u.shortLabel + ' · ' + u.outcomeLabel : undefined);
+    for (const t of u.nameTransitions ?? []) {
+      if (t.date > u.activeFrom) mark(t.date, u.shortLabel + ' → ' + t.name);
+    }
+    for (const t of u.factionTransitions ?? []) mark(t.date);
   }
   const dates = [...messages.keys()].sort();
   return {

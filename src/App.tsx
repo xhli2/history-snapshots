@@ -15,7 +15,7 @@ import { StrategyMap } from './components/StrategyMap';
 import { TimelineBar } from './components/TimelineBar';
 import { InspectorPanel } from './components/InspectorPanel';
 
-const playback = buildPlaybackIndex(dataset.events);
+const playback = buildPlaybackIndex(dataset.events, dataset.units);
 
 export const App: React.FC = () => {
   const [currentDate, setCurrentDate] = useState<string>('1945-09-05');

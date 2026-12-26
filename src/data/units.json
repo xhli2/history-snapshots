@@ -1096,7 +1096,8 @@
       {
         "date": "1948-11-08",
         "factionId": "cpc",
-        "note": "贾汪起义，让开通道配合华野合围"
+        "note": "贾汪起义，让开通道配合华野合围",
+        "transitionType": "uprising"
       }
     ]
   },
@@ -2334,6 +2335,15 @@
         "spotted": false
       },
       {
+        "date": "1946-06-26",
+        "lonLat": [
+          114.43,
+          31.68
+        ],
+        "mission": "向西突围",
+        "spotted": false
+      },
+      {
         "date": "1946-07-08",
         "lonLat": [
           112.4,
@@ -3465,7 +3475,8 @@
       {
         "date": "1948-09-19",
         "factionId": "cpc",
-        "note": "吴化文部阵前起义"
+        "note": "吴化文部阵前起义",
+        "transitionType": "uprising"
       }
     ]
   },
@@ -4168,7 +4179,8 @@
       {
         "date": "1949-09-25",
         "factionId": "cpc",
-        "note": "陶峙岳、包尔汉通电起义，新疆和平解放"
+        "note": "陶峙岳、包尔汉通电起义，新疆和平解放",
+        "transitionType": "uprising"
       }
     ]
   },
@@ -4436,7 +4448,8 @@
       {
         "date": "1949-08-04",
         "factionId": "cpc",
-        "note": "程潜、陈明仁通电起义，长沙和平解放"
+        "note": "程潜、陈明仁通电起义，长沙和平解放",
+        "transitionType": "uprising"
       }
     ]
   },
@@ -4734,7 +4747,8 @@
       {
         "date": "1949-12-09",
         "factionId": "cpc",
-        "note": "卢汉通电起义，云南和平解放"
+        "note": "卢汉通电起义，云南和平解放",
+        "transitionType": "uprising"
       }
     ],
     "politicalAffiliation": "国民政府系统（云南地方实力派）",
@@ -5535,8 +5549,8 @@
     "commander": "区寿年",
     "mission": "驰援开封途中于睢杞遭华野合围",
     "outcome": "eliminated",
-    "resolvedAt": "1948-07-06",
-    "outcomeLabel": "睢杞被歼",
+    "resolvedAt": "1948-07-01",
+    "outcomeLabel": "兵团主力被歼",
     "confidence": "confirmed",
     "sources": [
       {

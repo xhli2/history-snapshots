@@ -185,7 +185,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const selectedRegion = selectedRegionId ? worldState.regions[selectedRegionId] : null;
   const [chronicleOpen, setChronicleOpen] = useState<boolean>(true);
   const [demoJumpOpen, setDemoJumpOpen] = useState<boolean>(false);
-  const [activeEventsOpen, setActiveEventsOpen] = useState<boolean>(false);
+  const [activeEventsOpen, setActiveEventsOpen] = useState<boolean>(true);
   React.useEffect(() => {
     if (destination.kind === 'event' || (destination.kind === 'date' && location.search.includes('date='))) setActiveEventsOpen(true);
     const frame = requestAnimationFrame(() => {
@@ -232,6 +232,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     categoryFilter === 'all'
       ? worldState.activeEvents
       : worldState.activeEvents.filter((e) => e.category === categoryFilter);
+
+  const nearby = useMemo(() => {
+    const events = allEvents.filter(e=>categoryFilter === 'all' || e.category === categoryFilter);
+    const earlier = events.filter(e=>(e.endDate ?? e.date) < worldState.date)
+      .sort((a,b)=>(b.endDate ?? b.date).localeCompare(a.endDate ?? a.date));
+    const later = events.filter(e=>e.date > worldState.date).sort((a,b)=>a.date.localeCompare(b.date));
+    return [...earlier.slice(0,1), ...later.slice(0,2)];
+  }, [allEvents, categoryFilter, worldState.date]);
 
   const filteredMilestones =
     categoryFilter === 'all'
@@ -687,10 +695,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 </button>
               </div>
               {activeEventsOpen && (
-              <div className="collapsible-scroll">
+              <div className="active-event-list">
 
               <div className="category-filter-bar" role="tablist" aria-label="事件分类筛选">
-                {CATEGORY_FILTERS.map((cat) => (
+                {CATEGORY_FILTERS.filter(cat => cat.id === 'all' || allEvents.some(e => e.category === cat.id)).map((cat) => (
                   <button
                     key={cat.id}
                     type="button"
@@ -704,7 +712,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
               {filteredActiveEvents.length === 0 ? (
                 <div style={{ color: '#a9b4c2', fontSize: 11, lineHeight: 1.45 }}>
-                  当前筛选下暂无活跃事件，可点击上方演示节点快速跳转。
+                  当前日期和筛选条件下没有正在进行的事件。
                 </div>
               ) : (
                 filteredActiveEvents.map((evt) => {
@@ -720,10 +728,24 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                             {CONFIDENCE_META[evt.confidence].label}
                           </span>
                         </div>
-                        <span>{evt.date}</span>
+                        <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
                       <div className="event-title">{evt.title}</div>
                       <div className="event-summary">{evt.summary}</div>
+                      {evt.patches.characterMove && worldState.characters
+                        .filter(c => c.character.id === evt.patches.characterMove?.characterId)
+                        .map(c => (
+                          <button type="button" key={c.character.id} className="related-btn"
+                            onClick={()=>navigate({kind:'person',id:c.character.id,date:worldState.date})}>
+                            查看人物资料 · {c.character.name}
+                          </button>
+                        ))}
+
+                      <div className="event-period">
+                        {evt.datePrecision === 'month' ? '约 ' + evt.date.slice(0,7) + ' 至 ' + (evt.endDate ?? evt.date).slice(0,7) + ' · 月级估计'
+                          : evt.endDate && evt.endDate !== evt.date ? evt.date + ' 至 ' + evt.endDate : '单日节点'}
+                        {' · '}{evt.sources.length} 条来源
+                      </div>
 
                       {isTheaterCapable && (
                         <div style={{ marginTop: 6 }}>
@@ -852,7 +874,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                 key={rid}
                                 type="button"
                                 className="related-btn"
-                                onClick={() => onJumpToDate(target.date, target.regionIds?.[0], undefined, 'event')}
+                                onClick={() => navigate({kind:'event',id:target.id,date:target.date})}
                               >
                                 {target.milestoneLabel || target.title}
                               </button>
@@ -983,13 +1005,26 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   );
                 })
               )}
+              {nearby.length > 0 && filteredActiveEvents.length <= 2 && (
+                <nav className="nearby-events" aria-label="相邻事件">
+                  <strong>前后事件</strong>
+                  {nearby.map(e=>{
+                    const earlier = e.date < worldState.date;
+                    const date = earlier ? e.endDate ?? e.date : e.date;
+                    return <button key={e.id} onClick={()=>navigate({kind:'event', id:e.id, date})}>
+                      <span>{earlier ? '此前' : '接下来'} · {e.datePrecision==='month' ? date.slice(0,7) : date}</span>
+                      {e.title}
+                    </button>;
+                  })}
+                </nav>
+              )}
               </div>
               )}
 
               {worldState.characters.length > 0 && (
                 <div style={{ marginTop: 7, borderTop: '1px solid #11161c', paddingTop: 6 }}>
                   <div className="stat-label" style={{ marginBottom: 4 }}>
-                    在场历史人物
+                    当日人物行程
                   </div>
                   {worldState.characters.map((cs) => (
                     <div key={cs.character.id} className="char-row">

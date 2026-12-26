@@ -346,5 +346,110 @@
       }
     ],
     "patches": {}
+  },
+  {
+    "id": "evt_1950_zhoushan",
+    "date": "1950-05-13",
+    "endDate": "1950-05-19",
+    "type": "theater_campaign",
+    "category": "campaign",
+    "title": "舟山群岛撤守与接管",
+    "summary": "国民党军分批撤离舟山群岛，解放军随后进入登步岛、舟山本岛及其他岛屿。5月17日进驻定海是其中一个节点，外围岛屿的进程延续到19日。",
+    "regionIds": [],
+    "milestone": false,
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      122.11,
+      30.01
+    ],
+    "theaterZoom": 5,
+    "theaterLabel": "舟山群岛撤守与接管",
+    "childStages": [
+      {
+        "id": "stage_zs_retreat",
+        "date": "1950-05-13",
+        "endDate": "1950-05-15",
+        "title": "舟山守军撤运",
+        "summary": "13日起国民党军开始撤运。撤运和各岛进驻时间有交叠。",
+        "battleMarker": {
+          "kind": "retreat",
+          "lonLat": [
+            122.11,
+            30.01
+          ],
+          "label": "舟山守军撤运"
+        }
+      },
+      {
+        "id": "stage_zs_dengbu",
+        "date": "1950-05-16",
+        "endDate": "1950-05-16",
+        "title": "进驻登步岛",
+        "summary": "与上年11月撤回桃花岛的战斗分开记录。",
+        "battleMarker": {
+          "kind": "arrival",
+          "lonLat": [
+            122.29,
+            29.87
+          ],
+          "label": "进驻登步岛"
+        }
+      },
+      {
+        "id": "stage_zs_dinghai",
+        "date": "1950-05-17",
+        "endDate": "1950-05-17",
+        "title": "进驻定海",
+        "summary": "解放军进入定海城和舟山本岛其他地区。",
+        "battleMarker": {
+          "kind": "arrival",
+          "lonLat": [
+            122.11,
+            30.01
+          ],
+          "label": "进驻定海"
+        }
+      },
+      {
+        "id": "stage_zs_outer",
+        "date": "1950-05-18",
+        "endDate": "1950-05-19",
+        "title": "外围岛屿接管",
+        "summary": "至19日，岱山、衢山、普陀山等岛的接管相继完成。",
+        "battleMarker": {
+          "kind": "arrival",
+          "lonLat": [
+            122.2,
+            30.25
+          ],
+          "label": "外围岛屿接管"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国国防报 · 登步岛战斗我军“金蝉脱壳”",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4843186.html",
+        "type": "reference"
+      },
+      {
+        "title": "潮新闻 · 舟山各岛解放时间",
+        "url": "https://tidenews.com.cn/tmh_news.html?id=6a0954f7385477000176fc77",
+        "type": "reference"
+      },
+      {
+        "title": "档案管理局 · 舟山群島撤退案",
+        "url": "https://art.archives.gov.tw/tw/art/2067-15101.html",
+        "type": "reference"
+      }
+    ],
+    "relatedEventIds": [
+      "evt_1949_dengbu",
+      "evt_1950_hainan"
+    ],
+    "confidence": "confirmed",
+    "confidenceNote": "时间轴分段展示当日主要变化，15日并非全部撤运完成日。 岛屿标记仅示意事件位置，不推算周边海域控制范围。",
+    "datePrecision": "day",
+    "patches": {}
   }
 ]

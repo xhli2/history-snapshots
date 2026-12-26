@@ -95,6 +95,15 @@ try {
     if (u.outcome !== 'defected') assert.equal(unit(u.activeUntil,u.id).resolutionProgress,1,u.id)
     assert.ok(index.message(u.resolvedAt).includes(u.outcomeLabel ?? ''),u.id)
   }
+  const island = (date,id) => state(date).activeStageBattles.find(b=>b.eventId === id)
+  assert.equal(island('1949-10-23','evt_1949_kinmen'),undefined)
+  assert.equal(island('1949-10-25','evt_1949_kinmen').eliminatedNote,undefined)
+  assert.match(island('1949-10-27','evt_1949_kinmen').eliminatedNote,/失利/)
+  assert.equal(island('1949-10-28','evt_1949_kinmen'),undefined)
+  assert.equal(island('1949-11-06','evt_1949_dengbu').kind,'retreat')
+  assert.equal(stagePacing(dataset.events,'1950-05-17'),'进驻')
+  assert.equal(island('1950-05-20','evt_1950_zhoushan'),undefined)
+  assert.equal(lookup('古宁头',start)[0].date,'1949-10-24')
   const visited = new Set()
   for (let d = start; d < end;) {
     const next = index.next(d, addDays(d,8))

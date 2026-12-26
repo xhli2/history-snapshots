@@ -1966,11 +1966,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {layers.military && worldState.activeStageBattles && worldState.activeStageBattles.length > 0 && (
             <g className="layer-stage-battles" style={{ pointerEvents: 'none' }}>
               {worldState.activeStageBattles.map((sb) => {
-                const isPeace = sb.kind === 'peaceful';
+                const isPeace = sb.kind === 'peaceful' || sb.kind === 'arrival';
                 const isRetreat = sb.kind === 'retreat';
                 const isSupply = sb.kind === 'supply';
                 const isSiege = sb.kind === 'siege';
-                const ringColor = isPeace
+                const ringColor = sb.kind === 'landing' ? '#66e2ee' : isPeace
                   ? '#f4c95d'
                   : isRetreat
                     ? '#8ea8c3'
@@ -1979,7 +1979,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       : isSiege
                         ? '#ff7a59'
                         : '#e64c44';
-                const coreFill = isPeace
+                const coreFill = sb.kind === 'landing' ? '#187284' : isPeace
                   ? 'rgba(244,201,93,0.78)'
                   : isRetreat
                     ? 'rgba(110,138,168,0.68)'

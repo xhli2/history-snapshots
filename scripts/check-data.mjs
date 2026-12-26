@@ -393,7 +393,7 @@ async function main() {
 
 
   // v12: Strict event-stage battleMarker & date-window alignment check
-  const VALID_BATTLE_KINDS = new Set(['ambush', 'siege', 'supply', 'victory', 'retreat', 'peaceful']);
+  const VALID_BATTLE_KINDS = new Set(['landing', 'arrival', 'ambush', 'siege', 'supply', 'victory', 'retreat', 'peaceful']);
   let battleMarkerCount = 0;
   for (const evt of allEvents) {
     const evtEnd = evt.endDate || evt.date;
@@ -405,6 +405,7 @@ async function main() {
       if (st.battleMarker) {
         battleMarkerCount++;
         const bm = st.battleMarker;
+        if (bm.lonLat) checkLonLat(bm.lonLat, st.id);
         for (const uid of st.unitIds || []) {
         if (!unitIds.has(uid)) fail(`[阶段部队引用] ${evt.id}/${st.id}: unitId=${uid} 不存在`);
       }

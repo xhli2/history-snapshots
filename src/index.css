@@ -1361,3 +1361,15 @@ select {
 @media(max-width:1250px) { .header-title { display:none; } }
 @media(max-width:1080px) { .header-center > div { display:none !important; } }
 @media(max-width:780px) { .header-brand, .date-label, .header-actions .segmented-toggle { display:none; } }
+
+/* Keep long articles in the inspector's single scroll area. */
+.inspector-scroll > * { flex: none; min-width: 0; }
+.active-event-list { overflow-wrap: anywhere; }
+.event-period { margin: 6px 0; font-size: 11px; line-height: 1.5; color: #b9c8d8; }
+.active-event-list .event-summary { font-size: 12px; line-height: 1.65; }
+
+.nearby-events { display:grid; gap:5px; margin-top:12px; border-top:1px solid #506073; padding-top:10px; }
+.nearby-events strong { font-size:12px; color:var(--accent-gold); }
+.nearby-events button { padding:7px 9px; background:#202b37; color:#e2eaf3; border:1px solid #465668; text-align:left; font-size:12px; cursor:pointer; }
+.nearby-events button:hover, .nearby-events button:focus-visible { border-color:var(--accent-gold); }
+.nearby-events span { display:block; color:#a6bdd4; font-size:11px; margin-bottom:3px; }

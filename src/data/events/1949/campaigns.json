@@ -1662,5 +1662,151 @@
       ]
     },
     "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  },
+  {
+    "id": "evt_1949_kinmen",
+    "date": "1949-10-24",
+    "endDate": "1949-10-27",
+    "type": "theater_campaign",
+    "category": "campaign",
+    "title": "金门战役（古宁头战役）",
+    "summary": "解放军第10兵团一部渡海进攻金门。首批部队登陆后，船只损失使后续增援受到限制。至27日登陆部队作战失利，金门仍由国民党军控制。",
+    "regionIds": [],
+    "milestone": false,
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      118.32,
+      24.49
+    ],
+    "theaterZoom": 5,
+    "theaterLabel": "金门战役（古宁头战役）",
+    "childStages": [
+      {
+        "id": "stage_km_sail",
+        "date": "1949-10-24",
+        "endDate": "1949-10-24",
+        "title": "金门渡海行动",
+        "summary": "24日发起渡海行动，登陆发生在次日凌晨。",
+        "battleMarker": {
+          "kind": "landing",
+          "lonLat": [
+            118.32,
+            24.49
+          ],
+          "label": "金门渡海行动"
+        }
+      },
+      {
+        "id": "stage_km_beach",
+        "date": "1949-10-25",
+        "endDate": "1949-10-27",
+        "title": "古宁头一带战斗",
+        "summary": "25日凌晨登陆，随后国民党军反击。26日仍有部分增援登陆，但未能扭转局势。",
+        "battleMarker": {
+          "kind": "landing",
+          "lonLat": [
+            118.31,
+            24.48
+          ],
+          "label": "古宁头一带战斗",
+          "eliminatedNote": "解放军登陆失利"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国军网 · 木船与军舰的渡海战例比较",
+        "url": "https://photo.81.cn/tsjs/2019-05/15/content_9503000.htm",
+        "type": "reference"
+      },
+      {
+        "title": "档案管理局 · 金門古寧頭戰役",
+        "url": "https://art.archives.gov.tw/tw/art/2062.html",
+        "type": "reference"
+      },
+      {
+        "title": "古寧頭戰役參戰官兵口述歷史",
+        "url": "https://www.vac.gov.tw/vac_home/bade/cp-2428-5576-1.html",
+        "type": "reference"
+      }
+    ],
+    "relatedEventIds": [
+      "evt_1949_dengbu",
+      "evt_1950_hainan"
+    ],
+    "confidence": "confirmed",
+    "confidenceNote": "24日按发起行动计，25日按登陆计。各来源对人数和增援规模口径不一。 岛屿标记仅示意事件位置，不推算周边海域控制范围。",
+    "datePrecision": "day",
+    "patches": {}
+  },
+  {
+    "id": "evt_1949_dengbu",
+    "date": "1949-11-03",
+    "endDate": "1949-11-06",
+    "type": "theater_campaign",
+    "category": "campaign",
+    "title": "登步岛战斗",
+    "summary": "解放军第21军第61师一部从桃花岛方向进攻登步岛。双方争夺岛上阵地，解放军考虑后援条件后撤回桃花岛。此役未能占领登步岛。",
+    "regionIds": [],
+    "milestone": false,
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      122.29,
+      29.87
+    ],
+    "theaterZoom": 5,
+    "theaterLabel": "登步岛战斗",
+    "childStages": [
+      {
+        "id": "stage_db_land",
+        "date": "1949-11-03",
+        "endDate": "1949-11-05",
+        "title": "登步岛争夺",
+        "summary": "登陆后双方持续争夺阵地，后续兵力能否及时抵达成为关键。",
+        "battleMarker": {
+          "kind": "landing",
+          "lonLat": [
+            122.29,
+            29.87
+          ],
+          "label": "登步岛争夺"
+        }
+      },
+      {
+        "id": "stage_db_return",
+        "date": "1949-11-06",
+        "endDate": "1949-11-06",
+        "title": "撤回桃花岛",
+        "summary": "至6日，解放军撤出战斗。",
+        "battleMarker": {
+          "kind": "retreat",
+          "lonLat": [
+            122.29,
+            29.87
+          ],
+          "label": "撤回桃花岛"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国国防报 · 登步岛战斗我军“金蝉脱壳”",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4843186.html",
+        "type": "reference"
+      },
+      {
+        "title": "人民网党史频道 · 我军主动撤退的登步岛之战",
+        "url": "https://dangshi.people.com.cn/n/2013/1114/c85037-23544264.html",
+        "type": "reference"
+      }
+    ],
+    "relatedEventIds": [
+      "evt_1949_kinmen",
+      "evt_1950_zhoushan"
+    ],
+    "confidence": "confirmed",
+    "confidenceNote": "撤回日期按战斗结束日展示。 岛屿标记仅示意事件位置，不推算周边海域控制范围。",
+    "datePrecision": "day",
+    "patches": {}
   }
 ]

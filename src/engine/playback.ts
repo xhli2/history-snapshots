@@ -44,14 +44,19 @@ export function buildPlaybackIndex(events: HistoricalEvent[], units: MilitaryUni
 }
 
 export function stagePacing(events: HistoricalEvent[], date: string) {
-  let peaceful = false;
+  let action: string | null = null;
   for (const e of events) {
     if (date < e.date || date > (e.endDate ?? e.date)) continue;
     for (const s of e.childStages ?? []) {
       if (!s.battleMarker || date < s.date || date > (s.endDate ?? e.endDate ?? s.date)) continue;
-      if (s.battleMarker.kind !== 'peaceful') return '交战';
-      peaceful = true;
+      switch (s.battleMarker.kind) {
+        case 'peaceful': action ??= '和平进程'; break;
+        case 'arrival': action = '进驻'; break;
+        case 'retreat': action = '撤离'; break;
+        case 'landing': return '渡海作战';
+        default: return '交战';
+      }
     }
   }
-  return peaceful ? '和平进程' : null;
+  return action;
 }

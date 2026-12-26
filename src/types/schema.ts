@@ -136,7 +136,7 @@ export interface ActiveCrossingPoint {
   label: string;
 }
 
-export type StageBattleKind = 'ambush' | 'siege' | 'supply' | 'victory' | 'retreat' | 'peaceful';
+export type StageBattleKind = 'landing' | 'arrival' | 'ambush' | 'siege' | 'supply' | 'victory' | 'retreat' | 'peaceful';
 
 export interface StageBattleMarker {
   /** Optional explicit coordinate; defaults to stage.regionId coordinate */

@@ -1,4 +1,4 @@
-import { seatTrail, politicalStep, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
+import { economyRecord, seatTrail, politicalStep, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
@@ -681,6 +681,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const assaults = useMemo(()=>worldState.activeStageBattles.filter(b=>b.kind==='assault'),
     [worldState.activeStageBattles]);
   const [openSnapshot, setOpenSnapshot] = useState('');
+  const economy = economyRecord(worldState.date);
+  const [showEconomy, setShowEconomy] = useState(false);
+  useEffect(()=>setShowEconomy(false),[layers.policy,worldState.date]);
   const diplomatic = politicalStep(worldState.date);
   const snapshot = layers.policy && !focusedCampaign ? civicSnapshot(worldState.date) ??
     (diplomatic?.kind === 'talks' && diplomatic.date >= '1949-04-15' ? diplomatic : undefined) : undefined;
@@ -2531,12 +2534,20 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {activePolicyEvents.map((pe) => (
             <div className="hud-banner" key={pe.id}>
               <div className="hud-banner-title">
-                <span>法令生效 · {pe.title}</span>
+                <span>政策专题 · {pe.title}</span>
                 <span style={{ fontFamily: 'monospace', fontSize: 10 }}>{pe.date}</span>
               </div>
               <div className="hud-banner-body">
-                {pe.patches.policy?.badgeText} — 影响 {pe.patches.policy?.affectedRegionIds.length} 个控制区
+                {pe.patches.policy?.badgeText} · 示意城市 {pe.patches.policy?.affectedRegionIds.length}
               </div>
+              {economy && pe.id===economy.eventId && <>
+                <button type="button" className="related-btn" aria-expanded={showEconomy}
+                  onClick={()=>setShowEconomy(!showEconomy)}>上海民生 · {economy.date} {showEconomy?'收起':'查看'}</button>
+                {showEconomy && <div className="rail-history">
+                  <div>{economy.text}</div>
+                  <a href={economy.source} target="_blank" rel="noreferrer">查阅史料 ↗</a>
+                </div>}
+              </>}
             </div>
           ))}
         </div>

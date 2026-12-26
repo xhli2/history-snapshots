@@ -4,7 +4,19 @@ import {createServer} from 'vite'
 const root = 'history-local'
 const dir = root + '/generated'
 const terms = process.argv.slice(2)
-if (terms.length) {
+if (terms[0] === '--save') {
+  const [, title, source, keywords, summary] = terms
+  if (!title || !keywords || !summary || !/^https?:$/.test(new URL(source).protocol)) {
+    throw Error('请提供标题、网页地址、检索词和查证摘要')
+  }
+  const folder = root+'/research'
+  mkdirSync(folder,{recursive:true})
+  const stamp = new Date().toISOString()
+  const file = folder+'/'+stamp.replace(/[:.]/g,'-')+'.md'
+  writeFileSync(file,['# '+title,'','保存时间 '+stamp,'检索词 '+keywords,'出处 '+source,'',summary,''].join('\n'),{flag:'wx'})
+  console.log(file)
+} else if (terms.length) {
+  mkdirSync(root,{recursive:true})
   let hits = 0
   const search = path => {
     for (const entry of readdirSync(path, {withFileTypes:true})) {
@@ -13,7 +25,9 @@ if (terms.length) {
       if (file === dir+'/README.md' || !entry.isFile() || !/\.(md|txt)$/i.test(file)) continue
       const data = readFileSync(file,'utf8')
       if (terms.every(t=>data.toLowerCase().includes(t.toLowerCase()))) {
-        console.log(file, data.split('\n')[0])
+        const lines = data.split('\n')
+        console.log(file, lines[0])
+        console.log((lines.slice(1).find(line=>terms.some(t=>line.toLowerCase().includes(t.toLowerCase()))) || lines.filter(Boolean).at(-1)).slice(0,180))
         hits++
       }
     }

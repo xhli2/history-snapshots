@@ -18,6 +18,9 @@ export const lifeEntries: LifeEntry[] = [
   {date:'1948-08-19', region:'shanghai', topic:'economy', eventId:'evt_1948_gold_yuan_reform', title:'上海 · 换币与限价',
    text:'金圆券取代法币。居民被要求限期交兑金银和外汇，商店要按限价出售商品。地图标出政策涉及的部分城市，经济指数仅作示意。',
    source:'https://paper.people.com.cn/hqrw/html/2012-07/26/content_1095406.htm?div=-1'},
+  {date:'1948-09-30', region:'shanghai',topic:'economy',eventId:'evt_1948_gold_yuan_reform',title:'上海 · 原定交兑期限',
+   text:'金圆券改革原定居民须在此期限前交兑金银、外汇。上海是观察政策影响的城市之一，日期仅表示原定期限，不能据此推算实际交兑量。',
+   source:'https://paper.people.com.cn/hqrw/html/2012-07/26/content_1095406.htm?div=-1'},
   {date:'1948-11-06', region:'xuzhou', topic:'logistics', title:'淮海 · 双向运输',
    text:'从徐州周边看战场。支前队伍用小车、担架和船只往返，向前线送粮食、弹药，回程把伤病员送往后方。徐州是读图参照点。',
    source:support},
@@ -56,6 +59,9 @@ export function railwayProgress(date: string, railway: string) {
 }
 
 // A dated account is a snapshot, not evidence of a continuing flow.
+export function economyRecord(date:string) {
+  return lifeEntries.filter(item=>item.topic==='economy' && item.date<=date).pop();
+}
 export function civicSnapshot(date: string) {
   return lifeEntries.find(item => item.date === date && item.topic);
 }

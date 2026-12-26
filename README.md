@@ -141,3 +141,5 @@ git tag --sort=-version:refname
 ## 本地史料检索
 
 运行 `npm run history`，阅读 `history-local/generated/README.md`，用 `npm run history -- 北平 1949` 组合搜索。个人 Markdown 和文本笔记放入 `history-local/notes/`。修改项目数据后重新生成。整个目录由 Git 忽略，网页不依赖它。生成文件只整理项目已有文字、出处和链接，不下载原文。
+
+查证前先用 `npm run history -- 检索词` 搜本地。联网补查后可运行 `npm run history -- --save "标题" "https://example.org/source" "关键词" "查证摘要"`，写入 `history-local/research/`。只保存明确录入的资料，不读取浏览器历史。重新生成项目索引不会改动 research、notes。

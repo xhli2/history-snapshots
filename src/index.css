@@ -1434,3 +1434,5 @@ select {
 .topic-section { margin: 12px 0 5px; color:#bdd4e5; font-weight:700; }
 .topic-library .life-notes { padding:7px; }
 .topic-library .life-dates { max-height:220px; overflow-y:auto; }
+
+.map-overlay-hud button, .map-overlay-hud .rail-history { pointer-events:auto; }

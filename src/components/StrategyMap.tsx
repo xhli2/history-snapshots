@@ -443,17 +443,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   }, [worldState.activeEvents]);
 
   const [collapsedSector, setCollapsedSector] = useState('');
-  const sectors = useMemo(() => {
-    const event = worldState.activeEvents.find(e => e.id === 'evt_1948_huaihai_stub');
-    return (event?.childStages ?? []).flatMap(stage => {
-      if (!stage.regionId || !sectorInfo(stage.regionId) || worldState.date < stage.date ||
-          (stage.endDate && worldState.date > stage.endDate)) return [];
-      const point = worldState.regions[stage.regionId];
-      return point ? [point] : [];
-    });
-  }, [worldState.activeEvents, worldState.date, worldState.regions]);
+  const sectors = useMemo(() => Object.values(worldState.regions).filter(p =>
+    p.siegeTargets?.includes(sectorInfo(p.region.id)?.defenderId ?? "") &&
+    (!guide || p.region.campaignId === focusedCampaign?.id)
+  ),[worldState.regions,guide,focusedCampaign]);
   const overview = zoom < 2.5 && sectors.length > 0 && !layers.allUnits && !layers.unitLabels;
-  const tactical = zoom >= 4 && layers.military && (!guide || focusedCampaign?.id === "evt_1948_huaihai_stub") ? sectors.map(p => ({
+  const tactical = zoom >= 4 && layers.military ? sectors.map(p => ({
     id:p.region.id, x:cxView+pan.x+(p.x-cxView)*zoom, y:cyView+pan.y+(p.y-cyView)*zoom,
   })).filter(p=>p.x>0 && p.y>0 && p.x<2*cxView && p.y<2*cyView)
     .sort((a,b)=>Math.hypot(a.x-cxView,a.y-cyView)-Math.hypot(b.x-cxView,b.y-cyView))[0] : undefined;
@@ -466,14 +461,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
   const visibleUnits = useMemo(() => {
     return worldState.units.filter((us) => {
-      if (overview && us.unit.id.startsWith('hu_huaihai_') && us.unit.id !== selectedUnitId && !highlightedUnitIds?.includes(us.unit.id)) return false;
+      if (overview && !us.actionTrail && !us.moving && sectors.some(p=>p.siegeTargets?.includes(us.unit.id)) && us.unit.id !== selectedUnitId && !highlightedUnitIds?.includes(us.unit.id)) return false;
       const hasAppeared = !us.unit.activeFrom || worldState.date >= us.unit.activeFrom;
       const secondary = us.unit.role === 'detachment' || us.unit.role === 'blocking';
-      if (secondary && detail === '全国' && !layers.allUnits && !layers.unitLabels && !us.inResolutionWindow &&
+      if (secondary && !us.actionTrail && detail === '全国' && !layers.allUnits && !layers.unitLabels && !us.inResolutionWindow &&
           us.unit.id !== selectedUnitId && !highlightedUnitIds?.includes(us.unit.id)) return false;
       return hasAppeared && (layers.allUnits || us.active) && !(us.unit.hideWhenGarrisoned && !us.moving);
     });
-  }, [overview, worldState.units, worldState.date, layers.allUnits, layers.unitLabels, detail, selectedUnitId, highlightedUnitIds]);
+  }, [overview, sectors, worldState.units, worldState.date, layers.allUnits, layers.unitLabels, detail, selectedUnitId, highlightedUnitIds]);
 
   const unitById = useMemo(() => {
     const m = new Map<string, UnitState>();
@@ -550,7 +545,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     };
     for (const evt of worldState.activeEvents) {
       for (const st of evt.childStages ?? []) {
-        if (!st.arcSegments || st.arcSegments.length === 0) continue;
+        if (!st.arcSegments?.length || !st.regionId || worldState.regions[st.regionId]?.arcSegments !== st.arcSegments) continue;
         const sMs = Date.parse(st.date + 'T00:00:00Z');
         const eMs = Date.parse((st.endDate || evt.endDate || st.date) + 'T00:00:00Z');
         if (curMs < sMs || curMs > eMs) continue;
@@ -561,27 +556,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         // Core encirclement lowers attacker counter opacity to 0.0 (fully handed off to arc) with smooth 2-day ramp
         const attackerAlpha = Number((1 - blend).toFixed(3));
         for (const seg of st.arcSegments) {
-          if (seg.unitId) setMin(seg.unitId, attackerAlpha);
+          if (seg.unitId && !unitById.get(seg.unitId)?.moving) setMin(seg.unitId, attackerAlpha);
         }
       }
     }
     return map;
-  }, [worldState.activeEvents, worldState.date]);
+  }, [worldState.activeEvents, worldState.date, worldState.regions, unitById]);
 
   // Also keep active siege targets subtly dimmed when enclosed (unless playing their elimination/defection ripple)
-  const activeSiegeRegionIds = useMemo(() => {
-    const rids = new Set<string>();
-    const curMs = Date.parse(worldState.date + 'T00:00:00Z');
-    for (const evt of worldState.activeEvents) {
-      for (const st of evt.childStages ?? []) {
-        if (!st.arcSegments || st.arcSegments.length === 0 || !st.regionId) continue;
-        const sMs = Date.parse(st.date + 'T00:00:00Z');
-        const eMs = Date.parse((st.endDate || evt.endDate || st.date) + 'T00:00:00Z');
-        if (curMs >= sMs && curMs <= eMs) rids.add(st.regionId);
-      }
-    }
-    return rids;
-  }, [worldState.activeEvents, worldState.date]);
+  const enclosedIds = useMemo(() => new Set(Object.values(worldState.regions)
+    .flatMap(r=>r.siegeTargets ?? [])), [worldState.regions]);
 
   const adjustZoom = (factor: number, anchor = { x: 0, y: 0 }) => {
     const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number((zoom * factor).toFixed(2))));
@@ -650,6 +634,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       reserve(r, r.encircledLabel.length * 4 + 3, 6, dx, dy);
     }
     if (layers.military) for (const b of worldState.activeStageBattles) {
+      if (b.actors && b.kind==='siege' && !b.eliminatedNote && detail !== '区域') continue;
       reserve(b, 11, 11);
       if (detail === '全国' && !b.eliminatedNote && b.kind !== 'peaceful') continue;
       const w = Math.max(27, (b.label.length + (b.eliminatedNote ? b.eliminatedNote.length + 3 : 0))*4.6 + 7);
@@ -672,7 +657,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const side = u.actionTrail.kind === 'march' ? -1 : 1;
       const w = Math.max(26, mapUnitName(u).length * 4.5 + 5);
       const dx = side*(w+16);
-      const offset = place(u,w,8,[[dx,0],[dx,-19],[dx,19],[-dx,0],[0,-24],[0,24],[dx,-36],[dx,36]]);
+      const offset = place(u,w,8,[[dx,0],[dx,-19],[dx,19],[-dx,0],[-dx,-19],[-dx,19],[0,-24],[0,24],[dx,-36],[dx,36],[-dx,-36],[-dx,36],[dx,53],[-dx,53]]);
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
     const shortcutOffsets = new Map<string,number[]>();
@@ -1210,7 +1195,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                                 strokeDasharray={isSiege ? undefined : `${3.8 * labelScale} ${2.8 * labelScale}`}
                                 strokeLinecap="butt"
                               />
-                              {zoom >= 2.2 && !isSiege && (
+                              {zoom >= 2.2 && !isSiege && !worldState.activeStageBattles.some(b=>b.kind==='blocking' && b.actors?.includes(seg.unitId)) && (
                                 <text
                                   x={lblPos.x}
                                   y={lblPos.y}
@@ -1554,8 +1539,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const isEnclosedTarget =
                   !isEliminating &&
                   !isRippleOutcome &&
-                  (us.currentFactionId ?? us.unit.factionId) === 'kmt' &&
-                  activeSiegeRegionIds.has(us.unit.initialRegionId);
+                  enclosedIds.has(us.unit.id);
                 const stageDim =
                   highlightedUnitIds && highlightedUnitIds.length > 0 && !highlightedUnitIds.includes(us.unit.id)
                     ? 0.3
@@ -1689,7 +1673,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                               us.transferMode === 'rail' ? '3.5 3.5' : isCovert ? '6 4' : undefined
                             }
                             opacity={0.82}
-                            markerEnd={tactical && us.unit.id.startsWith("hu_huaihai_") ? "url(#arrowSmall)" : isCovert ? 'url(#arrowDashed)' : 'url(#arrowSolid)'}
+                            markerEnd={tactical || overview ? "url(#arrowSmall)" : isCovert ? 'url(#arrowDashed)' : 'url(#arrowSolid)'}
                           />
                         </g>
                       );
@@ -2107,11 +2091,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {layers.military && worldState.activeStageBattles && worldState.activeStageBattles.length > 0 && (
             <g className="layer-stage-battles" style={{ pointerEvents: 'none' }}>
               {worldState.activeStageBattles.map((sb) => {
+                const compactSiege = sb.actors && sb.kind==='siege' && !sb.eliminatedNote;
+                if (compactSiege && detail !== '区域') return null;
                 const isPeace = sb.kind === 'peaceful' || sb.kind === 'arrival';
                 const isRetreat = sb.kind === 'retreat';
                 const isSupply = sb.kind === 'supply';
-                const isSiege = sb.kind === 'siege';
-                const ringColor = sb.kind === 'landing' ? '#66e2ee' : isPeace
+                const isSiege = sb.kind === 'siege' || sb.kind === 'assault';
+                const ringColor = sb.kind === 'blocking' ? '#ffd269' : sb.kind === 'landing' ? '#66e2ee' : isPeace
                   ? '#f4c95d'
                   : isRetreat
                     ? '#8ea8c3'
@@ -2129,8 +2115,21 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const pillW = Math.max(54, Math.round(pillText.length * 9.2 + 14));
                 const pill = battleOffsets.get(sb.id);
                 return (
-                  <g key={sb.id} transform={`translate(${sb.x.toFixed(1)}, ${sb.y.toFixed(1)}) scale(${labelScale})`}>
+                  <g key={sb.id} data-stage={sb.stageId} data-action-kind={sb.kind} transform={`translate(${sb.x.toFixed(1)}, ${sb.y.toFixed(1)}) scale(${labelScale})`}>
                     <title>{`${sb.label}${sb.eliminatedNote ? `（${sb.eliminatedNote}）` : ''} · ${sb.date}–${sb.endDate}`}</title>
+                    {compactSiege ? null : sb.kind === 'blocking' ? (
+                      <g strokeLinecap="round">
+                        <path d="M-8 -3H8M-8 3H8" stroke="#352719" strokeWidth="4"/>
+                        <path d="M-8 -3H8M-8 3H8" stroke={ringColor} strokeWidth="2"/>
+                      </g>
+                    ) : isPeace && sb.actors ? (
+                      <path d="M0 -11L11 0 0 11 -11 0Z" fill="none" stroke="#79561b" strokeWidth="1.7"/>
+                    ) : sb.kind === 'assault' ? (
+                      <g fill="none" stroke="#ac3329" strokeWidth="2.5">
+                        <circle r={16-sb.progress*6} strokeDasharray="9 5"/>
+                        <path d="M-12 -4L-8 0 -12 4 M12 -4L8 0 12 4"/>
+                      </g>
+                    ) : <>
                     <circle
                       cx={0}
                       cy={0}
@@ -2152,6 +2151,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       opacity={0.45 + sb.progress * 0.25}
                     />
                     <circle cx={0} cy={0} r={3.6} fill={coreFill} stroke="#fff" strokeWidth={0.9} />
+                    </>}
                     {pill && (
                       <g transform={`translate(${pill[0]}, ${pill[1]})`}>
                         <rect
@@ -2289,12 +2289,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               </g>
             </g>
           )}
-          {layers.military && overview && detail === '区域' && sectors.map(p => (
+          {layers.military && overview && sectors.map(p => (
             <g key={p.region.id} data-pocket={p.region.id} cursor="pointer"
               transform={`translate(${p.x} ${p.y})`}
               onMouseDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();inspectSector(p)}}>
-              <title>查看{sectorInfo(p.region.id)?.[0]}参战关系</title>
-              <circle r={9/zoom} fill="transparent"/>
+              <title>查看{sectorInfo(p.region.id)?.place}参战关系</title>
+              <circle r={detail === '全国' ? 4 : 9/zoom} fill="transparent"/>
               {p.arcSegments?.length && (p.encirclementStage ?? 2) >= 2 ? p.arcSegments.map(seg => (
                 <path key={seg.id} d={describeArcPath(0,0,seg.task === 'siege' ? 3 : 4,seg.startAngle,seg.endAngle)}
                   stroke={seg.task === 'siege' ? '#a32f29' : '#91651a'} strokeWidth={1.6/zoom} fill="none"/>
@@ -2305,7 +2305,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             <g key={p.region.id} data-pocket={p.region.id} cursor="pointer"
               transform={`translate(${p.x} ${p.y}) scale(${1/zoom})`}
               onMouseDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();inspectSector(p)}}>
-              <title>查看{sectorInfo(p.region.id)?.[0]}参战关系</title>
+              <title>查看{sectorInfo(p.region.id)?.place}参战关系</title>
               <circle r={21} fill="#24384b" pointerEvents="stroke" fillOpacity={0} stroke="#382a23" strokeWidth="6"/>
               <circle r={21} fill="none" stroke="#ffcd5a" strokeWidth="3" strokeDasharray="15 4"/>
             </g>

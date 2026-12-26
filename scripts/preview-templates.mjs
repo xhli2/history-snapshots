@@ -12,6 +12,11 @@ const byId = list => new Map(list.map(item => [item.id,item]))
 const units = byId(read('src/data/units.json'))
 const regions = byId(read('src/data/regions.json'))
 const lines = byId(read('src/data/railways.json'))
+if (live) {
+  for (const [id,d] of Object.entries(read('src/data/sectorDiagrams.json'))) {
+    assert.ok(regions.has(id) && units.has(d.attackerId) && units.has(d.defenderId) && d.groups.length,'无效编成示意 '+id)
+  }
+}
 const seen = new Set()
 function day(value) {
   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) &&
@@ -36,8 +41,11 @@ for (const {eventId,stageId,actions} of plans) {
       if (ids !== undefined) assert.ok(Array.isArray(ids) && new Set(ids).size===ids.length,'引用必须为不重复的数组')
     }
     if (live) {
-      assert.ok(['march','pursuit','cross'].includes(action.template) && !action.review,'未接入或待核模板')
-      if (action.template==='cross') assert.ok(stageId,'渡点必须指定阶段')
+      assert.ok(['march','pursuit','cross','siege','assault','blocking','withdraw','handover'].includes(action.template) && !action.review,'未接入或待核模板')
+      if (!['march','pursuit'].includes(action.template)) assert.ok(stageId,'须绑定战役阶段')
+      if (action.template==='siege') {
+        assert.ok(event.patches.encirclement && stage.regionId && !action.region,'合围需有包围配置，目标沿用阶段地点')
+      }
       if (action.template==='pursuit') assert.ok(action.targets?.length,'追击必须明确目标')
       assert.ok(action.units?.length,'运行配置需明确行动部队')
     }
@@ -68,7 +76,7 @@ for (const {eventId,stageId,actions} of plans) {
       if (['route','opposedRoute'].includes(req) && actors.includes(id))
         assert.ok(unit.keyframes?.some((k,i,a)=>i && a[i-1].date<to && k.date>from),'无相交行程 '+id)
     }
-    if (live && req !== 'crossings') for (const id of actors) {
+    if (live && ['route','opposedRoute'].includes(req)) for (const id of actors) {
       assert.ok(!occupied.some(x=>x.id===id && x.from<=to && x.to>=from),'机动时段冲突 '+id)
       occupied.push({id,from,to})
     }

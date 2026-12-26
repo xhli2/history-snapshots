@@ -1,8 +1,15 @@
 # 新战斗怎么录入
 
-本目录保留设计样本。v0.46.2 已在网页接入 march、pursuit、cross，运行配置见 [actionTemplates.json](../../src/data/actionTemplates.json)。运行配置需显式写 units，不能含 review；同一部队的机动时间窗不能重叠。march 可用 previousUnit 接续上一条记录，要求日期相邻且首尾坐标一致。仅用于已有陆路关键帧的概略机动。cross 按行动窗口和渡口 startDate 取交集，未配置的渡口保持原逻辑。npm test 会检查运行配置，其余模板仍在设计阶段。
+本目录保留设计样本。v0.46.3 已在网页接入 march、pursuit、cross、siege、assault、blocking、withdraw、handover，运行配置见 [actionTemplates.json](../../src/data/actionTemplates.json)。运行配置需显式写 units，不能含 review；同一部队的机动时间窗不能重叠。march 可用 previousUnit 接续上一条记录，要求日期相邻且首尾坐标一致。仅用于已有陆路关键帧的概略机动。cross 按行动窗口和渡口 startDate 取交集，未配置的渡口保持原逻辑。npm test 会检查运行配置，其余模板仍在设计阶段。
 
 先在项目根目录执行 `node scripts/preview-templates.mjs` 查看样例。复制 [examples.json](examples.json) 中相近的一组到自己的 JSON 数组，用 `node scripts/preview-templates.mjs 文件路径` 检查。命令只读，输出各行动的时段、渡点启用日和远近视角的文字预览。
+
+## 多行动阶段的录入
+
+- siege 沿用事件 encirclement 和阶段 regionId，显式指定 targets。from 为开始画合围的日期。并行的包围地点分别建阶段。[编成资料](../../src/data/sectorDiagrams.json) 仅在地点及目标匹配时展开。
+- assault 限定实际攻击时段。与同阶段合围并行时保留围圈，中心只画一次攻坚标识。
+- blocking 用独立的 region 或阶段 blockingPointLonLat 表示阻援位置。举例见锦州与塔山。withdraw 绑定撤出方及其关键帧。
+- handover 分开记录协议、出城和进驻，城点仍由 regionUpdates 更新。阶段内配置上述五类行动后，原战斗标记仅提供结果文字，行动窗口之间不显示旧脉冲。
 
 ## 先分段，再选模板
 

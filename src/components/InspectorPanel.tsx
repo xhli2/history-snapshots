@@ -1312,6 +1312,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     {selectedUnit.actionTrail.label ?? '行军'}{selectedUnit.actionTrail.targets.map(id=>worldState.units.find(u=>u.unit.id===id)?.unit.shortLabel).join('、')}
                     · 路线概括主力方向，途中位置按日期估算。
                   </p>}
+                  {worldState.activeStageBattles.filter(b=>b.actors?.includes(selectedUnit.unit.id) ||
+                    b.targets?.includes(selectedUnit.unit.id)).map(b=>
+                    <div key={b.id} className="event-period">当日关联 · {b.label}
+                      {[...(b.actors ?? []),...(b.targets ?? [])].filter(id=>id!==selectedUnit.unit.id).map(id=>{
+                        const unit = worldState.units.find(u=>u.unit.id===id);
+                        return unit?.active && <button key={id} className="related-btn" type="button"
+                          onClick={()=>navigate({kind:'unit',id,date:worldState.date})}>{unit.currentName ?? unit.unit.shortLabel}</button>;
+                      })}
+                    </div>)}
                   {selectedUnit.mission && (
                     <div>
                       <strong>任务：</strong>

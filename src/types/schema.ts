@@ -148,12 +148,14 @@ export interface StageBattleMarker {
 }
 
 export interface ActiveStageBattle {
+  actors?: string[];
+  targets?: string[];
   id: string;
   eventId: string;
   stageId: string;
   x: number;
   y: number;
-  kind: StageBattleKind;
+  kind: StageBattleKind | 'blocking' | 'assault';
   label: string;
   eliminatedNote?: string;
   factionId?: FactionId;
@@ -497,6 +499,7 @@ export interface RegionState {
   activePolicies: ActivePolicyBadge[];
   activeGarrisons: GarrisonRecord[];
   recentDeltaText?: string;
+  siegeTargets?: string[];
   encircledLabel?: string;
   encircledColor?: string;
   encirclementStage?: 1 | 2 | 3;
@@ -526,7 +529,7 @@ export interface UnitState {
   fromPoint?: Point;
   toPoint?: Point;
   trailPoints?: Point[];
-  actionTrail?: {kind:'march'|'pursuit'; points:Point[]; label?:string; targets:string[]};
+  actionTrail?: {kind:'march'|'pursuit'|'withdraw'; points:Point[]; label?:string; targets:string[]};
   pathPoints?: Point[];
   progress: number;
   routeLabel?: string;

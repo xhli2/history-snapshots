@@ -1,4 +1,4 @@
-import { applyActions } from './actions';
+import { applyActions, stageActions } from './actions';
 import type {
   ActiveBlockadeLine,
   ActiveCrossingPoint,
@@ -614,8 +614,12 @@ export function computeWorldState(
         return targetMs >= sMs && targetMs <= eMs;
       });
       // Additional pockets need explicit assignments to avoid copying a campaign's default defenders.
-      const stages = concurrent?.length ? concurrent.filter((st,i)=>i===0 || st.encircledUnitIds?.length) : [undefined];
+      const stages = concurrent?.length ? concurrent.filter((st,i)=>i===0 || st.encircledUnitIds?.length ||
+        stageActions(evt.id,st.id,targetDate)?.some(a=>a.template==='siege')) : [undefined];
       for (const activeStage of stages) {
+        const actions = activeStage && stageActions(evt.id,activeStage.id,targetDate);
+        const siege = actions?.find(a=>a.template==='siege');
+        if (actions && !siege) continue;
         const targetRegionId = activeStage?.regionId || enc.regionId;
         const regState = regions[targetRegionId] || regions[enc.regionId];
         const movePatch = evt.patches.militaryMove;
@@ -625,8 +629,8 @@ export function computeWorldState(
           daysBetween(evt.date, targetDate) >= Math.max(1, movePatch.travelDays ?? 14);
 
         if (regState && ready && !activeStage?.pursuit) {
-          const first = activeStage?.date ?? evt.date;
-          const last = activeStage?.resultDate ?? activeStage?.endDate ?? evt.endDate ?? first;
+          const first = siege?.from ?? activeStage?.date ?? evt.date;
+          const last = siege?.to ?? activeStage?.resultDate ?? activeStage?.endDate ?? evt.endDate ?? first;
           const span = daysBetween(first, last);
           regState.siegeProgress = span > 0 ? Math.min(1, daysBetween(first, targetDate) / span) : 1;
           regState.breakoutAngle = activeStage?.breakoutAngle;
@@ -659,7 +663,9 @@ export function computeWorldState(
             regState.supplyLabel = activeStage.supplyLabel || '补给切断';
           }
           regState.isHighlighted = true;
-          const defenders = activeStage?.encircledUnitIds ?? enc.unitIds;
+          const defenders = siege?.targets ?? activeStage?.encircledUnitIds ?? enc.unitIds;
+          regState.siegeTargets = defenders;
+          if (siege?.label) regState.encircledLabel = siege.label;
           if (defenders) {
             for (const uid of defenders) {
               if (unitMap[uid]) {
@@ -737,7 +743,31 @@ export function computeWorldState(
       const sMs = parseDateUTC(st.date);
       const eMs = st.endDate ? parseDateUTC(st.endDate) : parseDateUTC(evt.endDate || st.date);
       if (targetMs < sMs || targetMs > eMs) continue;
-      if (st.battleMarker) {
+      const actions = stageActions(evt.id, st.id, targetDate);
+      if (actions) {
+        for (const action of actions) {
+          if (action.template === 'siege' && actions.some(a=>a.template==='assault')) continue;
+          const blocking = action.template === 'blocking';
+          const region = action.region ?? st.regionId;
+          const coords = blocking ? st.blockingPointLonLat : st.battleMarker?.lonLat;
+          const pt = coords && !action.region ? projectLonLat(coords,projection) : region && regions[region];
+          if (!pt) continue;
+          const first = action.from ?? st.date;
+          const last = action.to ?? st.endDate ?? evt.endDate ?? first;
+          const result = !blocking && targetDate >= (st.resultDate ?? st.endDate ?? evt.endDate ?? st.date);
+          const kind = action.template === 'withdraw' ? 'retreat' : action.template === 'handover' ? 'peaceful'
+            : blocking ? 'blocking' : action.template === 'assault' ? 'assault' : 'siege';
+          activeStageBattles.push({
+            id:[evt.id,st.id,action.template,region,action.units[0]].join('__'), eventId:evt.id,stageId:st.id,
+            x:pt.x,y:pt.y,kind,date:first,endDate:last,
+            label:(result && st.battleMarker?.label) || action.label || st.actionLabel || st.title,
+            eliminatedNote:result ? st.battleMarker?.eliminatedNote : undefined,
+            factionId:unitMap[action.units[0]]?.currentFactionId ?? evt.factionId,
+            progress:Math.min(1,(daysBetween(first,targetDate)+frac)/Math.max(1,daysBetween(first,last))),
+            actors:action.units,targets:action.targets,
+          });
+        }
+      } else if (st.battleMarker) {
         const bm = st.battleMarker;
         const reg = st.regionId ? regions[st.regionId] : undefined;
         const pt = bm.lonLat

@@ -2,7 +2,7 @@ import plans from '../data/actionTemplates.json';
 import type { HistoricalEvent, UnitState, Point } from '../types/schema';
 
 interface Action {
-  template: string;
+  template: 'march'|'pursuit'|'withdraw'|'cross'|'blocking'|'assault'|'siege'|'handover';
   from?: string;
   to?: string;
   previousUnit?: string;
@@ -10,9 +10,19 @@ interface Action {
   targets?: string[];
   points?: string[];
   label?: string;
+  region?: string;
 }
 
 interface Plan { eventId: string; stageId?: string; actions: Action[] }
+
+const stagePlans = new Map((plans as Plan[]).filter(p=>p.stageId).map(p=>[p.eventId+'/'+p.stageId,p.actions]));
+
+// An empty list means a configured stage is between actions. Undefined keeps legacy rendering.
+export function stageActions(eventId:string, stageId:string, date:string) {
+  const entries = stagePlans.get(eventId+'/'+stageId)?.filter(a=>a.template !== 'cross' && a.template !== 'march' && a.template !== 'pursuit');
+  if (!entries?.length) return undefined;
+  return entries.filter(a=>(!a.from || date>=a.from) && (!a.to || date<=a.to));
+}
 
 // Each frame is reconstructed from the date. Scrubbing doesn't depend on previous frames.
 export function applyActions(events: HistoricalEvent[], units: Record<string,UnitState>, date: string) {
@@ -33,7 +43,7 @@ export function applyActions(events: HistoricalEvent[], units: Record<string,Uni
         }
         continue;
       }
-      if (!active || (action.template !== 'march' && action.template !== 'pursuit')) continue;
+      if (!active || (action.template !== 'march' && action.template !== 'pursuit' && action.template !== 'withdraw')) continue;
       for (const id of action.units) {
         const u = units[id];
         if (!u?.active) continue;

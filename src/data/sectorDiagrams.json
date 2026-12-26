@@ -1,0 +1,42 @@
+{
+  "nianzhuang": {
+    "place": "碾庄",
+    "attacker": "华东野战军",
+    "attackerId": "hu_huaihai_huanye",
+    "defender": "黄百韬 · 第7兵团",
+    "defenderId": "hu_huaihai_kmt_7",
+    "groups": [
+      "25军",
+      "44军",
+      "63军",
+      "64军",
+      "100军"
+    ]
+  },
+  "shuangduiji": {
+    "place": "双堆集",
+    "attacker": "中原野战军",
+    "attackerId": "hu_huaihai_zhongye",
+    "defender": "黄维 · 第12兵团",
+    "defenderId": "hu_huaihai_kmt_12",
+    "groups": [
+      "10军",
+      "14军",
+      "18军",
+      "85军",
+      "快速纵队"
+    ]
+  },
+  "chenguanzhuang": {
+    "place": "陈官庄",
+    "attacker": "华东野战军",
+    "attackerId": "hu_huaihai_huanye",
+    "defender": "杜聿明集团",
+    "defenderId": "hu_huaihai_kmt_du",
+    "groups": [
+      "第2兵团",
+      "第13兵团",
+      "第16兵团"
+    ]
+  }
+}

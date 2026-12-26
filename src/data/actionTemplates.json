@@ -94,5 +94,208 @@
         ]
       }
     ]
+  },
+  {
+    "eventId": "evt_1948_huaihai_stub",
+    "stageId": "stage_hh_nian_zhuang",
+    "actions": [
+      {
+        "template": "siege",
+        "units": [
+          "hu_huaihai_huanye"
+        ],
+        "targets": [
+          "hu_huaihai_kmt_7"
+        ],
+        "label": "碾庄合围",
+        "from": "1948-11-11"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_huaihai_stub",
+    "stageId": "stage_hh_shuangduiji",
+    "actions": [
+      {
+        "template": "siege",
+        "units": [
+          "hu_huaihai_zhongye"
+        ],
+        "targets": [
+          "hu_huaihai_kmt_12"
+        ],
+        "label": "双堆集合围",
+        "from": "1948-11-25"
+      },
+      {
+        "template": "blocking",
+        "units": [
+          "hu_huaihai_blocking"
+        ],
+        "targets": [
+          "hu_huaihai_kmt_li"
+        ],
+        "label": "南线阻援",
+        "from": "1948-11-25"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_huaihai_stub",
+    "stageId": "stage_hh_cgz_encircle",
+    "actions": [
+      {
+        "template": "siege",
+        "units": [
+          "hu_huaihai_huanye"
+        ],
+        "targets": [
+          "hu_huaihai_kmt_du"
+        ],
+        "label": "陈官庄围困"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_huaihai_stub",
+    "stageId": "stage_hh_chenguanzhuang",
+    "actions": [
+      {
+        "template": "siege",
+        "units": [
+          "hu_huaihai_huanye"
+        ],
+        "targets": [
+          "hu_huaihai_kmt_du"
+        ],
+        "label": "陈官庄围困"
+      },
+      {
+        "template": "assault",
+        "units": [
+          "hu_huaihai_huanye"
+        ],
+        "targets": [
+          "hu_huaihai_kmt_du"
+        ],
+        "label": "陈官庄总攻",
+        "from": "1949-01-06"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_liaoshen",
+    "stageId": "stage_ls_jinzhou",
+    "actions": [
+      {
+        "template": "blocking",
+        "units": [
+          "ls_dongye"
+        ],
+        "targets": [
+          "ls_kmt_hou"
+        ],
+        "label": "塔山阻援",
+        "from": "1948-10-10",
+        "to": "1948-10-15",
+        "region": "tashan"
+      },
+      {
+        "template": "assault",
+        "units": [
+          "ls_dongye"
+        ],
+        "targets": [
+          "ls_kmt_fan"
+        ],
+        "label": "锦州总攻",
+        "from": "1948-10-14"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_pingjin",
+    "stageId": "stage_pj_tianjin",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "ls_dongye"
+        ],
+        "targets": [
+          "pj_kmt_tj"
+        ],
+        "label": "天津总攻",
+        "from": "1949-01-14"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_pingjin",
+    "stageId": "stage_pj_tanggu",
+    "actions": [
+      {
+        "template": "withdraw",
+        "units": [
+          "pj_kmt_tanggu"
+        ],
+        "targets": [],
+        "label": "海撤"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_pingjin",
+    "stageId": "stage_pj_bp_agreement",
+    "actions": [
+      {
+        "template": "handover",
+        "units": [
+          "pj_kmt_fu"
+        ],
+        "targets": [],
+        "label": "签署和平协议",
+        "from": "1949-01-21"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_pingjin",
+    "stageId": "stage_pj_beiping",
+    "actions": [
+      {
+        "template": "handover",
+        "units": [
+          "pj_kmt_fu"
+        ],
+        "targets": [],
+        "label": "守军出城改编",
+        "from": "1949-01-22",
+        "to": "1949-01-30"
+      },
+      {
+        "template": "handover",
+        "units": [
+          "pj_huabei"
+        ],
+        "targets": [],
+        "label": "进驻北平",
+        "from": "1949-01-31"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_huaihai_stub",
+    "actions": [
+      {
+        "template": "march",
+        "units": [
+          "hu_huaihai_kmt_li"
+        ],
+        "from": "1948-11-12",
+        "to": "1948-12-06",
+        "label": "北援"
+      }
+    ]
   }
 ]

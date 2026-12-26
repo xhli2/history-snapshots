@@ -40,6 +40,7 @@ export type PlaceNameMode = 'historical' | 'modern';
 
 export interface LayerVisibility {
   voronoi: boolean;
+  contact: boolean;
   terrain: boolean;
   zones: boolean;
   cityStats: boolean;
@@ -247,6 +248,7 @@ export interface MilitaryUnit {
 }
 
 export interface RailwaySegment {
+  disruption?: { date: string; label: string; source: string };
   id: string;
   fromRegionId: string;
   toRegionId: string;

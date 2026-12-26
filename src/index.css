@@ -1306,3 +1306,18 @@ select {
 }
 
 .map-svg.paused * { animation-play-state: paused !important; }
+
+.map-key {
+  position:absolute; left:10px; bottom:10px; display:grid; gap:3px;
+  padding:6px 9px; background:#111b26e6; color:#e5decf; font-size:11px;
+  border-left:2px solid #dcb768; pointer-events:none;
+}
+.map-layer-bar { max-width:min(560px,calc(100% - 240px)); }
+.map-floating-card { bottom:86px; }
+.rail-history { color:#ffcf76; font-size:12px; margin:6px 0; }
+@container (max-width: 720px) {
+  .map-layer-bar { max-width:calc(100% - 16px); flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; }
+  .layer-chip { flex:none; }
+  .map-key { bottom:40px; }
+}
+.map-viewport { container-type:inline-size; }

@@ -119,3 +119,27 @@ export function computeVoronoiCells(
     };
   });
 }
+
+// Only draw shared edges. Radius caps may leave a gap or shorten one side.
+export function contactPath(cells: VoronoiCell[], owners: Record<string, { surfaceOwner: string }>) {
+  const paths: string[] = [];
+  const blue = cells.filter(c => owners[c.id]?.surfaceOwner === 'kmt');
+  for (const cell of cells) {
+    if (owners[cell.id]?.surfaceOwner !== 'cpc') continue;
+    cell.polygon.forEach((a, i, poly) => {
+      const b = poly[(i + 1) % poly.length];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 0.01) return;
+      const onLine = (p: Point) => Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) < 1e-6 * len;
+      const t = (p: Point) => ((p.x - a.x) * dx + (p.y - a.y) * dy) / (len * len);
+      for (const other of blue) {
+        const hits = other.polygon.filter(onLine).map(t);
+        if (hits.length < 2) continue;
+        const lo = Math.max(0, Math.min(...hits)), hi = Math.min(1, Math.max(...hits));
+        if (hi > lo) paths.push('M' + (a.x + dx*lo) + ',' + (a.y + dy*lo) + 'L' + (a.x + dx*hi) + ',' + (a.y + dy*hi));
+      }
+    });
+  }
+  return paths.join(' ');
+}

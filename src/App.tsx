@@ -40,6 +40,7 @@ export const App: React.FC = () => {
   const [categoryFilter, setCategoryFilter] = useState<EventCategory | 'all'>('all');
   const [layers, setLayers] = useState<LayerVisibility>({
     voronoi: true,
+    contact: false,
     terrain: true,
     zones: true,
     cityStats: false,

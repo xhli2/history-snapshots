@@ -12,6 +12,13 @@ try {
   const { computeWorldState, addDays } = await load('engine/timelineEngine')
   const { buildCityChronicle } = await load('engine/cityChronicle')
   const { buildPlaybackIndex, stagePacing } = await load('engine/playback')
+  const { computeVoronoiCells, contactPath } = await load('engine/voronoi')
+  const sites = [{ id:'a', x:20, y:50 }, { id:'b', x:80, y:50 }]
+  const owners = { a:{surfaceOwner:'cpc'}, b:{surfaceOwner:'kmt'} }
+  const cells = computeVoronoiCells(sites,100,100)
+  assert.match(contactPath(cells,owners), /^M50,/)
+  assert.equal(contactPath(cells,{ ...owners, b:owners.a }), '')
+  assert.equal(contactPath(computeVoronoiCells(sites.map(s => ({...s,maxRadius:15})),100,100),owners), '')
   const state = date => computeWorldState(date, dataset, start)
   const index = buildPlaybackIndex(dataset.events, dataset.units)
   const flips = [

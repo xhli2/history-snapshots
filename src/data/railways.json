@@ -133,7 +133,12 @@
             116.96,
             33.64
           ]
-        ]
+        ],
+        "disruption": {
+          "date": "1948-11-16",
+          "label": "宿县易手，徐州与蚌埠间的国民党军联系被切断",
+          "source": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+        }
       },
       {
         "id": "jp_suxian_nanjing",

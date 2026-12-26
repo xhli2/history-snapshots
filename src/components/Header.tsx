@@ -28,7 +28,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="app-header">
       <div className="header-brand">
-        <span className="brand-badge">1945–1950</span>
+        <span className="brand-badge">1945–1951</span>
         <div className="header-title">历史切片 · 动态战略沙盘</div>
       </div>
 
@@ -73,9 +73,9 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             className={`pixel-btn ${placeNameMode === 'historical' ? 'active' : ''}`}
             onClick={() => onChangePlaceNameMode('historical')}
-            title="切换为 1945–1950 民国政区边界与历史地名"
+            title="切换为 历史示意 民国政区边界与历史地名"
           >
-            历史政区 (1945–1950)
+            历史政区
           </button>
           <button
             type="button"

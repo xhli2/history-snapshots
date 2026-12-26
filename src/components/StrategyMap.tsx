@@ -21,7 +21,7 @@ import {
   buildCurvedArcPath,
   projectLonLat,
 } from '../engine/geoProjection';
-import { computeVoronoiCells } from '../engine/voronoi';
+import { computeVoronoiCells, contactPath } from '../engine/voronoi';
 import { formatTroopsWan } from '../engine/timelineEngine';
 import { PixelAvatar } from './PixelAvatar';
 
@@ -55,6 +55,7 @@ const MIN_ZOOM = 0.85;
 const MAX_ZOOM = 7.5;
 
 const LAYER_BUTTONS: { key: keyof LayerVisibility; label: string }[] = [
+  { key: 'contact', label: '推算接触线' },
   { key: 'voronoi', label: '控制面' },
   { key: 'terrain', label: '山川地形' },
   { key: 'zones', label: '城市点' },
@@ -225,7 +226,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     }
   }, [focusedCampaign?.id, cxView, cyView]);
 
-  const labelScale = Math.max(0.24, Math.min(1, 1 / Math.pow(zoom, 0.56)));
+  const labelScale = Math.max(0.24, Math.min(1, 1 / Math.pow(zoom, 0.66)));
 
   const factionMap = useMemo(() => {
     const m = new Map<string, Faction>();
@@ -342,12 +343,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     [historicalProvinces]
   );
 
-  const activeRailwayId = selectedRailwayId || hoveredRailwayId;
+  const contact = useMemo(() => layers.contact ? contactPath(voronoiCells, worldState.regions) : '',
+    [layers.contact, voronoiCells, worldState.regions]);
+  const activeRailwayId = layers.transport ? selectedRailwayId || hoveredRailwayId : null;
   const activeRailwayInfo = useMemo(() => {
     if (!activeRailwayId) return null;
     const found = projectedRailLines.find((r) => r.line.id === activeRailwayId);
     if (!found) return null;
-    const severedCount = found.segments.filter((seg) => {
+    const mixedCount = found.segments.filter((seg) => {
       const a = worldState.regions[seg.fromRegionId]?.pointOwner;
       const b = worldState.regions[seg.toRegionId]?.pointOwner;
       return a && b && a !== b;
@@ -357,11 +360,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       worldState.regions[found.segments[found.segments.length - 1]?.toRegionId]?.region.historicalShortName;
     return {
       line: found.line,
-      severedCount,
-      totalSegments: found.segments.length,
+      mixedCount,
+      disruption: found.segments.find(seg => seg.disruption && seg.disruption.date <= worldState.date)?.disruption,
       endpoints: firstCity && lastCity ? `${firstCity} — ${lastCity}` : found.line.note || '',
     };
-  }, [activeRailwayId, projectedRailLines, worldState.regions]);
+  }, [activeRailwayId, projectedRailLines, worldState.regions, worldState.date]);
 
   const { eventCountByRegion, eventTitlesByRegion } = useMemo(() => {
     const counts = new Map<string, number>();
@@ -524,6 +527,31 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const stopDrag = () => {
     dragRef.current.active = false;
   };
+
+  // Place city text around counters without moving geographical anchors.
+  const cityOffsets = useMemo(() => {
+    const positions = new Map<string, number[]>();
+    const occupied = visibleRegions.map(r => ({x:r.x, y:r.y, w:5, h:5}));
+    if (layers.military) for (const u of visibleUnits) {
+      occupied.push({ x:u.x, y:u.y, w:11, h:11 });
+      if (layers.unitLabels || u.introLabelOpacity || u.unit.id === selectedUnitId || u.inResolutionWindow) {
+        const [x,y] = u.unit.labelOffset ?? [0,-14];
+        occupied.push({x:u.x + x*0.6*labelScale, y:u.y + y*labelScale, w:27, h:8});
+      }
+    }
+    for (const r of visibleRegions) {
+      if (r.region.theaterOnly || r.region.isMinor || r.region.importance === 'battlefield') continue;
+      const w = Math.max(r.region.historicalShortName.length, r.region.modernShortName.length) * 5 + 2;
+      for (const offset of [r.region.labelOffset ?? [0,-12], [0,-14],[0,15],[w+9,0],[-w-9,0],[18,-16],[-18,-16],[18,17],[-18,17]]) {
+        const x = r.x + offset[0]*labelScale, y = r.y + offset[1]*labelScale;
+        if (occupied.some(b => Math.abs(x-b.x)<(b.w+w)*labelScale && Math.abs(y-b.y)<(b.h+6)*labelScale)) continue;
+        positions.set(r.region.id, offset);
+        occupied.push({x,y,w,h:6});
+        break;
+      }
+    }
+    return positions;
+  }, [visibleRegions,visibleUnits,labelScale,layers.military,layers.unitLabels,selectedUnitId]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -815,6 +843,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             </g>
           )}
 
+          {contact && (
+            <g className="layer-contact" clipPath="url(#chinaMainlandClip)" pointerEvents="none" fill="none">
+              <path d={contact} stroke="#fff4d5" strokeWidth={3.6} vectorEffect="non-scaling-stroke" opacity={0.75} />
+              <path d={contact} stroke="#60405c" strokeWidth={1.65} strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
+            </g>
+          )}
           {/* Clickable & Hoverable Trunk Railways */}
           {layers.transport && (
             <g className="layer-railways">
@@ -835,7 +869,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     {segments.map((seg) => {
                       const fromOwner = worldState.regions[seg.fromRegionId]?.pointOwner;
                       const toOwner = worldState.regions[seg.toRegionId]?.pointOwner;
-                      const isSevered = fromOwner && toOwner && fromOwner !== toOwner;
+                      const marked = seg.disruption?.date === worldState.date;
+                      const mixed = fromOwner && toOwner && fromOwner !== toOwner;
                       return (
                         <g key={seg.id}>
                           <path
@@ -850,21 +885,21 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                             stroke={
                               isLineHighlighted
                                 ? '#e6b84c'
-                                : isSevered
-                                ? '#b45309'
+                                : marked ? '#b02d24' : mixed
+                                ? '#995c26'
                                 : '#2a241d'
                             }
-                            strokeWidth={(isLineHighlighted ? 3.8 : isSevered ? 2.5 : 2.0) / Math.sqrt(zoom)}
+                            strokeWidth={(isLineHighlighted || marked ? 3.6 : mixed ? 1.85 : 1.55) / Math.sqrt(zoom)}
                             strokeLinecap="round"
-                            opacity={isLineHighlighted ? 0.96 : isSevered ? 0.85 : 0.72}
+                            opacity={isLineHighlighted ? 0.96 : marked ? 1 : mixed ? 0.68 : 0.51}
                           />
                           <path
                             d={seg.d}
                             fill="none"
-                            stroke={isLineHighlighted ? '#11161c' : isSevered ? '#fde68a' : '#f1e8d2'}
+                            stroke={isLineHighlighted ? '#11161c' : mixed ? '#fde68a' : '#f1e8d2'}
                             strokeWidth={0.95 / Math.sqrt(zoom)}
-                            strokeDasharray={isSevered ? '4 4' : '2.5 3.5'}
-                            opacity={0.92}
+                            strokeDasharray={mixed ? '4 4' : '2.5 3.5'}
+                            opacity={isLineHighlighted ? 1 : 0.68}
                           />
                         </g>
                       );
@@ -1132,7 +1167,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const showLabel = !isMinorNode || isHovered || isSelected;
                 const isSplit = rs.pointOwner !== rs.surfaceOwner;
                 const dotR = (isMinorNode ? 2.6 : isMajor ? 5.2 : isFrontier ? 3.5 : 4.1) * labelScale;
-                const [ox, oy] = region.labelOffset ?? [0, -10];
+                const [ox, oy] = cityOffsets.get(region.id) ?? region.labelOffset ?? [0, -10];
                 const clusterCount = eventCountByRegion.get(region.id) ?? 0;
 
                 return (
@@ -1361,7 +1396,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   ? '#ffe082'
                   : us.unit.commandGroup?.accentColor ?? '#11161c';
                 const parentState = currentParent(us);
-                const baseCounterSize = isDetachment ? 10 : isHovered || isUnitSelected ? 18 : 15;
+                const baseCounterSize = isDetachment ? 9 : isHovered || isUnitSelected ? 17 : focusedCampaign ? 12 : 13;
                 const counterSize = Number((baseCounterSize * strengthScale).toFixed(1));
 
                 // Show compact name tag on: toggle ON, hover, selected, resolution badge, OR brief intro flash!
@@ -2089,27 +2124,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           )}
         </g>
 
-        <text x={12} y={DEFAULT_CHINA_PROJECTION.height - 9} fill="rgba(255,255,255,0.34)" fontSize="9.5" fontFamily="monospace">
-          WGS84 · {placeNameMode === 'historical' ? '历史政区(1945–1949)' : '现代政区'} · ZOOM {Math.round(zoom * 100)}%
-        </text>
       </svg>
-      <div
-        style={{
-          position: 'absolute',
-          right: 12,
-          bottom: 10,
-          fontSize: 10,
-          color: '#b8c4d4',
-          background: 'rgba(13, 19, 26, 0.72)',
-          border: '1px solid rgba(255,255,255,0.1)',
-          borderRadius: 4,
-          padding: '2px 7px',
-          pointerEvents: 'none',
-        }}
-      >
-        大小=兵力层级估算，虚线=待核实/退场
+      <div className="map-key">
+        <span>{Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
+        {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}
       </div>
-
 
       {focusedCampaign && (
         <div className="campaign-focus-banner">
@@ -2127,14 +2147,18 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             <span
               className="rail-status-pill"
               style={{
-                background: activeRailwayInfo.severedCount > 0 ? '#b45309' : '#2d7a56',
+                background: activeRailwayInfo.mixedCount > 0 ? '#b45309' : '#2d7a56',
               }}
             >
-              {activeRailwayInfo.severedCount > 0 ? '局部阻断' : '畅通'}
+              {activeRailwayInfo.mixedCount > 0 ? '跨阵营路段 ' + activeRailwayInfo.mixedCount : '未见跨阵营路段'}
             </span>
           </div>
           <div className="floating-card-sub">{activeRailwayInfo.endpoints}</div>
           <div className="floating-card-body">{activeRailwayInfo.line.strategicNote}</div>
+          {activeRailwayInfo.disruption && <div className="rail-history">
+            {activeRailwayInfo.disruption.date} · {activeRailwayInfo.disruption.label}
+          </div>}
+          <div className="floating-card-sub">颜色按两端城点标示，实际通车情况需另查。</div>
         </div>
       )}
 
@@ -2185,6 +2209,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           <button
             key={btn.key}
             type="button"
+            aria-pressed={layers[btn.key]}
             className={`layer-chip ${layers[btn.key] ? 'on' : 'off'}`}
             onClick={() => onToggleLayer(btn.key)}
           >

@@ -1,3 +1,4 @@
+import { eventReading } from '../engine/reading';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
 import { GUIDES, getGuide, stopIndex } from '../engine/guide';
 import { displayDate, records } from '../engine/unitHistory';
@@ -784,7 +785,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   }
                   const tour = getGuide(guideCampaignId);
                   const inTour = guiding && evt.id === tour.eventId && worldState.date < (evt.endDate ?? evt.date);
-                  const stages = evt.childStages?.filter(st=>!inTour || st.date<=worldState.date);
+                  const {unfolding, stages, text} = eventReading(evt,worldState.date);
                   const isTheaterCapable = Boolean(evt.theaterCenterLonLat && evt.childStages?.length);
                   const isFocused = focusedCampaignId === evt.id;
 
@@ -800,7 +801,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
                       <div className="event-title">{evt.title}</div>
-                      <div className="event-summary">{inTour ? tour.stops[stopIndex(worldState.date, tour.stops)].text : evt.summary}</div>
+                      <div className="event-summary">{inTour ? tour.stops[stopIndex(worldState.date, tour.stops)].text : text}</div>
+                      {unfolding && !inTour && <details className="life-notes" key={evt.id+worldState.date}>
+                        <summary>完整历史回顾（含后续结果）</summary>
+                        <p>{evt.summary}</p>
+                      </details>}
                       {evt.patches.characterMove && worldState.characters
                         .filter(c => c.character.id === evt.patches.characterMove?.characterId)
                         .map(c => (
@@ -840,7 +845,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         </div>
                       )}
 
-                      {evt.resolutions && evt.resolutions.length > 0 && (
+                      {!unfolding && evt.resolutions && evt.resolutions.length > 0 && (
                         <div className="nested-box">
                           <div className="nested-box-title">会议决议要点</div>
                           <ul className="res-list">
@@ -853,9 +858,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                       {stages && stages.length > 0 && (
                         <div className="nested-box">
-                          <div className="nested-box-title">{inTour ? '已开始的阶段' : '战役阶段'}（{stages.length}）</div>
+                          <div className="nested-box-title">{unfolding ? '已开始的阶段' : '战役阶段'}（{stages.length}）</div>
                           {stages.map((st) => {
-                            const ongoing = inTour && worldState.date < (st.endDate ?? st.date);
+                            const ongoing = worldState.date < (st.resultDate ?? st.endDate ?? st.date);
                             const bound = [...new Set([...(st.unitIds ?? []), ...(st.targetUnitIds ?? []),
                               ...(st.arcSegments ?? []).map(a=>a.unitId),
                               ...ordersOfBattle.filter(o=>o.eventId===evt.id && o.stageId===st.id && o.formationUnitId).map(o=>o.formationUnitId!),
@@ -880,7 +885,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                             >
                               <div className="stage-head">
                                 <span>
-                                  {ongoing ? st.actionLabel ?? st.title : st.title}
+                                  {ongoing ? st.actionLabel ?? '本阶段进行中' : st.title}
                                   {st.operationType === 'parallel_operation' && (
                                     <span style={{ display: 'inline-block', marginLeft: 5, padding: '0 4px', fontSize: 8.2, lineHeight: '14px', borderRadius: 3, border: '1px solid rgba(114, 189, 255, 0.45)', background: 'rgba(65, 132, 204, 0.16)', color: '#a8d4ff', verticalAlign: 'middle' }}>同步行动</span>
                                   )}
@@ -969,7 +974,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         </div>
                       )}
 
-                      {inTour ? <p className="event-period">战役结束或退出导览后，可查阅完整战斗序列与战后兵力快照。</p> : <>
+                      {!unfolding && <>
                       {(() => {
                         const oobCnt = ordersOfBattle.filter((o) => o.eventId === evt.id).length;
                         const snapCnt = campaignSnapshots.filter((s) => s.eventId === evt.id).length;
@@ -1086,7 +1091,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       </>}
                       <SourcesBlock
                         confidence={evt.confidence}
-                        confidenceNote={evt.confidenceNote}
+                        confidenceNote={unfolding ? undefined : evt.confidenceNote}
                         sources={evt.sources}
                       />
                     </article>

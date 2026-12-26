@@ -1,3 +1,4 @@
+import { guideEvent, guideNext, stopIndex, stops } from './engine/guide';
 import { Explore } from './components/Explore';
 import { initialDestination, progressKey, shareURL, type Destination } from './engine/navigation';
 import { buildPlaybackIndex, stagePacing } from './engine/playback';
@@ -34,6 +35,10 @@ export const App: React.FC = () => {
   const [focusedCampaignId, setFocusedCampaignId] = useState<string | null>(
     initial.kind === 'event' && dataset.events.find(e=>e.id===initial.id)?.theaterCenterLonLat ? initial.id : null);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>(initial.kind === 'unit' || initial.kind === 'region' ? initial.kind : 'event');
+  const [guided, setGuided] = useState(false);
+  const [follow, setFollow] = useState(true);
+  const guideIndex = guided ? stopIndex(currentDate) : 0;
+  const holdUntil = useRef(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [speed, setSpeed] = useState<number>(2);
   const [smartPacing, setSmartPacing] = useState<boolean>(true);
@@ -108,8 +113,12 @@ export const App: React.FC = () => {
       dayAccumRef.current = 0;
       return;
     }
+    if (guided && stops[guideIndex].date === currentDateRef.current) {
+      holdUntil.current = performance.now() + 6500;
+    } else holdUntil.current = 0;
     const intervalMs = 120;
     const timer = window.setInterval(() => {
+      if (guided && performance.now() < holdUntil.current) return;
       let stepSpeed = speed;
       if (smartPacing) {
         const d = currentDateRef.current;
@@ -144,14 +153,16 @@ export const App: React.FC = () => {
 
       const prev = currentDateRef.current;
       const proposed = addDays(prev, wholeDays);
-      const next = playback.next(prev, proposed > TIMELINE_END ? TIMELINE_END : proposed);
+      const boundary = playback.next(prev, proposed > TIMELINE_END ? TIMELINE_END : proposed);
+      const next = guided ? guideNext(prev,boundary) : boundary;
+      if (guided && next === stops[stops.length-1].date) setIsPlaying(false);
       currentDateRef.current = next;
       setCurrentDate(next);
       if (next >= TIMELINE_END) setIsPlaying(false);
     }, intervalMs);
 
     return () => window.clearInterval(timer);
-  }, [isPlaying, speed, smartPacing, KEY_CAMPAIGN_IDS]);
+  }, [isPlaying, speed, smartPacing, KEY_CAMPAIGN_IDS, guided, guideIndex]);
 
   const handlePlaceNameModeChange = (mode: PlaceNameMode) => {
     setPlaceNameMode(mode);
@@ -162,10 +173,12 @@ export const App: React.FC = () => {
   };
 
   const handleToggleLayer = (key: keyof LayerVisibility) => {
+    if (guided && ['military','zones','transport'].includes(key)) return;
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   function navigate(next: Destination) {
+    setGuided(false);
     const event = next.kind === 'event' ? dataset.events.find(e=>e.id===next.id) : undefined;
     setIsPlaying(false);
     syncAddress.current = true;
@@ -227,6 +240,7 @@ export const App: React.FC = () => {
   };
 
   const handleEnterCampaign = (campaignId: string) => {
+    setGuided(false);
     const camp = dataset.events.find((e) => e.id === campaignId);
     if (!camp) return;
     setIsPlaying(false);
@@ -246,7 +260,10 @@ export const App: React.FC = () => {
   };
 
   const handleExitCampaign = () => {
+    if (guided) setIsPlaying(false);
+    setGuided(false);
     setFocusedCampaignId(null);
+    setHighlightedUnitIds(null);
   };
 
   const handleJumpToDate = (
@@ -256,12 +273,25 @@ export const App: React.FC = () => {
     tab?: InspectorTab
   ) => {
     setIsPlaying(false);
+    if (guided && (date < stops[0].date || date > stops[stops.length-1].date)) handleExitCampaign();
     setCurrentDate(date);
     if (focusRegionId) setSelectedRegionId(focusRegionId);
     if (focusUnitId) setSelectedUnitId(focusUnitId);
     if (tab) setInspectorTab(tab);
     setInspectorOpen(true);
   };
+
+  function startGuide() {
+    navigate({kind:'event',id:guideEvent,date:stops[0].date});
+    setHighlightedUnitIds(null);
+    setGuided(true);
+    setFollow(true);
+    setIsPlaying(true);
+  }
+  function togglePlay() {
+    if (guided && guideIndex===stops.length-1) startGuide();
+    else setIsPlaying(p=>!p);
+  }
 
   return (
     <div className="app-shell">
@@ -284,6 +314,9 @@ export const App: React.FC = () => {
 
       <main className="app-main">
         <StrategyMap
+          guide={guided ? {index:guideIndex, playing:isPlaying, follow, onFollow:setFollow, onPlay:togglePlay,
+            onExit:handleExitCampaign, onStep:i=>{setIsPlaying(false); setFollow(true); setCurrentDate(stops[i].date);}
+          } : null}
           destination={destination}
           isPlaying={isPlaying}
           worldState={worldState}
@@ -294,7 +327,7 @@ export const App: React.FC = () => {
           railways={dataset.railways}
           terrain={dataset.terrain}
           placeNameMode={placeNameMode}
-          layers={layers}
+          layers={guided ? {...layers, military:true, zones:true, transport:true} : layers}
           onToggleLayer={handleToggleLayer}
           selectedRegionId={selectedRegionId}
           selectedUnitId={inspectorTab === 'unit' ? selectedUnitId : null}
@@ -307,11 +340,13 @@ export const App: React.FC = () => {
           onEnterCampaign={handleEnterCampaign}
           onExitCampaign={handleExitCampaign}
           showPatchPreview={showPatchPreview}
-          highlightedUnitIds={highlightedUnitIds}
+          highlightedUnitIds={guided ? stops[guideIndex].units : highlightedUnitIds}
         />
 
         {inspectorOpen && (
           <InspectorPanel
+            onStartGuide={startGuide}
+            guiding={guided}
             person={person}
             destination={destination}
             navigate={navigate}
@@ -346,11 +381,12 @@ export const App: React.FC = () => {
         endDate={TIMELINE_END}
         currentDate={currentDate}
         onChangeDate={(date) => {
+          if (guided && (date < stops[0].date || date > stops[stops.length-1].date)) handleExitCampaign();
           setIsPlaying(false);
           setCurrentDate(date);
         }}
         isPlaying={isPlaying}
-        onTogglePlay={() => setIsPlaying((p) => !p)}
+        onTogglePlay={togglePlay}
         speed={speed}
         onChangeSpeed={setSpeed}
         milestones={milestones}

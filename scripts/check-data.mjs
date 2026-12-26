@@ -288,6 +288,9 @@ async function main() {
         if (st.regionId && !regionIds.has(st.regionId)) {
           fail(`[引用错误] event:${e.id}:stage:${st.id} regionId=${st.regionId}`);
         }
+        for (const uid of st.encircledUnitIds ?? []) {
+          if (!unitIds.has(uid) || !st.targetUnitIds?.includes(uid)) fail('[包围对象] ' + st.id + ' / ' + uid);
+        }
         if (st.resultDate && (!DATE_RE.test(st.resultDate) || st.resultDate < st.date || st.resultDate > (st.endDate ?? e.endDate ?? st.date))) {
           fail('[阶段结果日期] ' + st.id);
         }

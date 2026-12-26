@@ -403,7 +403,10 @@
           "hu_huaihai_kmt_7",
           "hu_huaihai_jiawang_defection"
         ],
-        "actionLabel": "碾庄合围"
+        "actionLabel": "碾庄合围",
+        "encircledUnitIds": [
+          "hu_huaihai_kmt_7"
+        ]
       },
       {
         "id": "stage_hh_shuangduiji",
@@ -456,7 +459,10 @@
         ],
         "parallelGroup": "hh_dec_1948",
         "operationType": "main_phase",
-        "actionLabel": "双堆集合围"
+        "actionLabel": "双堆集合围",
+        "encircledUnitIds": [
+          "hu_huaihai_kmt_12"
+        ]
       },
       {
         "id": "stage_hh_cgz_encircle",
@@ -472,7 +478,17 @@
           "hu_huaihai_kmt_du"
         ],
         "parallelGroup": "hh_dec_1948",
-        "operationType": "parallel_operation"
+        "operationType": "parallel_operation",
+        "encircledUnitIds": [
+          "hu_huaihai_kmt_du"
+        ],
+        "encirclementStage": 2,
+        "actionLabel": "陈官庄围困",
+        "labelOffset": [
+          -36,
+          -28
+        ],
+        "convergingFromRegionIds": []
       },
       {
         "id": "stage_hh_chenguanzhuang",
@@ -523,7 +539,11 @@
         ],
         "targetUnitIds": [
           "hu_huaihai_kmt_du"
-        ]
+        ],
+        "encircledUnitIds": [
+          "hu_huaihai_kmt_du"
+        ],
+        "actionLabel": "陈官庄围困与决战"
       }
     ],
     "relatedEventIds": [

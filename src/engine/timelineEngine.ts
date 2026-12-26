@@ -584,58 +584,63 @@ export function computeWorldState(
 
     if (evt.patches.encirclement && isActive) {
       const enc = evt.patches.encirclement;
-      const activeStage = evt.childStages?.find((st) => {
+      const concurrent = evt.childStages?.filter((st) => {
         const sMs = parseDateUTC(st.date);
         const eMs = st.endDate ? parseDateUTC(st.endDate) : parseDateUTC(evt.endDate || st.date);
         return targetMs >= sMs && targetMs <= eMs;
       });
-      const targetRegionId = activeStage?.regionId || enc.regionId;
-      const regState = regions[targetRegionId] || regions[enc.regionId];
-      const movePatch = evt.patches.militaryMove;
-      const ready =
-        Boolean(activeStage) ||
-        !movePatch ||
-        daysBetween(evt.date, targetDate) >= Math.max(1, movePatch.travelDays ?? 14);
+      // Additional pockets need explicit assignments to avoid copying a campaign's default defenders.
+      const stages = concurrent?.length ? concurrent.filter((st,i)=>i===0 || st.encircledUnitIds?.length) : [undefined];
+      for (const activeStage of stages) {
+        const targetRegionId = activeStage?.regionId || enc.regionId;
+        const regState = regions[targetRegionId] || regions[enc.regionId];
+        const movePatch = evt.patches.militaryMove;
+        const ready =
+          Boolean(activeStage) ||
+          !movePatch ||
+          daysBetween(evt.date, targetDate) >= Math.max(1, movePatch.travelDays ?? 14);
 
-      if (regState && ready && !activeStage?.pursuit) {
-        const first = activeStage?.date ?? evt.date;
-        const last = activeStage?.resultDate ?? activeStage?.endDate ?? evt.endDate ?? first;
-        const span = daysBetween(first, last);
-        regState.siegeProgress = span > 0 ? Math.min(1, daysBetween(first, targetDate) / span) : 1;
-        regState.breakoutAngle = activeStage?.breakoutAngle;
-        regState.encircledLabel = activeStage
-          ? targetDate < (activeStage.resultDate ?? activeStage.endDate ?? evt.endDate ?? activeStage.date)
-            ? activeStage.actionLabel ?? activeStage.battleMarker?.label ?? activeStage.title
-            : activeStage.title
-          : enc.label;
-        regState.encircledColor = enc.ringColor || '#f4c95d';
-        regState.encirclementStage = activeStage?.encirclementStage ?? enc.stage ?? 2;
-        regState.encircledLabelOffset = activeStage?.labelOffset;
-        const convIds = activeStage?.convergingFromRegionIds || enc.convergingFromRegionIds;
-        if (convIds && convIds.length > 0) {
-          regState.convergingFromPoints = convIds
-            .map((rid) => regions[rid])
-            .filter(Boolean)
-            .map((r) => ({ x: r.x, y: r.y }));
-        }
-        const blockLonLat = activeStage?.blockingPointLonLat || enc.blockingPointLonLat;
-        if (blockLonLat) {
-          regState.blockingPoint = projectLonLat(blockLonLat, projection);
-          regState.blockingLabel = activeStage?.blockingLabel || enc.blockingLabel || '阻援线 ×';
-        }
-        if (activeStage?.arcSegments && activeStage.arcSegments.length > 0) {
-          regState.arcSegments = activeStage.arcSegments;
-        }
-        if (activeStage?.supplyFromRegionId && regions[activeStage.supplyFromRegionId]) {
-          const supplyReg = regions[activeStage.supplyFromRegionId];
-          regState.supplyFromPoint = { x: supplyReg.x, y: supplyReg.y };
-          regState.supplyLabel = activeStage.supplyLabel || '补给切断';
-        }
-        regState.isHighlighted = true;
-        if (enc.unitIds) {
-          for (const uid of enc.unitIds) {
-            if (unitMap[uid]) {
-              unitMap[uid].encircled = true;
+        if (regState && ready && !activeStage?.pursuit) {
+          const first = activeStage?.date ?? evt.date;
+          const last = activeStage?.resultDate ?? activeStage?.endDate ?? evt.endDate ?? first;
+          const span = daysBetween(first, last);
+          regState.siegeProgress = span > 0 ? Math.min(1, daysBetween(first, targetDate) / span) : 1;
+          regState.breakoutAngle = activeStage?.breakoutAngle;
+          regState.encircledLabel = activeStage
+            ? targetDate < (activeStage.resultDate ?? activeStage.endDate ?? evt.endDate ?? activeStage.date)
+              ? activeStage.actionLabel ?? activeStage.battleMarker?.label ?? activeStage.title
+              : activeStage.title
+            : enc.label;
+          regState.encircledColor = enc.ringColor || '#f4c95d';
+          regState.encirclementStage = activeStage?.encirclementStage ?? enc.stage ?? 2;
+          regState.encircledLabelOffset = activeStage?.labelOffset;
+          const convIds = activeStage?.convergingFromRegionIds || enc.convergingFromRegionIds;
+          if (convIds && convIds.length > 0) {
+            regState.convergingFromPoints = convIds
+              .map((rid) => regions[rid])
+              .filter(Boolean)
+              .map((r) => ({ x: r.x, y: r.y }));
+          }
+          const blockLonLat = activeStage?.blockingPointLonLat ?? (activeStage?.encircledUnitIds && targetRegionId !== enc.regionId ? undefined : enc.blockingPointLonLat);
+          if (blockLonLat) {
+            regState.blockingPoint = projectLonLat(blockLonLat, projection);
+            regState.blockingLabel = activeStage?.blockingLabel || enc.blockingLabel || '阻援线 ×';
+          }
+          if (activeStage?.arcSegments && activeStage.arcSegments.length > 0) {
+            regState.arcSegments = activeStage.arcSegments;
+          }
+          if (activeStage?.supplyFromRegionId && regions[activeStage.supplyFromRegionId]) {
+            const supplyReg = regions[activeStage.supplyFromRegionId];
+            regState.supplyFromPoint = { x: supplyReg.x, y: supplyReg.y };
+            regState.supplyLabel = activeStage.supplyLabel || '补给切断';
+          }
+          regState.isHighlighted = true;
+          const defenders = activeStage?.encircledUnitIds ?? enc.unitIds;
+          if (defenders) {
+            for (const uid of defenders) {
+              if (unitMap[uid]) {
+                unitMap[uid].encircled = true;
+              }
             }
           }
         }

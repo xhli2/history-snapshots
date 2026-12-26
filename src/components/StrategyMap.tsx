@@ -1,3 +1,5 @@
+import { CampaignGuide, type GuideControls } from './CampaignGuide';
+import { stops } from '../engine/guide';
 import type { Destination } from '../engine/navigation';
 import { anchoredPan, labelSpace } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -28,6 +30,7 @@ import { formatTroopsWan } from '../engine/timelineEngine';
 import { PixelAvatar } from './PixelAvatar';
 
 interface StrategyMapProps {
+  guide: GuideControls | null;
   destination: Destination;
   isPlaying: boolean;
   worldState: WorldState;
@@ -166,7 +169,7 @@ function lerpHexColor(a: string, b: string, t: number): string {
 }
 
 export const StrategyMap: React.FC<StrategyMapProps> = ({
-  destination,
+  destination, guide,
   isPlaying,
   worldState,
   factions,
@@ -243,6 +246,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     setZoom(scale);
     setPan(point ? {x:(cxView-point.x)*scale,y:(cyView-point.y)*scale} : {x:0,y:0});
   }, [destination]);
+
+  const stop = guide ? stops[guide.index] : null;
+  useEffect(() => {
+    if (!stop || !guide?.follow) return;
+    const point = worldState.regions[stop.region];
+    setZoom(stop.zoom);
+    setPan(stop.zoom === 1 ? {x:0,y:0} : {
+      x:(cxView-point.x)*stop.zoom, y:(cyView-point.y)*stop.zoom,
+    });
+  }, [stop, guide?.follow, destination]);
 
   const [viewportScale, setViewportScale] = useState(1);
   useEffect(() => {
@@ -527,6 +540,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const adjustZoom = (factor: number, anchor = { x: 0, y: 0 }) => {
     const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number((zoom * factor).toFixed(2))));
     if (next === zoom) return;
+    if (guide?.follow) guide.onFollow(false);
     setPan(prev => anchoredPan(prev, anchor, next / zoom));
     setZoom(next);
   };
@@ -560,6 +574,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
   const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
     if (!dragRef.current.active) return;
+    if (guide?.follow) guide.onFollow(false);
     setPan({
       x: dragRef.current.baseX + (e.clientX - dragRef.current.startX) / viewportScale,
       y: dragRef.current.baseY + (e.clientY - dragRef.current.startY) / viewportScale,
@@ -594,21 +609,23 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const minor = r.region.theaterOnly || r.region.isMinor || r.region.importance === 'battlefield';
       if (minor && focusedCampaign && zoom < 5.5 && !r.isHighlighted && r.region.campaignId !== focusedCampaign.id &&
           !focusedCampaign.regionIds?.includes(r.region.id) && !focusedCampaign.childStages?.some(st => st.regionId === r.region.id)) continue;
-      if (minor && zoom < (r.isHighlighted ? 2.5 : 4)) continue;
+      const local = guide && focusedCampaign?.regionIds?.includes(r.region.id);
+      if (minor && !local && zoom < (r.isHighlighted ? 2.5 : 4)) continue;
+      if (minor && local && zoom < 1.45) continue;
       const w = Math.max(r.region.historicalShortName.length, r.region.modernShortName.length) * (minor ? 5 : 6.5) + 1;
       const offset = place(r,w,7,[r.region.labelOffset ?? [0,-15],[0,-15],[0,15],[w+8,0],[-w-8,0],
         [17,-16],[-17,-16],[17,16],[-17,16],[0,-24],[0,24],[-31,-13],[31,-13],[-31,13],[31,13]]);
       if (offset) cityOffsets.set(r.region.id, offset);
     }
     for (const u of counters) {
-      if (!layers.unitLabels && u.unit.id !== selectedUnitId && (detail === '全国' || !u.introLabelOpacity)) continue;
+      if (!(stop?.units.includes(u.unit.id) && zoom>=4) && !layers.unitLabels && u.unit.id !== selectedUnitId && (detail === '全国' || !u.introLabelOpacity)) continue;
       const w = Math.max(26, (u.currentName ?? u.unit.shortLabel).length * 4.5 + 5);
       const [x,y] = u.unit.labelOffset ?? [0,-20];
       const offset = place(u,w,8,[[x*0.6,y],[0,-21],[0,21],[w+13,0],[-w-13,0],[0,-31],[0,31]]);
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
     return { cityOffsets, battleOffsets, unitOffsets };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign]);
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -665,7 +682,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         />
 
         <g
-          className="map-camera-group"
+          className={guide?.follow ? "map-camera-group camera-follow" : "map-camera-group"}
           transform={`translate(${pan.x}, ${pan.y}) translate(${cxView}, ${cyView}) scale(${zoom}) translate(${-cxView}, ${-cyView})`}
         >
           {/* Base Land Layer: ALWAYS high-res silhouette from chinaProvinces.geojson */}
@@ -981,7 +998,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const [elx, ely] = rs.encircledLabelOffset ?? [0, pocketR / labelScale + 14];
 
                 return (
-                  <g key={`enc-${rs.region.id}`}>
+                  <g key={`enc-${rs.region.id}`} data-pocket={rs.region.id}>
                     {/* Faint dashed supply-cut line from Nanjing toward encircled pocket */}
                     {rs.supplyFromPoint && (
                       <g style={{ pointerEvents: 'none' }}>
@@ -1237,6 +1254,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     onMouseLeave={() => setHoveredRegionId((h) => (h === region.id ? null : h))}
                     style={{ cursor: 'pointer' }}
                   >
+                    {stop?.region === region.id && (
+                      <circle cx={rs.x} cy={rs.y} r={11*labelScale} fill="none" stroke="#fff2b8"
+                        strokeWidth={2.1*labelScale} strokeDasharray={3*labelScale} pointerEvents="none" />
+                    )}
                     {/* Generous invisible hit area for tiny neutral micro-nodes */}
                     {isMinorNode && (
                       <circle cx={rs.x} cy={rs.y} r={9 * labelScale} fill="transparent" />
@@ -1461,7 +1482,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
                 // Show compact name tag on: toggle ON, hover, selected, resolution badge, OR brief intro flash!
                 const introOpacity = us.introLabelOpacity ?? 0;
-                const forceLabel = layers.unitLabels || isHovered || isUnitSelected;
+                const forceLabel = layers.unitLabels || isHovered || isUnitSelected || (zoom >= 4 && stop?.units.includes(us.unit.id));
                 const labelOpacity = forceLabel ? 1 : detail === '全国' ? 0 : introOpacity;
                 const offset = unitOffsets.get(us.unit.id);
                 const [ulx, uly] = offset ?? [0, outcome ? 21 : -21];
@@ -2194,7 +2215,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}
       </div>
 
-      {focusedCampaign && (
+      {guide && <CampaignGuide {...guide} />}
+      {focusedCampaign && !guide && (
         <div className="campaign-focus-banner">
           <span>🎯 战区视角：{focusedCampaign.theaterLabel || focusedCampaign.title}</span>
           <button type="button" className="pixel-btn active" onClick={onExitCampaign}>
@@ -2272,6 +2294,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           <button
             key={btn.key}
             type="button"
+            disabled={!!guide && ['military','zones','transport'].includes(btn.key)}
+            title={guide && ['military','zones','transport'].includes(btn.key) ? '导览期间保持开启' : undefined}
             aria-pressed={layers[btn.key]}
             className={`layer-chip ${layers[btn.key] ? 'on' : 'off'}`}
             onClick={() => onToggleLayer(btn.key)}

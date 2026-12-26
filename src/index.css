@@ -1385,3 +1385,25 @@ select {
 
 .stage-records { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
 .stage-records .related-btn { white-space:normal; font-size:11px; }
+
+.guide-start, .campaign-guide {
+  background:#172633; color:#efd9a4; border:1px solid #b59354; border-radius:4px;
+}
+.guide-start { display:flex; align-items:center; justify-content:space-between; padding:10px 9px; cursor:pointer; font-size:12px; }
+.guide-start:hover { background:#314350; }
+.guide-start span { color:#bbcad5; font-size:11px; }
+.campaign-guide { position:absolute; top:12px; left:12px; width:min(300px,35%); padding:12px; z-index:19; box-shadow:0 4px 14px #07111e40; }
+.guide-heading,.guide-buttons,.guide-steps { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.guide-heading { font-weight:bold; font-size:12px; }
+.campaign-guide h3 { font-size:16px; margin:4px 0; }
+.campaign-guide small { color:#b7c9d7; font-variant-numeric:tabular-nums; }
+.campaign-guide p { font-size:13px; line-height:1.7; color:#edf1f4; margin:6px 0 10px; }
+.campaign-guide button { color:#c8d9e6; background:#223647; border:1px solid #506272; border-radius:3px; padding:5px; font-size:11px; cursor:pointer; }
+.campaign-guide button:disabled { opacity:.4; cursor:default; }
+.campaign-guide button:enabled:hover,.guide-buttons button[aria-pressed=true] { color:#ffdb80; border-color:#e0b960; }
+.guide-steps { margin:7px 0; }
+.guide-steps button { flex:1; padding:6px 0; border:none; background:linear-gradient(#536777,#536777) no-repeat center/100% 3px; }
+.guide-steps button[aria-current],.guide-steps button:hover { background-image:linear-gradient(#ffd67e,#ffd67e); }
+@media (prefers-reduced-motion: no-preference) {
+  .map-camera-group.camera-follow { transition:transform 0.85s cubic-bezier(.32,.05,.15,1); }
+}

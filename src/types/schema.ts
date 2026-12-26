@@ -416,6 +416,7 @@ export interface EventPatches {
 }
 
 export interface CampaignStage {
+  encircledUnitIds?: string[];
   breakoutAngle?: number;
   pursuit?: boolean;
   actionLabel?: string;

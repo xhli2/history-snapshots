@@ -1,3 +1,4 @@
+import { guideEvent, stops, stopIndex } from '../engine/guide';
 import { displayDate, records } from '../engine/unitHistory';
 import { UnitHistory, PersonUnits } from './UnitHistory';
 import type { Destination } from '../engine/navigation';
@@ -25,6 +26,8 @@ import { buildCityChronicle } from '../engine/cityChronicle';
 import { PixelAvatar } from './PixelAvatar';
 
 interface InspectorPanelProps {
+  onStartGuide: () => void;
+  guiding: boolean;
   destination: Destination;
   person?: CharacterDef;
   navigate: (next: Destination) => void;
@@ -155,7 +158,7 @@ const EconomyBar: React.FC<{ label: string; value: number; max?: number; color: 
 };
 
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
-  destination, person, navigate,
+  destination, person, navigate, onStartGuide, guiding,
   activeTab,
   onChangeTab,
   worldState,
@@ -580,6 +583,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* TAB 2: 事件 */}
         {activeTab === 'event' && (
           <>
+            {!guiding && !person && <button type="button" className="guide-start" onClick={onStartGuide}>
+              <strong>▶ 淮海战役导览</strong><span>8 个节点 · 自动镜头</span>
+            </button>}
             {person && <section className="panel-card person-result">
               <strong>{person.name}</strong>
               <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>
@@ -715,6 +721,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 </div>
               ) : (
                 filteredActiveEvents.map((evt) => {
+                  const inTour = guiding && evt.id === guideEvent && worldState.date < (evt.endDate ?? evt.date);
+                  const stages = evt.childStages?.filter(st=>!inTour || st.date<=worldState.date);
                   const isTheaterCapable = Boolean(evt.theaterCenterLonLat && evt.childStages?.length);
                   const isFocused = focusedCampaignId === evt.id;
 
@@ -730,7 +738,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
                       <div className="event-title">{evt.title}</div>
-                      <div className="event-summary">{evt.summary}</div>
+                      <div className="event-summary">{inTour ? stops[stopIndex(worldState.date)].text : evt.summary}</div>
                       {evt.patches.characterMove && worldState.characters
                         .filter(c => c.character.id === evt.patches.characterMove?.characterId)
                         .map(c => (
@@ -781,10 +789,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         </div>
                       )}
 
-                      {evt.childStages && evt.childStages.length > 0 && (
+                      {stages && stages.length > 0 && (
                         <div className="nested-box">
-                          <div className="nested-box-title">战役阶段（{evt.childStages.length}）</div>
-                          {evt.childStages.map((st) => {
+                          <div className="nested-box-title">{inTour ? '已开始的阶段' : '战役阶段'}（{stages.length}）</div>
+                          {stages.map((st) => {
+                            const ongoing = inTour && worldState.date < (st.endDate ?? st.date);
                             const bound = [...new Set([...(st.unitIds ?? []), ...(st.targetUnitIds ?? []),
                               ...(st.arcSegments ?? []).map(a=>a.unitId),
                               ...ordersOfBattle.filter(o=>o.eventId===evt.id && o.stageId===st.id && o.formationUnitId).map(o=>o.formationUnitId!),
@@ -809,7 +818,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                             >
                               <div className="stage-head">
                                 <span>
-                                  {st.title}
+                                  {ongoing ? st.actionLabel ?? st.title : st.title}
                                   {st.operationType === 'parallel_operation' && (
                                     <span style={{ display: 'inline-block', marginLeft: 5, padding: '0 4px', fontSize: 8.2, lineHeight: '14px', borderRadius: 3, border: '1px solid rgba(114, 189, 255, 0.45)', background: 'rgba(65, 132, 204, 0.16)', color: '#a8d4ff', verticalAlign: 'middle' }}>同步行动</span>
                                   )}
@@ -822,7 +831,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                   {st.date}
                                 </span>
                               </div>
-                              <div className="stage-summary">{st.summary}</div>
+                              {!ongoing && <div className="stage-summary">{st.summary}</div>}
                               {bound.length > 0 && (isStageLit || (worldState.date>=st.date && worldState.date<=(st.endDate ?? evt.endDate ?? st.date))) && (
                                 <div className="stage-records">
                                   {bound.map(id=>{
@@ -898,6 +907,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         </div>
                       )}
 
+                      {inTour ? <p className="event-period">战役结束或退出导览后，可查阅完整战斗序列与战后兵力快照。</p> : <>
                       {(() => {
                         const oobCnt = ordersOfBattle.filter((o) => o.eventId === evt.id).length;
                         const snapCnt = campaignSnapshots.filter((s) => s.eventId === evt.id).length;
@@ -1011,6 +1021,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <FormationTree formations={formations} date={worldState.date} eventId={evt.id} />
                       )}
 
+                      </>}
                       <SourcesBlock
                         confidence={evt.confidence}
                         confidenceNote={evt.confidenceNote}

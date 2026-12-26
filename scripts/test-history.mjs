@@ -122,6 +122,23 @@ try {
   assert.equal(stagePacing(dataset.events,'1950-05-17'),'进驻')
   assert.equal(island('1950-05-20','evt_1950_zhoushan'),undefined)
   assert.equal(lookup('古宁头',start)[0].date,'1949-10-24')
+  const {guideNext, stopIndex, stops, guideEvent} = await load('engine/guide')
+  const guide = dataset.events.find(e=>e.id===guideEvent)
+  assert.equal(stops[0].date,guide.date)
+  assert.equal(stops.at(-1).date,guide.endDate)
+  for (const [i,stop] of stops.entries()) {
+    assert.equal(stopIndex(stop.date),i)
+    const snapshot = state(stop.date)
+    assert.ok(snapshot.regions[stop.region])
+    for (const id of stop.units) assert.ok(snapshot.units.find(u=>u.unit.id===id)?.active,id)
+    if (i>0) assert.equal(guideNext(stops[i-1].date,end),stop.date)
+  }
+  assert.equal(state('1948-12-03').regions.chenguanzhuang.encircledLabel,undefined)
+  const parallel = state('1948-12-04')
+  for (const id of ['shuangduiji','chenguanzhuang']) assert.ok(parallel.regions[id].encircledLabel)
+  for (const id of ['hu_huaihai_kmt_12','hu_huaihai_kmt_du']) assert.ok(parallel.units.find(u=>u.unit.id===id).encircled)
+  assert.equal(state('1948-12-16').regions.shuangduiji.encircledLabel,undefined)
+  assert.equal(state('1949-01-11').regions.chenguanzhuang.encircledLabel,undefined)
   const visited = new Set()
   for (let d = start; d < end;) {
     const next = index.next(d, addDays(d,8))

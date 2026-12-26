@@ -1,0 +1,50 @@
+import type { HistoricalEvent } from '../types/schema';
+
+// Stop on each boundary even when a single tick spans several days.
+export function buildPlaybackIndex(events: HistoricalEvent[]) {
+  const messages = new Map<string, Set<string>>();
+  function mark(date: string, text?: string) {
+    const group = messages.get(date) ?? new Set<string>();
+    if (text) group.add(text);
+    messages.set(date, group);
+  }
+  for (const event of events) {
+    mark(event.date, event.date === event.endDate ? event.title : undefined);
+    if (event.endDate) mark(event.endDate);
+    for (const delta of event.patches.regionUpdates ?? []) {
+      mark(delta.effectiveDate ?? event.date, delta.label);
+    }
+    for (const stage of event.childStages ?? []) {
+      const end = stage.endDate ?? event.endDate ?? stage.date;
+      const result = stage.resultDate ?? end;
+      const marker = stage.battleMarker;
+      const label = marker?.label ?? stage.title;
+      mark(stage.date, result > stage.date ? stage.actionLabel ?? label : marker?.eliminatedNote ? undefined : label);
+      if (stage.actionLabel && !marker?.eliminatedNote && marker) mark(result, label);
+      mark(end);
+      if (marker?.eliminatedNote) mark(result, label + ' · ' + marker.eliminatedNote);
+    }
+  }
+  const dates = [...messages.keys()].sort();
+  return {
+    next(from: string, proposed: string) {
+      return dates.find(date => from < date && date <= proposed) ?? proposed;
+    },
+    message(date: string) {
+      return [...(messages.get(date) ?? [])].join(' ／ ');
+    },
+  };
+}
+
+export function stagePacing(events: HistoricalEvent[], date: string) {
+  let peaceful = false;
+  for (const e of events) {
+    if (date < e.date || date > (e.endDate ?? e.date)) continue;
+    for (const s of e.childStages ?? []) {
+      if (!s.battleMarker || date < s.date || date > (s.endDate ?? e.endDate ?? s.date)) continue;
+      if (s.battleMarker.kind !== 'peaceful') return '交战';
+      peaceful = true;
+    }
+  }
+  return peaceful ? '和平进程' : null;
+}

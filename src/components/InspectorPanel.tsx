@@ -210,7 +210,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         : '行军途中 / 野外机动')
     : '';
   const parentUnit = selectedUnit?.unit.parentUnitId
-    ? worldState.units.find((u) => u.unit.id === selectedUnit.unit.parentUnitId)
+    ? worldState.units.find((u) => u.active && selectedUnit.active && u.unit.id === selectedUnit.unit.parentUnitId && u.currentFactionId === selectedUnit.currentFactionId)
     : undefined;
 
   const filteredActiveEvents =
@@ -557,6 +557,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* TAB 2: 事件 */}
         {activeTab === 'event' && (
           <>
+            <FormationTree formations={formations} date={worldState.date} />
             <section className="panel-card">
               <div className="panel-card-header">
                 <button
@@ -945,54 +946,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       })()}
 
                       {(evt.id === 'evt_1949_field_army_reorg' || evt.id === 'evt_1948_liaoshen' || evt.id === 'evt_1948_huaihai_stub' || evt.id === 'evt_1948_pingjin') && formations.length > 0 && (
-                        <details id={`fm-${evt.id}`} className="sources-details" style={{ marginTop: 6 }}>
-                          <summary className="sources-summary">
-                            <span>编制沿革与隶属（{evt.id === 'evt_1949_field_army_reorg' ? '四大野战军主线' : '三大战役剿总/野战军'}）</span>
-                          </summary>
-                          <div className="sources-body">
-                            {(() => {
-                              const scope = formations.filter((f) =>
-                                evt.id === 'evt_1949_field_army_reorg'
-                                  ? f.factionId === 'cpc'
-                                  : evt.id === 'evt_1948_liaoshen'
-                                  ? ['fm_cpc_dongye', 'fm_kmt_ne_hq', 'fm_kmt_ne_fan', 'fm_kmt_ne_liao'].includes(f.id) || f.parentFormationId === 'fm_cpc_dongye'
-                                  : evt.id === 'evt_1948_huaihai_stub'
-                                  ? ['fm_cpc_huanye', 'fm_cpc_zhongye', 'fm_kmt_xz_hq', 'fm_kmt_xz_7', 'fm_kmt_xz_12', 'fm_kmt_xz_du'].includes(f.id) || ['fm_cpc_huanye', 'fm_cpc_zhongye'].includes(f.parentFormationId || '')
-                                  : ['fm_cpc_dongye', 'fm_cpc_huabei', 'fm_kmt_nc_hq', 'fm_kmt_nc_tj'].includes(f.id) || f.parentFormationId === 'fm_cpc_dongye'
-                              );
-                              const idSet = new Set(scope.map((x) => x.id));
-                              const byParent = new Map<string, FormationRecord[]>();
-                              const roots: FormationRecord[] = [];
-                              for (const item of scope) {
-                                if (item.parentFormationId && idSet.has(item.parentFormationId)) {
-                                  const arr = byParent.get(item.parentFormationId) || [];
-                                  arr.push(item);
-                                  byParent.set(item.parentFormationId, arr);
-                                } else {
-                                  roots.push(item);
-                                }
-                              }
-                              const renderNode = (node: FormationRecord, depth: number, isLast: boolean): React.ReactNode => {
-                                const kids = byParent.get(node.id) || [];
-                                return (
-                                  <React.Fragment key={node.id}>
-                                    <div style={{ padding: '3px 5px', marginBottom: 3, marginLeft: depth * 12, background: 'rgba(17,22,28,0.65)', border: '1px solid #2b3440', borderRadius: 3, fontSize: 9.3 }}>
-                                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 4 }}>
-                                        <strong style={{ color: node.factionId === 'cpc' ? '#f07167' : '#74a9e6' }}>
-                                          {depth > 0 ? (isLast ? '└─ ' : '├─ ') : ''}{node.name}
-                                        </strong>
-                                        <span style={{ color: '#8ea1b5', whiteSpace: 'nowrap', fontSize: 8.6 }}>{node.validFrom.slice(0, 7)}–{node.validUntil.slice(0, 7)}</span>
-                                      </div>
-                                      {node.note && <div style={{ color: '#cfd8e3', marginTop: 1, fontSize: 8.9 }}>{node.note}</div>}
-                                    </div>
-                                    {kids.map((k, idx) => renderNode(k, depth + 1, idx === kids.length - 1))}
-                                  </React.Fragment>
-                                );
-                              };
-                              return roots.map((r, i) => renderNode(r, 0, i === roots.length - 1));
-                            })()}
-                          </div>
-                        </details>
+                        <FormationTree formations={formations} date={worldState.date} eventId={evt.id} />
                       )}
 
                       <SourcesBlock
@@ -1157,9 +1111,18 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   </span>
                 </div>
 
+                {selectedUnit.active && formations.filter(f =>
+                  f.linkedUnitIds?.includes(selectedUnit.unit.id) &&
+                  f.factionId === (selectedUnit.currentFactionId ?? selectedUnit.unit.factionId) &&
+                  f.validFrom <= worldState.date && worldState.date <= f.validUntil
+                ).map(f => (
+                  <div className="parent-unit-link" key={f.id}>
+                    当日关联编制 · {[formations.find(p => p.id === f.parentFormationId)?.name, f.name].filter(Boolean).join(' → ')}
+                  </div>
+                ))}
                 {parentUnit && (
                   <div className="parent-unit-link" onClick={() => onSelectUnit(parentUnit.unit.id)}>
-                    ↳ 分兵隶属：<strong>{parentUnit.unit.fullName}</strong>（点击切换）
+                    ↳ 分兵隶属：<strong>{parentUnit.currentFullName}</strong>（点击切换）
                   </div>
                 )}
 
@@ -1307,3 +1270,68 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     </aside>
   );
 };
+
+function FormationTree({ formations, date, eventId }: {
+  formations: FormationRecord[];
+  date: string;
+  eventId?: string;
+}) {
+  const [formationHistory, setFormationHistory] = useState(false);
+  return (
+    <details id={`fm-${eventId ?? 'all'}`} className="sources-details" style={{ marginTop: 6 }}>
+      <summary className="sources-summary">
+        <span>编制沿革与隶属（{!eventId ? '全部记录' : eventId === 'evt_1949_field_army_reorg' ? '四大野战军主线' : '三大战役剿总/野战军'}）</span>
+      </summary>
+      <div className="sources-body">
+        <label style={{ display: 'block', marginBottom: 6 }}>
+          <input type="checkbox" checked={formationHistory} onChange={e => setFormationHistory(e.target.checked)} />
+          沿革总览 · {formationHistory ? '显示各期编制' : '当日编制 ' + date}
+        </label>
+        {(() => {
+          const scope = formations.filter((f) =>
+            formationHistory || (f.validFrom <= date && date <= f.validUntil)
+          ).filter((f) =>
+            !eventId ? true : eventId === 'evt_1949_field_army_reorg'
+              ? f.factionId === 'cpc'
+              : eventId === 'evt_1948_liaoshen'
+              ? ['fm_cpc_dongye', 'fm_kmt_ne_hq', 'fm_kmt_ne_fan', 'fm_kmt_ne_liao'].includes(f.id) || f.parentFormationId === 'fm_cpc_dongye'
+              : eventId === 'evt_1948_huaihai_stub'
+              ? ['fm_cpc_huanye', 'fm_cpc_zhongye', 'fm_kmt_xz_hq', 'fm_kmt_xz_7', 'fm_kmt_xz_12', 'fm_kmt_xz_du'].includes(f.id) || ['fm_cpc_huanye', 'fm_cpc_zhongye'].includes(f.parentFormationId || '')
+              : ['fm_cpc_dongye', 'fm_cpc_huabei', 'fm_kmt_nc_hq', 'fm_kmt_nc_tj'].includes(f.id) || f.parentFormationId === 'fm_cpc_dongye'
+          );
+          const idSet = new Set(scope.map((x) => x.id));
+          const byParent = new Map<string, FormationRecord[]>();
+          const roots: FormationRecord[] = [];
+          for (const item of scope) {
+            if (item.parentFormationId && idSet.has(item.parentFormationId)) {
+              const arr = byParent.get(item.parentFormationId) || [];
+              arr.push(item);
+              byParent.set(item.parentFormationId, arr);
+            } else {
+              roots.push(item);
+            }
+          }
+          const renderNode = (node: FormationRecord, depth: number, isLast: boolean): React.ReactNode => {
+            const kids = byParent.get(node.id) || [];
+            return (
+              <React.Fragment key={node.id}>
+                <div style={{ padding: '3px 5px', marginBottom: 3, marginLeft: depth * 12, background: 'rgba(17,22,28,0.65)', border: '1px solid #2b3440', borderRadius: 3, fontSize: 9.3 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 4 }}>
+                    <strong style={{ color: node.factionId === 'cpc' ? '#f07167' : '#74a9e6' }}>
+                      {depth > 0 ? (isLast ? '└─ ' : '├─ ') : ''}{node.name}
+                    </strong>
+                    <span style={{ color: '#8ea1b5', whiteSpace: 'nowrap', fontSize: 8.6 }}>{node.validFrom}–{node.validUntil}</span>
+                  </div>
+                  {node.note && (formationHistory || date >= node.validUntil || node.note.includes('待考')) && <div style={{ color: '#cfd8e3', marginTop: 1, fontSize: 8.9 }}>{formationHistory || date >= node.validUntil ? node.note : '当期建制上级待考'}</div>}
+                </div>
+                {kids.map((k, idx) => renderNode(k, depth + 1, idx === kids.length - 1))}
+              </React.Fragment>
+            );
+          };
+          if (!roots.length) return <p>当日暂无相关编制记录，可切换至沿革总览。</p>;
+          return roots.map((r, i) => renderNode(r, 0, i === roots.length - 1));
+        })()}
+      </div>
+    </details>
+  );
+}

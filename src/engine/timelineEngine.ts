@@ -471,115 +471,21 @@ export function computeWorldState(
     return diff !== 0 ? diff : a.id.localeCompare(b.id);
   });
 
+  // A campaign can span independent changes in the same city.
+  const pending: { date: string; delta: RegionDeltaPatch }[] = [];
   for (const evt of sortedEvents) {
     const startMs = parseDateUTC(evt.date);
     if (targetMs < startMs) continue;
 
     appliedEventIds.push(evt.id);
-    const hasEnded = evt.endDate ? targetMs > parseDateUTC(evt.endDate) : false;
+    const hasEnded = targetDate > (evt.endDate ?? evt.date);
     const isActive = !hasEnded;
 
     if (isActive) activeEvents.push(evt);
 
-    if (evt.patches.regionUpdates) {
-      for (const delta of evt.patches.regionUpdates) {
-        const regState = regions[delta.regionId];
-        if (!regState) continue;
-        // For multi-stage campaigns, apply region flips smoothly at campaign end
-        if (evt.childStages && evt.childStages.length > 0 && isActive) {
-          if (delta.regionId === 'xuzhou' && targetDate >= '1948-11-06') {
-            regState.surfaceOwner = delta.surfaceOwner ?? regState.surfaceOwner;
-          } else if (delta.regionId === 'suxian' && targetDate >= '1948-11-16') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'nianzhuang' && targetDate >= '1948-11-22') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'shuangduiji' && targetDate >= '1948-12-15') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'chenguanzhuang' && targetDate >= '1949-01-10') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'jinzhou' && targetDate >= '1948-10-15') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'changchun' && targetDate >= '1948-10-21') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'heishan' && targetDate >= '1948-10-28') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'shenyang' && targetDate >= '1948-11-02') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'xinbaoan' && targetDate >= '1948-12-22') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'zhangjiakou' && targetDate >= '1948-12-24') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'tianjin' && targetDate >= '1949-01-15') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'beiping' && targetDate >= '1949-01-31') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'nanjing' && targetDate >= '1949-04-23') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'wuhan' && targetDate >= '1949-05-16') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'shanghai' && targetDate >= '1949-05-27') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'jinan' && targetDate >= '1948-09-24') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'qingfengdian' && targetDate >= '1947-10-22') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'shijiazhuang' && targetDate >= '1947-11-12') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'shanxian' && targetDate >= '1947-08-24') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'luoyang' && targetDate >= '1948-03-14') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'wazijie' && targetDate >= '1948-03-01') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'yanan' && evt.id === 'evt_1948_yichuan' && targetDate >= '1948-04-22') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'fumei' && targetDate >= '1949-07-14') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'lanzhou' && targetDate >= '1949-08-26') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'dihua' && targetDate >= '1949-09-25') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'changsha' && targetDate >= '1949-08-05') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'guangzhou' && targetDate >= '1949-10-14') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'xibaipo') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'zhengzhou' && targetDate >= '1948-10-22') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'kaifeng' && targetDate >= '1948-10-24') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'taiyuan' && targetDate >= '1949-04-24') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'xian' && targetDate >= '1949-05-20') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'xining' && targetDate >= '1949-09-05') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'yinchuan' && targetDate >= '1949-09-23') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'fuzhou' && targetDate >= '1949-08-17') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'guiyang' && targetDate >= '1949-11-15') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'chongqing' && targetDate >= '1949-11-30') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'nanning' && targetDate >= '1949-12-04') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'kunming' && targetDate >= '1949-12-09') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'chengdu' && targetDate >= '1949-12-27') {
-            applyRegionDelta(regState, delta);
-          } else if (delta.regionId === 'haikou' && targetDate >= '1950-04-23') {
-            applyRegionDelta(regState, delta);
-          }
-        } else {
-          applyRegionDelta(regState, delta);
-        }
-        if (isActive && delta.label) {
-          regState.recentDeltaText = delta.label;
-          regState.isHighlighted = true;
-        }
-      }
+    for (const delta of evt.patches.regionUpdates ?? []) {
+      const date = delta.effectiveDate ?? evt.date;
+      if (date <= targetDate) pending.push({ date, delta });
     }
 
     if (evt.patches.policy) {
@@ -589,7 +495,7 @@ export function computeWorldState(
       for (const delta of pol.regionDeltas) {
         const regState = regions[delta.regionId];
         if (!regState) continue;
-        applyRegionDelta(regState, delta);
+        pending.push({ date: delta.effectiveDate ?? evt.date, delta });
       }
 
       if (isActive) {
@@ -661,15 +567,16 @@ export function computeWorldState(
           if (move.subUnitUpdates && move.subUnitUpdates.length > 0) {
             unitState.subUnits = mergeSubUnits(unitState.subUnits, move.subUnitUpdates);
           }
-          if (move.capturePointOnArrival) {
-            regions[move.toRegionId].pointOwner = unitState.unit.factionId;
-          }
-          if (move.captureSurfaceOnArrival) {
-            regions[move.toRegionId].surfaceOwner = unitState.unit.factionId;
-          }
-          if ((move.capturePointOnArrival || move.captureSurfaceOnArrival) && isActive) {
-            regions[move.toRegionId].isHighlighted = true;
-            regions[move.toRegionId].recentDeltaText = `易手 → ${unitState.unit.shortLabel}`;
+          if (move.capturePointOnArrival || move.captureSurfaceOnArrival) {
+            pending.push({
+              date: addDays(evt.date, travelDays),
+              delta: {
+                regionId: move.toRegionId,
+                pointOwner: move.capturePointOnArrival ? unitState.unit.factionId : undefined,
+                surfaceOwner: move.captureSurfaceOnArrival ? unitState.unit.factionId : undefined,
+                label: '易手 → ' + unitState.unit.shortLabel,
+              },
+            });
           }
         }
       }
@@ -691,7 +598,11 @@ export function computeWorldState(
         daysBetween(evt.date, targetDate) >= Math.max(1, movePatch.travelDays ?? 14);
 
       if (regState && ready) {
-        regState.encircledLabel = activeStage ? activeStage.title : enc.label;
+        regState.encircledLabel = activeStage
+          ? targetDate < (activeStage.resultDate ?? activeStage.endDate ?? evt.endDate ?? activeStage.date)
+            ? activeStage.actionLabel ?? activeStage.battleMarker?.label ?? activeStage.title
+            : activeStage.title
+          : enc.label;
         regState.encircledColor = enc.ringColor || '#f4c95d';
         regState.encirclementStage = activeStage?.encirclementStage ?? enc.stage ?? 2;
         regState.encircledLabelOffset = activeStage?.labelOffset;
@@ -775,6 +686,16 @@ export function computeWorldState(
     }
   }
 
+  for (const { date, delta } of pending.sort((a, b) => a.date.localeCompare(b.date))) {
+    const region = regions[delta.regionId];
+    if (!region || date > targetDate) continue;
+    applyRegionDelta(region, delta);
+    if (date === targetDate && delta.label) {
+      region.recentDeltaText = delta.label;
+      region.isHighlighted = true;
+    }
+  }
+
   for (const evt of activeEvents) {
     if (!evt.childStages) continue;
     for (const st of evt.childStages) {
@@ -792,6 +713,7 @@ export function computeWorldState(
         if (pt) {
           const spanMs = Math.max(86400000, eMs - sMs);
           const progress = Math.max(0, Math.min(1, (targetMs - sMs) / spanMs));
+          const resultVisible = targetDate >= (st.resultDate ?? st.endDate ?? evt.endDate ?? st.date);
           activeStageBattles.push({
             id: `${evt.id}__${st.id}`,
             eventId: evt.id,
@@ -799,8 +721,8 @@ export function computeWorldState(
             x: pt.x,
             y: pt.y,
             kind: bm.kind,
-            label: bm.label,
-            eliminatedNote: bm.eliminatedNote,
+            label: resultVisible ? bm.label : st.actionLabel ?? bm.label,
+            eliminatedNote: resultVisible ? bm.eliminatedNote : undefined,
             factionId: bm.factionId ?? evt.factionId,
             date: st.date,
             endDate: st.endDate || evt.endDate || st.date,

@@ -203,7 +203,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
           </span>
         )}
         {stageToast && (
-          <span style={{ fontSize: 10, color: '#f4c95d', background: 'rgba(17,22,28,0.9)', border: '1px solid #e6b84c', borderRadius: 3, padding: '1px 6px', whiteSpace: 'nowrap' }}>
+          <span title={stageToast} style={{ maxWidth: "38vw", overflow: "hidden", textOverflow: "ellipsis", fontSize: 10, color: '#f4c95d', background: 'rgba(17,22,28,0.9)', border: '1px solid #e6b84c', borderRadius: 3, padding: '1px 6px', whiteSpace: 'nowrap' }}>
             {stageToast}
           </span>
         )}

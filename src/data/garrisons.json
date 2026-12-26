@@ -16,7 +16,7 @@
     "id": "g_cc_2",
     "regionId": "changchun",
     "from": "1948-03-15",
-    "to": "1948-10-21",
+    "to": "1948-10-20",
     "factionId": "kmt",
     "unitName": "第1兵团（第60军、新7军）",
     "leaders": [
@@ -30,7 +30,7 @@
   {
     "id": "g_cc_3",
     "regionId": "changchun",
-    "from": "1948-10-22",
+    "from": "1948-10-21",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "东北野战军第12纵队/警备部",
@@ -44,7 +44,7 @@
     "id": "g_sy_1",
     "regionId": "shenyang",
     "from": "1946-03-12",
-    "to": "1948-11-02",
+    "to": "1948-11-01",
     "factionId": "kmt",
     "unitName": "东北剿匪总司令部",
     "leaders": [
@@ -57,7 +57,7 @@
   {
     "id": "g_sy_2",
     "regionId": "shenyang",
-    "from": "1948-11-03",
+    "from": "1948-11-02",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "东北军区/沈阳卫戍司令部",
@@ -71,7 +71,7 @@
     "id": "g_jz_1",
     "regionId": "jinzhou",
     "from": "1945-11-26",
-    "to": "1948-10-15",
+    "to": "1948-10-14",
     "factionId": "kmt",
     "unitName": "冀热辽边区司令部/第6兵团",
     "leaders": [
@@ -84,7 +84,7 @@
   {
     "id": "g_jz_2",
     "regionId": "jinzhou",
-    "from": "1948-10-16",
+    "from": "1948-10-15",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "东北野战军锦州警备部",
@@ -98,7 +98,7 @@
     "id": "g_bp_1",
     "regionId": "beiping",
     "from": "1945-10-01",
-    "to": "1949-01-31",
+    "to": "1949-01-30",
     "factionId": "kmt",
     "unitName": "华北剿匪总司令部",
     "leaders": [
@@ -112,7 +112,7 @@
   {
     "id": "g_bp_2",
     "regionId": "beiping",
-    "from": "1949-02-01",
+    "from": "1949-01-31",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "平津卫戍司令部/中央直属机关",
@@ -126,7 +126,7 @@
     "id": "g_tj_1",
     "regionId": "tianjin",
     "from": "1945-10-01",
-    "to": "1949-01-15",
+    "to": "1949-01-14",
     "factionId": "kmt",
     "unitName": "天津警备司令部（第62/86军等）",
     "leaders": [
@@ -139,7 +139,7 @@
   {
     "id": "g_tj_2",
     "regionId": "tianjin",
-    "from": "1949-01-16",
+    "from": "1949-01-15",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "天津市军管会/警备部",
@@ -153,7 +153,7 @@
     "id": "g_ty_1",
     "regionId": "taiyuan",
     "from": "1945-08-30",
-    "to": "1949-04-24",
+    "to": "1949-04-23",
     "factionId": "kmt",
     "unitName": "太原绥靖公署（晋绥军）",
     "leaders": [
@@ -166,7 +166,7 @@
   {
     "id": "g_ty_2",
     "regionId": "taiyuan",
-    "from": "1949-04-25",
+    "from": "1949-04-24",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "太原军管会/山西军区",
@@ -180,7 +180,7 @@
     "id": "g_sjz_1",
     "regionId": "shijiazhuang",
     "from": "1945-10-01",
-    "to": "1947-11-12",
+    "to": "1947-11-11",
     "factionId": "kmt",
     "unitName": "整编第32师及地方保安团",
     "leaders": [
@@ -191,7 +191,7 @@
   {
     "id": "g_sjz_2",
     "regionId": "shijiazhuang",
-    "from": "1947-11-13",
+    "from": "1947-11-12",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "晋察冀军区/华北军区后方基地",
@@ -205,7 +205,7 @@
     "id": "g_jn_1",
     "regionId": "jinan",
     "from": "1945-09-01",
-    "to": "1948-09-24",
+    "to": "1948-09-23",
     "factionId": "kmt",
     "unitName": "第2绥靖区（王耀武集团）",
     "leaders": [
@@ -218,7 +218,7 @@
   {
     "id": "g_jn_2",
     "regionId": "jinan",
-    "from": "1948-09-25",
+    "from": "1948-09-24",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "华东军区/济南特别市军管会",
@@ -232,7 +232,19 @@
     "id": "g_xz_1",
     "regionId": "xuzhou",
     "from": "1945-09-01",
-    "to": "1948-12-01",
+    "to": "1948-05-31",
+    "factionId": "kmt",
+    "unitName": "国民党军徐州驻军",
+    "leaders": [
+      "分期主官待考"
+    ],
+    "note": "徐州剿总成立前，驻军单位与主官分期待考。"
+  },
+  {
+    "id": "g_xz_1_b",
+    "regionId": "xuzhou",
+    "from": "1948-06-01",
+    "to": "1948-11-30",
     "factionId": "kmt",
     "unitName": "徐州剿匪总司令部",
     "leaders": [
@@ -245,7 +257,7 @@
   {
     "id": "g_xz_2",
     "regionId": "xuzhou",
-    "from": "1948-12-02",
+    "from": "1948-12-01",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "华东野战军/徐州军管会",
@@ -259,7 +271,7 @@
     "id": "g_nj_1",
     "regionId": "nanjing",
     "from": "1946-05-05",
-    "to": "1949-04-23",
+    "to": "1949-04-22",
     "factionId": "kmt",
     "unitName": "国民政府国防部/京沪杭警备部",
     "leaders": [
@@ -272,7 +284,7 @@
   {
     "id": "g_nj_2",
     "regionId": "nanjing",
-    "from": "1949-04-24",
+    "from": "1949-04-23",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "南京市军管会（二野/三野）",
@@ -286,7 +298,7 @@
     "id": "g_sh_1",
     "regionId": "shanghai",
     "from": "1945-09-01",
-    "to": "1949-05-27",
+    "to": "1949-05-26",
     "factionId": "kmt",
     "unitName": "京沪杭警备总司令部（淞沪守军）",
     "leaders": [
@@ -299,7 +311,7 @@
   {
     "id": "g_sh_2",
     "regionId": "shanghai",
-    "from": "1949-05-28",
+    "from": "1949-05-27",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "上海市军管会（第三野战军）",
@@ -313,7 +325,7 @@
     "id": "g_zz_1",
     "regionId": "zhengzhou",
     "from": "1945-09-01",
-    "to": "1948-10-22",
+    "to": "1948-10-21",
     "factionId": "kmt",
     "unitName": "第40军/平汉线守军",
     "leaders": [
@@ -325,7 +337,7 @@
   {
     "id": "g_zz_2",
     "regionId": "zhengzhou",
-    "from": "1948-10-23",
+    "from": "1948-10-22",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "中原军区/郑州市军管会",
@@ -339,18 +351,42 @@
     "id": "g_kf_1",
     "regionId": "kaifeng",
     "from": "1945-09-01",
-    "to": "1948-10-24",
+    "to": "1948-06-21",
     "factionId": "kmt",
-    "unitName": "整编第66师及河南省保安团",
+    "unitName": "国民党军开封守军",
     "leaders": [
-      "李仲辛"
+      "分期主官待考"
     ],
-    "note": "1948年6月曾被华野首克，10月24日最终解放。"
+    "note": "6月22日华野首次攻克开封。"
+  },
+  {
+    "id": "g_kf_1_b",
+    "regionId": "kaifeng",
+    "from": "1948-06-22",
+    "to": "1948-06-25",
+    "factionId": "cpc",
+    "unitName": "华东野战军第3、第8纵队",
+    "leaders": [
+      "待考"
+    ],
+    "note": "6月26日主动撤出。"
+  },
+  {
+    "id": "g_kf_1_b_b",
+    "regionId": "kaifeng",
+    "from": "1948-06-26",
+    "to": "1948-10-23",
+    "factionId": "kmt",
+    "unitName": "国民党军开封驻军",
+    "leaders": [
+      "分期主官待考"
+    ],
+    "note": "国民党军重新进占，10月24日开封再次解放。"
   },
   {
     "id": "g_kf_2",
     "regionId": "kaifeng",
-    "from": "1948-10-25",
+    "from": "1948-10-24",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "中原军区/开封警备司令部",
@@ -403,7 +439,7 @@
     "id": "g_xa_1",
     "regionId": "xian",
     "from": "1945-08-01",
-    "to": "1949-05-20",
+    "to": "1949-05-19",
     "factionId": "kmt",
     "unitName": "西安绥靖公署",
     "leaders": [
@@ -414,7 +450,7 @@
   {
     "id": "g_xa_2",
     "regionId": "xian",
-    "from": "1949-05-21",
+    "from": "1949-05-20",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第一野战军/西安军管会",
@@ -428,7 +464,7 @@
     "id": "g_lz_1",
     "regionId": "lanzhou",
     "from": "1945-08-01",
-    "to": "1949-08-26",
+    "to": "1949-08-25",
     "factionId": "kmt",
     "unitName": "西北军政长官公署（马步芳集团）",
     "leaders": [
@@ -440,7 +476,7 @@
   {
     "id": "g_lz_2",
     "regionId": "lanzhou",
-    "from": "1949-08-27",
+    "from": "1949-08-26",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第一野战军/兰州军管会",
@@ -454,7 +490,7 @@
     "id": "g_xn_1",
     "regionId": "xining",
     "from": "1945-08-01",
-    "to": "1949-09-05",
+    "to": "1949-09-04",
     "factionId": "kmt",
     "unitName": "青海省政府/青马残部",
     "leaders": [
@@ -465,7 +501,7 @@
   {
     "id": "g_xn_2",
     "regionId": "xining",
-    "from": "1949-09-06",
+    "from": "1949-09-05",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第一野战军第1军",
@@ -479,7 +515,7 @@
     "id": "g_yc_1",
     "regionId": "yinchuan",
     "from": "1945-08-01",
-    "to": "1949-09-23",
+    "to": "1949-09-22",
     "factionId": "kmt",
     "unitName": "宁夏兵团（马鸿逵集团）",
     "leaders": [
@@ -491,7 +527,7 @@
   {
     "id": "g_yc_2",
     "regionId": "yinchuan",
-    "from": "1949-09-24",
+    "from": "1949-09-23",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第一野战军第19兵团",
@@ -505,7 +541,7 @@
     "id": "g_dh_1",
     "regionId": "dihua",
     "from": "1945-08-01",
-    "to": "1949-09-25",
+    "to": "1949-09-24",
     "factionId": "kmt",
     "unitName": "新疆警备总司令部",
     "leaders": [
@@ -517,7 +553,7 @@
   {
     "id": "g_dh_2",
     "regionId": "dihua",
-    "from": "1949-09-26",
+    "from": "1949-09-25",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第一野战军第1兵团",
@@ -530,7 +566,7 @@
     "id": "g_wh_1",
     "regionId": "wuhan",
     "from": "1945-09-01",
-    "to": "1949-05-16",
+    "to": "1949-05-15",
     "factionId": "kmt",
     "unitName": "华中剿匪总司令部",
     "leaders": [
@@ -542,7 +578,7 @@
   {
     "id": "g_wh_2",
     "regionId": "wuhan",
-    "from": "1949-05-17",
+    "from": "1949-05-16",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第四野战军/武汉市军管会",
@@ -582,7 +618,7 @@
     "id": "g_gz_1",
     "regionId": "guangzhou",
     "from": "1945-09-01",
-    "to": "1949-10-14",
+    "to": "1949-10-13",
     "factionId": "kmt",
     "unitName": "广东绥靖公署/代政府驻地",
     "leaders": [
@@ -595,7 +631,7 @@
   {
     "id": "g_gz_2",
     "regionId": "guangzhou",
-    "from": "1949-10-15",
+    "from": "1949-10-14",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第四野战军第15兵团",
@@ -609,7 +645,7 @@
     "id": "g_cq_1",
     "regionId": "chongqing",
     "from": "1945-08-01",
-    "to": "1949-11-30",
+    "to": "1949-11-29",
     "factionId": "kmt",
     "unitName": "重庆陪都卫戍部/西南军政长官公署",
     "leaders": [
@@ -621,7 +657,7 @@
   {
     "id": "g_cq_2",
     "regionId": "chongqing",
-    "from": "1949-12-01",
+    "from": "1949-11-30",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第二野战军/重庆军管会",
@@ -635,7 +671,7 @@
     "id": "g_cd_1",
     "regionId": "chengdu",
     "from": "1945-08-01",
-    "to": "1949-12-27",
+    "to": "1949-12-26",
     "factionId": "kmt",
     "unitName": "西南军政长官公署（胡宗南残部）",
     "leaders": [
@@ -647,7 +683,7 @@
   {
     "id": "g_cd_2",
     "regionId": "chengdu",
-    "from": "1949-12-28",
+    "from": "1949-12-27",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第一/第二野战军成都军管会",
@@ -661,7 +697,7 @@
     "id": "g_km_1",
     "regionId": "kunming",
     "from": "1945-08-01",
-    "to": "1949-12-09",
+    "to": "1949-12-08",
     "factionId": "kmt",
     "unitName": "云南省政府/保安部队",
     "leaders": [
@@ -672,7 +708,7 @@
   {
     "id": "g_km_2",
     "regionId": "kunming",
-    "from": "1949-12-10",
+    "from": "1949-12-09",
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "二野第4兵团/云南军区",

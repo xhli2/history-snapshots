@@ -1304,3 +1304,5 @@ select {
   overflow-y: auto;
   padding-right: 2px;
 }
+
+.map-svg.paused * { animation-play-state: paused !important; }

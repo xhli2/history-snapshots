@@ -288,6 +288,9 @@ async function main() {
         if (st.regionId && !regionIds.has(st.regionId)) {
           fail(`[引用错误] event:${e.id}:stage:${st.id} regionId=${st.regionId}`);
         }
+        if (st.resultDate && (!DATE_RE.test(st.resultDate) || st.resultDate < st.date || st.resultDate > (st.endDate ?? e.endDate ?? st.date))) {
+          fail('[阶段结果日期] ' + st.id);
+        }
         if (st.blockingPointLonLat) checkLonLat(st.blockingPointLonLat, `event:${e.id}:stage:${st.id}:blockingPoint`);
         for (const cp of st.crossingPoints || []) {
           checkLonLat(cp.lonLat, `event:${e.id}:stage:${st.id}:crossing:${cp.id}`);
@@ -463,6 +466,9 @@ async function main() {
   const sortedEvts = [...allEvents].sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id));
   for (const e of sortedEvts) {
     for (const ru of e.patches?.regionUpdates || []) {
+      if (!DATE_RE.test(ru.effectiveDate ?? '') || ru.effectiveDate < e.date || ru.effectiveDate > (e.endDate ?? e.date)) {
+        fail('[区域生效日期] ' + e.id + '/' + ru.regionId + ' ' + ru.effectiveDate);
+      }
       const st = finalState.get(ru.regionId);
       if (st) {
         if (ru.pointOwner) st.pt = ru.pointOwner;
@@ -530,6 +536,10 @@ async function main() {
     if (!VALID_FM_LEVELS.has(f.level)) fail(`[编制层级] fm:${f.id} level=${f.level}`);
     if (!DATE_RE.test(f.validFrom || '') || !DATE_RE.test(f.validUntil || '') || f.validFrom > f.validUntil) {
       fail(`[编制日期] fm:${f.id} ${f.validFrom}..${f.validUntil}`);
+    }
+    const parent = fmMap.get(f.parentFormationId);
+    if (parent && (parent.validFrom > f.validFrom || parent.validUntil < f.validUntil)) {
+      fail('[编制上级有效期] ' + f.id + ' / ' + parent.id);
     }
     if (f.parentFormationId && !fmMap.has(f.parentFormationId)) {
       fail(`[编制上级引用] fm:${f.id} parentFormationId=${f.parentFormationId}`);
@@ -733,7 +743,7 @@ if (errors.length > 0) {
 
   console.log(
     `汇总: ERROR=${errors.length} | WARNING=${warnings.length} | INFO=${infos.length}\n` +
-    `✔ 数据校验通过 (v36): 兵力态势=${forceBalance.length}节点, GeoJSON(现代=${geoModern.features.length}, 1947=${geo1947.features.length}), ` +
+    `✔ 数据校验通过 (v37): 兵力态势=${forceBalance.length}节点, GeoJSON(现代=${geoModern.features.length}, 1947=${geo1947.features.length}), ` +
       `地形(河流=${terrain.rivers.length}, 山脉=${terrain.mountains.length}), ` +
       `阵营=${factions.length}, 控制区=${regions.length}, 部队=${units.length}, 驻军=${garrisons.length}, 中枢=${hqTimelines.length}, 人物=${characters.length}, ` +
       `铁路=${railways.length}, 历史省名=${histProvinces.length}, 事件文件=${eventFiles.length} (${allEvents.length}条), 战斗脉冲=${battleMarkerCount}个, OOB=${ordersOfBattle.length}条, 兵力快照=${campaignSnapshots.length}条, 编制沿革=${formations.length}条`

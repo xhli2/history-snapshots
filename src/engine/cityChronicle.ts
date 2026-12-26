@@ -77,7 +77,7 @@ export function buildCityChronicle(
           kind: 'campaign',
           kindLabel: KIND_META.campaign.label,
           dotColor: KIND_META.campaign.color,
-          title: st.title,
+          title: st.actionLabel ?? st.title,
           subtitle: evt.title,
           eventId: evt.id,
         });
@@ -88,11 +88,7 @@ export function buildCityChronicle(
           ? 'conference'
           : evt.category === 'policy'
             ? 'policy'
-            : evt.patches.regionUpdates?.some(
-                  (d) => d.regionId === regionId && (d.pointOwner || d.surfaceOwner)
-                )
-              ? 'flip'
-              : 'campaign';
+            : 'campaign';
       raw.push({
         id: `evt_${evt.id}`,
         date: evt.date,
@@ -104,19 +100,17 @@ export function buildCityChronicle(
       });
     }
 
-    // Add explicit region-flip label if distinct and not covered above
-    const flipDelta = evt.patches.regionUpdates?.find(
-      (d) => d.regionId === regionId && d.label && (d.pointOwner || d.surfaceOwner)
-    );
-    if (flipDelta && matchingStages.length === 0 && flipDelta.label && flipDelta.label !== evt.title) {
+    for (const [index, delta] of (evt.patches.regionUpdates ?? []).entries()) {
+      if (delta.regionId !== regionId || !(delta.pointOwner || delta.owner || delta.surfaceOwner)) continue;
+      const date = delta.effectiveDate ?? evt.date;
+      const title = delta.label ?? (delta.pointOwner || delta.owner ? '城点控制变化' : '周边控制变化');
+      const kind = delta.pointOwner || delta.owner ? 'flip' : 'campaign';
+      const duplicate = raw.findIndex(item => item.eventId === evt.id && item.date === date && item.title === title);
+      if (duplicate >= 0) raw.splice(duplicate, 1);
       raw.push({
-        id: `flip_${evt.id}_${regionId}`,
-        date: evt.endDate || evt.date,
-        kind: 'flip',
-        kindLabel: KIND_META.flip.label,
-        dotColor: KIND_META.flip.color,
-        title: flipDelta.label,
-        eventId: evt.id,
+        id: 'flip_' + evt.id + '_' + regionId + '_' + index,
+        date, kind, kindLabel: KIND_META[kind].label, dotColor: KIND_META[kind].color,
+        title, subtitle: title === evt.title ? undefined : evt.title, eventId: evt.id,
       });
     }
   }

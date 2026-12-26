@@ -312,6 +312,7 @@ export type EventType =
   | 'theater_campaign';
 
 export interface RegionDeltaPatch {
+  effectiveDate?: string;
   regionId: string;
   owner?: FactionId;
   pointOwner?: FactionId;
@@ -413,6 +414,8 @@ export interface EventPatches {
 }
 
 export interface CampaignStage {
+  actionLabel?: string;
+  resultDate?: string;
   id: string;
   date: string;
   endDate?: string;

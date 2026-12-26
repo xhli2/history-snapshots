@@ -26,6 +26,7 @@ import { formatTroopsWan } from '../engine/timelineEngine';
 import { PixelAvatar } from './PixelAvatar';
 
 interface StrategyMapProps {
+  isPlaying: boolean;
   worldState: WorldState;
   factions: Faction[];
   geoJsonModern: GeoJsonFeatureCollection;
@@ -161,6 +162,7 @@ function lerpHexColor(a: string, b: string, t: number): string {
 }
 
 export const StrategyMap: React.FC<StrategyMapProps> = ({
+  isPlaying,
   worldState,
   factions,
   geoJsonModern,
@@ -190,6 +192,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const [hoveredRailwayId, setHoveredRailwayId] = useState<string | null>(null);
   const [hoveredUnitId, setHoveredUnitId] = useState<string | null>(null);
   const [hoveredArc, setHoveredArc] = useState<EncirclementArcSegment | null>(null);
+  const mapSvg = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const svg = mapSvg.current;
+    if (!svg) return;
+    if (isPlaying) svg.unpauseAnimations?.();
+    else svg.pauseAnimations?.();
+  }, [isPlaying]);
   const dragRef = useRef<{ active: boolean; startX: number; startY: number; baseX: number; baseY: number }>({
     active: false,
     startX: 0,
@@ -383,6 +392,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return m;
   }, [worldState.units]);
 
+  function currentParent(unit: UnitState) {
+    const parent = unit.unit.parentUnitId ? unitById.get(unit.unit.parentUnitId) : undefined;
+    return unit.active && parent?.active && unit.currentFactionId === parent.currentFactionId ? parent : undefined;
+  }
+
   // Show Huaihai zoom-in shortcut pill when not already zoomed into that theater
   const activeTheaterCampaigns = useMemo(() => {
     if (focusedCampaign) return [];
@@ -517,11 +531,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   return (
     <div className="map-viewport" onWheel={handleWheel}>
       <svg
-        className="map-svg"
+        ref={mapSvg}
+        className={isPlaying ? 'map-svg' : 'map-svg paused'}
         viewBox={`0 0 ${DEFAULT_CHINA_PROJECTION.width} ${DEFAULT_CHINA_PROJECTION.height}`}
         preserveAspectRatio="xMidYMid meet"
         role="img"
-        aria-label="1945至1949年中国历史战略地图（WGS84地理投影）"
+        aria-label="1945至1951年中国历史战略地图（WGS84地理投影）"
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={stopDrag}
@@ -1334,7 +1349,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   : isRippleOutcome
                   ? '#ffe082'
                   : us.unit.commandGroup?.accentColor ?? '#11161c';
-                const parentState = us.unit.parentUnitId ? unitById.get(us.unit.parentUnitId) : undefined;
+                const parentState = currentParent(us);
                 const baseCounterSize = isDetachment ? 10 : isHovered || isUnitSelected ? 18 : 15;
                 const counterSize = Number((baseCounterSize * strengthScale).toFixed(1));
 
@@ -2143,9 +2158,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {hoveredUnit.unit.commander && (
             <div className="floating-card-sub">指挥：{hoveredUnit.unit.commander}</div>
           )}
-          {hoveredUnit.unit.parentUnitId && unitById.get(hoveredUnit.unit.parentUnitId) && (
+          {currentParent(hoveredUnit) && (
             <div className="floating-card-sub">
-              隶属：{unitById.get(hoveredUnit.unit.parentUnitId)?.unit.fullName}
+              隶属：{currentParent(hoveredUnit)?.currentFullName}
             </div>
           )}
           <div className="floating-card-body">

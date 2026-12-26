@@ -135,7 +135,8 @@
           "ls_cc_kmt_60",
           "ls_cc_kmt_new7",
           "ls_cc_kmt_zheng"
-        ]
+        ],
+        "actionLabel": "长春与辽西战场"
       },
       {
         "id": "stage_ls_shenyang",
@@ -152,7 +153,8 @@
         "unitIds": [
           "ls_dongye"
         ],
-        "targetUnitIds": []
+        "targetUnitIds": [],
+        "actionLabel": "向沈阳推进"
       }
     ],
     "relatedEventIds": [
@@ -180,24 +182,28 @@
           "regionId": "jinzhou",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "关门打狗·锦州解放"
+          "label": "关门打狗·锦州解放",
+          "effectiveDate": "1948-10-15"
         },
         {
           "regionId": "changchun",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "长春和平解放"
+          "label": "长春和平解放",
+          "effectiveDate": "1948-10-21"
         },
         {
           "regionId": "heishan",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1948-10-28"
         },
         {
           "regionId": "shenyang",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "东北全境解放"
+          "label": "东北全境解放",
+          "effectiveDate": "1948-11-02"
         }
       ],
       "encirclement": {
@@ -280,7 +286,8 @@
         "targetUnitIds": [
           "jn_kmt_wang",
           "jn_wuhuawen_defection"
-        ]
+        ],
+        "actionLabel": "济南攻坚"
       }
     ],
     "relatedEventIds": [
@@ -306,7 +313,8 @@
           "regionId": "jinan",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "济南解放"
+          "label": "济南解放",
+          "effectiveDate": "1948-09-24"
         }
       ],
       "encirclement": {
@@ -394,7 +402,8 @@
         "targetUnitIds": [
           "hu_huaihai_kmt_7",
           "hu_huaihai_jiawang_defection"
-        ]
+        ],
+        "actionLabel": "碾庄合围"
       },
       {
         "id": "stage_hh_shuangduiji",
@@ -446,7 +455,8 @@
           "hu_huaihai_kmt_12"
         ],
         "parallelGroup": "hh_dec_1948",
-        "operationType": "main_phase"
+        "operationType": "main_phase",
+        "actionLabel": "双堆集合围"
       },
       {
         "id": "stage_hh_cgz_encircle",
@@ -548,36 +558,51 @@
         "title": "淮海战役：以60万战胜80万的战争奇迹",
         "type": "reference",
         "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4834146.html"
+      },
+      {
+        "title": "江苏档案 · 徐州解放纪实",
+        "url": "https://m.dajs.gov.cn/art/2016/3/3/art_120_9980.html",
+        "type": "reference"
       }
     ],
     "patches": {
       "regionUpdates": [
         {
           "regionId": "xuzhou",
+          "effectiveDate": "1948-11-22",
           "surfaceOwner": "cpc",
+          "label": "徐州外围被围，城区仍由国民党军控制"
+        },
+        {
+          "regionId": "xuzhou",
           "label": "徐州解放",
-          "pointOwner": "cpc"
+          "pointOwner": "cpc",
+          "effectiveDate": "1948-12-01"
         },
         {
           "regionId": "suxian",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "津浦南线切断"
+          "label": "津浦南线切断",
+          "effectiveDate": "1948-11-16"
         },
         {
           "regionId": "nianzhuang",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1948-11-22"
         },
         {
           "regionId": "shuangduiji",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1948-12-15"
         },
         {
           "regionId": "chenguanzhuang",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-01-10"
         }
       ],
       "encirclement": {
@@ -683,7 +708,8 @@
           "kind": "victory",
           "label": "新保安大捷·全歼第35军",
           "factionId": "cpc"
-        }
+        },
+        "actionLabel": "新保安方向作战"
       },
       {
         "id": "stage_pj_zhangjiakou",
@@ -704,7 +730,8 @@
           "factionId": "cpc"
         },
         "parallelGroup": "pj_west_1948",
-        "operationType": "coordinated_operation"
+        "operationType": "coordinated_operation",
+        "actionLabel": "张家口作战"
       },
       {
         "id": "stage_pj_tianjin",
@@ -758,7 +785,8 @@
           "kind": "victory",
           "label": "天津攻坚解放",
           "factionId": "cpc"
-        }
+        },
+        "actionLabel": "天津方向作战"
       },
       {
         "id": "stage_pj_tanggu",
@@ -826,7 +854,8 @@
           "kind": "peaceful",
           "label": "解放军进驻北平（和平解放）",
           "factionId": "cpc"
-        }
+        },
+        "actionLabel": "北平和平交接"
       }
     ],
     "relatedEventIds": [
@@ -868,24 +897,28 @@
         {
           "regionId": "xinbaoan",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1948-12-22"
         },
         {
           "regionId": "zhangjiakou",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1948-12-24"
         },
         {
           "regionId": "tianjin",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "天津解放"
+          "label": "天津解放",
+          "effectiveDate": "1949-01-15"
         },
         {
           "regionId": "beiping",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "北平和平解放"
+          "label": "北平和平解放",
+          "effectiveDate": "1949-01-31"
         }
       ],
       "encirclement": {
@@ -948,7 +981,8 @@
             "troopsDisplay": "预伏纵队",
             "unitId": "cpc_xibei_1948"
           }
-        ]
+        ],
+        "actionLabel": "瓦子街伏击"
       },
       {
         "id": "stage_yc_yanan",
@@ -956,7 +990,8 @@
         "endDate": "1948-04-22",
         "title": "乘胜收复延安",
         "summary": "胡宗南部主动放弃延安南撤，4月22日延安回到人民手中。",
-        "regionId": "yanan"
+        "regionId": "yanan",
+        "actionLabel": "向延安推进"
       }
     ],
     "confidence": "confirmed",
@@ -977,13 +1012,15 @@
         {
           "regionId": "wazijie",
           "pointOwner": "cpc",
-          "label": "瓦子街大捷"
+          "label": "瓦子街大捷",
+          "effectiveDate": "1948-03-01"
         },
         {
           "regionId": "yanan",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "延安光复"
+          "label": "延安光复",
+          "effectiveDate": "1948-04-22"
         }
       ]
     },
@@ -1099,7 +1136,7 @@
         "battleMarker": {
           "kind": "ambush",
           "label": "睢杞合围",
-          "eliminatedNote": "歼区寿年兵团",
+          "eliminatedNote": "歼区寿年兵团主力",
           "factionId": "cpc"
         },
         "unitIds": [
@@ -1107,7 +1144,9 @@
         ],
         "targetUnitIds": [
           "yd_kmt_qu"
-        ]
+        ],
+        "resultDate": "1948-07-01",
+        "actionLabel": "睢杞合围"
       }
     ],
     "confidence": "confirmed",
@@ -1126,9 +1165,29 @@
         "title": "中国共产党大事记·1948年",
         "type": "chronicle",
         "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      },
+      {
+        "title": "开封党史方志网 · 睢杞战役",
+        "url": "https://www.kfdsw.com/index/detail/id/915.html",
+        "type": "reference"
       }
     ],
-    "patches": {},
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "kaifeng",
+          "effectiveDate": "1948-06-22",
+          "pointOwner": "cpc",
+          "label": "华野首次攻克开封"
+        },
+        {
+          "regionId": "kaifeng",
+          "effectiveDate": "1948-06-26",
+          "pointOwner": "kmt",
+          "label": "华野撤出，国民党军重占开封"
+        }
+      ]
+    },
     "confidenceNote": "中国共产党大事记·1948年明确记载为6月17日至7月6日；原初版日期6月27日有误，已更正。战役分段及部队序列仍需军史复核。"
   },
   {
@@ -1152,7 +1211,8 @@
         "endDate": "1948-10-23",
         "title": "郑州解放",
         "summary": "中野解放陇海与平汉交汇点郑州。",
-        "regionId": "zhengzhou"
+        "regionId": "zhengzhou",
+        "resultDate": "1948-10-22"
       },
       {
         "id": "stage_kf_1948",
@@ -1177,13 +1237,15 @@
           "regionId": "zhengzhou",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "郑州解放"
+          "label": "郑州解放",
+          "effectiveDate": "1948-10-22"
         },
         {
           "regionId": "kaifeng",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "开封解放"
+          "label": "开封解放",
+          "effectiveDate": "1948-10-24"
         }
       ]
     }
@@ -1232,7 +1294,8 @@
           "regionId": "siping",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "四平解放"
+          "label": "四平解放",
+          "effectiveDate": "1948-03-13"
         }
       ]
     }
@@ -1284,7 +1347,8 @@
           "regionId": "weixian",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "潍县解放"
+          "label": "潍县解放",
+          "effectiveDate": "1948-04-27"
         }
       ]
     },
@@ -1334,17 +1398,20 @@
           "regionId": "jilin",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "吉林解放"
+          "label": "吉林解放",
+          "effectiveDate": "1948-03-09"
         },
         {
           "regionId": "dehui",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1948-03-09"
         },
         {
           "regionId": "jiutai",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1948-03-09"
         }
       ]
     }
@@ -1420,7 +1487,8 @@
           "regionId": "xiangfan",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "襄樊解放"
+          "label": "襄樊解放",
+          "effectiveDate": "1948-07-16"
         }
       ]
     },

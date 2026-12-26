@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict'
+import { createServer } from 'vite'
+
+const server = await createServer({
+  server: { middlewareMode: true, watch: null, hmr: false },
+  optimizeDeps: { noDiscovery: true, include: [] },
+  appType: 'custom', configFile: false, logLevel: 'error'
+})
+try {
+  const load = path => server.ssrLoadModule('/src/' + path + '.ts')
+  const { dataset, TIMELINE_START: start, TIMELINE_END: end } = await load('data/index')
+  const { computeWorldState, addDays } = await load('engine/timelineEngine')
+  const { buildCityChronicle } = await load('engine/cityChronicle')
+  const { buildPlaybackIndex, stagePacing } = await load('engine/playback')
+  const state = date => computeWorldState(date, dataset, start)
+  const index = buildPlaybackIndex(dataset.events)
+  const flips = [
+    ['changchun','1946-05-23','cpc','kmt'],
+    ['yanan','1947-03-19','cpc','kmt'],
+    ['yanan','1948-04-22','kmt','cpc'],
+    ['kaifeng','1948-06-22','kmt','cpc'],
+    ['kaifeng','1948-06-26','cpc','kmt'],
+    ['kaifeng','1948-10-24','kmt','cpc'],
+    ['xuzhou','1948-12-01','kmt','cpc'],
+    ['bengbu','1949-01-20','kmt','cpc'],
+    ['xichang','1950-03-27','kmt','cpc'],
+    ['changdu','1950-10-19','local','cpc'],
+    ['lasa','1951-10-26','local','cpc'],
+  ]
+  for (const [id,date,before,after] of flips) {
+    for (const offset of [-1,0,1,-1]) {
+      const region = state(addDays(date,offset)).regions[id]
+      assert.equal(region.pointOwner, offset < 0 ? before : after, id + date)
+      for (const g of region.activeGarrisons) assert.equal(g.factionId, region.pointOwner, g.id)
+    }
+    assert.ok(buildCityChronicle(id,dataset.events).some(x => x.kind === 'flip' && x.date === date), id + date)
+  }
+  assert.equal(state('1948-11-22').regions.xuzhou.surfaceOwner,'cpc')
+  assert.equal(state('1948-11-22').regions.xuzhou.pointOwner,'kmt')
+  const result = date => state(date).activeStageBattles.find(b => b.stageId === 'stage_yd_suiqi').eliminatedNote
+  assert.equal(result('1948-06-27'), undefined)
+  assert.match(result('1948-07-01'), /区寿年/)
+  assert.doesNotMatch(index.message('1948-06-27'), /歼区寿年/)
+  assert.match(index.message('1948-07-01'), /歼区寿年/)
+  assert.equal(stagePacing(dataset.events,'1951-05-10'),'和平进程')
+  assert.match(index.message('1950-04-18'), /向海口推进/)
+  assert.doesNotMatch(index.message('1950-04-18'), /海口解放/)
+  assert.match(index.message('1950-04-23'), /海口解放/)
+  const visited = new Set()
+  for (let d = start; d < end;) {
+    const next = index.next(d, addDays(d,8))
+    assert.ok(next > d)
+    visited.add(next)
+    d = next
+  }
+  for (const e of dataset.events) {
+    for (const date of [e.date,e.endDate,...(e.childStages ?? []).flatMap(s => [s.date,s.endDate,s.resultDate]),
+      ...(e.patches.regionUpdates ?? []).map(r => r.effectiveDate)]) {
+      if (date && date !== start) assert.ok(visited.has(date), e.id + date)
+    }
+  }
+  assert.match(index.message('1948-11-22'), /徐州外围/)
+  console.log('已验证城点、驻军、大事记、倒拖、战果时序、和平慢放与八天步长播放。')
+} finally {
+  await server.close()
+}

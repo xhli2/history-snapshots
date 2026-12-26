@@ -45,7 +45,8 @@
           "regionId": "changzhi",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "上党大捷"
+          "label": "上党大捷",
+          "effectiveDate": "1945-10-12"
         }
       ]
     },
@@ -109,7 +110,8 @@
         ],
         "targetUnitIds": [
           "sd_kmt_shi"
-        ]
+        ],
+        "actionLabel": "上党战役收尾"
       }
     ],
     "confidenceNote": "国家林草局党史资料转载党史学习教育内容，明确记载1945年9月10日至10月12日；本条不将该时间窗扩展为未经核实的逐日部队轨迹。"
@@ -242,7 +244,8 @@
           "regionId": "handan",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "平汉战役胜利"
+          "label": "平汉战役胜利",
+          "effectiveDate": "1945-11-02"
         }
       ]
     },

@@ -1,12 +1,12 @@
 [
   {
     "id": "evt_1949_common_program",
-    "date": "1949-09-21",
+    "date": "1949-09-29",
     "endDate": "1949-09-29",
     "type": "policy",
     "category": "policy",
     "title": "《中国人民政治协商会议共同纲领》通过",
-    "summary": "1949年9月21日至29日会议在北平召开，29日通过起临时宪法作用的《中国人民政治协商会议共同纲领》，为中华人民共和国成立奠定法理与政权基础（与开国大典里程碑节点错峰显示）。",
+    "summary": "1949年9月29日，中国人民政治协商会议第一届全体会议通过《中国人民政治协商会议共同纲领》，起临时宪法作用。",
     "regionIds": [
       "beiping"
     ],
@@ -118,7 +118,8 @@
           "regionId": "kunming",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "昆明起义"
+          "label": "昆明起义",
+          "effectiveDate": "1949-12-09"
         }
       ]
     }

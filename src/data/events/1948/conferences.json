@@ -26,7 +26,8 @@
         {
           "regionId": "xibaipo",
           "pointOwner": "cpc",
-          "label": "中央军委驻地"
+          "label": "中央军委驻地",
+          "effectiveDate": "1948-05-26"
         }
       ]
     },
@@ -64,7 +65,8 @@
         {
           "regionId": "xibaipo",
           "pointOwner": "cpc",
-          "label": "九月会议决策"
+          "label": "九月会议决策",
+          "effectiveDate": "1948-09-08"
         }
       ]
     },

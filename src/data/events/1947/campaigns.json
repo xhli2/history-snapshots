@@ -36,7 +36,8 @@
           "regionId": "zaozhuang",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "鲁南大捷"
+          "label": "鲁南大捷",
+          "effectiveDate": "1947-01-20"
         }
       ],
       "encirclement": {
@@ -93,7 +94,8 @@
           "regionId": "laiwu",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "莱芜大捷"
+          "label": "莱芜大捷",
+          "effectiveDate": "1947-02-23"
         }
       ],
       "encirclement": {
@@ -143,7 +145,8 @@
         },
         "unitIds": [
           "cpc_huanye_1947"
-        ]
+        ],
+        "actionLabel": "莱芜战役"
       }
     ],
     "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
@@ -230,7 +233,8 @@
         },
         "unitIds": [
           "cpc_xibei_1947"
-        ]
+        ],
+        "actionLabel": "蟠龙攻坚"
       },
       {
         "id": "stage_ya_shajiadian",
@@ -247,7 +251,8 @@
         },
         "unitIds": [
           "cpc_xibei_1947"
-        ]
+        ],
+        "actionLabel": "沙家店作战"
       }
     ],
     "relatedEventIds": [
@@ -261,6 +266,11 @@
         "type": "monograph",
         "note": "撤离延安与沙家店战役日期",
         "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4859547.html"
+      },
+      {
+        "title": "人民网党史频道 · 泡汤的“宗南县”",
+        "url": "https://dangshi.people.com.cn/n/2013/1009/c85037-23135864.html",
+        "type": "reference"
       }
     ],
     "patches": {
@@ -269,7 +279,8 @@
           "regionId": "yanan",
           "pointOwner": "kmt",
           "surfaceOwner": "kmt",
-          "label": "胡宗南暂占延安"
+          "label": "胡宗南暂占延安",
+          "effectiveDate": "1947-03-19"
         }
       ]
     }
@@ -365,7 +376,8 @@
           "mlg_kmt_25",
           "mlg_kmt_83",
           "mlg_kmt_5"
-        ]
+        ],
+        "actionLabel": "孟良崮合围"
       }
     ],
     "relatedEventIds": [
@@ -398,7 +410,8 @@
           "regionId": "menglianggu",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "孟良崮大捷"
+          "label": "孟良崮大捷",
+          "effectiveDate": "1947-05-16"
         }
       ],
       "encirclement": {
@@ -612,13 +625,15 @@
         {
           "regionId": "qingfengdian",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1947-10-22"
         },
         {
           "regionId": "shijiazhuang",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "华北解放区连成一片"
+          "label": "华北解放区连成一片",
+          "effectiveDate": "1947-11-12"
         }
       ],
       "encirclement": {
@@ -669,7 +684,8 @@
             "troopsDisplay": "约 4 万人",
             "unitId": "jcj_cpc"
           }
-        ]
+        ],
+        "actionLabel": "清风店合围"
       },
       {
         "id": "stage_sjz",
@@ -682,7 +698,8 @@
         "labelOffset": [
           -44,
           24
-        ]
+        ],
+        "actionLabel": "石家庄攻坚"
       }
     ],
     "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
@@ -792,12 +809,14 @@
         {
           "regionId": "shanxian",
           "pointOwner": "cpc",
-          "label": "切断陇海线"
+          "label": "切断陇海线",
+          "effectiveDate": "1947-08-24"
         },
         {
           "regionId": "luoyang",
           "pointOwner": "cpc",
-          "label": "洛阳解放"
+          "label": "洛阳解放",
+          "effectiveDate": "1948-03-14"
         }
       ]
     }
@@ -1041,7 +1060,8 @@
         ],
         "targetUnitIds": [
           "lxn_kmt_66div"
-        ]
+        ],
+        "actionLabel": "羊山集攻坚"
       }
     ],
     "confidence": "confirmed",
@@ -1063,7 +1083,8 @@
           "regionId": "yangshanji",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "羊山集解放"
+          "label": "羊山集解放",
+          "effectiveDate": "1947-07-28"
         }
       ]
     },
@@ -1118,7 +1139,8 @@
           "regionId": "laiyang",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "稳守胶东"
+          "label": "稳守胶东",
+          "effectiveDate": "1947-11-30"
         }
       ]
     },

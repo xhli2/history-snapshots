@@ -40,7 +40,8 @@
           "label": "《十七条协议》",
           "eliminatedNote": "5月23日签订",
           "factionId": "cpc"
-        }
+        },
+        "resultDate": "1951-05-23"
       },
       {
         "id": "stage_tb_return",
@@ -67,7 +68,8 @@
           "label": "致电拥护",
           "eliminatedNote": "10月24日",
           "factionId": "cpc"
-        }
+        },
+        "resultDate": "1951-10-24"
       },
       {
         "id": "stage_tb_entry",
@@ -84,7 +86,8 @@
         },
         "unitIds": [
           "tb_cpc_18jun"
-        ]
+        ],
+        "resultDate": "1951-10-26"
       }
     ],
     "confidence": "confirmed",
@@ -106,7 +109,8 @@
           "regionId": "lasa",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "西藏和平解放"
+          "label": "西藏和平解放",
+          "effectiveDate": "1951-10-26"
         }
       ]
     },

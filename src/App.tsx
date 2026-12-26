@@ -1,3 +1,4 @@
+import { buildPlaybackIndex, stagePacing } from './engine/playback';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   chinaGeoJson1947,
@@ -14,6 +15,8 @@ import { StrategyMap } from './components/StrategyMap';
 import { TimelineBar } from './components/TimelineBar';
 import { InspectorPanel } from './components/InspectorPanel';
 
+const playback = buildPlaybackIndex(dataset.events);
+
 export const App: React.FC = () => {
   const [currentDate, setCurrentDate] = useState<string>('1945-09-05');
   const [selectedRegionId, setSelectedRegionId] = useState<string | null>('chongqing');
@@ -25,7 +28,7 @@ export const App: React.FC = () => {
   const [speed, setSpeed] = useState<number>(2);
   const [smartPacing, setSmartPacing] = useState<boolean>(true);
   const [smartPacingLabel, setSmartPacingLabel] = useState<string>('正常节奏');
-  const [stageToast, setStageToast] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ date: string; text: string } | null>(null);
   const dayAccumRef = useRef<number>(0);
   const smoothedSpeedRef = useRef<number>(1);
   const currentDateRef = useRef<string>(currentDate);
@@ -65,22 +68,20 @@ export const App: React.FC = () => {
     []
   );
 
-  // Brief auto-fade toast when crossing a campaign childStage start/end date during playback
   useEffect(() => {
-    if (!isPlaying) return;
-    for (const evt of dataset.events) {
-      for (const st of evt.childStages ?? []) {
-        if (st.date === currentDate || st.endDate === currentDate) {
-          const msg = st.battleMarker?.eliminatedNote
-            ? `${st.battleMarker.label}：${st.battleMarker.eliminatedNote}`
-            : st.title;
-          setStageToast(msg);
-          const tid = window.setTimeout(() => setStageToast((cur) => (cur === msg ? null : cur)), 2400);
-          return () => window.clearTimeout(tid);
-        }
-      }
+    if (!isPlaying) {
+      setNotice(null);
+      return;
     }
+    const text = playback.message(currentDate);
+    if (text) setNotice({ date: currentDate, text });
   }, [currentDate, isPlaying]);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(null), 2400);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
 
   useEffect(() => {
     if (!isPlaying) {
@@ -92,7 +93,8 @@ export const App: React.FC = () => {
       let stepSpeed = speed;
       if (smartPacing) {
         const d = currentDateRef.current;
-        let inBattle = false;
+        const pacing = stagePacing(dataset.events, d);
+        let inBattle = pacing !== null;
         let nearEvent = false;
         for (const evt of dataset.events) {
           const s = evt.date;
@@ -105,20 +107,12 @@ export const App: React.FC = () => {
             const distE = Math.abs(daysBetween(d, e));
             if (Math.min(distS, distE) <= 4) nearEvent = true;
           }
-          if (!inBattle && evt.childStages) {
-            for (const st of evt.childStages) {
-              if (st.battleMarker && d >= st.date && d <= (st.endDate || e)) {
-                inBattle = true;
-                break;
-              }
-            }
-          }
           if (inBattle) break;
         }
         const target = inBattle ? 0.45 : nearEvent ? 1.0 : 2.75;
         smoothedSpeedRef.current = smoothedSpeedRef.current * 0.72 + target * 0.28;
         stepSpeed = smoothedSpeedRef.current;
-        setSmartPacingLabel(inBattle ? '智能慢放·交战' : nearEvent ? '正常节奏' : '智能快进');
+        setSmartPacingLabel(inBattle ? '智能慢放·' + (pacing ?? '战役') : nearEvent ? '正常节奏' : '智能快进');
       } else {
         setSmartPacingLabel(`固定 ${speed}x`);
       }
@@ -128,14 +122,12 @@ export const App: React.FC = () => {
       if (wholeDays <= 0) return;
       dayAccumRef.current -= wholeDays;
 
-      setCurrentDate((prev) => {
-        const next = addDays(prev, wholeDays);
-        if (daysBetween(next, TIMELINE_END) <= 0) {
-          setIsPlaying(false);
-          return TIMELINE_END;
-        }
-        return next;
-      });
+      const prev = currentDateRef.current;
+      const proposed = addDays(prev, wholeDays);
+      const next = playback.next(prev, proposed > TIMELINE_END ? TIMELINE_END : proposed);
+      currentDateRef.current = next;
+      setCurrentDate(next);
+      if (next >= TIMELINE_END) setIsPlaying(false);
     }, intervalMs);
 
     return () => window.clearInterval(timer);
@@ -231,6 +223,7 @@ export const App: React.FC = () => {
 
       <main className="app-main">
         <StrategyMap
+          isPlaying={isPlaying}
           worldState={worldState}
           factions={dataset.factions}
           geoJsonModern={chinaGeoJsonModern}
@@ -304,7 +297,7 @@ export const App: React.FC = () => {
         smartPacing={smartPacing}
         onToggleSmartPacing={() => setSmartPacing((v) => !v)}
         smartPacingLabel={smartPacingLabel}
-        stageToast={stageToast}
+        stageToast={notice ? notice.date + ' · ' + notice.text : null}
       />
     </div>
   );

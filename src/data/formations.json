@@ -683,10 +683,10 @@
     "name": "整编第74师（张灵甫）",
     "factionId": "kmt",
     "level": "division",
-    "parentFormationId": "fm_kmt_xz_hq",
+    "parentFormationId": null,
     "validFrom": "1946-04-01",
     "validUntil": "1947-05-16",
-    "note": "孟良崮全军覆没",
+    "note": "孟良崮全军覆没。当期建制上级待考。",
     "confidence": "confirmed",
     "sources": [
       {
@@ -701,13 +701,13 @@
     "name": "整编第66师（宋瑞珂）",
     "factionId": "kmt",
     "level": "division",
-    "parentFormationId": "fm_kmt_xz_hq",
+    "parentFormationId": null,
     "linkedUnitIds": [
       "lxn_kmt_66div"
     ],
     "validFrom": "1946-06-01",
     "validUntil": "1947-07-28",
-    "note": "鲁西南羊山集被全歼",
+    "note": "鲁西南羊山集被全歼。当期建制上级待考。",
     "confidence": "confirmed",
     "sources": [
       {
@@ -722,13 +722,13 @@
     "name": "整编第3师（赵锡田）",
     "factionId": "kmt",
     "level": "division",
-    "parentFormationId": "fm_kmt_xz_hq",
+    "parentFormationId": null,
     "linkedUnitIds": [
       "dt_kmt_3div"
     ],
     "validFrom": "1946-06-01",
     "validUntil": "1946-09-07",
-    "note": "定陶战役大杨湖被全歼",
+    "note": "定陶战役大杨湖被全歼。当期建制上级待考。",
     "confidence": "confirmed",
     "sources": [
       {
@@ -743,13 +743,13 @@
     "name": "整编第69师（戴之奇）",
     "factionId": "kmt",
     "level": "division",
-    "parentFormationId": "fm_kmt_xz_hq",
+    "parentFormationId": null,
     "linkedUnitIds": [
       "sb_kmt_69div"
     ],
     "validFrom": "1946-06-01",
     "validUntil": "1946-12-19",
-    "note": "宿北战役峰山被全歼",
+    "note": "宿北战役峰山被全歼。当期建制上级待考。",
     "confidence": "confirmed",
     "sources": [
       {

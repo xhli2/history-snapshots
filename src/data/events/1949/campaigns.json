@@ -1,5 +1,39 @@
 [
   {
+    "id": "evt_1949_bengbu",
+    "date": "1949-01-20",
+    "endDate": "1949-01-20",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "蚌埠解放",
+    "summary": "1月20日蚌埠解放，随后铁路工人抢修津浦铁路蚌埠至浦口段。",
+    "regionIds": [
+      "bengbu"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "蚌埠市龙子湖区政府 · 百年老站",
+        "url": "https://www.bblzh.gov.cn/xwzx/zwyw/5001731.html",
+        "type": "reference"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "bengbu",
+          "effectiveDate": "1949-01-20",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "蚌埠解放"
+        }
+      ]
+    }
+  },
+  {
     "id": "evt_1949_crossing",
     "date": "1949-04-20",
     "endDate": "1949-06-02",
@@ -71,7 +105,8 @@
         "encirclementStage": 1,
         "unitIds": [
           "dj_4ye"
-        ]
+        ],
+        "actionLabel": "向武汉三镇推进"
       },
       {
         "id": "stage_dj_shanghai",
@@ -89,7 +124,8 @@
           "sh_kmt_retreat",
           "sh_kmt_eliminated",
           "sh_kmt_disarmed"
-        ]
+        ],
+        "actionLabel": "淞沪作战"
       },
       {
         "id": "stage_dj_chongming_baozhen",
@@ -172,49 +208,52 @@
           "regionId": "nanjing",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "南京解放"
+          "label": "南京解放",
+          "effectiveDate": "1949-04-23"
         },
         {
           "regionId": "wuhan",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "汉口解放"
+          "label": "汉口解放",
+          "effectiveDate": "1949-05-16"
         },
         {
           "regionId": "shanghai",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "上海解放"
+          "label": "上海解放",
+          "effectiveDate": "1949-05-27"
         },
         {
           "regionId": "dabieshan",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
-        },
-        {
-          "regionId": "bengbu",
-          "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-06-02"
         },
         {
           "regionId": "suiqi",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-06-02"
         },
         {
           "regionId": "xuanhuadian",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-06-02"
         },
         {
           "regionId": "luoyang",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-06-02"
         },
         {
           "regionId": "shanxian",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-06-02"
         }
       ]
     }
@@ -284,17 +323,20 @@
           "regionId": "xian",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "西安解放"
+          "label": "西安解放",
+          "effectiveDate": "1949-05-20"
         },
         {
           "regionId": "wazijie",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-05-20"
         },
         {
           "regionId": "baoji",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-05-20"
         }
       ]
     }
@@ -328,7 +370,8 @@
           "regionId": "fumei",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "扶眉大捷"
+          "label": "扶眉大捷",
+          "effectiveDate": "1949-07-14"
         }
       ]
     },
@@ -404,7 +447,8 @@
           "cpc_1ye_1949",
           "nw_2bg_4corps_infil",
           "nw_19bg_clamp"
-        ]
+        ],
+        "actionLabel": "扶眉作战"
       }
     ]
   },
@@ -489,7 +533,8 @@
           "regionId": "lanzhou",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "兰州解放"
+          "label": "兰州解放",
+          "effectiveDate": "1949-08-26"
         }
       ]
     }
@@ -523,7 +568,8 @@
           "regionId": "xining",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "西宁解放"
+          "label": "西宁解放",
+          "effectiveDate": "1949-09-05"
         }
       ]
     }
@@ -557,7 +603,8 @@
           "regionId": "yinchuan",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "银川解放"
+          "label": "银川解放",
+          "effectiveDate": "1949-09-23"
         }
       ]
     }
@@ -591,7 +638,8 @@
           "regionId": "dihua",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "新疆和平解放"
+          "label": "新疆和平解放",
+          "effectiveDate": "1949-09-25"
         }
       ]
     }
@@ -643,7 +691,8 @@
           "regionId": "changsha",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "长沙和平解放"
+          "label": "长沙和平解放",
+          "effectiveDate": "1949-08-05"
         }
       ]
     }
@@ -719,7 +768,8 @@
         ],
         "targetUnitIds": [
           "hn_kmt_bai"
-        ]
+        ],
+        "actionLabel": "衡宝战役"
       }
     ],
     "patches": {}
@@ -751,7 +801,8 @@
           "regionId": "guangzhou",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "广州解放"
+          "label": "广州解放",
+          "effectiveDate": "1949-10-14"
         }
       ]
     },
@@ -802,7 +853,8 @@
           "regionId": "taiyuan",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "太原解放"
+          "label": "太原解放",
+          "effectiveDate": "1949-04-24"
         }
       ]
     },
@@ -881,7 +933,8 @@
           "regionId": "fuzhou",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "福州解放"
+          "label": "福州解放",
+          "effectiveDate": "1949-08-17"
         }
       ]
     },
@@ -952,7 +1005,8 @@
           "regionId": "guiyang",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "贵阳解放"
+          "label": "贵阳解放",
+          "effectiveDate": "1949-11-15"
         }
       ]
     },
@@ -1022,7 +1076,8 @@
           "regionId": "chongqing",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "重庆解放"
+          "label": "重庆解放",
+          "effectiveDate": "1949-11-30"
         }
       ]
     }
@@ -1057,7 +1112,8 @@
           "regionId": "nanning",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "南宁解放"
+          "label": "南宁解放",
+          "effectiveDate": "1949-12-04"
         }
       ]
     },
@@ -1362,7 +1418,8 @@
         "targetUnitIds": [
           "sw_kmt_hu_song"
         ],
-        "blockingLabel": "封死入滇"
+        "blockingLabel": "封死入滇",
+        "actionLabel": "成都战役"
       }
     ],
     "sources": [
@@ -1378,7 +1435,8 @@
           "regionId": "chengdu",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "成都解放"
+          "label": "成都解放",
+          "effectiveDate": "1949-12-27"
         }
       ]
     }
@@ -1480,17 +1538,20 @@
           "regionId": "shanghai",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "上海完整解放"
+          "label": "上海完整解放",
+          "effectiveDate": "1949-05-27"
         },
         {
           "regionId": "wusongkou",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-05-27"
         },
         {
           "regionId": "gaoqiao",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-05-27"
         }
       ]
     },
@@ -1538,7 +1599,8 @@
           "regionId": "datong",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "大同和平解放"
+          "label": "大同和平解放",
+          "effectiveDate": "1949-05-01"
         }
       ]
     }
@@ -1588,12 +1650,14 @@
           "regionId": "guisui",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "绥远和平解放"
+          "label": "绥远和平解放",
+          "effectiveDate": "1949-09-19"
         },
         {
           "regionId": "jining",
           "pointOwner": "cpc",
-          "surfaceOwner": "cpc"
+          "surfaceOwner": "cpc",
+          "effectiveDate": "1949-09-19"
         }
       ]
     },

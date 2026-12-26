@@ -76,7 +76,8 @@
           "kind": "victory",
           "label": "海口解放",
           "factionId": "cpc"
-        }
+        },
+        "actionLabel": "向海口推进"
       },
       {
         "id": "stage_hn_end",
@@ -94,7 +95,8 @@
           "kind": "victory",
           "label": "全岛解放",
           "factionId": "cpc"
-        }
+        },
+        "actionLabel": "海南岛追击"
       }
     ],
     "confidence": "confirmed",
@@ -131,7 +133,8 @@
           "regionId": "haikou",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "海南解放"
+          "label": "海南解放",
+          "effectiveDate": "1950-04-23"
         }
       ]
     },
@@ -243,7 +246,8 @@
           "regionId": "changdu",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "昌都解放"
+          "label": "昌都解放",
+          "effectiveDate": "1950-10-19"
         }
       ]
     },
@@ -309,7 +313,8 @@
           "regionId": "xichang",
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
-          "label": "西昌解放"
+          "label": "西昌解放",
+          "effectiveDate": "1950-03-27"
         }
       ]
     },

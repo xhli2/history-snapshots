@@ -62,8 +62,8 @@
     "title": "国共北平和谈",
     "summary": "1949年4月1日，张治中率南京国民政府和平商谈代表团赴北平与中共代表团谈判，最终因南京方面拒绝签署《国内和平协定》而破裂。",
     "regionIds": [
-      "nanjing",
-      "beiping"
+      "beiping",
+      "nanjing"
     ],
     "milestone": false,
     "factionId": "kmt",

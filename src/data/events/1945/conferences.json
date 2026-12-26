@@ -8,8 +8,8 @@
     "title": "重庆谈判",
     "summary": "1945年8月28日，毛泽东率中共代表团由延安飞抵重庆，与国民政府就战后和平建国进行43天谈判，并于10月10日签署《双十协定》。",
     "regionIds": [
-      "yanan",
-      "chongqing"
+      "chongqing",
+      "yanan"
     ],
     "milestone": true,
     "milestoneLabel": "重庆谈判",

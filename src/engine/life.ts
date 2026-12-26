@@ -1,4 +1,4 @@
-import type { HistoricalEvent } from '../types/schema';
+import type { HistoricalEvent, HqTimeline } from '../types/schema';
 const repairs = 'https://www.zgjtqx.org.cn/detail/27224.html';
 const support = 'https://dangshi.people.com.cn/n1/2022/0131/c436975-32344212.html';
 
@@ -60,6 +60,56 @@ export function civicSnapshot(date: string) {
   return lifeEntries.find(item => item.date === date && item.topic);
 }
 
+const year45 = 'https://cpc.people.com.cn/GB/64162/64164/4416000.html';
+const year49 = 'https://cpc.people.com.cn/GB/64162/64164/4416007.html';
+
+export interface PoliticalStep extends LifeEntry {
+  until: string;
+  kind: 'talks'|'handover'|'seat';
+}
+export const politicalSteps: PoliticalStep[] = [
+  {date:'1945-08-28',until:'1945-10-09',region:'chongqing',kind:'talks',title:'重庆谈判',source:year45,
+    text:'中共代表团从延安飞抵重庆，国共双方就战后和平建国等问题展开谈判。'},
+  {date:'1945-10-10',until:'1945-10-10',region:'chongqing',kind:'talks',title:'签署双十协定',source:year45,
+    text:'双方签署会谈纪要。军队和解放区政权等问题仍有分歧。'},
+  {date:'1949-01-21',until:'1949-01-21',region:'beiping',kind:'handover',title:'北平签订和平协议',source:year49,
+    text:'双方达成和平解决北平问题的协议。城内守军仍在，城点归属保持原状。'},
+  {date:'1949-01-22',until:'1949-01-30',region:'beiping',kind:'handover',title:'守军陆续出城',source:year49,
+    text:'守军分批开出北平城，等候改编。地图保留交接中的城点状态。'},
+  {date:'1949-01-31',until:'1949-01-31',region:'beiping',kind:'handover',title:'北平和平解放',source:year49,
+    text:'解放军进驻北平，地图同步切换城点归属。'},
+  {date:'1949-03-05',until:'1949-03-13',region:'xibaipo',kind:'seat',title:'七届二中全会',source:year49,
+    text:'会议在西柏坡召开，讨论党的工作重心由乡村转向城市。'},
+  {date:'1949-03-23',until:'1949-03-24',region:'xibaipo',kind:'seat',title:'中共中央离开西柏坡',source:year49,
+    text:'中共中央及所属机构陆续启程前往北平。星标表示中央机关，虚线概括已行方向，途中位置为估算。'},
+  {date:'1949-03-25',until:'1949-03-25',region:'beiping',kind:'seat',title:'中共中央迁至北平',source:year49,
+    text:'中央机关迁至北平。这里显示的是机关驻地变化。'},
+  {date:'1949-04-01',until:'1949-04-14',region:'beiping',kind:'talks',title:'北平和谈',source:year49,
+    text:'南京方面代表团与中共代表团在北平展开和平谈判。'},
+  {date:'1949-04-15',until:'1949-04-19',region:'beiping',kind:'talks',title:'提出最后修正案',source:year49,
+    text:'中共代表团提出《国内和平协定（最后修正案）》，等待南京方面答复。'},
+  {date:'1949-04-20',until:'1949-04-20',region:'nanjing',kind:'talks',title:'南京方面拒绝签署',source:year49,
+    text:'南京方面拒绝接受最后修正案，和谈未能达成协议。'},
+];
+export const politicalStep = (date:string) => politicalSteps.find(s=>s.date<=date && date<=s.until);
+
+// Interpolate only during the move. The arrival belongs to the next HQ stage.
+export function seatTrail(hq: HqTimeline, date:string, fraction:number) {
+  const move = hq.stages.find(s=>s.from==='1949-03-23');
+  const arrival = hq.stages.find(s=>s.from==='1949-03-25')?.waypoints?.[0];
+  if (!move?.waypoints || !arrival || date<move.from || date>arrival.date) return [];
+  const frames = [...move.waypoints,arrival];
+  const reached = frames.filter(w=>w.date<=date);
+  const last = reached[reached.length-1], next = frames[reached.length];
+  const points = reached.map(w=>w.lonLat);
+  if (last && next && fraction>0) {
+    const t = Math.min(1,fraction);
+    const [x,y] = last.lonLat;
+    points.push([x+(next.lonLat[0]-x)*t,y+(next.lonLat[1]-y)*t]);
+  }
+  return points;
+}
+
 const civicLabelMap: Record<string, string> = {
   evt_1945_double_tenth_agreement: '双十协定',
   evt_1945_north_east_strategy: '向北发展',
@@ -89,7 +139,12 @@ export function civicMarkers(events: HistoricalEvent[], date: string) {
   return events.flatMap(e => {
     if (!['conference','policy'].includes(e.category ?? '') ||
         e.id === 'evt_1947_central_shaanbei' || !e.regionIds?.length) return [];
+    const step = politicalStep(date);
+    if (e.id === 'evt_1949_7th_plenum' && date > '1949-03-13') return [];
+    if (e.id === 'evt_1945_chongqing_talks' && date >= '1945-10-10') return [];
     const days = (now - Date.parse(e.date)) / 86400000;
+    if (days>=0 && step && ['evt_1945_chongqing_talks','evt_1949_beiping_talks','evt_1949_7th_plenum'].includes(e.id)
+        && (!e.endDate || date<=e.endDate)) return [{event:e,region:step.region,label:step.title}];
     const duration = e.endDate && e.endDate > e.date ? 14 : 4;
     if (!(days >= 0 && days <= duration) || (e.endDate && date > e.endDate)) return [];
     return [{event:e, region:e.regionIds[0], label:formatCivicLabel(e)}];

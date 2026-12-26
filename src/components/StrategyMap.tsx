@@ -1204,7 +1204,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                                 fill="none"
                                 stroke="#11161c"
                                 strokeWidth={(isSiege ? 5.6 : 4.2) * labelScale}
-                                strokeLinecap={isSiege ? 'butt' : 'round'}
+                                strokeLinecap="butt"
                                 opacity={0.82}
                               />
                               {/* Visible tactical arc slice */}
@@ -1862,17 +1862,36 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             let starX: number;
             let starY: number;
             let wpLabel = st.locationLabel;
-            if (st.waypoints && st.waypoints.length >= 2) {
-              const curMs = Date.parse(worldState.date + 'T00:00:00Z') + (worldState.dayFraction ?? 0) * 86400000;
-              let ll: [number, number] = st.waypoints[st.waypoints.length - 1].lonLat;
-              wpLabel = st.waypoints[st.waypoints.length - 1].label || st.locationLabel;
-              if (curMs <= Date.parse(st.waypoints[0].date + 'T00:00:00Z')) {
-                ll = st.waypoints[0].lonLat;
-                wpLabel = st.waypoints[0].label || st.locationLabel;
+            const allWps: Array<{ date: string; lonLat: [number, number]; label?: string }> = [];
+            for (const sItem of cpcHq.timeline.stages) {
+              if (sItem.waypoints && sItem.waypoints.length > 0) {
+                for (const wp of sItem.waypoints) {
+                  allWps.push({ date: wp.date, lonLat: wp.lonLat, label: wp.label || sItem.locationLabel });
+                }
+                const lastWp = sItem.waypoints[sItem.waypoints.length - 1];
+                if (lastWp.date < sItem.to) {
+                  allWps.push({ date: sItem.to, lonLat: lastWp.lonLat, label: lastWp.label || sItem.locationLabel });
+                }
               } else {
-                for (let i = 0; i < st.waypoints.length - 1; i++) {
-                  const a = st.waypoints[i];
-                  const b = st.waypoints[i + 1];
+                const sReg = worldState.regions[sItem.regionId];
+                if (sReg) {
+                  allWps.push({ date: sItem.from, lonLat: sReg.region.lonLat, label: sItem.locationLabel });
+                  allWps.push({ date: sItem.to, lonLat: sReg.region.lonLat, label: sItem.locationLabel });
+                }
+              }
+            }
+            allWps.sort((a, b) => a.date.localeCompare(b.date));
+            if (allWps.length >= 2) {
+              const curMs = Date.parse(worldState.date + 'T00:00:00Z') + (worldState.dayFraction ?? 0) * 86400000;
+              let ll: [number, number] = allWps[allWps.length - 1].lonLat;
+              wpLabel = allWps[allWps.length - 1].label || st.locationLabel;
+              if (curMs <= Date.parse(allWps[0].date + 'T00:00:00Z')) {
+                ll = allWps[0].lonLat;
+                wpLabel = allWps[0].label || st.locationLabel;
+              } else {
+                for (let i = 0; i < allWps.length - 1; i++) {
+                  const a = allWps[i];
+                  const b = allWps[i + 1];
                   const aMs = Date.parse(a.date + 'T00:00:00Z');
                   const bMs = Date.parse(b.date + 'T00:00:00Z');
                   if (curMs >= aMs && curMs <= bMs) {
@@ -2124,12 +2143,34 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                         <path d="M-8 -6L-4 0 -8 6 M8 -6L4 0 8 6" stroke="#fff3dc" strokeWidth="4"/>
                         <path d="M-8 -6L-4 0 -8 6 M8 -6L4 0 8 6" stroke="#ae3b2a" strokeWidth="2.4"/>
                       </g>
-                    ) : sb.kind === 'blocking' ? (
-                      <g strokeLinecap="round">
-                        <path d="M-8 -3H8M-8 3H8" stroke="#352719" strokeWidth="4"/>
-                        <path d="M-8 -3H8M-8 3H8" stroke={ringColor} strokeWidth="2"/>
-                      </g>
-                    ) : isPeace && sb.actors ? (
+                    ) : sb.kind === 'blocking' ? (() => {
+                      let barAngle = 0;
+                      let dx = 0;
+                      let dy = 0;
+                      const tgt = sb.targets?.map((id) => unitById.get(id)).find((u) => u && Math.hypot(u.x - sb.x, u.y - sb.y) > 0.6);
+                      if (tgt) {
+                        dx = tgt.x - sb.x;
+                        dy = tgt.y - sb.y;
+                      } else {
+                        const nearPocket = Object.values(worldState.regions)
+                          .filter((r) => r.encircledLabel && Math.hypot(sb.x - r.x, sb.y - r.y) > 2 && Math.hypot(sb.x - r.x, sb.y - r.y) < 80)
+                          .sort((a, b) => Math.hypot(sb.x - a.x, sb.y - a.y) - Math.hypot(sb.x - b.x, sb.y - b.y))[0];
+                        if (nearPocket) {
+                          dx = sb.x - nearPocket.x;
+                          dy = sb.y - nearPocket.y;
+                        }
+                      }
+                      if (Math.hypot(dx, dy) > 0.6) {
+                        barAngle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+                      }
+                      return (
+                        <g transform={`rotate(${barAngle.toFixed(1)})`} strokeLinecap="round">
+                          <path d="M-8 -3H8M-8 3H8" stroke="#352719" strokeWidth="4"/>
+                          <path d="M-8 -3H8M-8 3H8" stroke={ringColor} strokeWidth="2"/>
+                        </g>
+                      );
+                    })()
+                    : isPeace && sb.actors ? (
                       <path d="M0 -11L11 0 0 11 -11 0Z" fill="none" stroke="#79561b" strokeWidth="1.7"/>
                     ) : sb.kind === 'assault' ? (
                       <g fill="none" stroke="#ac3329" strokeWidth="2.5">
@@ -2327,7 +2368,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 行程示意，途中位置估算{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.5 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
-        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='blocking') && <span>黄色双横线 · 阻援，拦截援军</span>}
+        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='blocking') && <span>黄色双平行线 · 阻援（垂直来援方向）</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}
         {layers.transport && railways.some(r=>r.segments.some(s=>s.disruption?.date===worldState.date)) && <span>红色路段 · 当日军事联系中断</span>}
         {layers.military && visibleRegions.some(r=>r.supplyFromPoint && r.encircledLabel && !(overview && sectors.includes(r))) && <span>虚线 × · 补给受阻示意</span>}

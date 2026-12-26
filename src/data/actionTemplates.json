@@ -219,6 +219,16 @@
     "stageId": "stage_pj_tianjin",
     "actions": [
       {
+        "template": "siege",
+        "units": [
+          "ls_dongye"
+        ],
+        "targets": [
+          "pj_kmt_tj"
+        ],
+        "label": "天津合围"
+      },
+      {
         "template": "assault",
         "units": [
           "ls_dongye"

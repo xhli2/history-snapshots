@@ -545,8 +545,8 @@
           },
           {
             "id": "nz_west_block",
-            "startAngle": 145,
-            "endAngle": 225,
+            "startAngle": 136,
+            "endAngle": 192,
             "task": "blocking",
             "label": "徐东阻援（面向徐州）",
             "troopsDisplay": "约 16 万人",
@@ -598,8 +598,8 @@
         "arcSegments": [
           {
             "id": "sdj_main_siege",
-            "startAngle": 135,
-            "endAngle": 395,
+            "startAngle": 92,
+            "endAngle": 352,
             "task": "siege",
             "label": "中野主攻纵队（西/北/东）",
             "troopsDisplay": "约 12 万人",
@@ -607,8 +607,8 @@
           },
           {
             "id": "sdj_south_block",
-            "startAngle": 55,
-            "endAngle": 118,
+            "startAngle": 10,
+            "endAngle": 74,
             "task": "blocking",
             "label": "南线阻援（面向蚌埠）",
             "troopsDisplay": "约 4.5 万人",
@@ -814,12 +814,7 @@
         "convergingFromRegionIds": [
           "jinan",
           "suxian"
-        ],
-        "blockingPointLonLat": [
-          117.16,
-          33.24
-        ],
-        "blockingLabel": "南线阻援"
+        ]
       }
     }
   },
@@ -939,6 +934,10 @@
         "summary": "东野主力东西对进合围天津警备司令部，1949年1月15日29小时总攻解放天津。",
         "regionId": "tianjin",
         "encirclementStage": 2,
+        "blockingPointLonLat": [
+          117.65,
+          39.02
+        ],
         "blockingLabel": "塘沽阻援",
         "labelOffset": [
           46,
@@ -965,8 +964,8 @@
           },
           {
             "id": "pj_tj_block",
-            "startAngle": 46,
-            "endAngle": 98,
+            "startAngle": -16,
+            "endAngle": 36,
             "task": "blocking",
             "label": "塘沽方向阻援",
             "troopsDisplay": "约 5 万人",

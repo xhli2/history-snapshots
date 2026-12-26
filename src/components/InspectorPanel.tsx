@@ -1,4 +1,4 @@
-import { lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
+import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
 import { GUIDES, getGuide, stopIndex } from '../engine/guide';
 import { displayDate, records } from '../engine/unitHistory';
 import { UnitHistory, PersonUnits } from './UnitHistory';
@@ -233,6 +233,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     ? worldState.units.find((u) => u.active && selectedUnit.active && u.unit.id === selectedUnit.unit.parentUnitId && u.currentFactionId === selectedUnit.currentFactionId)
     : undefined;
 
+  const political = politicalStep(worldState.date);
   const record = lastRecord(worldState.date);
   const matchingEvents =
     categoryFilter === 'all'
@@ -608,6 +609,20 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <strong>▶ {item.title}导览</strong><span>{item.stops.length} 个节点 · 自动镜头</span>
               </button>
             ))}
+            {!guiding && !person && <details className="life-notes">
+              <summary>谈判、和平接管与中共中央进京</summary>
+              {political && <div aria-live="polite">
+                <strong>{political.title}</strong>
+                <p>{political.text}</p>
+                <a href={political.source} target="_blank" rel="noreferrer">查阅当年大事记 ↗</a>
+              </div>}
+              <div className="life-dates">
+                {politicalSteps.map(item=><button key={item.date} type="button"
+                  aria-pressed={political === item} onClick={()=>onLifeEntry(item)}>
+                  <time>{item.date}</time>{item.title}
+                </button>)}
+              </div>
+            </details>}
             {!guiding && !person && <details className="life-notes">
               <summary>交通与民生 · 换币、支前与铁路抢修</summary>
               <div className="life-dates">

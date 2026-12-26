@@ -13,6 +13,7 @@ try {
   const { buildCityChronicle } = await load('engine/cityChronicle')
   const { buildPlaybackIndex, stagePacing } = await load('engine/playback')
   const {lookup, initialDestination, shareURL} = await load('engine/navigation')
+  const { projectLonLat } = await load('engine/geoProjection')
   assert.equal(lookup('1948年2月29日',start)[0].date,'1948-02-29')
   assert.equal(lookup('1949-02-29',start).length,0)
   assert.equal(lookup('粟裕',start)[0].kind,'person')
@@ -165,7 +166,7 @@ try {
   assert.equal(unit('1948-12-04','hu_huaihai_kmt_li').actionTrail.label,'北援')
   assert.deepEqual(kindsOn('1949-01-05','stage_hh_chenguanzhuang'),['siege'])
   assert.deepEqual(kindsOn('1949-01-06','stage_hh_chenguanzhuang'),['assault'])
-  assert.deepEqual(kindsOn('1949-01-13','stage_pj_tianjin'),[])
+  assert.deepEqual(kindsOn('1949-01-13','stage_pj_tianjin'),['siege'])
   assert.deepEqual(kindsOn('1949-01-14','stage_pj_tianjin'),['assault'])
   assert.equal(unit('1949-01-17','pj_kmt_tanggu').actionTrail.kind,'withdraw')
   assert.equal(state('1949-01-17').regions.tanggu.encircledLabel,undefined)
@@ -292,6 +293,10 @@ try {
   assert.equal(dataset.events.find(e => e.id === 'evt_1947_dec_meeting').regionIds[0], 'yangjiagou')
   assert.equal(dataset.events.find(e => e.id === 'evt_1948_yellow_river_crossing').regionIds[0], 'chuankou')
   assert.equal(dataset.events.find(e => e.id === 'evt_1949_hengbao').regionIds[0], 'hengbao')
+  assert.equal(dataset.events.find(e => e.id === 'evt_1945_chongqing_talks').regionIds[0], 'chongqing')
+  assert.equal(dataset.events.find(e => e.id === 'evt_1949_beiping_talks').regionIds[0], 'beiping')
+  assert.ok(state('1948-12-06').units.find(u => u.unit.id === 'hu_huaihai_kmt_li').lonLat[1] > 33)
+  assert.ok(Math.hypot(...state('1948-10-14').units.find(u => u.unit.id === 'ls_kmt_hou').lonLat.map((n,i)=>n-[120.78,40.96][i])) < 0.2)
   assert.ok(!dataset.events.find(e => e.id === 'evt_1948_pingjin').regionIds.includes('guisui'))
   assert.equal(state('1948-04-30').activeHqs.find(h => h.timeline.id === 'hq_cpc').currentStage.regionId, 'chengnanzhuang')
   assert.equal(dataset.units.find(u => u.id === 'kmt_mahongkui').outcome, 'peaceful')
@@ -323,6 +328,30 @@ try {
   assert.ok(dataset.units.filter(u => u.initialTroopsWan == null).every(u => /未量化|保持空值/.test(u.confidenceNote || '')))
   assert.equal(GUIDES.length, 4)
   assert.ok(GUIDES.every(g => g.stops.length >= 5 && g.stops.length <= 8))
+  const mapAngle = (from, to) => {
+    const a = projectLonLat(from), b = projectLonLat(to)
+    let deg = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI
+    return deg < 0 ? deg + 360 : deg
+  }
+  const arcCovers = (arc, deg) => {
+    let start = arc.startAngle, end = arc.endAngle, value = deg
+    if (end < start) end += 360
+    if (value < start) value += 360
+    return value >= start && value <= end
+  }
+  const regionLonLat = id => dataset.regions.find(r => r.id === id).lonLat
+  const blockArc = (eventId, stageId, arcId) => stageOf(eventId, stageId).arcSegments.find(a => a.id === arcId)
+  assert.ok(arcCovers(blockArc('evt_1948_huaihai_stub', 'stage_hh_shuangduiji', 'sdj_south_block'),
+    mapAngle(regionLonLat('shuangduiji'), stageOf('evt_1948_huaihai_stub', 'stage_hh_shuangduiji').blockingPointLonLat)))
+  assert.ok(arcCovers(blockArc('evt_1948_huaihai_stub', 'stage_hh_nian_zhuang', 'nz_west_block'),
+    mapAngle(regionLonLat('nianzhuang'), stageOf('evt_1948_huaihai_stub', 'stage_hh_nian_zhuang').blockingPointLonLat)))
+  assert.ok(arcCovers(blockArc('evt_1948_liaoshen', 'stage_ls_jinzhou', 'ls_tashan_block'),
+    mapAngle(regionLonLat('jinzhou'), regionLonLat('tashan'))))
+  assert.ok(arcCovers(blockArc('evt_1948_pingjin', 'stage_pj_tianjin', 'pj_tj_block'),
+    mapAngle(regionLonLat('tianjin'), regionLonLat('tanggu'))))
+  assert.deepEqual(stageOf('evt_1948_pingjin', 'stage_pj_tianjin').blockingPointLonLat, regionLonLat('tanggu'))
+  assert.ok(state('1949-01-13').regions.tianjin.arcSegments?.some(a => a.id === 'pj_tj_block'))
+  assert.deepEqual(state('1949-01-13').regions.tianjin.blockingPoint, projectLonLat(regionLonLat('tanggu')))
   console.log('已验证城点、驻军、大事记、倒拖、战果时序、和平慢放与八天步长播放。')
 } finally {
   await server.close()

@@ -244,14 +244,16 @@ select {
 }
 
 .map-layer-bar {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 3px;
-  max-width: 560px;
+  flex: none;
+  justify-content: safe center;
+  gap: 5px;
+  padding: 6px 8px;
+  background: #1d2833;
+  border-top: 1px solid #41505e;
+  overflow-x: auto;
+  scrollbar-width: thin;
   z-index: 16;
 }
 
@@ -260,8 +262,9 @@ select {
   color: #aebac8;
   border: 1.5px solid var(--border-pixel);
   box-shadow: 2px 2px 0 rgba(17, 22, 28, 0.85);
-  padding: 2.5px 6px;
-  font-size: 10.2px;
+  padding: 3px 6px;
+  font-size: 11px;
+  flex: none;
   cursor: pointer;
 }
 
@@ -949,7 +952,7 @@ select {
 
 /* ===== v5 Additions ===== */
 .map-camera-group {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.16s ease-out;
 }
 
 .campaign-focus-banner {
@@ -1308,16 +1311,20 @@ select {
 .map-svg.paused * { animation-play-state: paused !important; }
 
 .map-key {
-  position:absolute; left:10px; bottom:10px; display:grid; gap:3px;
+  position:absolute; left:10px; bottom:55px; display:grid; gap:3px;
   padding:6px 9px; background:#111b26e6; color:#e5decf; font-size:11px;
   border-left:2px solid #dcb768; pointer-events:none;
 }
-.map-layer-bar { max-width:min(560px,calc(100% - 240px)); }
-.map-floating-card { bottom:86px; }
 .rail-history { color:#ffcf76; font-size:12px; margin:6px 0; }
-@container (max-width: 720px) {
-  .map-layer-bar { max-width:calc(100% - 16px); flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; }
-  .layer-chip { flex:none; }
-  .map-key { bottom:40px; }
+.map-viewport { flex-direction: column; }
+.map-svg { flex: 1 1 auto; min-height: 0; height: 0; }
+
+.map-svg:active .map-camera-group { transition: none; }
+.map-svg { cursor: grab; }
+.map-svg:active { cursor: grabbing; }
+.map-key { line-height: 1.45; }
+.map-floating-card { bottom: 145px; max-width: calc(100% - 16px); }
+@media (prefers-reduced-motion: reduce) {
+  .map-camera-group { transition: none; }
+  .map-svg * { animation: none !important; }
 }
-.map-viewport { container-type:inline-size; }

@@ -743,7 +743,7 @@ if (errors.length > 0) {
 
   console.log(
     `汇总: ERROR=${errors.length} | WARNING=${warnings.length} | INFO=${infos.length}\n` +
-    `✔ 数据校验通过 (v39): 兵力态势=${forceBalance.length}节点, GeoJSON(现代=${geoModern.features.length}, 1947=${geo1947.features.length}), ` +
+    `✔ 数据校验通过: 兵力态势=${forceBalance.length}节点, GeoJSON(现代=${geoModern.features.length}, 1947=${geo1947.features.length}), ` +
       `地形(河流=${terrain.rivers.length}, 山脉=${terrain.mountains.length}), ` +
       `阵营=${factions.length}, 控制区=${regions.length}, 部队=${units.length}, 驻军=${garrisons.length}, 中枢=${hqTimelines.length}, 人物=${characters.length}, ` +
       `铁路=${railways.length}, 历史省名=${histProvinces.length}, 事件文件=${eventFiles.length} (${allEvents.length}条), 战斗脉冲=${battleMarkerCount}个, OOB=${ordersOfBattle.length}条, 兵力快照=${campaignSnapshots.length}条, 编制沿革=${formations.length}条`

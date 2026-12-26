@@ -12,6 +12,17 @@ try {
   const { computeWorldState, addDays } = await load('engine/timelineEngine')
   const { buildCityChronicle } = await load('engine/cityChronicle')
   const { buildPlaybackIndex, stagePacing } = await load('engine/playback')
+  const { anchoredPan, labelSpace } = await load('engine/mapLayout')
+  const anchor = {x:120,y:-50}
+  const pan = {x:-20,y:30}
+  assert.deepEqual(anchoredPan(anchoredPan(pan,anchor,2),anchor,0.5),pan)
+  assert.deepEqual(anchoredPan(pan,anchor,2),{x:-160,y:110})
+  for (const scale of [0.25,1,1.4]) {
+    const layout = labelSpace(scale)
+    layout.reserve(anchor,10,10)
+    assert.deepEqual(layout.place(anchor,15,6,[[0,0],[0,20]]),[0,20])
+    assert.equal(layout.place(anchor,15,6,[[0,20]]),undefined)
+  }
   const { computeVoronoiCells, contactPath } = await load('engine/voronoi')
   const sites = [{ id:'a', x:20, y:50 }, { id:'b', x:80, y:50 }]
   const owners = { a:{surfaceOwner:'cpc'}, b:{surfaceOwner:'kmt'} }

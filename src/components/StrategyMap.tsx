@@ -1,3 +1,4 @@
+import { anchoredPan, labelSpace } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -226,7 +227,19 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     }
   }, [focusedCampaign?.id, cxView, cyView]);
 
-  const labelScale = Math.max(0.24, Math.min(1, 1 / Math.pow(zoom, 0.66)));
+  const [viewportScale, setViewportScale] = useState(1);
+  useEffect(() => {
+    const svg = mapSvg.current;
+    if (!svg) return;
+    const observer = new ResizeObserver(() => {
+      const scale = svg.getScreenCTM()?.a;
+      if (scale) setViewportScale(scale);
+    });
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
+  const detail = zoom < 1.45 ? '全国' : zoom < 2.5 ? '区域' : zoom < 4 ? '战区' : '战术';
+  const labelScale = Math.min(1.45, Math.max(0.82, 1 / viewportScale)) / Math.pow(zoom, 0.79);
 
   const factionMap = useMemo(() => {
     const m = new Map<string, Faction>();
@@ -385,9 +398,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const visibleUnits = useMemo(() => {
     return worldState.units.filter((us) => {
       const hasAppeared = !us.unit.activeFrom || worldState.date >= us.unit.activeFrom;
+      const secondary = us.unit.role === 'detachment' || us.unit.role === 'blocking';
+      if (secondary && detail === '全国' && !layers.allUnits && !layers.unitLabels && !us.inResolutionWindow &&
+          us.unit.id !== selectedUnitId && !highlightedUnitIds?.includes(us.unit.id)) return false;
       return hasAppeared && (layers.allUnits || us.active) && !(us.unit.hideWhenGarrisoned && !us.moving);
     });
-  }, [worldState.units, worldState.date, layers.allUnits]);
+  }, [worldState.units, worldState.date, layers.allUnits, layers.unitLabels, detail, selectedUnitId, highlightedUnitIds]);
 
   const unitById = useMemo(() => {
     const m = new Map<string, UnitState>();
@@ -419,6 +435,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const visibleRegions = useMemo(() => {
     return Object.values(worldState.regions).filter((rs) => {
       if (!rs.region.theaterOnly) return true;
+      if (focusedCampaign && zoom < 5.5) {
+        return rs.region.campaignId === focusedCampaign.id || focusedCampaign.regionIds?.includes(rs.region.id)
+          || focusedCampaign.childStages?.some(st => st.regionId === rs.region.id) || rs.region.id === selectedRegionId;
+      }
       if (zoom >= 1.8) return true;
       if (focusedCampaign && rs.region.campaignId === focusedCampaign.id) return true;
       if (rs.region.campaignId === 'evt_1948_huaihai_stub' && isHuaihaiWindow) return true;
@@ -441,7 +461,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (rs.region.campaignId === 'evt_1948_xibaipo' && worldState.date >= '1948-05-24' && worldState.date <= '1949-03-28') return true;
       return false;
     });
-  }, [worldState.regions, worldState.date, zoom, focusedCampaign, isHuaihaiWindow]);
+  }, [worldState.regions, worldState.date, zoom, focusedCampaign, isHuaihaiWindow, selectedRegionId]);
 
   // v11.1: Smooth 'counter -> segmented arc -> counter' morph map driven by active event childStages (works at all zoom levels)
   const unitArcMorphMap = useMemo(() => {
@@ -487,8 +507,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return rids;
   }, [worldState.activeEvents, worldState.date]);
 
-  const adjustZoom = (factor: number) => {
-    setZoom((z) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number((z * factor).toFixed(2)))));
+  const adjustZoom = (factor: number, anchor = { x: 0, y: 0 }) => {
+    const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number((zoom * factor).toFixed(2))));
+    if (next === zoom) return;
+    setPan(prev => anchoredPan(prev, anchor, next / zoom));
+    setZoom(next);
   };
 
   const resetView = () => {
@@ -501,8 +524,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    adjustZoom(e.deltaY < 0 ? 1.18 : 0.85);
+    const matrix = mapSvg.current?.getScreenCTM();
+    if (!matrix || !e.deltaY || !(e.target instanceof SVGElement)) return;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
+    adjustZoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, { x: pt.x - cxView, y: pt.y - cyView });
   };
 
   const handleMouseDown = (e: React.MouseEvent<SVGSVGElement>) => {
@@ -519,8 +544,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
     if (!dragRef.current.active) return;
     setPan({
-      x: dragRef.current.baseX + (e.clientX - dragRef.current.startX),
-      y: dragRef.current.baseY + (e.clientY - dragRef.current.startY),
+      x: dragRef.current.baseX + (e.clientX - dragRef.current.startX) / viewportScale,
+      y: dragRef.current.baseY + (e.clientY - dragRef.current.startY) / viewportScale,
     });
   };
 
@@ -528,30 +553,45 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     dragRef.current.active = false;
   };
 
-  // Place city text around counters without moving geographical anchors.
-  const cityOffsets = useMemo(() => {
-    const positions = new Map<string, number[]>();
-    const occupied = visibleRegions.map(r => ({x:r.x, y:r.y, w:5, h:5}));
-    if (layers.military) for (const u of visibleUnits) {
-      occupied.push({ x:u.x, y:u.y, w:11, h:11 });
-      if (layers.unitLabels || u.introLabelOpacity || u.unit.id === selectedUnitId || u.inResolutionWindow) {
-        const [x,y] = u.unit.labelOffset ?? [0,-14];
-        occupied.push({x:u.x + x*0.6*labelScale, y:u.y + y*labelScale, w:27, h:8});
-      }
+  const { cityOffsets, battleOffsets, unitOffsets } = useMemo(() => {
+    const { reserve, place } = labelSpace(labelScale);
+    const cityOffsets = new Map<string, number[]>();
+    const battleOffsets = new Map<string, number[]>();
+    const unitOffsets = new Map<string, number[]>();
+    const counters = layers.military ? visibleUnits.filter(u => (unitArcMorphMap.get(u.unit.id) ?? 1) > 0.02) : [];
+    if (layers.zones) for (const r of visibleRegions) reserve(r, 5, 5);
+    for (const u of counters) {
+      reserve(u, 10, 10);
+      if (u.inResolutionWindow && u.unit.outcomeLabel) reserve(u, Math.max(22, u.unit.outcomeLabel.length * 4), 8, 0, -19);
     }
-    for (const r of visibleRegions) {
-      if (r.region.theaterOnly || r.region.isMinor || r.region.importance === 'battlefield') continue;
-      const w = Math.max(r.region.historicalShortName.length, r.region.modernShortName.length) * 5 + 2;
-      for (const offset of [r.region.labelOffset ?? [0,-12], [0,-14],[0,15],[w+9,0],[-w-9,0],[18,-16],[-18,-16],[18,17],[-18,17]]) {
-        const x = r.x + offset[0]*labelScale, y = r.y + offset[1]*labelScale;
-        if (occupied.some(b => Math.abs(x-b.x)<(b.w+w)*labelScale && Math.abs(y-b.y)<(b.h+6)*labelScale)) continue;
-        positions.set(r.region.id, offset);
-        occupied.push({x,y,w,h:6});
-        break;
-      }
+    if (layers.military) for (const b of worldState.activeStageBattles) {
+      reserve(b, 11, 11);
+      if (detail === '全国' && !b.eliminatedNote && b.kind !== 'peaceful') continue;
+      const w = Math.max(27, (b.label.length + (b.eliminatedNote ? b.eliminatedNote.length + 3 : 0))*4.6 + 7);
+      const offset = place(b,w,8,[[0,-22],[0,22],[w+15,0],[-w-15,0],[0,-34],[0,34]]);
+      if (offset) battleOffsets.set(b.id,offset);
     }
-    return positions;
-  }, [visibleRegions,visibleUnits,labelScale,layers.military,layers.unitLabels,selectedUnitId]);
+    const priority = (r: RegionState) => r.region.id === selectedRegionId ? 5 :
+      r.region.importance === 'capital' ? 4 : r.isHighlighted ? 3 : r.region.importance === 'major' ? 2 : 1;
+    if (layers.zones) for (const r of [...visibleRegions].sort((a,b) => priority(b)-priority(a))) {
+      const minor = r.region.theaterOnly || r.region.isMinor || r.region.importance === 'battlefield';
+      if (minor && focusedCampaign && zoom < 5.5 && !r.isHighlighted && r.region.campaignId !== focusedCampaign.id &&
+          !focusedCampaign.regionIds?.includes(r.region.id) && !focusedCampaign.childStages?.some(st => st.regionId === r.region.id)) continue;
+      if (minor && zoom < (r.isHighlighted ? 2.5 : 4)) continue;
+      const w = Math.max(r.region.historicalShortName.length, r.region.modernShortName.length) * (minor ? 5 : 6.5) + 1;
+      const offset = place(r,w,7,[r.region.labelOffset ?? [0,-15],[0,-15],[0,15],[w+8,0],[-w-8,0],
+        [17,-16],[-17,-16],[17,16],[-17,16],[0,-24],[0,24],[-31,-13],[31,-13],[-31,13],[31,13]]);
+      if (offset) cityOffsets.set(r.region.id, offset);
+    }
+    for (const u of counters) {
+      if (!layers.unitLabels && u.unit.id !== selectedUnitId && (detail === '全国' || !u.introLabelOpacity)) continue;
+      const w = Math.max(26, (u.currentName ?? u.unit.shortLabel).length * 4.5 + 5);
+      const [x,y] = u.unit.labelOffset ?? [0,-20];
+      const offset = place(u,w,8,[[x*0.6,y],[0,-21],[0,21],[w+13,0],[-w-13,0],[0,-31],[0,31]]);
+      if (offset) unitOffsets.set(u.unit.id,offset);
+    }
+    return { cityOffsets, battleOffsets, unitOffsets };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -570,7 +610,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         onMouseUp={stopDrag}
         onMouseLeave={stopDrag}
         onClick={() => onSelectRailway(null)}
-        style={{ cursor: dragRef.current.active ? 'grabbing' : 'grab' }}
       >
         <defs>
           <pattern id="retroGrid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -819,10 +858,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           )}
 
           {/* Historical Province Labels */}
-          {layers.historicalProvinces && !focusedCampaign && (
+          {layers.historicalProvinces && zoom >= 1.45 && !focusedCampaign && (
             <g className="layer-historical-provinces" style={{ pointerEvents: 'none' }}>
               {projectedHistProvinces.map((hp) => {
-                if (hp.priority === 'secondary' && zoom < 1.35) return null;
+                if (hp.priority === 'secondary' && zoom < 2.5) return null;
                 return (
                   <g key={hp.id} transform={`translate(${hp.pt.x}, ${hp.pt.y}) scale(${labelScale})`}>
                     <text
@@ -1164,7 +1203,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const showDetailPill = isMinorNode
                   ? isHovered || (isSelected && layers.cityStats)
                   : isHovered || layers.cityStats;
-                const showLabel = !isMinorNode || isHovered || isSelected;
+                const showLabel = cityOffsets.has(region.id) || isHovered || isSelected || showDetailPill;
                 const isSplit = rs.pointOwner !== rs.surfaceOwner;
                 const dotR = (isMinorNode ? 2.6 : isMajor ? 5.2 : isFrontier ? 3.5 : 4.1) * labelScale;
                 const [ox, oy] = cityOffsets.get(region.id) ?? region.labelOffset ?? [0, -10];
@@ -1241,6 +1280,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       </>
                     )}
 
+                    {showLabel && Math.hypot(ox,oy) > 21 && (
+                      <line x1={rs.x} y1={rs.y} x2={rs.x + ox*labelScale} y2={rs.y + oy*labelScale}
+                        stroke="#342e29" strokeOpacity={0.52} strokeWidth={0.85} vectorEffect="non-scaling-stroke" pointerEvents="none" />
+                    )}
                     {showLabel && (
                       <g transform={`translate(${rs.x + ox * labelScale}, ${rs.y + oy * labelScale}) scale(${labelScale})`}>
                         <text
@@ -1248,7 +1291,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                           y={3}
                           textAnchor="middle"
                           fill={isMinorNode ? '#3b3328' : '#171d24'}
-                          fontSize={isMajor ? '10.4' : isMinorNode ? '8.4' : isFrontier ? '8.8' : '9.4'}
+                          fontSize={isMajor ? '12.8' : isMinorNode ? '9.8' : isFrontier ? '10.6' : '11.4'}
                           fontWeight={isMajor ? '800' : isMinorNode ? '600' : '700'}
                           style={{ paintOrder: 'stroke', stroke: '#f8f2e4', strokeWidth: isMinorNode ? 2.6 : 3.1 }}
                         >
@@ -1402,8 +1445,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 // Show compact name tag on: toggle ON, hover, selected, resolution badge, OR brief intro flash!
                 const introOpacity = us.introLabelOpacity ?? 0;
                 const forceLabel = layers.unitLabels || isHovered || isUnitSelected;
-                const labelOpacity = forceLabel ? 1 : introOpacity;
-                const [ulx, uly] = us.unit.labelOffset ?? [0, -14];
+                const labelOpacity = forceLabel ? 1 : detail === '全国' ? 0 : introOpacity;
+                const offset = unitOffsets.get(us.unit.id);
+                const [ulx, uly] = offset ?? [0, outcome ? 21 : -21];
+                const nameWidth = Math.max(52, (us.currentName ?? us.unit.shortLabel).length * 9 + 10);
 
                 return (
                   <g key={us.unit.id}>
@@ -1600,16 +1645,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       )}
 
                       {/* Tiny crisp name tag (brief intro flash, hover, selected, or toggle ON) */}
-                      {!isDetachment && labelOpacity > 0.04 && (
+                      {(offset || isHovered || isUnitSelected) && labelOpacity > 0.04 && (
                         <g
-                          transform={`translate(${ulx * 0.6}, ${uly})`}
+                          transform={`translate(${ulx}, ${uly})`}
                           style={{ opacity: labelOpacity, transition: 'opacity 0.28s ease', pointerEvents: 'none' }}
                         >
                           <rect
-                            x={-26}
-                            y={-7}
-                            width={52}
-                            height={12}
+                            x={-nameWidth / 2}
+                            y={-8}
+                            width={nameWidth}
+                            height={15}
                             rx={2}
                             fill="rgba(17,22,28,0.88)"
                             stroke={accentBorder}
@@ -1620,7 +1665,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                             y={2}
                             textAnchor="middle"
                             fill="#f7f2e7"
-                            fontSize="7.0"
+                            fontSize="8.8"
                             fontWeight="700"
                           >
                             {us.currentName ?? us.unit.shortLabel}
@@ -1923,8 +1968,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     ? 'rgba(110,138,168,0.68)'
                     : 'rgba(220,62,55,0.76)';
                 const pillText = sb.eliminatedNote ? `${sb.label} · ${sb.eliminatedNote}` : sb.label;
-                const pillW = Math.max(48, Math.round(pillText.length * 7.0 + 14));
-                const showPill = zoom >= 1.25 || sb.kind === 'peaceful' || sb.kind === 'ambush' || sb.kind === 'victory';
+                const pillW = Math.max(54, Math.round(pillText.length * 9.2 + 14));
+                const pill = battleOffsets.get(sb.id);
                 return (
                   <g key={sb.id} transform={`translate(${sb.x.toFixed(1)}, ${sb.y.toFixed(1)}) scale(${labelScale})`}>
                     <title>{`${sb.label}${sb.eliminatedNote ? `（${sb.eliminatedNote}）` : ''} · ${sb.date}–${sb.endDate}`}</title>
@@ -1949,13 +1994,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       opacity={0.62}
                     />
                     <circle cx={0} cy={0} r={3.6} fill={coreFill} stroke="#fff" strokeWidth={0.9} />
-                    {showPill && (
-                      <g transform={`translate(0, ${isSiege || isRetreat ? 17 : -17})`}>
+                    {pill && (
+                      <g transform={`translate(${pill[0]}, ${pill[1]})`}>
                         <rect
                           x={-pillW / 2}
                           y={-7}
                           width={pillW}
-                          height={13}
+                          height={15}
                           rx={2}
                           fill="rgba(17,22,28,0.9)"
                           stroke={ringColor}
@@ -1966,7 +2011,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                           y={2.5}
                           textAnchor="middle"
                           fill="#f7f1e3"
-                          fontSize="6.4"
+                          fontSize="9"
                           fontWeight="700"
                         >
                           {pillText}
@@ -2126,7 +2171,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
       </svg>
       <div className="map-key">
-        <span>{Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}
       </div>

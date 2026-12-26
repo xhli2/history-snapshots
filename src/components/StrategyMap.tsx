@@ -168,6 +168,11 @@ function lerpHexColor(a: string, b: string, t: number): string {
   return `rgb(${r}, ${g}, ${bl})`;
 }
 
+function pocketLabelOffset(r: RegionState) {
+  const radius = ((r.encirclementStage ?? 2) === 2 ? 20 : 17) + 5 * (1 - (r.siegeProgress ?? 1));
+  return r.encircledLabelOffset ?? [0, radius + 14];
+}
+
 export const StrategyMap: React.FC<StrategyMapProps> = ({
   destination, guide,
   isPlaying,
@@ -248,14 +253,17 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   }, [destination]);
 
   const stop = guide ? guide.stops[guide.index] : null;
+  const guideMarker = stop?.crossingId
+    ? worldState.activeCrossings.find(cp => cp.id === stop.crossingId)
+    : stop?.battleStageId ? worldState.activeStageBattles.find(b => b.stageId === stop.battleStageId) : undefined;
   useEffect(() => {
     if (!stop || !guide?.follow) return;
-    const point = worldState.regions[stop.region];
+    const point = guideMarker ?? worldState.regions[stop.region];
     setZoom(stop.zoom);
     setPan(stop.zoom === 1 ? {x:0,y:0} : {
       x:(cxView-point.x)*stop.zoom, y:(cyView-point.y)*stop.zoom,
     });
-  }, [stop, guide?.follow, destination]);
+  }, [stop, guide?.follow, destination, guideMarker?.x, guideMarker?.y]);
 
   const [viewportScale, setViewportScale] = useState(1);
   useEffect(() => {
@@ -441,7 +449,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     });
   }, [worldState.activeEvents, worldState.date, worldState.regions]);
   const overview = zoom < 2.5 && sectors.length > 0 && !layers.allUnits && !layers.unitLabels;
-  const tactical = zoom >= 4 && layers.military ? sectors.map(p => ({
+  const tactical = zoom >= 4 && layers.military && (!guide || focusedCampaign?.id === "evt_1948_huaihai_stub") ? sectors.map(p => ({
     id:p.region.id, x:cxView+pan.x+(p.x-cxView)*zoom, y:cyView+pan.y+(p.y-cyView)*zoom,
   })).filter(p=>p.x>0 && p.y>0 && p.x<2*cxView && p.y<2*cyView)
     .sort((a,b)=>Math.hypot(a.x-cxView,a.y-cyView)-Math.hypot(b.x-cxView,b.y-cyView))[0] : undefined;
@@ -630,6 +638,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       reserve(u, 10, 10);
       if (u.inResolutionWindow && u.unit.outcomeLabel) reserve(u, Math.max(22, u.unit.outcomeLabel.length * 4), 8, 0, -19);
     }
+    if (layers.military && zoom >= 1.8) for (const r of visibleRegions) {
+      if (!r.encircledLabel || (r.encirclementStage ?? 2) < 2 || (overview && sectors.includes(r))) continue;
+      const [dx,dy] = pocketLabelOffset(r);
+      reserve(r, r.encircledLabel.length * 4 + 3, 6, dx, dy);
+    }
     if (layers.military) for (const b of worldState.activeStageBattles) {
       reserve(b, 11, 11);
       if (detail === '全国' && !b.eliminatedNote && b.kind !== 'peaceful') continue;
@@ -660,7 +673,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
     return { cityOffsets, battleOffsets, unitOffsets };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop]);
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop, overview, sectors]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -1036,7 +1049,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const pocketR = ((stage === 1 ? 24 : stage === 2 ? 20 : 17) + 5 * (1 - progress)) * labelScale;
                 const gap = rs.breakoutAngle;
                 const opening = 22 + 24 * progress;
-                const [elx, ely] = rs.encircledLabelOffset ?? [0, pocketR / labelScale + 14];
+                const [elx, ely] = pocketLabelOffset(rs);
 
                 return (
                   <g key={`enc-${rs.region.id}`} data-pocket={tactical && sectors.includes(rs) ? undefined : rs.region.id}>
@@ -1296,7 +1309,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     onMouseLeave={() => setHoveredRegionId((h) => (h === region.id ? null : h))}
                     style={{ cursor: 'pointer' }}
                   >
-                    {stop?.region === region.id && (
+                    {!guideMarker && stop?.region === region.id && (
                       <circle cx={rs.x} cy={rs.y} r={11*labelScale} fill="none" stroke="#fff2b8"
                         strokeWidth={2.1*labelScale} strokeDasharray={3*labelScale} pointerEvents="none" />
                     )}
@@ -2103,6 +2116,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             </g>
           )}
 
+          {guideMarker && (
+            <circle data-guide-marker={guideMarker.id} cx={guideMarker.x} cy={guideMarker.y}
+              r={13*labelScale} stroke="#fff2b8" strokeWidth={2*labelScale} strokeDasharray={3*labelScale}
+              fill="none" pointerEvents="none" />
+          )}
           {/* Subtle Yangtze / Yellow / Ru River Crossing Ripples */}
           {layers.military && worldState.activeCrossings.length > 0 && (
             <g className="layer-river-crossings" style={{ pointerEvents: 'none' }}>

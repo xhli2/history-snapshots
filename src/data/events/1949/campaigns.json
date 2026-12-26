@@ -67,6 +67,7 @@
         "crossingPoints": [
           {
             "id": "cp_west",
+            "startDate": "1949-04-21",
             "lonLat": [
               116.88,
               30.48
@@ -83,6 +84,7 @@
           },
           {
             "id": "cp_east",
+            "startDate": "1949-04-21",
             "lonLat": [
               119.95,
               32.02
@@ -178,7 +180,17 @@
       {
         "title": "中国人民解放军第三野战军战史",
         "type": "monograph",
-        "note": "渡江战役与解放南京、上海",
+        "note": "渡江战役与解放南京、上海"
+      },
+      {
+        "title": "中国军网：渡江战役首战铜陵",
+        "type": "reference",
+        "note": "中集团提前一天发起，渡口仅示意江段",
+        "url": "https://www.81.cn/js_208592/10030251.html"
+      },
+      {
+        "title": "中国共产党新闻网：渡江战役",
+        "type": "reference",
         "url": "https://cpc.people.com.cn/GB/64162/64167/4512613.html"
       },
       {

@@ -764,6 +764,7 @@ export function computeWorldState(
       }
       if (st.crossingPoints && st.crossingPoints.length > 0) {
         for (const cp of st.crossingPoints) {
+          if (cp.startDate && targetDate < cp.startDate) continue;
           const p = projectLonLat(cp.lonLat, projection);
           activeCrossings.push({ id: cp.id, x: p.x, y: p.y, label: cp.label });
         }

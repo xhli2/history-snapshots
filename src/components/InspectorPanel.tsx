@@ -232,10 +232,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     ? worldState.units.find((u) => u.active && selectedUnit.active && u.unit.id === selectedUnit.unit.parentUnitId && u.currentFactionId === selectedUnit.currentFactionId)
     : undefined;
 
-  const filteredActiveEvents =
+  const matchingEvents =
     categoryFilter === 'all'
       ? worldState.activeEvents
       : worldState.activeEvents.filter((e) => e.category === categoryFilter);
+
+  const filteredActiveEvents = guiding
+    ? [...matchingEvents].sort((a,b) => Number(b.id === guideCampaignId) - Number(a.id === guideCampaignId))
+    : matchingEvents;
 
   const nearby = useMemo(() => {
     const events = allEvents.filter(e=>categoryFilter === 'all' || e.category === categoryFilter);
@@ -737,6 +741,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 </div>
               ) : (
                 filteredActiveEvents.map((evt) => {
+                  if (guiding && evt.id !== guideCampaignId && evt.endDate && worldState.date < evt.endDate) {
+                    return <article className="event-item" key={evt.id}>
+                      <div className="event-meta">同期进行 · {evt.date} 起</div>
+                      <div className="event-title">{evt.title}</div>
+                      <button type="button" className="related-btn"
+                        onClick={()=>navigate({kind:'event',id:evt.id,date:worldState.date})}>
+                        退出导览并查看完整事件
+                      </button>
+                    </article>;
+                  }
                   const tour = getGuide(guideCampaignId);
                   const inTour = guiding && evt.id === tour.eventId && worldState.date < (evt.endDate ?? evt.date);
                   const stages = evt.childStages?.filter(st=>!inTour || st.date<=worldState.date);

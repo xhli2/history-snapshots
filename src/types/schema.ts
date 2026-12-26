@@ -124,6 +124,7 @@ export interface UnitLineageRef {
 }
 
 export interface CrossingPoint {
+  startDate?: string; // 默认随所属阶段开始
   id: string;
   lonLat: LonLat;
   label: string;

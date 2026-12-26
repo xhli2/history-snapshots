@@ -1,6 +1,8 @@
 export interface GuideStop {
   date: string;
   region: string;
+  crossingId?: string;
+  battleStageId?: string;
   zoom: number;
   title: string;
   text: string;
@@ -37,7 +39,7 @@ const huaihaiStops: GuideStop[] = [
 
 const liaoshenStops: GuideStop[] = [
   {date:'1948-09-12',region:'jinzhou',zoom:3.2,title:'北宁线与锦州',
-   text:'辽沈战役从北宁线开始。东北野战军南下合围锦州，先切断关内外的陆上联系。',units:['ls_dongye','ls_kmt_fan']},
+   text:'沿北宁铁路从沈阳向西南看，锦州位于东北通往关内的铁路线上。东北野战军正向这一线展开，锦州仍由国民党军控制。',units:['ls_dongye','ls_kmt_fan']},
   {date:'1948-10-10',region:'tashan',zoom:5.2,title:'塔山阻援',
    text:'锦州西南的塔山一线拦住侯镜如东进兵团。阻援阵地和锦州攻坚是同一阶段里的两处战场。',units:['ls_dongye','ls_kmt_hou']},
   {date:'1948-10-15',region:'jinzhou',zoom:4.2,title:'锦州解放',
@@ -52,9 +54,9 @@ const liaoshenStops: GuideStop[] = [
 
 const pingjinStops: GuideStop[] = [
   {date:'1948-11-29',region:'xinbaoan',zoom:3.6,title:'入关与分割',
-   text:'东北野战军沿北宁铁路入关，与华北野战军先分割平绥线。新保安成为围住第35军的西线节点。',units:['pj_huabei','ls_dongye','pj_kmt_35']},
+   text:'从北平沿平绥铁路向西，经过新保安到张家口。华北野战军在西线展开行动，东北野战军正陆续入关。',units:['pj_huabei','ls_dongye','pj_kmt_35']},
   {date:'1948-12-22',region:'xinbaoan',zoom:5.2,title:'新保安',
-   text:'12月22日新保安战斗结束，第35军被歼。西线先解决，北平方向仍按隔而不围掌握节奏。',units:['pj_huabei','pj_kmt_35']},
+   text:'12月22日新保安战斗结束，第35军被歼。再向西看，张家口的战斗仍在继续。',units:['pj_huabei','pj_kmt_35']},
   {date:'1948-12-24',region:'zhangjiakou',zoom:4.2,title:'张家口',
    text:'12月24日解放张家口，第11兵团主力被解决，平绥线西段被切断。',units:['pj_huabei','pj_kmt_11']},
   {date:'1949-01-15',region:'tianjin',zoom:4.4,title:'天津攻坚',
@@ -68,16 +70,20 @@ const pingjinStops: GuideStop[] = [
 ];
 
 const crossingStops: GuideStop[] = [
-  {date:'1949-04-21',region:'nanjing',zoom:2.4,title:'江防与三路渡口',
-   text:'渡江战役在芜湖—安庆、镇江—江阴等渡口展开。地图先看已录入的渡口涟漪、长江两岸城点和二野、三野。',units:['dj_2ye','dj_3ye']},
+  {date:'1949-04-20',region:'nanjing',crossingId:'cp_mid',zoom:4.8,title:'中集团先渡长江',
+   text:'4月20日晚，第三野战军中集团率先渡江。沿长江看，涟漪标出渡江的大致江段，南京城点仍由国民党军控制。',units:['dj_3ye']},
+  {date:'1949-04-21',region:'nanjing',crossingId:'cp_mid',zoom:3.4,title:'东、西两翼跟进',
+   text:'21日，东、西集团也开始渡江。对照昨天的地图，安庆方向和江阴方向各多了一处标记。三处涟漪概括三路行动，实际渡江地点更多。',units:['dj_2ye','dj_3ye']},
   {date:'1949-04-23',region:'nanjing',zoom:3.6,title:'南京解放',
-   text:'4月23日南京解放。城点易手按这一天记录，渡口行动从前夜已经开始。',units:['dj_2ye','dj_3ye']},
+   text:'4月23日，解放军进入南京。对照20日晚开始的渡江行动，突破江防和控制南京相隔了几天。',units:['dj_2ye','dj_3ye']},
   {date:'1949-05-17',region:'wuhan',zoom:3.4,title:'武汉方向',
    text:'第四野战军沿平汉线南下，5月16日解放汉口，5月17日解放武昌与汉阳。武汉方向由第四野战军南下。',units:['dj_4ye']},
   {date:'1949-05-27',region:'shanghai',zoom:3.8,title:'上海解放',
    text:'第三野战军主力在上海外围作战，5月27日上海全部解放。市区设施被作为作战约束来看待。',units:['dj_3ye','sh_3ye_pincer']},
-  {date:'1949-06-02',region:'shanghai',zoom:4.6,title:'崇明收束',
-   text:'6月1日解放堡镇，6月2日崇明县城守军缴械、全岛解放，渡江战役结束。岛上标记落在上海附近的渡海节点。',units:['dj_3ye_25_75']},
+  {date:'1949-06-01',region:'shanghai',battleStageId:'stage_dj_chongming_baozhen',zoom:6,title:'长江口的堡镇',
+   text:'上海市区的战斗已经结束，长江口的行动还在继续。6月1日，解放军进入崇明岛南岸的堡镇。',units:['dj_3ye_25_75']},
+  {date:'1949-06-02',region:'shanghai',battleStageId:'stage_dj_chongming_qiaozhen',zoom:6,title:'从堡镇到崇明县城',
+   text:'从昨天的堡镇向西看，今天的标记落在县城桥镇。6月2日，县城守军缴械，崇明全岛解放，渡江战役结束。',units:['dj_3ye_25_75']},
 ];
 
 export const GUIDES: CampaignGuideDef[] = [

@@ -298,6 +298,10 @@ async function main() {
         }
         if (st.blockingPointLonLat) checkLonLat(st.blockingPointLonLat, `event:${e.id}:stage:${st.id}:blockingPoint`);
         for (const cp of st.crossingPoints || []) {
+          if (cp.startDate != null && (!/^\d{4}-\d{2}-\d{2}$/.test(cp.startDate) ||
+              cp.startDate < st.date || cp.startDate > (st.endDate ?? e.endDate ?? st.date))) {
+            fail('渡口启用日期超出阶段范围 ' + cp.id);
+          }
           checkLonLat(cp.lonLat, `event:${e.id}:stage:${st.id}:crossing:${cp.id}`);
         }
         if (st.supplyFromRegionId && !regionIds.has(st.supplyFromRegionId)) {

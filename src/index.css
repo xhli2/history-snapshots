@@ -1501,3 +1501,14 @@ select {
 .guide-today strong {color:#ffdb8b}
 .campaign-guide {max-height:calc(100% - 75px);overflow-y:auto}
 @media(max-width:720px) {.campaign-guide {max-height:58%}}
+
+/* A focused campaign always reserves a second row, even without a guide toast. */
+@media (min-width:721px) {
+  .timeline-zoomed-hint .timeline-controls {
+    display:grid; grid-template-columns:repeat(4,max-content); grid-template-rows:repeat(2,auto);
+    align-items:center; gap:5px 6px; max-width:none; margin-right:14px;
+  }
+  .timeline-zoomed-hint .timeline-national {grid-column:1; grid-row:2}
+  .timeline-zoomed-hint .pacing-status {grid-column:2 / 4; grid-row:2}
+  .timeline-zoomed-hint .stage-toast {grid-column:4; grid-row:2; max-width:90px !important}
+}

@@ -1,4 +1,4 @@
-import type { Point, ActiveStageBattle, RegionState, HistoricalEvent } from '../types/schema';
+import type { UnitState, Point, ActiveStageBattle, RegionState, HistoricalEvent } from '../types/schema';
 
 export function anchoredPan(pan: Point, anchor: Point, ratio: number): Point {
   return {
@@ -59,3 +59,9 @@ export const movementStyles = {
   pursuit: {label:'追击或追堵',dash:[8,2,2,2],arrow:'M-23 -4 L-17 0 L-23 4 M-17 -4 L-11 0 L-17 4'},
   withdraw: {label:'撤出',dash:[2,3],arrow:'M-18 -5 L-11 0 L-18 5 Z'},
 };
+
+export function focusUnitName(u:UnitState, campaignId:string|undefined, zoom:number, date:string) {
+  return !!campaignId && zoom>=2.5 && u.unit.campaignId===campaignId &&
+    u.unit.role==='main' && !u.inResolutionWindow && !u.encircled &&
+    (!!u.introLabelOpacity || !!u.unit.keyframes?.some(frame=>frame.date===date));
+}

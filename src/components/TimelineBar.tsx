@@ -198,7 +198,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
           </button>
         )}
         {smartPacing && smartPacingLabel && (
-          <span style={{ fontSize: 10, color: smartPacingLabel.includes('慢放') ? '#ff9e7d' : smartPacingLabel.includes('快进') ? '#8fd3ff' : '#d8c38c', whiteSpace: 'nowrap' }}>
+          <span className="pacing-status" style={{ fontSize: 10, color: smartPacingLabel.includes('慢放') ? '#ff9e7d' : smartPacingLabel.includes('快进') ? '#8fd3ff' : '#d8c38c', whiteSpace: 'nowrap' }}>
             {smartPacingLabel}
           </span>
         )}
@@ -210,7 +210,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
         {focusedCampaign && (
           <button
             type="button"
-            className="pixel-btn active"
+            className="pixel-btn active timeline-national"
             onClick={onExitCampaign}
             title="回到全国视角（时间轴始终连续可拖）"
           >

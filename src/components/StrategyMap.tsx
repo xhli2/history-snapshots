@@ -678,6 +678,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     dragRef.current.active = false;
   };
 
+  const assaults = useMemo(()=>worldState.activeStageBattles.filter(b=>b.kind==='assault'),
+    [worldState.activeStageBattles]);
   const [openSnapshot, setOpenSnapshot] = useState('');
   const diplomatic = politicalStep(worldState.date);
   const snapshot = layers.policy && !focusedCampaign ? civicSnapshot(worldState.date) ??
@@ -720,9 +722,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const [dx,dy] = pocketLabelOffset(r);
       reserve(r, r.encircledLabel.length * 4 + 3, 6, dx, dy);
     }
-    // Reserve every symbol before placing the first label, including nearby relief forces.
+    // Reserve blocking and assault symbols before placing the first label, including nearby relief forces.
     if (layers.military) for (const b of worldState.activeStageBattles) {
       if (b.kind === 'blocking') reserve(b, 11, 7);
+      if (b.kind === 'assault') reserve(b, 20, 17);
     }
     if (layers.military) for (const b of worldState.activeStageBattles) {
       if (b.actors && b.kind==='siege' && !b.eliminatedNote && detail !== '区域') continue;
@@ -1324,7 +1327,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                             </g>
                           );
                         })}
-                        {zoom >= 1.8 && (
+                        {zoom >= 1.8 && !assaults.some(b=>Math.hypot(b.x-rs.x,b.y-rs.y)<1) && (
                           <text
                             x={rs.x + elx * labelScale}
                             y={rs.y + ely * labelScale}
@@ -1840,7 +1843,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                         />
                       )}
 
-                      {(us.encircled || isUnitSelected) && !isEliminating && (
+                      {(isUnitSelected || (us.encircled && !assaults.some(b=>b.targets?.includes(us.unit.id)))) && !isEliminating && (
                         <circle
                           cx={0}
                           cy={0}
@@ -2163,6 +2166,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const pillText = sb.eliminatedNote ? `${sb.label} · ${sb.eliminatedNote}` : sb.label;
                 const pillW = Math.max(54, Math.round(pillText.length * 9.2 + 14));
                 const pill = battleOffsets.get(sb.id);
+                const assaultArc = sb.kind==='assault' && visibleRegions.some(r=>
+                  r.arcSegments?.length && r.encircledLabel && Math.hypot(sb.x-r.x,sb.y-r.y)<1);
                 return (
                   <g key={sb.id} data-stage={sb.stageId} data-action-kind={sb.kind} transform={`translate(${sb.x.toFixed(1)}, ${sb.y.toFixed(1)}) scale(${labelScale})`}>
                     <title>{`${sb.label}${sb.eliminatedNote ? `（${sb.eliminatedNote}）` : ''} · ${sb.date}–${sb.endDate}`}</title>
@@ -2200,7 +2205,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     })()
                     : isPeace && sb.actors ? (
                       <path d="M0 -11L11 0 0 11 -11 0Z" fill="none" stroke="#79561b" strokeWidth="1.7"/>
-                    ) : sb.kind === 'assault' ? (
+                    ) : assaultArc ? null : sb.kind === 'assault' ? (
                       <g fill="none" stroke="#ac3329" strokeWidth="2.5">
                         <circle r={16-sb.progress*6} strokeDasharray="9 5"/>
                         <path d="M-12 -4L-8 0 -12 4 M12 -4L8 0 12 4"/>
@@ -2396,6 +2401,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 行程示意，途中位置估算{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.5 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
+        {layers.military && assaults.length>0 && <span>红色围弧 · 城市攻坚</span>}
         {layers.military && worldState.activeStageBattles.some(b=>b.kind==='blocking') && <span>黄色双平行线 · 阻援（垂直来援方向）</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}
         {layers.transport && railways.some(r=>r.segments.some(s=>s.disruption?.date===worldState.date)) && <span>红色路段 · 当日军事联系中断</span>}

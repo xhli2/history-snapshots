@@ -5,6 +5,15 @@
 2. **1949.10—1950**：全国进军与政权接管（开国大典后华南/西南/西北进军与政权交接）。
 3. **1950—1951**：海南/昌都/西藏和平解放。
 
+## GitHub Pages 部署
+
+1. 在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。使用仓库根目录项目，内层 history-snapshots 是旧版。
+2. 本地运行 git push origin main。可选运行 git push origin v0.39.0 同步版本标签。
+3. 在 Actions → Deploy history map 检查 build 和 deploy，绿色通过后打开部署链接。默认站点为 [历史切片](https://xhli2.github.io/history-snapshots/)。
+4. 后续更新只需提交后推送 main。也可在该工作流点 Run workflow 并选择 main 重新部署。
+
+[工作流](.github/workflows/pages.yml)使用 Node 22 安装锁定依赖，运行 npm test 和 npm run build，仅发布 dist。Vite 使用相对路径，无需提交 dist、配置个人令牌或创建 gh-pages 分支。若使用 GitHub Free，仓库须公开。公开仓库前请确认源代码、旧版目录及提交历史都适合公开。私有仓库的 Pages 站点也可能公开访问。
+
 ## v39 · 地图显示与交通
 
 - 推算接触线默认关闭，仅在两方影响范围实际相接处绘制，按当日状态变化。地名自动避让部队，图例移至左下。

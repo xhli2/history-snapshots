@@ -28,6 +28,24 @@ try {
     assert.equal(url.pathname,'/history-snapshots/')
     assert.deepEqual(initialDestination(url.search,end),{kind,id,date})
   }
+  const {records, linkedRecords, lineage, displayDate} = await load('engine/unitHistory')
+  const army = records.get('hn_40_main')
+  assert.equal(army.people.find(p=>p.person.id==='han_xianchu').listed,true)
+  assert.equal(army.people.find(p=>p.person.id==='deng_hua').listed,false)
+  assert.equal(displayDate(army.unit,start),army.unit.activeFrom)
+  assert.equal(displayDate(army.unit,end),army.unit.activeUntil)
+  const zhongye = records.get('hu_huaihai_zhongye')
+  assert.ok(linkedRecords('liu_bocheng').includes(zhongye))
+  assert.ok(zhongye.campaigns.find(c=>c.event.id==='evt_1948_huaihai_stub').stages.length>=2)
+  assert.ok(lineage(zhongye.unit).some(link=>link.unit.id==='dj_2ye' && link.label==='后续记录'))
+  assert.ok(lineage(records.get('cpc_1ye_1949').unit).some(l=>l.unit.id==='nw_19bg_clamp' && l.label==='同期关联'))
+  for (const {unit,campaigns} of records.values()) {
+    assert.equal(new Set(campaigns.map(c=>c.event.id)).size,campaigns.length)
+    for (const link of lineage(unit)) assert.ok(lineage(link.unit).some(r=>r.unit.id===unit.id))
+  }
+  const counts = [...records.values()]
+  console.log('部队关联覆盖（共 ' + counts.length + ' 支）：人物 ' + counts.filter(r=>r.people.length).length +
+    '，战役 ' + counts.filter(r=>r.campaigns.length).length + '，沿革 ' + counts.filter(r=>lineage(r.unit).length).length)
   const { anchoredPan, labelSpace } = await load('engine/mapLayout')
   const anchor = {x:120,y:-50}
   const pan = {x:-20,y:30}

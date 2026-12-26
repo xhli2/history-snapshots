@@ -1,3 +1,5 @@
+import { displayDate, records } from '../engine/unitHistory';
+import { UnitHistory, PersonUnits } from './UnitHistory';
 import type { Destination } from '../engine/navigation';
 import type { CharacterDef } from '../types/schema';
 import React, { useMemo, useState } from 'react';
@@ -50,7 +52,6 @@ interface InspectorPanelProps {
     tab?: InspectorTab
   ) => void;
   onSelectRegion: (regionId: string) => void;
-  onSelectUnit: (unitId: string) => void;
   focusedCampaignId: string | null;
   onEnterCampaign: (campaignId: string) => void;
   onExitCampaign: () => void;
@@ -174,7 +175,6 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onChangeCategoryFilter,
   onJumpToDate,
   onSelectRegion,
-  onSelectUnit,
   focusedCampaignId,
   onEnterCampaign,
   onExitCampaign,
@@ -587,8 +587,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               {!worldState.characters.some(c=>c.character.id===person.id) && <p>当日无地图行程记录</p>}
               {allEvents.filter(e=>e.patches.characterMove?.characterId===person.id || e.summary.includes(person.name)).map(e=>
                 <button className="pixel-btn" key={e.id} onClick={()=>navigate({kind:'event',id:e.id,date:e.date})}>{e.date} · {e.title}</button>)}
-              {worldState.units.filter(u=>person.commandUnitIds?.includes(u.unit.id)).map(u=>
-                <button className="pixel-btn" key={u.unit.id} onClick={()=>navigate({kind:'unit',id:u.unit.id,date:u.active?worldState.date:u.unit.activeFrom})}>{u.unit.shortLabel}</button>)}
+              <PersonUnits id={person.id} date={worldState.date} navigate={navigate} />
             </section>}
             <FormationTree formations={formations} date={worldState.date} />
             <section className="panel-card">
@@ -786,7 +785,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <div className="nested-box">
                           <div className="nested-box-title">战役阶段（{evt.childStages.length}）</div>
                           {evt.childStages.map((st) => {
-                            const bound = [...(st.unitIds || []), ...(st.targetUnitIds || [])];
+                            const bound = [...new Set([...(st.unitIds ?? []), ...(st.targetUnitIds ?? []),
+                              ...(st.arcSegments ?? []).map(a=>a.unitId),
+                              ...ordersOfBattle.filter(o=>o.eventId===evt.id && o.stageId===st.id && o.formationUnitId).map(o=>o.formationUnitId!),
+                            ])];
                             const isStageLit = bound.length > 0 && highlightedUnitIds && bound.every((id) => highlightedUnitIds.includes(id)) && highlightedUnitIds.length === bound.length;
                             return (
                             <div
@@ -821,6 +823,19 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                 </span>
                               </div>
                               <div className="stage-summary">{st.summary}</div>
+                              {bound.length > 0 && (isStageLit || (worldState.date>=st.date && worldState.date<=(st.endDate ?? evt.endDate ?? st.date))) && (
+                                <div className="stage-records">
+                                  {bound.map(id=>{
+                                    const unit = records.get(id)?.unit;
+                                    if (!unit) return null;
+                                    const day = displayDate(unit,worldState.date);
+                                    return <button type="button" className="related-btn" key={id} title={unit.fullName + ' · ' + day}
+                                      onClick={e=>{e.stopPropagation(); navigate({kind:'unit',id,date:day});}}>
+                                      {unit.shortLabel}
+                                    </button>;
+                                  })}
+                                </div>
+                              )}
                             </div>
                             );
                           })}
@@ -1054,7 +1069,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    onSelectUnit(uid);
+                                    const target = worldState.units.find(u=>u.unit.id===uid);
+                                    if (target) navigate({kind:'unit',id:uid,date:target.active ? worldState.date : target.unit.activeFrom});
                                   }}
                                   style={{
                                     padding: '1px 5px',
@@ -1113,7 +1129,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       type="button"
                       className={`cat-chip ${selectedUnit?.unit.id === u.unit.id ? 'active' : ''}`}
                       style={{ opacity: u.active ? 1 : 0.52 }}
-                      onClick={() => onSelectUnit(u.unit.id)}
+                      onClick={() => navigate({kind:"unit",id:u.unit.id,date:u.active ? worldState.date : u.unit.activeFrom})}
                       title={`活跃期：${u.unit.activeFrom} ~ ${u.unit.activeUntil}`}
                     >
                       {sym ? `${sym} ` : ''}
@@ -1150,7 +1166,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       {selectedUnit.currentName ?? selectedUnit.unit.shortLabel}
                     </div>
                     <div style={{ fontSize: 10.5, color: '#a9b4c2', marginTop: 1 }}>
-                      {selectedUnit.unit.fullName}
+                      {selectedUnit.currentFullName ?? selectedUnit.unit.fullName}
                     </div>
                   </div>
                   <span
@@ -1181,41 +1197,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   </div>
                 ))}
                 {parentUnit && (
-                  <div className="parent-unit-link" onClick={() => onSelectUnit(parentUnit.unit.id)}>
+                  <div className="parent-unit-link" onClick={() => navigate({kind:"unit",id:parentUnit.unit.id,date:worldState.date})}>
                     ↳ 分兵隶属：<strong>{parentUnit.currentFullName}</strong>（点击切换）
-                  </div>
-                )}
-
-                {((selectedUnit.unit.predecessors && selectedUnit.unit.predecessors.length > 0) ||
-                  (selectedUnit.unit.successors && selectedUnit.unit.successors.length > 0)) && (
-                  <div className="nested-box" style={{ marginBottom: 6 }}>
-                    <div className="nested-box-title">编成沿革（前后承接）</div>
-                    {selectedUnit.unit.predecessors?.map((ref) => {
-                      const target = worldState.units.find((u) => u.unit.id === ref.unitId);
-                      return (
-                        <div
-                          key={`pre-${ref.unitId}`}
-                          className="lineage-row"
-                          onClick={() => onSelectUnit(ref.unitId)}
-                        >
-                          <span>← 前身：<strong>{target?.unit.shortLabel ?? ref.unitId}</strong></span>
-                          <span className="lineage-tag">{ref.type === 'rename' ? '改称' : ref.type === 'reorganize' ? '整编' : ref.type === 'split' ? '分出' : '合并'}</span>
-                        </div>
-                      );
-                    })}
-                    {selectedUnit.unit.successors?.map((ref) => {
-                      const target = worldState.units.find((u) => u.unit.id === ref.unitId);
-                      return (
-                        <div
-                          key={`suc-${ref.unitId}`}
-                          className="lineage-row"
-                          onClick={() => onSelectUnit(ref.unitId)}
-                        >
-                          <span>→ 后续：<strong>{target?.unit.shortLabel ?? ref.unitId}</strong></span>
-                          <span className="lineage-tag">{ref.type === 'rename' ? '改称' : ref.type === 'reorganize' ? '整编' : ref.type === 'split' ? '分出' : '合并'}</span>
-                        </div>
-                      );
-                    })}
                   </div>
                 )}
 
@@ -1269,13 +1252,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   </div>
                 </div>
 
+                <UnitHistory state={selectedUnit} date={worldState.date} navigate={navigate} />
+
                 <div className="unit-meta-block">
-                  {selectedUnit.unit.commander && (
-                    <div>
-                      <strong>指挥官：</strong>
-                      {selectedUnit.unit.commander}
-                    </div>
-                  )}
                   {selectedUnit.mission && (
                     <div>
                       <strong>任务：</strong>

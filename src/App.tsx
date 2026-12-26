@@ -334,7 +334,6 @@ export const App: React.FC = () => {
             onChangeCategoryFilter={setCategoryFilter}
             onJumpToDate={handleJumpToDate}
             onSelectRegion={handleSelectRegion}
-            onSelectUnit={handleSelectUnit}
             focusedCampaignId={focusedCampaignId}
             onEnterCampaign={handleEnterCampaign}
             onExitCampaign={handleExitCampaign}

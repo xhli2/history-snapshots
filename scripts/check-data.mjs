@@ -645,16 +645,16 @@ for (const u of units) {
   if (Array.isArray(u.keyframes) && u.keyframes.length > 1) {
     for (let i = 1; i < u.keyframes.length; i++) {
       if (u.keyframes[i].date < u.keyframes[i - 1].date) {
-        err(`[关键帧乱序] 部队 ${u.id}: ${u.keyframes[i - 1].date} -> ${u.keyframes[i].date}`);
+        fail(`[关键帧乱序] 部队 ${u.id}: ${u.keyframes[i - 1].date} -> ${u.keyframes[i].date}`);
       }
     }
   }
   const seenPred = new Set();
   for (const p of u.predecessors || []) {
-    if (seenPred.has(p.unitId)) err(`[重复前驱] ${u.id} -> ${p.unitId}`);
+    if (seenPred.has(p.unitId)) fail(`[重复前驱] ${u.id} -> ${p.unitId}`);
     seenPred.add(p.unitId);
     if (u.id === 'hu_huaihai_zhongye' && p.unitId === 'chenxie_bingtuan') {
-      err(`[残留关系] hu_huaihai_zhongye.predecessors 仍包含 chenxie_bingtuan`);
+      fail(`[残留关系] hu_huaihai_zhongye.predecessors 仍包含 chenxie_bingtuan`);
     }
     const target = unitByIdMap.get(p.unitId);
     if (target && !(target.successors || []).some((s) => s.unitId === u.id)) {
@@ -663,7 +663,7 @@ for (const u of units) {
   }
   const seenSucc = new Set();
   for (const s of u.successors || []) {
-    if (seenSucc.has(s.unitId)) err(`[重复后继] ${u.id} -> ${s.unitId}`);
+    if (seenSucc.has(s.unitId)) fail(`[重复后继] ${u.id} -> ${s.unitId}`);
     seenSucc.add(s.unitId);
     const target = unitByIdMap.get(s.unitId);
     if (target && !(target.predecessors || []).some((p) => p.unitId === u.id)) {
@@ -679,23 +679,23 @@ if (oneWayLineage.length > 0) {
 // --- v32 新增校验：characters.commandUnitIds 零悬空 ---
 for (const c of characters) {
   for (const uid of c.commandUnitIds || []) {
-    if (!unitByIdMap.has(uid)) err(`[人物部队引用] ${c.id} -> 未知部队 ${uid}`);
+    if (!unitByIdMap.has(uid)) fail(`[人物部队引用] ${c.id} -> 未知部队 ${uid}`);
   }
 }
 
 // --- v25 新增校验：nameTransitions 合法性 & 零 hn_4ye_crossing 悬空引用 ---
 for (const u of units) {
   if (u.id === 'hn_4ye_crossing' || u.id === 'sh_kmt_surrender' || u.id === 'km_kmt_8_26') {
-    err(`发现已废弃旧ID: ${u.id}`);
+    fail(`发现已废弃旧ID: ${u.id}`);
   }
   if (Array.isArray(u.nameTransitions)) {
     for (const nt of u.nameTransitions) {
       if (!nt.date || !/^\d{4}-\d{2}-\d{2}$/.test(nt.date)) {
-        err(`[番号转换] 部队 ${u.id} 日期格式非法: ${nt.date}`);
+        fail(`[番号转换] 部队 ${u.id} 日期格式非法: ${nt.date}`);
       } else if (u.activeFrom && u.activeUntil && (nt.date < u.activeFrom || nt.date > u.activeUntil)) {
-        err(`[番号转换] 部队 ${u.id} 日期 ${nt.date} 超出 [${u.activeFrom}, ${u.activeUntil}]`);
+        fail(`[番号转换] 部队 ${u.id} 日期 ${nt.date} 超出 [${u.activeFrom}, ${u.activeUntil}]`);
       }
-      if (!nt.name) err(`[番号转换] 部队 ${u.id} 缺少 name 字段`);
+      if (!nt.name) fail(`[番号转换] 部队 ${u.id} 缺少 name 字段`);
     }
   }
 }

@@ -29,6 +29,68 @@ import {
 import { computeVoronoiCells, contactPath } from '../engine/voronoi';
 import { formatTroopsWan } from '../engine/timelineEngine';
 
+function cpcHqStarPose(worldState: WorldState, labelScale: number) {
+  const cpcHq = worldState.activeHqs?.find((h) => h.timeline.id === 'hq_cpc');
+  if (!cpcHq) return null;
+  const st = cpcHq.currentStage;
+  let wpLabel = st.locationLabel;
+  const allWps: Array<{ date: string; lonLat: [number, number]; label?: string }> = [];
+  for (const sItem of cpcHq.timeline.stages) {
+    if (sItem.waypoints && sItem.waypoints.length > 0) {
+      for (const wp of sItem.waypoints) {
+        allWps.push({ date: wp.date, lonLat: wp.lonLat, label: wp.label || sItem.locationLabel });
+      }
+      const lastWp = sItem.waypoints[sItem.waypoints.length - 1];
+      if (lastWp.date < sItem.to) {
+        allWps.push({ date: sItem.to, lonLat: lastWp.lonLat, label: lastWp.label || sItem.locationLabel });
+      }
+    } else {
+      const sReg = worldState.regions[sItem.regionId];
+      if (sReg) {
+        allWps.push({ date: sItem.from, lonLat: sReg.region.lonLat, label: sItem.locationLabel });
+        allWps.push({ date: sItem.to, lonLat: sReg.region.lonLat, label: sItem.locationLabel });
+      }
+    }
+  }
+  allWps.sort((a, b) => a.date.localeCompare(b.date));
+  const s = Math.max(0.55, Math.min(1.0, labelScale * 1.15));
+  const isShaanbei = worldState.date >= '1947-03-18' && worldState.date <= '1948-03-22';
+  let starX: number;
+  let starY: number;
+  if (allWps.length >= 2) {
+    const curMs = Date.parse(worldState.date + 'T00:00:00Z') + (worldState.dayFraction ?? 0) * 86400000;
+    let ll: [number, number] = allWps[allWps.length - 1].lonLat;
+    wpLabel = allWps[allWps.length - 1].label || st.locationLabel;
+    if (curMs <= Date.parse(allWps[0].date + 'T00:00:00Z')) {
+      ll = allWps[0].lonLat;
+      wpLabel = allWps[0].label || st.locationLabel;
+    } else {
+      for (let i = 0; i < allWps.length - 1; i++) {
+        const a = allWps[i];
+        const b = allWps[i + 1];
+        const aMs = Date.parse(a.date + 'T00:00:00Z');
+        const bMs = Date.parse(b.date + 'T00:00:00Z');
+        if (curMs >= aMs && curMs <= bMs) {
+          const span = Math.max(1, bMs - aMs);
+          const t = Math.max(0, Math.min(1, (curMs - aMs) / span));
+          ll = [a.lonLat[0] + (b.lonLat[0] - a.lonLat[0]) * t, a.lonLat[1] + (b.lonLat[1] - a.lonLat[1]) * t];
+          wpLabel = t < 0.5 ? (a.label || st.locationLabel) : (b.label || st.locationLabel);
+          break;
+        }
+      }
+    }
+    const pt = projectLonLat(ll);
+    starX = pt.x + (isShaanbei ? -16 * s : 1.5);
+    starY = pt.y + (isShaanbei ? -16 * s : -9 * s);
+  } else {
+    const reg = worldState.regions[st.regionId];
+    if (!reg) return null;
+    starX = reg.x + 1.5;
+    starY = reg.y - 9 * s;
+  }
+  return { x: starX, y: starY, scale: s, label: wpLabel, regionId: st.regionId, from: st.from, to: st.to };
+}
+
 interface StrategyMapProps {
   guide: GuideControls | null;
   destination: Destination;
@@ -633,6 +695,20 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     const unitOffsets = new Map<string, number[]>();
     const counters = layers.military ? visibleUnits.filter(u => (unitArcMorphMap.get(u.unit.id) ?? 1) > 0.02) : [];
     if (layers.zones) for (const r of visibleRegions) reserve(r, 5, 5);
+    const hqStar = cpcHqStarPose(worldState, labelScale);
+    if (hqStar) reserve(hqStar, 10, 10);
+    if (layers.military) for (const u of visibleUnits) {
+      const pts = u.actionTrail?.points;
+      if (!pts || pts.length < 2) continue;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (5 * labelScale)));
+        for (let k = 0; k <= steps; k++) {
+          const t = k / steps;
+          reserve({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, 2.4, 2.4);
+        }
+      }
+    }
     for (const u of counters) {
       reserve(u, 10, 10);
       if (u.inResolutionWindow && u.unit.outcomeLabel) reserve(u, Math.max(22, u.unit.outcomeLabel.length * 4), 8, 0, -19);
@@ -707,8 +783,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const dual = r.activeGarrisons.some((g) => g.factionId !== r.pointOwner);
       const w = (Math.max(r.region.historicalShortName.length, r.region.modernShortName.length) + (dual ? 2 : 0)) * (minor ? 5 : 6.5) + 1;
       const offset = place(r,w,7,[r.region.labelOffset ?? [0,-15],[0,-15],[0,15],[w+8,0],[-w-8,0],
-        [17,-16],[-17,-16],[17,16],[-17,16],[0,-24],[0,24],[-31,-13],[31,-13],[-31,13],[31,13]]);
-      if (offset) cityOffsets.set(r.region.id, offset);
+        [17,-16],[-17,-16],[17,16],[-17,16],[0,-24],[0,24],[-31,-13],[31,-13],[-31,13],[31,13],
+        [0,-32],[0,32],[40,0],[-40,0],[28,-20],[-28,-20],[28,20],[-28,20]]);
+      cityOffsets.set(r.region.id, offset ?? r.region.labelOffset ?? [0, -15]);
     }
     for (const u of counters) {
       if (unitOffsets.has(u.unit.id)) continue;
@@ -719,7 +796,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
     return { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns]);
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -1856,76 +1933,17 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
           {/* Consistent Red Five-Pointed Star (★) for 中共中央 throughout 1945–1951 (smoothly interpolated along waypoints) */}
           {(() => {
-            const cpcHq = worldState.activeHqs?.find((h) => h.timeline.id === 'hq_cpc');
-            if (!cpcHq) return null;
-            const st = cpcHq.currentStage;
-            let starX: number;
-            let starY: number;
-            let wpLabel = st.locationLabel;
-            const allWps: Array<{ date: string; lonLat: [number, number]; label?: string }> = [];
-            for (const sItem of cpcHq.timeline.stages) {
-              if (sItem.waypoints && sItem.waypoints.length > 0) {
-                for (const wp of sItem.waypoints) {
-                  allWps.push({ date: wp.date, lonLat: wp.lonLat, label: wp.label || sItem.locationLabel });
-                }
-                const lastWp = sItem.waypoints[sItem.waypoints.length - 1];
-                if (lastWp.date < sItem.to) {
-                  allWps.push({ date: sItem.to, lonLat: lastWp.lonLat, label: lastWp.label || sItem.locationLabel });
-                }
-              } else {
-                const sReg = worldState.regions[sItem.regionId];
-                if (sReg) {
-                  allWps.push({ date: sItem.from, lonLat: sReg.region.lonLat, label: sItem.locationLabel });
-                  allWps.push({ date: sItem.to, lonLat: sReg.region.lonLat, label: sItem.locationLabel });
-                }
-              }
-            }
-            allWps.sort((a, b) => a.date.localeCompare(b.date));
-            if (allWps.length >= 2) {
-              const curMs = Date.parse(worldState.date + 'T00:00:00Z') + (worldState.dayFraction ?? 0) * 86400000;
-              let ll: [number, number] = allWps[allWps.length - 1].lonLat;
-              wpLabel = allWps[allWps.length - 1].label || st.locationLabel;
-              if (curMs <= Date.parse(allWps[0].date + 'T00:00:00Z')) {
-                ll = allWps[0].lonLat;
-                wpLabel = allWps[0].label || st.locationLabel;
-              } else {
-                for (let i = 0; i < allWps.length - 1; i++) {
-                  const a = allWps[i];
-                  const b = allWps[i + 1];
-                  const aMs = Date.parse(a.date + 'T00:00:00Z');
-                  const bMs = Date.parse(b.date + 'T00:00:00Z');
-                  if (curMs >= aMs && curMs <= bMs) {
-                    const span = Math.max(1, bMs - aMs);
-                    const t = Math.max(0, Math.min(1, (curMs - aMs) / span));
-                    ll = [a.lonLat[0] + (b.lonLat[0] - a.lonLat[0]) * t, a.lonLat[1] + (b.lonLat[1] - a.lonLat[1]) * t];
-                    wpLabel = t < 0.5 ? (a.label || st.locationLabel) : (b.label || st.locationLabel);
-                    break;
-                  }
-                }
-              }
-              const pt = projectLonLat(ll);
-              // Subtle NW offset so the Central HQ star never sits atop front-line tactical counters or the '胡宗南暂占延安' label
-              const isShaanbei = worldState.date >= '1947-03-18' && worldState.date <= '1948-03-22';
-              const sNow = Math.max(0.55, Math.min(1.0, labelScale * 1.15));
-              starX = pt.x + (isShaanbei ? -16 * sNow : 1.5);
-              starY = pt.y + (isShaanbei ? -16 * sNow : -9 * sNow);
-            } else {
-              const reg = worldState.regions[st.regionId];
-              if (!reg) return null;
-              const sNow = Math.max(0.55, Math.min(1.0, labelScale * 1.15));
-              starX = reg.x + 1.5;
-              starY = reg.y - 9 * sNow;
-            }
-            const s = Math.max(0.55, Math.min(1.0, labelScale * 1.15));
+            const hqStar = cpcHqStarPose(worldState, labelScale);
+            if (!hqStar) return null;
             const starPts = '0,-7.5 2.0,-2.3 7.5,-2.3 3.0,1.2 4.6,6.6 0,3.3 -4.6,6.6 -3.0,1.2 -7.5,-2.3 -2.0,-2.3';
             return (
               <g
                 className="layer-cpc-hq-star"
-                transform={`translate(${starX.toFixed(1)}, ${starY.toFixed(1)}) scale(${s.toFixed(3)})`}
+                transform={`translate(${hqStar.x.toFixed(1)}, ${hqStar.y.toFixed(1)}) scale(${hqStar.scale.toFixed(3)})`}
                 style={{ cursor: 'pointer' }}
-                onClick={() => onSelectRegion(st.regionId)}
+                onClick={() => onSelectRegion(hqStar.regionId)}
               >
-                <title>{`中共中央 · ${wpLabel}（${st.from}–${st.to}）`}</title>
+                <title>{`中共中央 · ${hqStar.label}（${hqStar.from}–${hqStar.to}）`}</title>
                 <polygon
                   points={starPts}
                   fill="#d93829"

@@ -1656,8 +1656,8 @@
       32.92
     ],
     "labelOffset": [
-      24,
-      10
+      0,
+      34
     ],
     "radius": 12,
     "theaterOnly": true,
@@ -2492,6 +2492,10 @@
     "lonLat": [
       113.94,
       38.34
+    ],
+    "labelOffset": [
+      0,
+      16
     ],
     "radius": 6,
     "theaterOnly": true,

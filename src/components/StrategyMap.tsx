@@ -1,3 +1,4 @@
+import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import { stops } from '../engine/guide';
 import type { Destination } from '../engine/navigation';
@@ -424,16 +425,38 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return { eventCountByRegion: counts, eventTitlesByRegion: titles };
   }, [worldState.activeEvents]);
 
-  // Continuous main-map animation: ALL active units appear directly on the main map!
+  const [collapsedSector, setCollapsedSector] = useState('');
+  const sectors = useMemo(() => {
+    const event = worldState.activeEvents.find(e => e.id === 'evt_1948_huaihai_stub');
+    return (event?.childStages ?? []).flatMap(stage => {
+      if (!stage.regionId || !sectorInfo(stage.regionId) || worldState.date < stage.date ||
+          (stage.endDate && worldState.date > stage.endDate)) return [];
+      const point = worldState.regions[stage.regionId];
+      return point ? [point] : [];
+    });
+  }, [worldState.activeEvents, worldState.date, worldState.regions]);
+  const overview = zoom < 2.5 && sectors.length > 0 && !layers.allUnits && !layers.unitLabels;
+  const tactical = zoom >= 4 && layers.military ? sectors.map(p => ({
+    id:p.region.id, x:cxView+pan.x+(p.x-cxView)*zoom, y:cyView+pan.y+(p.y-cyView)*zoom,
+  })).filter(p=>p.x>0 && p.y>0 && p.x<2*cxView && p.y<2*cyView)
+    .sort((a,b)=>Math.hypot(a.x-cxView,a.y-cyView)-Math.hypot(b.x-cxView,b.y-cyView))[0] : undefined;
+  function inspectSector(p: {x:number;y:number}) {
+    if (guide?.follow) guide.onFollow(false);
+    setCollapsedSector('');
+    setZoom(6);
+    setPan({x:(cxView-p.x)*6,y:(cyView-p.y)*6});
+  }
+
   const visibleUnits = useMemo(() => {
     return worldState.units.filter((us) => {
+      if (overview && us.unit.id.startsWith('hu_huaihai_') && us.unit.id !== selectedUnitId && !highlightedUnitIds?.includes(us.unit.id)) return false;
       const hasAppeared = !us.unit.activeFrom || worldState.date >= us.unit.activeFrom;
       const secondary = us.unit.role === 'detachment' || us.unit.role === 'blocking';
       if (secondary && detail === '全国' && !layers.allUnits && !layers.unitLabels && !us.inResolutionWindow &&
           us.unit.id !== selectedUnitId && !highlightedUnitIds?.includes(us.unit.id)) return false;
       return hasAppeared && (layers.allUnits || us.active) && !(us.unit.hideWhenGarrisoned && !us.moving);
     });
-  }, [worldState.units, worldState.date, layers.allUnits, layers.unitLabels, detail, selectedUnitId, highlightedUnitIds]);
+  }, [overview, worldState.units, worldState.date, layers.allUnits, layers.unitLabels, detail, selectedUnitId, highlightedUnitIds]);
 
   const unitById = useMemo(() => {
     const m = new Map<string, UnitState>();
@@ -662,6 +685,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               <path key={`clip-${i}`} d={d} />
             ))}
           </clipPath>
+          <marker id="arrowSmall" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto">
+            <path d="M0 0 L10 5 L0 10Z" fill="#352d29" />
+          </marker>
           <marker id="arrowSolid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#f4c95d" stroke="#11161c" strokeWidth="1" />
           </marker>
@@ -987,7 +1013,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {layers.military && (
             <g className="layer-encirclements">
               {visibleRegions.map((rs) => {
-                if (!rs.encircledLabel) return null;
+                if (!rs.encircledLabel || (overview && sectors.includes(rs))) return null;
                 const stage = rs.encirclementStage ?? 2;
                 const color = rs.encircledColor || '#f4c95d';
                 const hasArcs = Boolean(rs.arcSegments && rs.arcSegments.length > 0);
@@ -998,7 +1024,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const [elx, ely] = rs.encircledLabelOffset ?? [0, pocketR / labelScale + 14];
 
                 return (
-                  <g key={`enc-${rs.region.id}`} data-pocket={rs.region.id}>
+                  <g key={`enc-${rs.region.id}`} data-pocket={tactical && sectors.includes(rs) ? undefined : rs.region.id}>
                     {/* Faint dashed supply-cut line from Nanjing toward encircled pocket */}
                     {rs.supplyFromPoint && (
                       <g style={{ pointerEvents: 'none' }}>
@@ -1034,7 +1060,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     )}
 
                     {/* Converging operational lines */}
-                    {rs.convergingFromPoints && stage <= 2 && (
+                    {!tactical && rs.convergingFromPoints && stage <= 2 && (
                       <g opacity={stage === 1 ? 0.88 : 0.36} style={{ pointerEvents: 'none' }}>
                         {rs.convergingFromPoints.map((fp, i) => (
                           <line
@@ -1571,7 +1597,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                               us.transferMode === 'rail' ? '3.5 3.5' : isCovert ? '6 4' : undefined
                             }
                             opacity={0.82}
-                            markerEnd={isCovert ? 'url(#arrowDashed)' : 'url(#arrowSolid)'}
+                            markerEnd={tactical && us.unit.id.startsWith("hu_huaihai_") ? "url(#arrowSmall)" : isCovert ? 'url(#arrowDashed)' : 'url(#arrowSolid)'}
                           />
                         </g>
                       );
@@ -2205,11 +2231,23 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               })}
             </g>
           )}
+          {layers.military && (overview || tactical) && sectors.map(p => (
+            <g key={p.region.id} data-pocket={p.region.id} cursor="pointer"
+              transform={`translate(${p.x} ${p.y}) scale(${1/zoom})`}
+              onMouseDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();inspectSector(p)}}>
+              <title>查看{sectorInfo(p.region.id)?.[0]}参战关系</title>
+              <circle r={overview?10:21} fill="#24384b" pointerEvents={overview ? "all" : "stroke"} fillOpacity={overview?1:0} stroke="#382a23" strokeWidth="6"/>
+              <circle r={overview?10:21} fill="none" stroke="#ffcd5a" strokeWidth="3" strokeDasharray={overview?undefined:'15 4'}/>
+              {overview && <text x="0" y="4" fill="white" textAnchor="middle" fontSize="13">+</text>}
+            </g>
+          ))}
         </g>
-
+        {tactical && tactical.id !== collapsedSector &&
+          <SectorDiagram {...tactical} width={2*cxView} height={2*cyView} select={onSelectUnit} close={()=>setCollapsedSector(tactical.id)}/>}
       </svg>
       <div className="map-key">
         <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        {overview && layers.military && <span>淮海战役 · 点击金圈展开参战关系</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}

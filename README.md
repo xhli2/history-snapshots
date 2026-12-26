@@ -119,3 +119,7 @@ GitHub Pages 的发布源选择 GitHub Actions。推送 main 后，[部署工作
 git log --oneline --decorate -12
 git tag --sort=-version:refname
 ~~~
+
+## 行动模板核查
+
+[覆盖表](docs/ACTION-COVERAGE.md)按事件和阶段列出模板与待核项目。修改数据后运行 `npm run audit:actions` 更新表格，再运行 `npm test`。可在地图上回放 1947 年 5 月 13 至 16 日的孟良崮，放大观察交战、机动与合围，再倒拖核对状态变化。

@@ -1195,7 +1195,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                                 strokeDasharray={isSiege ? undefined : `${3.8 * labelScale} ${2.8 * labelScale}`}
                                 strokeLinecap="butt"
                               />
-                              {zoom >= 2.2 && !isSiege && !worldState.activeStageBattles.some(b=>b.kind==='blocking' && b.actors?.includes(seg.unitId)) && (
+                              {zoom >= 2.2 && !isSiege && seg === rs.arcSegments?.find(a =>
+                                a.task === 'blocking' && !worldState.activeStageBattles.some(b => b.kind === 'blocking' && b.actors?.includes(a.unitId))
+                              ) && (
                                 <text
                                   x={lblPos.x}
                                   y={lblPos.y}
@@ -2117,7 +2119,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 return (
                   <g key={sb.id} data-stage={sb.stageId} data-action-kind={sb.kind} transform={`translate(${sb.x.toFixed(1)}, ${sb.y.toFixed(1)}) scale(${labelScale})`}>
                     <title>{`${sb.label}${sb.eliminatedNote ? `（${sb.eliminatedNote}）` : ''} · ${sb.date}–${sb.endDate}`}</title>
-                    {compactSiege ? null : sb.kind === 'blocking' ? (
+                    {compactSiege ? null : sb.kind === 'engage' ? (
+                      <g fill="none" strokeLinecap="round">
+                        <path d="M-8 -6L-4 0 -8 6 M8 -6L4 0 8 6" stroke="#fff3dc" strokeWidth="4"/>
+                        <path d="M-8 -6L-4 0 -8 6 M8 -6L4 0 8 6" stroke="#ae3b2a" strokeWidth="2.4"/>
+                      </g>
+                    ) : sb.kind === 'blocking' ? (
                       <g strokeLinecap="round">
                         <path d="M-8 -3H8M-8 3H8" stroke="#352719" strokeWidth="4"/>
                         <path d="M-8 -3H8M-8 3H8" stroke={ringColor} strokeWidth="2"/>

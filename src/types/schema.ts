@@ -155,7 +155,7 @@ export interface ActiveStageBattle {
   stageId: string;
   x: number;
   y: number;
-  kind: StageBattleKind | 'blocking' | 'assault';
+  kind: StageBattleKind | 'blocking' | 'assault' | 'engage';
   label: string;
   eliminatedNote?: string;
   factionId?: FactionId;

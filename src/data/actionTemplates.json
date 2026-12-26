@@ -6,7 +6,8 @@
         "template": "march",
         "units": [
           "lxn_cpc_ld"
-        ]
+        ],
+        "trailFrom": "1947-06-28"
       }
     ]
   },
@@ -295,6 +296,271 @@
         "from": "1948-11-12",
         "to": "1948-12-06",
         "label": "北援"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1946_siping_1",
+    "stageId": "stage_sp1",
+    "actions": [
+      {
+        "template": "engage",
+        "units": [
+          "ne_cpc_early"
+        ],
+        "label": "四平争夺"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1946_siping_2",
+    "stageId": "stage_sp2_hold",
+    "actions": [
+      {
+        "template": "blocking",
+        "units": [
+          "ne_cpc_early"
+        ],
+        "label": "四平保卫战",
+        "targets": [
+          "ne_kmt_early"
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1946_siping_2",
+    "stageId": "stage_sp2_fall",
+    "actions": [
+      {
+        "template": "withdraw",
+        "units": [
+          "ne_cpc_early"
+        ],
+        "trailFrom": "1946-05-18",
+        "label": "撤出"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_siping_3",
+    "stageId": "stage_sp3_siege",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "ne_cpc_early"
+        ],
+        "label": "四平攻坚",
+        "targets": [
+          "ne_kmt_early"
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_siping_3",
+    "stageId": "stage_sp3_withdraw",
+    "actions": [
+      {
+        "template": "withdraw",
+        "units": [
+          "ne_cpc_early"
+        ],
+        "label": "撤出"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_siping_4",
+    "stageId": "stage_sp4_win",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "ne_cpc_early"
+        ],
+        "label": "四平总攻",
+        "from": "1948-03-12",
+        "targets": [
+          "ne_kmt_early"
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_yanan_withdraw",
+    "actions": [
+      {
+        "template": "march",
+        "units": [
+          "cpc_xibei_1947"
+        ],
+        "label": "转战",
+        "to": "1947-05-04"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_yanan_withdraw",
+    "stageId": "stage_ya_qinghuabian",
+    "actions": [
+      {
+        "template": "engage",
+        "units": [
+          "cpc_xibei_1947"
+        ],
+        "label": "青化砭伏击",
+        "to": "1947-03-25"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_yanan_withdraw",
+    "stageId": "stage_ya_yangmahe",
+    "actions": [
+      {
+        "template": "engage",
+        "units": [
+          "cpc_xibei_1947"
+        ],
+        "label": "羊马河伏击",
+        "to": "1947-04-14"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_yanan_withdraw",
+    "stageId": "stage_ya_panlong",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "cpc_xibei_1947"
+        ],
+        "label": "蟠龙攻坚",
+        "to": "1947-05-04"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_yanan_withdraw",
+    "stageId": "stage_ya_shajiadian",
+    "actions": [
+      {
+        "template": "engage",
+        "units": [
+          "cpc_xibei_1947"
+        ],
+        "label": "沙家店作战",
+        "to": "1947-08-22"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_menglianggu",
+    "stageId": "stage_mlg_siege",
+    "actions": [
+      {
+        "template": "engage",
+        "units": [
+          "cpc_huanye_1947"
+        ],
+        "label": "孟良崮外围作战",
+        "to": "1947-05-14",
+        "targets": [
+          "kmt_74_div"
+        ]
+      },
+      {
+        "template": "march",
+        "units": [
+          "mlg_6col_cutoff"
+        ],
+        "label": "北进",
+        "to": "1947-05-15"
+      },
+      {
+        "template": "siege",
+        "units": [
+          "cpc_huanye_1947",
+          "mlg_6col_cutoff"
+        ],
+        "targets": [
+          "kmt_74_div"
+        ],
+        "label": "孟良崮合围",
+        "from": "1947-05-15"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_datong_peace",
+    "stageId": "stage_dt_peace",
+    "actions": [
+      {
+        "template": "point",
+        "units": []
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_dengbu",
+    "stageId": "stage_db_land",
+    "actions": [
+      {
+        "template": "point",
+        "units": []
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_dengbu",
+    "stageId": "stage_db_return",
+    "actions": [
+      {
+        "template": "point",
+        "units": []
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1950_zhoushan",
+    "stageId": "stage_zs_retreat",
+    "actions": [
+      {
+        "template": "point",
+        "units": []
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1950_zhoushan",
+    "stageId": "stage_zs_dengbu",
+    "actions": [
+      {
+        "template": "point",
+        "units": []
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1950_zhoushan",
+    "stageId": "stage_zs_dinghai",
+    "actions": [
+      {
+        "template": "point",
+        "units": []
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1950_zhoushan",
+    "stageId": "stage_zs_outer",
+    "actions": [
+      {
+        "template": "point",
+        "units": []
       }
     ]
   }

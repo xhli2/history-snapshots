@@ -172,6 +172,27 @@ try {
     assert.equal(snapshot.regions.beiping.pointOwner,date==='1949-01-31'?'cpc':'kmt')
   }
   assert.equal(actionsOn('1949-01-22','stage_pj_beiping')[0].label,'守军出城改编')
+  assert.deepEqual(kindsOn('1946-03-17','stage_sp1'),['engage'])
+  assert.deepEqual(kindsOn('1946-05-18','stage_sp2_hold'),['blocking'])
+  const second = unit('1946-05-19','ne_cpc_early').actionTrail
+  assert.equal(second.kind,'withdraw')
+  assert.equal(second.points.length,2)
+  const third = unit('1947-06-30','ne_cpc_early').actionTrail
+  assert.equal(third.points.length,2)
+  assert.deepEqual(kindsOn('1948-03-11','stage_sp4_win'),[])
+  assert.deepEqual(kindsOn('1948-03-12','stage_sp4_win'),['assault'])
+  for(const d of ['1947-05-16','1947-05-14','1947-05-15','1947-05-13']) {
+    const before = d < '1947-05-15'
+    assert.deepEqual(kindsOn(d,'stage_mlg_siege'),[before?'engage':'siege'])
+    assert.equal(!!state(d).regions.menglianggu.encircledLabel,!before)
+    assert.equal(unit(d,'kmt_74_div').encircled,!before)
+    assert.equal(!!actionsOn(d,'stage_mlg_siege')[0].eliminatedNote,d==='1947-05-16')
+  }
+  assert.ok(unit('1947-04-14','cpc_xibei_1947').actionTrail)
+  assert.deepEqual(kindsOn('1947-04-14','stage_ya_yangmahe'),['engage'])
+  assert.deepEqual(kindsOn('1947-04-15','stage_ya_yangmahe'),[])
+  assert.equal(unit('1947-05-05','cpc_xibei_1947').actionTrail,undefined)
+  assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
   const {lifeEntries,lastRecord} = await load('engine/life')
   for (const [i,item] of lifeEntries.entries()) {
     assert.ok(state(item.date).regions[item.region], item.region)

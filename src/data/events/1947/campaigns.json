@@ -192,6 +192,7 @@
       },
       {
         "id": "stage_ya_qinghuabian",
+        "resultDate": "1947-03-25",
         "date": "1947-03-25",
         "endDate": "1947-03-28",
         "title": "青化砭伏击",
@@ -209,6 +210,7 @@
       },
       {
         "id": "stage_ya_yangmahe",
+        "resultDate": "1947-04-14",
         "date": "1947-04-14",
         "endDate": "1947-04-18",
         "title": "羊马河伏击",
@@ -226,6 +228,7 @@
       },
       {
         "id": "stage_ya_panlong",
+        "resultDate": "1947-05-04",
         "date": "1947-05-02",
         "endDate": "1947-05-06",
         "title": "蟠龙大捷",
@@ -267,6 +270,11 @@
     ],
     "confidence": "confirmed",
     "sources": [
+      {
+        "title": "中国军网：1947年革命战争转折与陕北三战",
+        "type": "reference",
+        "url": "https://www.81.cn/js_208592/jdt_208593/16343779.html"
+      },
       {
         "title": "中国人民解放军第一野战军战史",
         "type": "monograph",
@@ -409,6 +417,11 @@
         "type": "monograph",
         "note": "孟良崮战役三昼夜合围全歼整编第74师",
         "url": "https://cpc.people.com.cn/GB/33837/2534598.html"
+      },
+      {
+        "title": "中国军网：力歼强敌的孟良崮战役",
+        "type": "reference",
+        "url": "https://www.81.cn/js_208592/10075081.html"
       },
       {
         "title": "中国共产党大事记·1947年",

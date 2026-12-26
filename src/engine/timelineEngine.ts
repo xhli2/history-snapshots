@@ -736,7 +736,7 @@ export function computeWorldState(
     }
   }
 
-  const crossingWindows = applyActions(activeEvents, unitMap, targetDate);
+  const crossingWindows = applyActions(activeEvents, unitMap, targetDate, projection);
   for (const evt of activeEvents) {
     if (!evt.childStages) continue;
     for (const st of evt.childStages) {
@@ -755,12 +755,13 @@ export function computeWorldState(
           const first = action.from ?? st.date;
           const last = action.to ?? st.endDate ?? evt.endDate ?? first;
           const result = !blocking && targetDate >= (st.resultDate ?? st.endDate ?? evt.endDate ?? st.date);
-          const kind = action.template === 'withdraw' ? 'retreat' : action.template === 'handover' ? 'peaceful'
+          const kind = action.template === 'point' ? st.battleMarker?.kind ?? 'arrival' : action.template === 'engage' ? 'engage'
+            : action.template === 'withdraw' ? 'retreat' : action.template === 'handover' ? 'peaceful'
             : blocking ? 'blocking' : action.template === 'assault' ? 'assault' : 'siege';
           activeStageBattles.push({
             id:[evt.id,st.id,action.template,region,action.units[0]].join('__'), eventId:evt.id,stageId:st.id,
             x:pt.x,y:pt.y,kind,date:first,endDate:last,
-            label:(result && st.battleMarker?.label) || action.label || st.actionLabel || st.title,
+            label:(result && st.battleMarker?.label) || action.label || st.actionLabel || st.battleMarker?.label || st.title,
             eliminatedNote:result ? st.battleMarker?.eliminatedNote : undefined,
             factionId:unitMap[action.units[0]]?.currentFactionId ?? evt.factionId,
             progress:Math.min(1,(daysBetween(first,targetDate)+frac)/Math.max(1,daysBetween(first,last))),

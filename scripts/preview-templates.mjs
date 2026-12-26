@@ -35,19 +35,19 @@ for (const {eventId,stageId,actions} of plans) {
   console.log(key)
   for (const action of actions) {
     for (const name of Object.keys(action)) {
-      assert.ok(['template','from','to','label','review','units','targets','region','points','railway','previousUnit'].includes(name),'未知字段 '+name)
+      assert.ok(['template','from','to','label','review','units','targets','region','points','railway','previousUnit','trailFrom'].includes(name),'未知字段 '+name)
     }
     for (const ids of [action.units,action.targets,action.points]) {
       if (ids !== undefined) assert.ok(Array.isArray(ids) && new Set(ids).size===ids.length,'引用必须为不重复的数组')
     }
     if (live) {
-      assert.ok(['march','pursuit','cross','siege','assault','blocking','withdraw','handover'].includes(action.template) && !action.review,'未接入或待核模板')
+      assert.ok(['march','pursuit','cross','siege','assault','blocking','withdraw','handover','engage','point'].includes(action.template) && !action.review,'未接入或待核模板')
       if (!['march','pursuit'].includes(action.template)) assert.ok(stageId,'须绑定战役阶段')
       if (action.template==='siege') {
         assert.ok(event.patches.encirclement && stage.regionId && !action.region,'合围需有包围配置，目标沿用阶段地点')
       }
       if (action.template==='pursuit') assert.ok(action.targets?.length,'追击必须明确目标')
-      assert.ok(action.units?.length,'运行配置需明确行动部队')
+      assert.ok(action.template==='point' ? action.units?.length===0 : action.units?.length,'部队绑定与行动类型不符')
     }
     const spec = catalog[action.template]
     assert.ok(spec?.requires, '模板不存在 '+action.template)
@@ -55,6 +55,9 @@ for (const {eventId,stageId,actions} of plans) {
     const end = stage.endDate ?? event.endDate ?? stage.date
     const to = day(action.to ?? end)
     assert.ok(stage.date<=from && from<=to && to<=end,'行动超出阶段 '+from)
+    if (action.trailFrom) {
+      assert.ok(day(action.trailFrom)<=from && action.units.every(id=>units.get(id)?.keyframes?.some(k=>k.date===action.trailFrom)),'缺少已知行程起点')
+    }
     const actors = action.units ?? stage.unitIds ?? []
     const targets = action.targets ?? stage.targetUnitIds ?? []
     const region = action.region ?? stage.regionId ?? event.regionIds?.[0]
@@ -66,7 +69,7 @@ for (const {eventId,stageId,actions} of plans) {
       assert.deepEqual(prior.keyframes.at(-1).lonLat,next.keyframes[0].lonLat,'交接位置不一致')
     }
     const req = spec.requires
-    if (['site','opposedSite'].includes(req)) assert.ok(regions.has(region),'缺地点 '+region)
+    if (['site','opposedSite'].includes(req)) assert.ok(stage.battleMarker?.lonLat && !action.region || regions.has(region),'缺地点 '+region)
     if (req==='railway') assert.ok(lines.has(action.railway),'缺铁路线')
     if (['opposedRoute','opposedSite'].includes(req)) assert.ok(targets.length,'缺对方')
     if (['route','opposedRoute','opposedSite','crossings'].includes(req)) assert.ok(actors.length,'缺行动部队')
@@ -74,7 +77,7 @@ for (const {eventId,stageId,actions} of plans) {
       const unit = units.get(id)
       assert.ok(unit && (!unit.activeFrom || unit.activeFrom<=to) && (!unit.activeUntil || unit.activeUntil>=from),'部队展示期无交集 '+id)
       if (['route','opposedRoute'].includes(req) && actors.includes(id))
-        assert.ok(unit.keyframes?.some((k,i,a)=>i && a[i-1].date<to && k.date>from),'无相交行程 '+id)
+        assert.ok(unit.keyframes?.some((k,i,a)=>i && a[i-1].date<to && k.date>(action.trailFrom ?? from)),'无相交行程 '+id)
     }
     if (live && ['route','opposedRoute'].includes(req)) for (const id of actors) {
       assert.ok(!occupied.some(x=>x.id===id && x.from<=to && x.to>=from),'机动时段冲突 '+id)

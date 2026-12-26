@@ -1,6 +1,6 @@
 # 新战斗怎么录入
 
-本目录保留设计样本。v0.46.3 已在网页接入 march、pursuit、cross、siege、assault、blocking、withdraw、handover，运行配置见 [actionTemplates.json](../../src/data/actionTemplates.json)。运行配置需显式写 units，不能含 review；同一部队的机动时间窗不能重叠。march 可用 previousUnit 接续上一条记录，要求日期相邻且首尾坐标一致。仅用于已有陆路关键帧的概略机动。cross 按行动窗口和渡口 startDate 取交集，未配置的渡口保持原逻辑。npm test 会检查运行配置，其余模板仍在设计阶段。
+本目录保留设计样本。v0.46.4 已在网页接入 march、pursuit、cross、siege、assault、blocking、withdraw、handover、engage、point，运行配置见 [actionTemplates.json](../../src/data/actionTemplates.json)。运行配置需显式写 units，不能含 review；同一部队的机动时间窗不能重叠。march 可用 previousUnit 接续上一条记录，要求日期相邻且首尾坐标一致。仅用于已有陆路关键帧的概略机动。cross 按行动窗口和渡口 startDate 取交集，未配置的渡口保持原逻辑。point 用 units: [] 保留地点提示。trailFrom 可指定已有关键帧作为轨迹起点。修改后运行 npm run audit:actions 更新[覆盖表](../ACTION-COVERAGE.md)，再运行 npm test 检查配置与覆盖表，其余模板仍在设计阶段。
 
 先在项目根目录执行 `node scripts/preview-templates.mjs` 查看样例。复制 [examples.json](examples.json) 中相近的一组到自己的 JSON 数组，用 `node scripts/preview-templates.mjs 文件路径` 检查。命令只读，输出各行动的时段、渡点启用日和远近视角的文字预览。
 

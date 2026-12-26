@@ -1,11 +1,13 @@
+import {projectLonLat, type ProjectionConfig} from './geoProjection';
 import plans from '../data/actionTemplates.json';
 import type { HistoricalEvent, UnitState, Point } from '../types/schema';
 
 interface Action {
-  template: 'march'|'pursuit'|'withdraw'|'cross'|'blocking'|'assault'|'siege'|'handover';
+  template: 'march'|'pursuit'|'withdraw'|'engage'|'point'|'cross'|'blocking'|'assault'|'siege'|'handover';
   from?: string;
   to?: string;
   previousUnit?: string;
+  trailFrom?: string;
   units: string[];
   targets?: string[];
   points?: string[];
@@ -25,7 +27,7 @@ export function stageActions(eventId:string, stageId:string, date:string) {
 }
 
 // Each frame is reconstructed from the date. Scrubbing doesn't depend on previous frames.
-export function applyActions(events: HistoricalEvent[], units: Record<string,UnitState>, date: string) {
+export function applyActions(events: HistoricalEvent[], units: Record<string,UnitState>, date: string, projection: ProjectionConfig) {
   const crossingWindows = new Map<string,boolean>();
   for (const plan of plans as Plan[]) {
     const event = events.find(e => e.id === plan.eventId);
@@ -51,8 +53,15 @@ export function applyActions(events: HistoricalEvent[], units: Record<string,Uni
         const reached = u.unit.keyframes?.filter(frame=>frame.date<=date).pop();
         if (reached?.mission) u.mission = reached.mission;
         const previous = action.previousUnit ? units[action.previousUnit] : undefined;
+        // Scope this trail to this action. Include the nearest departure anchor,
+        // never an earlier campaign by the same formation.
+        const reachedFrames = (u.unit.keyframes ?? []).filter(k=>k.date<=date && k.lonLat);
+        const start = action.trailFrom ?? from;
+        const anchor = reachedFrames.filter(k=>k.date<=start).pop();
+        const current = reachedFrames.filter(k=>k.date>=start || k===anchor)
+          .map(k=>projectLonLat(k.lonLat!,projection));
         const points: Point[] = [];
-        for (const p of [...(previous?.trailPoints ?? []),...(u.trailPoints ?? []),{x:u.x,y:u.y}]) {
+        for (const p of [...(previous?.trailPoints ?? []),...current,{x:u.x,y:u.y}]) {
           const last = points[points.length-1];
           if (!last || Math.hypot(last.x-p.x,last.y-p.y)>0.001) points.push(p);
         }

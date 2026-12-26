@@ -1,0 +1,2062 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type {
+  CommandSymbol,
+  EncirclementArcSegment,
+  Faction,
+  GeoJsonFeatureCollection,
+  HistoricalEvent,
+  HistoricalProvinceLabel,
+  LayerVisibility,
+  PlaceNameMode,
+  RailwayLine,
+  RegionState,
+  TerrainData,
+  UnitState,
+  WorldState,
+} from '../types/schema';
+import {
+  DEFAULT_CHINA_PROJECTION,
+  geoJsonGeometryToPath,
+  lineToSvgPath,
+  buildCurvedArcPath,
+  projectLonLat,
+} from '../engine/geoProjection';
+import { computeVoronoiCells } from '../engine/voronoi';
+import { formatTroopsWan } from '../engine/timelineEngine';
+import { PixelAvatar } from './PixelAvatar';
+
+interface StrategyMapProps {
+  worldState: WorldState;
+  factions: Faction[];
+  geoJsonModern: GeoJsonFeatureCollection;
+  geoJson1947: GeoJsonFeatureCollection;
+  historicalProvinces: HistoricalProvinceLabel[];
+  railways: RailwayLine[];
+  terrain: TerrainData;
+  placeNameMode: PlaceNameMode;
+  layers: LayerVisibility;
+  onToggleLayer: (key: keyof LayerVisibility) => void;
+  selectedRegionId: string | null;
+  selectedUnitId: string | null;
+  selectedRailwayId: string | null;
+  onSelectRegion: (regionId: string) => void;
+  onSelectUnit: (unitId: string) => void;
+  onSelectRailway: (railwayId: string | null) => void;
+  onOpenEventsForRegion: (regionId: string) => void;
+  focusedCampaign: HistoricalEvent | null;
+  onEnterCampaign: (campaignId: string) => void;
+  onExitCampaign: () => void;
+  showPatchPreview: boolean;
+}
+
+const MIN_ZOOM = 0.85;
+const MAX_ZOOM = 7.5;
+
+const LAYER_BUTTONS: { key: keyof LayerVisibility; label: string }[] = [
+  { key: 'voronoi', label: '控制面' },
+  { key: 'terrain', label: '山川地形' },
+  { key: 'zones', label: '城市点' },
+  { key: 'cityStats', label: '城市数值' },
+  { key: 'transport', label: '铁路干线' },
+  { key: 'military', label: '军事行动' },
+  { key: 'unitLabels', label: '部队名称' },
+  { key: 'allUnits', label: '常驻部队' },
+  { key: 'policy', label: '政令经济' },
+  { key: 'characters', label: '人物行程' },
+  { key: 'historicalProvinces', label: '历史省名' },
+];
+
+const CommandIcon: React.FC<{
+  symbol: CommandSymbol;
+  x: number;
+  y: number;
+  size: number;
+  fill: string;
+  stroke: string;
+  strokeWidth?: number;
+  strokeDasharray?: string;
+}> = ({ symbol, x, y, size, fill, stroke, strokeWidth = 1.4, strokeDasharray }) => {
+  const half = size / 2;
+  if (symbol === 'square') {
+    return (
+      <rect
+        x={x - half}
+        y={y - half}
+        width={size}
+        height={size}
+        rx={1.5}
+        fill={fill}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+        strokeDasharray={strokeDasharray}
+      />
+    );
+  }
+  if (symbol === 'diamond') {
+    const pts = `${x},${y - half - 1.5} ${x + half + 1.5},${y} ${x},${y + half + 1.5} ${x - half - 1.5},${y}`;
+    return (
+      <polygon
+        points={pts}
+        fill={fill}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+        strokeDasharray={strokeDasharray}
+      />
+    );
+  }
+  if (symbol === 'triangle') {
+    const pts = `${x},${y - half - 1.5} ${x + half + 1.6},${y + half + 0.8} ${x - half - 1.6},${y + half + 0.8}`;
+    return (
+      <polygon
+        points={pts}
+        fill={fill}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+        strokeDasharray={strokeDasharray}
+      />
+    );
+  }
+  return (
+    <circle
+      cx={x}
+      cy={y}
+      r={half + 0.5}
+      fill={fill}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+      strokeDasharray={strokeDasharray}
+    />
+  );
+};
+
+function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+}
+
+function describeArcPath(cx: number, cy: number, r: number, startDeg: number, endDeg: number): string {
+  const start = polarToCartesian(cx, cy, r, startDeg);
+  const end = polarToCartesian(cx, cy, r, endDeg);
+  const span = Math.abs(endDeg - startDeg);
+  const largeArc = span > 180 ? 1 : 0;
+  const sweep = endDeg >= startDeg ? 1 : 0;
+  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 ${largeArc} ${sweep} ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+}
+
+function lerpHexColor(a: string, b: string, t: number): string {
+  const clamped = Math.max(0, Math.min(1, t));
+  const pa = a.replace('#', '');
+  const pb = b.replace('#', '');
+  const ra = parseInt(pa.slice(0, 2), 16);
+  const ga = parseInt(pa.slice(2, 4), 16);
+  const ba = parseInt(pa.slice(4, 6), 16);
+  const rb = parseInt(pb.slice(0, 2), 16);
+  const gb = parseInt(pb.slice(2, 4), 16);
+  const bb = parseInt(pb.slice(4, 6), 16);
+  const r = Math.round(ra + (rb - ra) * clamped);
+  const g = Math.round(ga + (gb - ga) * clamped);
+  const bl = Math.round(ba + (bb - ba) * clamped);
+  return `rgb(${r}, ${g}, ${bl})`;
+}
+
+export const StrategyMap: React.FC<StrategyMapProps> = ({
+  worldState,
+  factions,
+  geoJsonModern,
+  geoJson1947,
+  historicalProvinces,
+  railways,
+  terrain,
+  placeNameMode,
+  layers,
+  onToggleLayer,
+  selectedRegionId,
+  selectedUnitId,
+  selectedRailwayId,
+  onSelectRegion,
+  onSelectUnit,
+  onSelectRailway,
+  onOpenEventsForRegion,
+  focusedCampaign,
+  onEnterCampaign,
+  onExitCampaign,
+  showPatchPreview,
+}) => {
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [hoveredRegionId, setHoveredRegionId] = useState<string | null>(null);
+  const [hoveredRailwayId, setHoveredRailwayId] = useState<string | null>(null);
+  const [hoveredUnitId, setHoveredUnitId] = useState<string | null>(null);
+  const [hoveredArc, setHoveredArc] = useState<EncirclementArcSegment | null>(null);
+  const dragRef = useRef<{ active: boolean; startX: number; startY: number; baseX: number; baseY: number }>({
+    active: false,
+    startX: 0,
+    startY: 0,
+    baseX: 0,
+    baseY: 0,
+  });
+
+  const cxView = DEFAULT_CHINA_PROJECTION.width / 2;
+  const cyView = DEFAULT_CHINA_PROJECTION.height / 2;
+
+  useEffect(() => {
+    if (focusedCampaign?.theaterCenterLonLat) {
+      const targetPt = projectLonLat(focusedCampaign.theaterCenterLonLat, DEFAULT_CHINA_PROJECTION);
+      const targetZoom = focusedCampaign.theaterZoom ?? 4.2;
+      setZoom(targetZoom);
+      setPan({
+        x: (cxView - targetPt.x) * targetZoom,
+        y: (cyView - targetPt.y) * targetZoom,
+      });
+    } else {
+      setZoom(1);
+      setPan({ x: 0, y: 0 });
+    }
+  }, [focusedCampaign?.id, cxView, cyView]);
+
+  const labelScale = Math.max(0.24, Math.min(1, 1 / Math.pow(zoom, 0.56)));
+
+  const factionMap = useMemo(() => {
+    const m = new Map<string, Faction>();
+    for (const f of factions) m.set(f.id, f);
+    return m;
+  }, [factions]);
+
+  /**
+   * PURE SINGLE-BORDER ARCHITECTURE (v6):
+   * - `modernBaseGeo` provides the high-res China landmass, Voronoi <clipPath>, and outer coastline silhouette.
+   * - In MODERN mode: render `modernBaseGeo.provinces` with internal borders stroked.
+   * - In HISTORICAL (1945–1949) mode: render `modernBaseGeo.provinces` via a two-pass silhouette
+   *   (Pass 1 outer dark halo, Pass 2 fill="url(#landBase)" stroke="none") so ZERO modern internal
+   *   province lines show — then overlay ONLY `innerHistoricalGeo` from chinaProvinces1947.geojson!
+   */
+  const modernBaseGeo = useMemo(() => {
+    const outlines: { key: string; d: string; name: string }[] = [];
+    const provinces: { key: string; d: string; name: string }[] = [];
+    const hints: { key: string; d: string }[] = [];
+    const rivers: { key: string; d: string; name: string }[] = [];
+
+    geoJsonModern.features.forEach((feat, idx) => {
+      const layer = String(feat.properties?.layer ?? '');
+      const name = String(feat.properties?.name ?? `f_${idx}`);
+      const d = geoJsonGeometryToPath(feat.geometry, DEFAULT_CHINA_PROJECTION);
+      if (!d) return;
+
+      if (layer === 'river') {
+        rivers.push({ key: `mr-${idx}`, d, name });
+      } else if (layer === 'province_hint') {
+        hints.push({ key: `mh-${idx}`, d });
+      } else if (layer === 'outline') {
+        outlines.push({ key: `mo-${idx}`, d, name });
+      } else if (feat.geometry.type === 'Polygon' || feat.geometry.type === 'MultiPolygon') {
+        provinces.push({ key: `mp-${idx}`, d, name });
+      }
+    });
+
+    const clipPaths =
+      outlines.length > 0 ? outlines.map((o) => o.d) : provinces.map((p) => p.d);
+
+    return { outlines, provinces, hints, rivers, clipPaths };
+  }, [geoJsonModern]);
+
+  const innerHistoricalGeo = useMemo(() => {
+    const dividers: { key: string; d: string; name: string; isHist: boolean }[] = [];
+    const hints: { key: string; d: string }[] = [];
+    const rivers: { key: string; d: string; name: string }[] = [];
+
+    geoJson1947.features.forEach((feat, idx) => {
+      const layer = String(feat.properties?.layer ?? '');
+      const name = String(feat.properties?.name ?? `h_${idx}`);
+      if (layer === 'outline') return;
+
+      const d = geoJsonGeometryToPath(feat.geometry, DEFAULT_CHINA_PROJECTION);
+      if (!d) return;
+
+      if (layer === 'river') {
+        rivers.push({ key: `hr-${idx}`, d, name });
+      } else if (layer === 'province_hint') {
+        hints.push({ key: `hh-${idx}`, d });
+      } else if (feat.geometry.type === 'Polygon' || feat.geometry.type === 'MultiPolygon') {
+        dividers.push({ key: `hp-${idx}`, d, name, isHist: layer === 'province_hist' });
+      }
+    });
+
+    return { dividers, hints, rivers };
+  }, [geoJson1947]);
+
+  const voronoiCells = useMemo(() => {
+    const sites = Object.values(worldState.regions)
+      .filter((rs) => !rs.region.theaterOnly)
+      .map((rs) => ({
+        id: rs.region.id,
+        x: rs.x,
+        y: rs.y,
+        maxRadius: rs.region.maxInfluenceRadius,
+      }));
+    return computeVoronoiCells(sites, DEFAULT_CHINA_PROJECTION.width, DEFAULT_CHINA_PROJECTION.height);
+  }, [worldState.regions]);
+
+  const projectedRailLines = useMemo(() => {
+    return railways.map((line) => ({
+      line,
+      segments: line.segments.map((seg) => ({
+        ...seg,
+        d: lineToSvgPath(seg.coords, DEFAULT_CHINA_PROJECTION),
+      })),
+    }));
+  }, [railways]);
+
+  const projectedTerrain = useMemo(() => {
+    return {
+      rivers: terrain.rivers.map((r) => ({
+        ...r,
+        d: lineToSvgPath(r.coords, DEFAULT_CHINA_PROJECTION),
+        mid: projectLonLat(r.coords[Math.floor(r.coords.length / 2)], DEFAULT_CHINA_PROJECTION),
+      })),
+      mountains: terrain.mountains.map((m) => ({
+        ...m,
+        d: lineToSvgPath(m.coords, DEFAULT_CHINA_PROJECTION),
+        pts: m.coords.map((c) => projectLonLat(c, DEFAULT_CHINA_PROJECTION)),
+        mid: projectLonLat(m.coords[Math.floor(m.coords.length / 2)], DEFAULT_CHINA_PROJECTION),
+      })),
+    };
+  }, [terrain]);
+
+  const projectedHistProvinces = useMemo(
+    () =>
+      historicalProvinces.map((hp) => ({
+        ...hp,
+        pt: projectLonLat(hp.lonLat, DEFAULT_CHINA_PROJECTION),
+      })),
+    [historicalProvinces]
+  );
+
+  const activeRailwayId = selectedRailwayId || hoveredRailwayId;
+  const activeRailwayInfo = useMemo(() => {
+    if (!activeRailwayId) return null;
+    const found = projectedRailLines.find((r) => r.line.id === activeRailwayId);
+    if (!found) return null;
+    const severedCount = found.segments.filter((seg) => {
+      const a = worldState.regions[seg.fromRegionId]?.pointOwner;
+      const b = worldState.regions[seg.toRegionId]?.pointOwner;
+      return a && b && a !== b;
+    }).length;
+    const firstCity = worldState.regions[found.segments[0]?.fromRegionId]?.region.historicalShortName;
+    const lastCity =
+      worldState.regions[found.segments[found.segments.length - 1]?.toRegionId]?.region.historicalShortName;
+    return {
+      line: found.line,
+      severedCount,
+      totalSegments: found.segments.length,
+      endpoints: firstCity && lastCity ? `${firstCity} — ${lastCity}` : found.line.note || '',
+    };
+  }, [activeRailwayId, projectedRailLines, worldState.regions]);
+
+  const { eventCountByRegion, eventTitlesByRegion } = useMemo(() => {
+    const counts = new Map<string, number>();
+    const titles = new Map<string, string[]>();
+    for (const evt of worldState.activeEvents) {
+      const rids = evt.regionIds ?? [];
+      for (const rid of rids) {
+        counts.set(rid, (counts.get(rid) ?? 0) + 1);
+        const arr = titles.get(rid) ?? [];
+        arr.push(evt.title);
+        titles.set(rid, arr);
+      }
+    }
+    return { eventCountByRegion: counts, eventTitlesByRegion: titles };
+  }, [worldState.activeEvents]);
+
+  // Continuous main-map animation: ALL active units appear directly on the main map!
+  const visibleUnits = useMemo(() => {
+    return worldState.units.filter((us) => (layers.allUnits || us.active) && !(us.unit.hideWhenGarrisoned && !us.moving));
+  }, [worldState.units, layers.allUnits]);
+
+  const unitById = useMemo(() => {
+    const m = new Map<string, UnitState>();
+    for (const u of worldState.units) m.set(u.unit.id, u);
+    return m;
+  }, [worldState.units]);
+
+  // Show Huaihai zoom-in shortcut pill when not already zoomed into that theater
+  const activeTheaterCampaigns = useMemo(() => {
+    if (focusedCampaign) return [];
+    return worldState.activeEvents.filter(
+      (evt) => evt.theaterCenterLonLat && evt.childStages && evt.childStages.length > 0
+    );
+  }, [worldState.activeEvents, focusedCampaign]);
+
+  const activePolicyEvents = worldState.activeEvents.filter((e) => e.type === 'policy');
+
+  const hoveredUnit = hoveredUnitId ? unitById.get(hoveredUnitId) ?? null : null;
+
+  const isHuaihaiWindow =
+    worldState.date >= '1948-11-01' && worldState.date <= '1949-01-15';
+
+  // Reveal micro-nodes whenever zoomed >= 1.8× OR during the active Huaihai window
+  const visibleRegions = useMemo(() => {
+    return Object.values(worldState.regions).filter((rs) => {
+      if (!rs.region.theaterOnly) return true;
+      if (zoom >= 1.8) return true;
+      if (focusedCampaign && rs.region.campaignId === focusedCampaign.id) return true;
+      if (rs.region.campaignId === 'evt_1948_huaihai_stub' && isHuaihaiWindow) return true;
+      if (rs.region.campaignId === 'evt_1948_liaoshen' && worldState.date >= '1948-09-10' && worldState.date <= '1948-11-05') return true;
+      if (rs.region.campaignId === 'evt_1948_pingjin' && worldState.date >= '1948-11-28' && worldState.date <= '1949-02-02') return true;
+      if (rs.region.campaignId === 'evt_1947_menglianggu' && worldState.date >= '1947-05-10' && worldState.date <= '1947-05-22') return true;
+      if (rs.region.campaignId === 'evt_1946_zhongyuan_breakout' && worldState.date >= '1946-06-20' && worldState.date <= '1946-08-15') return true;
+      if (rs.region.campaignId === 'evt_1946_suzhong' && worldState.date >= '1946-07-10' && worldState.date <= '1946-09-03') return true;
+      if (rs.region.campaignId === 'evt_1947_lunan' && worldState.date >= '1947-01-01' && worldState.date <= '1947-01-24') return true;
+      if (rs.region.campaignId === 'evt_1947_laiwu' && worldState.date >= '1947-02-15' && worldState.date <= '1947-03-01') return true;
+      if (rs.region.campaignId === 'evt_1947_shijiazhuang' && worldState.date >= '1947-10-18' && worldState.date <= '1947-11-16') return true;
+      if (rs.region.campaignId === 'evt_1947_chenxie' && worldState.date >= '1947-08-18' && worldState.date <= '1948-03-20') return true;
+      if (rs.region.campaignId === 'evt_1947_yanan_withdraw' && worldState.date >= '1947-03-19' && worldState.date <= '1947-08-30') return true;
+      if (rs.region.campaignId === 'evt_1948_xifu_longdong' && worldState.date >= '1948-04-20' && worldState.date <= '1948-05-15') return true;
+      if (rs.region.campaignId === 'evt_1948_yudong' && worldState.date >= '1948-06-15' && worldState.date <= '1948-10-28') return true;
+      if (rs.region.campaignId === 'evt_1950_hainan' && worldState.date >= '1950-03-01' && worldState.date <= '1950-05-01') return true;
+      if (rs.region.campaignId === 'evt_1949_shanghai_campaign' && worldState.date >= '1949-05-10' && worldState.date <= '1949-05-30') return true;
+      if (rs.region.campaignId === 'evt_1948_yichuan' && worldState.date >= '1948-02-20' && worldState.date <= '1948-04-28') return true;
+      if (rs.region.campaignId === 'evt_1949_northwest' && worldState.date >= '1949-07-08' && worldState.date <= '1949-09-28') return true;
+      if (rs.region.campaignId === 'evt_1948_xibaipo' && worldState.date >= '1948-05-24' && worldState.date <= '1949-03-28') return true;
+      return false;
+    });
+  }, [worldState.regions, worldState.date, zoom, focusedCampaign, isHuaihaiWindow]);
+
+  // v11.1: Smooth 'counter -> segmented arc -> counter' morph map driven by active event childStages (works at all zoom levels)
+  const unitArcMorphMap = useMemo(() => {
+    const map = new Map<string, number>();
+    const curMs = Date.parse(worldState.date + 'T00:00:00Z');
+    const FADE_MS = 2 * 86400000; // 2-day smooth ramp in/out
+    const setMin = (uid: string, alpha: number) => {
+      const prev = map.get(uid);
+      if (prev === undefined || alpha < prev) map.set(uid, alpha);
+    };
+    for (const evt of worldState.activeEvents) {
+      for (const st of evt.childStages ?? []) {
+        if (!st.arcSegments || st.arcSegments.length === 0) continue;
+        const sMs = Date.parse(st.date + 'T00:00:00Z');
+        const eMs = Date.parse((st.endDate || evt.endDate || st.date) + 'T00:00:00Z');
+        if (curMs < sMs || curMs > eMs) continue;
+        const span = Math.max(86400000, eMs - sMs);
+        const fadeIn = Math.min(1, (curMs - sMs) / Math.min(FADE_MS, span * 0.35));
+        const fadeOut = Math.min(1, (eMs - curMs) / Math.min(FADE_MS, span * 0.35));
+        const blend = Math.max(0, Math.min(1, Math.min(fadeIn, fadeOut)));
+        // Core encirclement lowers attacker counter opacity to 0.0 (fully handed off to arc) with smooth 2-day ramp
+        const attackerAlpha = Number((1 - blend).toFixed(3));
+        for (const seg of st.arcSegments) {
+          if (seg.unitId) setMin(seg.unitId, attackerAlpha);
+        }
+      }
+    }
+    return map;
+  }, [worldState.activeEvents, worldState.date]);
+
+  // Also keep active siege targets subtly dimmed when enclosed (unless playing their elimination/defection ripple)
+  const activeSiegeRegionIds = useMemo(() => {
+    const rids = new Set<string>();
+    const curMs = Date.parse(worldState.date + 'T00:00:00Z');
+    for (const evt of worldState.activeEvents) {
+      for (const st of evt.childStages ?? []) {
+        if (!st.arcSegments || st.arcSegments.length === 0 || !st.regionId) continue;
+        const sMs = Date.parse(st.date + 'T00:00:00Z');
+        const eMs = Date.parse((st.endDate || evt.endDate || st.date) + 'T00:00:00Z');
+        if (curMs >= sMs && curMs <= eMs) rids.add(st.regionId);
+      }
+    }
+    return rids;
+  }, [worldState.activeEvents, worldState.date]);
+
+  const adjustZoom = (factor: number) => {
+    setZoom((z) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number((z * factor).toFixed(2)))));
+  };
+
+  const resetView = () => {
+    if (focusedCampaign) {
+      onExitCampaign();
+    } else {
+      setZoom(1);
+      setPan({ x: 0, y: 0 });
+    }
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    adjustZoom(e.deltaY < 0 ? 1.18 : 0.85);
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (e.button !== 0) return;
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      baseX: pan.x,
+      baseY: pan.y,
+    };
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (!dragRef.current.active) return;
+    setPan({
+      x: dragRef.current.baseX + (e.clientX - dragRef.current.startX),
+      y: dragRef.current.baseY + (e.clientY - dragRef.current.startY),
+    });
+  };
+
+  const stopDrag = () => {
+    dragRef.current.active = false;
+  };
+
+  const getCityShortLabel = (rs: RegionState) =>
+    placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
+
+  return (
+    <div className="map-viewport" onWheel={handleWheel}>
+      <svg
+        className="map-svg"
+        viewBox={`0 0 ${DEFAULT_CHINA_PROJECTION.width} ${DEFAULT_CHINA_PROJECTION.height}`}
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="1945至1949年中国历史战略地图（WGS84地理投影）"
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={stopDrag}
+        onMouseLeave={stopDrag}
+        onClick={() => onSelectRailway(null)}
+        style={{ cursor: dragRef.current.active ? 'grabbing' : 'grab' }}
+      >
+        <defs>
+          <pattern id="retroGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.045)" strokeWidth="1" />
+          </pattern>
+          <pattern id="landBase" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="#dfd5be" />
+            <rect width="2" height="2" fill="rgba(120,108,85,0.06)" />
+          </pattern>
+          <pattern id="disputedHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="rgba(176,162,130,0.22)" />
+            <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(120,106,78,0.28)" strokeWidth="2.4" />
+          </pattern>
+          <clipPath id="chinaMainlandClip">
+            {modernBaseGeo.clipPaths.map((d, i) => (
+              <path key={`clip-${i}`} d={d} />
+            ))}
+          </clipPath>
+          <marker id="arrowSolid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f4c95d" stroke="#11161c" strokeWidth="1" />
+          </marker>
+          <marker id="arrowDashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(200, 62, 55, 0.85)" />
+          </marker>
+          <marker id="arrowChar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f7e3a1" stroke="#11161c" strokeWidth="0.8" />
+          </marker>
+        </defs>
+
+        <rect
+          x={0}
+          y={0}
+          width={DEFAULT_CHINA_PROJECTION.width}
+          height={DEFAULT_CHINA_PROJECTION.height}
+          fill="url(#retroGrid)"
+        />
+
+        <g
+          className="map-camera-group"
+          transform={`translate(${pan.x}, ${pan.y}) translate(${cxView}, ${cyView}) scale(${zoom}) translate(${-cxView}, ${-cyView})`}
+        >
+          {/* Base Land Layer: ALWAYS high-res silhouette from chinaProvinces.geojson */}
+          <g className="layer-geography-base">
+            {modernBaseGeo.outlines.map((o) => (
+              <g key={o.key}>
+                <path d={o.d} fill="#1b2631" transform="translate(3, 4)" opacity={0.35} />
+                <path
+                  d={o.d}
+                  fill="url(#landBase)"
+                  stroke="#5a503f"
+                  strokeWidth={1.1 / Math.sqrt(zoom)}
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+              </g>
+            ))}
+
+            {modernBaseGeo.outlines.length === 0 && placeNameMode === 'historical' && (
+              <>
+                {/* Pass 1: Outer silhouette stroke only */}
+                {modernBaseGeo.provinces.map((p) => (
+                  <path
+                    key={`sil-${p.key}`}
+                    d={p.d}
+                    fill="#5a503f"
+                    stroke="#5a503f"
+                    strokeWidth={2.0 / Math.sqrt(zoom)}
+                    strokeLinejoin="round"
+                  />
+                ))}
+                {/* Pass 2: Seamless landmass fill with stroke="none" — ZERO modern internal borders! */}
+                {modernBaseGeo.provinces.map((p) => (
+                  <path
+                    key={`fill-${p.key}`}
+                    d={p.d}
+                    fill="url(#landBase)"
+                    stroke="none"
+                  />
+                ))}
+              </>
+            )}
+
+            {modernBaseGeo.outlines.length === 0 && placeNameMode === 'modern' &&
+              modernBaseGeo.provinces.map((p) => (
+                <path
+                  key={`base-${p.key}`}
+                  d={p.d}
+                  fill="url(#landBase)"
+                  stroke="#6b604b"
+                  strokeWidth={0.85 / Math.sqrt(zoom)}
+                  strokeLinejoin="round"
+                >
+                  <title>{p.name}</title>
+                </path>
+              ))}
+          </g>
+
+          {/* Radius-Clamped Voronoi Territory Layer clipped strictly to high-res modern coastline */}
+          {layers.voronoi && (
+            <g className="layer-voronoi" clipPath="url(#chinaMainlandClip)">
+              {voronoiCells.map((cell) => {
+                const rs = worldState.regions[cell.id];
+                if (!rs || !cell.pathD) return null;
+                const faction = factionMap.get(rs.surfaceOwner);
+                const fill =
+                  rs.surfaceOwner === 'neutral'
+                    ? 'url(#disputedHatch)'
+                    : faction?.surfaceColor ?? 'rgba(176,162,130,0.22)';
+                return (
+                  <path
+                    key={cell.id}
+                    d={cell.pathD}
+                    fill={fill}
+                    stroke="rgba(60,52,40,0.12)"
+                    strokeWidth={0.7 / Math.sqrt(zoom)}
+                  />
+                );
+              })}
+            </g>
+          )}
+
+          {/* SINGLE Clean Set of Inner Administrative Divider Lines */}
+          <g className="layer-boundaries" clipPath="url(#chinaMainlandClip)" style={{ pointerEvents: 'none' }}>
+            {placeNameMode === 'historical' ? (
+              <>
+                {innerHistoricalGeo.dividers.map((p) => (
+                  <path
+                    key={p.key}
+                    d={p.d}
+                    fill="none"
+                    stroke="rgba(92, 58, 28, 0.54)"
+                    strokeWidth={(p.isHist ? 1.1 : 0.85) / Math.sqrt(zoom)}
+                    strokeDasharray={p.isHist ? '5 3' : undefined}
+                    strokeLinejoin="round"
+                  />
+                ))}
+                {innerHistoricalGeo.hints.map((h) => (
+                  <path
+                    key={h.key}
+                    d={h.d}
+                    fill="none"
+                    stroke="rgba(90, 80, 63, 0.36)"
+                    strokeWidth={0.85 / Math.sqrt(zoom)}
+                    strokeDasharray="4 4"
+                  />
+                ))}
+                {innerHistoricalGeo.rivers.map((r) => (
+                  <path
+                    key={r.key}
+                    d={r.d}
+                    fill="none"
+                    stroke={r.name === '黄河' ? '#6895b4' : '#5382a6'}
+                    strokeWidth={(r.name === '黄河' ? 1.9 : 2.3) / Math.sqrt(zoom)}
+                    strokeLinecap="round"
+                    opacity={0.74}
+                  />
+                ))}
+              </>
+            ) : (
+              <>
+                {modernBaseGeo.hints.map((h) => (
+                  <path
+                    key={h.key}
+                    d={h.d}
+                    fill="none"
+                    stroke="rgba(90, 80, 63, 0.34)"
+                    strokeWidth={0.85 / Math.sqrt(zoom)}
+                    strokeDasharray="4 4"
+                  />
+                ))}
+                {modernBaseGeo.rivers.map((r) => (
+                  <path
+                    key={r.key}
+                    d={r.d}
+                    fill="none"
+                    stroke={r.name === '黄河' ? '#6895b4' : '#5382a6'}
+                    strokeWidth={(r.name === '黄河' ? 1.9 : 2.3) / Math.sqrt(zoom)}
+                    strokeLinecap="round"
+                    opacity={0.74}
+                  />
+                ))}
+              </>
+            )}
+          </g>
+
+          {/* Lightweight Vintage Terrain Layer */}
+          {layers.terrain && (
+            <g className="layer-terrain" style={{ pointerEvents: 'none' }}>
+              {projectedTerrain.rivers.map((r) => (
+                <g key={r.id}>
+                  <path
+                    d={r.d}
+                    fill="none"
+                    stroke="rgba(78, 128, 164, 0.44)"
+                    strokeWidth={(r.name === '长江' || r.name === '黄河' ? 2.1 : 1.4) / Math.sqrt(zoom)}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  {zoom >= 1.3 && !focusedCampaign && (
+                    <text
+                      x={r.mid.x}
+                      y={r.mid.y - 3 * labelScale}
+                      textAnchor="middle"
+                      fill="rgba(53, 98, 130, 0.72)"
+                      fontSize={7.6 * labelScale}
+                      fontStyle="italic"
+                    >
+                      {r.name}
+                    </text>
+                  )}
+                </g>
+              ))}
+              {projectedTerrain.mountains.map((m) => (
+                <g key={m.id}>
+                  <path
+                    d={m.d}
+                    fill="none"
+                    stroke="rgba(105, 86, 62, 0.28)"
+                    strokeWidth={1.5 / Math.sqrt(zoom)}
+                    strokeDasharray="3 4"
+                  />
+                  {m.pts.map((pt, i) => (
+                    <path
+                      key={`${m.id}-${i}`}
+                      d={`M ${pt.x - 4 * labelScale} ${pt.y + 2.5 * labelScale} L ${pt.x} ${pt.y - 3.2 * labelScale} L ${pt.x + 4 * labelScale} ${pt.y + 2.5 * labelScale}`}
+                      fill="none"
+                      stroke="rgba(96, 76, 54, 0.45)"
+                      strokeWidth={1.1 / Math.sqrt(zoom)}
+                    />
+                  ))}
+                  {!focusedCampaign && (
+                    <text
+                      x={m.mid.x}
+                      y={m.mid.y + 10 * labelScale}
+                      textAnchor="middle"
+                      fill="rgba(92, 72, 48, 0.62)"
+                      fontSize={7.8 * labelScale}
+                      letterSpacing="0.8"
+                    >
+                      {m.name}
+                    </text>
+                  )}
+                </g>
+              ))}
+            </g>
+          )}
+
+          {/* Historical Province Labels */}
+          {layers.historicalProvinces && !focusedCampaign && (
+            <g className="layer-historical-provinces" style={{ pointerEvents: 'none' }}>
+              {projectedHistProvinces.map((hp) => {
+                if (hp.priority === 'secondary' && zoom < 1.35) return null;
+                return (
+                  <g key={hp.id} transform={`translate(${hp.pt.x}, ${hp.pt.y}) scale(${labelScale})`}>
+                    <text
+                      x={0}
+                      y={0}
+                      textAnchor="middle"
+                      fill="rgba(74, 52, 28, 0.65)"
+                      fontSize={hp.priority === 'primary' ? '9.8' : '8.8'}
+                      fontWeight="700"
+                      letterSpacing="1"
+                      style={{ paintOrder: 'stroke', stroke: 'rgba(244,235,208,0.85)', strokeWidth: 2.5 }}
+                    >
+                      {hp.name}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* Clickable & Hoverable Trunk Railways */}
+          {layers.transport && (
+            <g className="layer-railways">
+              {projectedRailLines.map(({ line, segments }) => {
+                const isLineHighlighted = activeRailwayId === line.id;
+                return (
+                  <g
+                    key={line.id}
+                    className={`railway-line-group ${isLineHighlighted ? 'highlighted' : ''}`}
+                    style={{ cursor: 'pointer' }}
+                    onMouseEnter={() => setHoveredRailwayId(line.id)}
+                    onMouseLeave={() => setHoveredRailwayId((h) => (h === line.id ? null : h))}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectRailway(selectedRailwayId === line.id ? null : line.id);
+                    }}
+                  >
+                    {segments.map((seg) => {
+                      const fromOwner = worldState.regions[seg.fromRegionId]?.pointOwner;
+                      const toOwner = worldState.regions[seg.toRegionId]?.pointOwner;
+                      const isSevered = fromOwner && toOwner && fromOwner !== toOwner;
+                      return (
+                        <g key={seg.id}>
+                          <path
+                            d={seg.d}
+                            fill="none"
+                            stroke="transparent"
+                            strokeWidth={10 / Math.sqrt(zoom)}
+                          />
+                          <path
+                            d={seg.d}
+                            fill="none"
+                            stroke={
+                              isLineHighlighted
+                                ? '#e6b84c'
+                                : isSevered
+                                ? '#b45309'
+                                : '#2a241d'
+                            }
+                            strokeWidth={(isLineHighlighted ? 3.8 : isSevered ? 2.5 : 2.0) / Math.sqrt(zoom)}
+                            strokeLinecap="round"
+                            opacity={isLineHighlighted ? 0.96 : isSevered ? 0.85 : 0.72}
+                          />
+                          <path
+                            d={seg.d}
+                            fill="none"
+                            stroke={isLineHighlighted ? '#11161c' : isSevered ? '#fde68a' : '#f1e8d2'}
+                            strokeWidth={0.95 / Math.sqrt(zoom)}
+                            strokeDasharray={isSevered ? '4 4' : '2.5 3.5'}
+                            opacity={0.92}
+                          />
+                        </g>
+                      );
+                    })}
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* 3-Stage Encirclement Visuals: Segmented Tactical Arcs + Supply-Cut Line (v6.1) */}
+          {layers.military && (
+            <g className="layer-encirclements">
+              {visibleRegions.map((rs) => {
+                if (!rs.encircledLabel) return null;
+                const stage = rs.encirclementStage ?? 2;
+                const color = rs.encircledColor || '#f4c95d';
+                const hasArcs = Boolean(rs.arcSegments && rs.arcSegments.length > 0);
+                const pocketR = (stage === 1 ? 24 : stage === 2 ? 20 : 17) * labelScale;
+                const [elx, ely] = rs.encircledLabelOffset ?? [0, pocketR / labelScale + 14];
+
+                return (
+                  <g key={`enc-${rs.region.id}`}>
+                    {/* Faint dashed supply-cut line from Nanjing toward encircled pocket */}
+                    {rs.supplyFromPoint && (
+                      <g style={{ pointerEvents: 'none' }}>
+                        <line
+                          x1={rs.supplyFromPoint.x}
+                          y1={rs.supplyFromPoint.y}
+                          x2={rs.x + (rs.supplyFromPoint.x - rs.x) * 0.22}
+                          y2={rs.y + (rs.supplyFromPoint.y - rs.y) * 0.22}
+                          stroke="rgba(169, 198, 232, 0.42)"
+                          strokeWidth={1.25 / Math.sqrt(zoom)}
+                          strokeDasharray="4 4"
+                        />
+                        {zoom >= 2.0 && rs.supplyLabel && (
+                          <g
+                            transform={`translate(${rs.x + (rs.supplyFromPoint.x - rs.x) * 0.48 + 34 * labelScale}, ${rs.y + (rs.supplyFromPoint.y - rs.y) * 0.48 - 10 * labelScale}) scale(${labelScale})`}
+                          >
+                            <rect
+                              x={-28}
+                              y={-6.5}
+                              width={56}
+                              height={12}
+                              rx={2}
+                              fill="rgba(17,22,28,0.88)"
+                              stroke="rgba(169,198,232,0.58)"
+                              strokeWidth={0.85}
+                            />
+                            <text x={0} y={2} textAnchor="middle" fill="#cbd8e8" fontSize="6.4" fontWeight="600">
+                              {rs.supplyLabel}
+                            </text>
+                          </g>
+                        )}
+                      </g>
+                    )}
+
+                    {/* Converging operational lines */}
+                    {rs.convergingFromPoints && stage <= 2 && (
+                      <g opacity={stage === 1 ? 0.88 : 0.36} style={{ pointerEvents: 'none' }}>
+                        {rs.convergingFromPoints.map((fp, i) => (
+                          <line
+                            key={`cv-${rs.region.id}-${i}`}
+                            x1={fp.x}
+                            y1={fp.y}
+                            x2={rs.x}
+                            y2={rs.y}
+                            stroke={color}
+                            strokeWidth={1.45 / Math.sqrt(zoom)}
+                            strokeDasharray="5 3"
+                            markerEnd="url(#arrowSolid)"
+                          />
+                        ))}
+                      </g>
+                    )}
+
+                    {/* Segmented Tactical Arc Ring (replaces redundant overlapping red counter!) */}
+                    {stage >= 2 && hasArcs && (
+                      <g className="encirclement-arc-ring">
+                        <circle
+                          cx={rs.x}
+                          cy={rs.y}
+                          r={pocketR - 2.5 * labelScale}
+                          fill={stage === 3 ? 'rgba(17,22,28,0.2)' : 'rgba(17,22,28,0.1)'}
+                          stroke="none"
+                          style={{ pointerEvents: 'none' }}
+                        />
+                        {rs.arcSegments!.map((seg) => {
+                          const isSiege = seg.task === 'siege';
+                          const isSegHovered = hoveredArc?.id === seg.id;
+                          const isParentSelected = selectedUnitId === seg.unitId;
+                          const arcR = (isSiege ? pocketR : pocketR + 3.2 * labelScale);
+                          const d = describeArcPath(rs.x, rs.y, arcR, seg.startAngle, seg.endAngle);
+                          const midDeg = (seg.startAngle + seg.endAngle) / 2;
+                          const lblPos = polarToCartesian(rs.x, rs.y, arcR + 9.5 * labelScale, midDeg);
+                          const anchor =
+                            Math.cos((midDeg * Math.PI) / 180) < -0.35
+                              ? 'end'
+                              : Math.cos((midDeg * Math.PI) / 180) > 0.35
+                              ? 'start'
+                              : 'middle';
+                          const shortSegLabel = isSiege ? '围攻' : '阻援';
+
+                          return (
+                            <g
+                              key={seg.id}
+                              style={{ cursor: 'pointer' }}
+                              onMouseEnter={() => setHoveredArc(seg)}
+                              onMouseLeave={() => setHoveredArc((h) => (h?.id === seg.id ? null : h))}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onSelectUnit(seg.unitId);
+                              }}
+                            >
+                              {/* Generous invisible hit path */}
+                              <path d={d} fill="none" stroke="transparent" strokeWidth={10 * labelScale} />
+                              {/* Dark crisp backing stroke */}
+                              <path
+                                d={d}
+                                fill="none"
+                                stroke="#11161c"
+                                strokeWidth={(isSiege ? 5.6 : 4.2) * labelScale}
+                                strokeLinecap={isSiege ? 'butt' : 'round'}
+                                opacity={0.82}
+                              />
+                              {/* Visible tactical arc slice */}
+                              <path
+                                d={d}
+                                fill="none"
+                                stroke={
+                                  isSegHovered || isParentSelected
+                                    ? '#ffe082'
+                                    : isSiege
+                                    ? '#c83e37'
+                                    : '#e6b84c'
+                                }
+                                strokeWidth={(isSegHovered || isParentSelected ? 4.4 : isSiege ? 3.8 : 2.5) * labelScale}
+                                strokeDasharray={isSiege ? undefined : `${3.8 * labelScale} ${2.8 * labelScale}`}
+                                strokeLinecap="butt"
+                              />
+                              {zoom >= 2.2 && !isSiege && (
+                                <text
+                                  x={lblPos.x}
+                                  y={lblPos.y}
+                                  textAnchor={anchor}
+                                  fill="#ffe082"
+                                  fontSize={6.5 * labelScale}
+                                  fontWeight="700"
+                                  style={{
+                                    pointerEvents: 'none',
+                                    paintOrder: 'stroke',
+                                    stroke: '#11161c',
+                                    strokeWidth: 2 * labelScale,
+                                  }}
+                                >
+                                  {rs.blockingLabel || shortSegLabel}
+                                </text>
+                              )}
+                            </g>
+                          );
+                        })}
+                        {zoom >= 1.8 && (
+                          <text
+                            x={rs.x + elx * labelScale}
+                            y={rs.y + ely * labelScale}
+                            textAnchor="middle"
+                            fill="#ffe082"
+                            fontSize={7.8 * labelScale}
+                            fontWeight="700"
+                            style={{
+                              pointerEvents: 'none',
+                              paintOrder: 'stroke',
+                              stroke: '#11161c',
+                              strokeWidth: 2.2 * labelScale,
+                            }}
+                          >
+                            {rs.encircledLabel}
+                          </text>
+                        )}
+                      </g>
+                    )}
+
+                    {/* Fallback dashed ring when no arcSegments are defined */}
+                    {stage >= 2 && !hasArcs && (
+                      <g style={{ pointerEvents: 'none' }}>
+                        <circle
+                          cx={rs.x}
+                          cy={rs.y}
+                          r={pocketR}
+                          fill={stage === 3 ? 'rgba(17,22,28,0.24)' : 'rgba(17,22,28,0.12)'}
+                          stroke={color}
+                          strokeWidth={(stage === 3 ? 1.8 : 2.4) / Math.sqrt(zoom)}
+                          strokeDasharray="5 3"
+                          className={stage === 2 ? 'encircle-ring-spin' : 'encircle-ring-fade'}
+                        />
+                        {zoom >= 1.8 && (
+                          <text
+                            x={rs.x + elx * labelScale}
+                            y={rs.y + ely * labelScale}
+                            textAnchor="middle"
+                            fill="#ffe082"
+                            fontSize={7.8 * labelScale}
+                            fontWeight="700"
+                            style={{ paintOrder: 'stroke', stroke: '#11161c', strokeWidth: 2.2 * labelScale }}
+                          >
+                            {rs.encircledLabel}
+                          </text>
+                        )}
+                      </g>
+                    )}
+
+                    {/* Blocking X marker only when no segmented blocking arc is already shown */}
+                    {rs.blockingPoint && !rs.arcSegments?.some((a) => a.task === 'blocking') && (
+                      <g
+                        transform={`translate(${rs.blockingPoint.x}, ${rs.blockingPoint.y}) scale(${labelScale})`}
+                        style={{ pointerEvents: 'none' }}
+                      >
+                        <circle cx={0} cy={0} r={6} fill="#9f2b25" stroke="#11161c" strokeWidth={1.2} />
+                        <path d="M -2.8 -2.8 L 2.8 2.8 M 2.8 -2.8 L -2.8 2.8" stroke="#fff" strokeWidth={1.7} />
+                        {zoom >= 1.8 && rs.blockingLabel && (
+                          <text
+                            x={10}
+                            y={3}
+                            textAnchor="start"
+                            fill="#ffd7d2"
+                            fontSize="7.0"
+                            fontWeight="700"
+                            style={{ paintOrder: 'stroke', stroke: '#11161c', strokeWidth: 2 }}
+                          >
+                            {rs.blockingLabel}
+                          </text>
+                        )}
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* City Dots & Micro-Nodes */}
+          {layers.zones && (
+            <g className="layer-zones">
+              {visibleRegions.map((rs) => {
+                const { region } = rs;
+                const pointFaction = factionMap.get(rs.pointOwner);
+                const isSelected = selectedRegionId === region.id && !selectedUnitId;
+                const isHovered = hoveredRegionId === region.id;
+                const isMajor = region.importance === 'capital' || region.importance === 'major';
+                const isFrontier = region.importance === 'frontier';
+                const isBattlefield = region.importance === 'battlefield';
+                const isMinorNode = Boolean(region.theaterOnly || region.isMinor || isBattlefield);
+                const showDetailPill = isMinorNode
+                  ? isHovered || (isSelected && layers.cityStats)
+                  : isHovered || layers.cityStats;
+                const showLabel = !isMinorNode || isHovered || isSelected;
+                const isSplit = rs.pointOwner !== rs.surfaceOwner;
+                const dotR = (isMinorNode ? 2.6 : isMajor ? 5.2 : isFrontier ? 3.5 : 4.1) * labelScale;
+                const [ox, oy] = region.labelOffset ?? [0, -10];
+                const clusterCount = eventCountByRegion.get(region.id) ?? 0;
+
+                return (
+                  <g
+                    key={region.id}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectRegion(region.id);
+                    }}
+                    onMouseEnter={() => setHoveredRegionId(region.id)}
+                    onMouseLeave={() => setHoveredRegionId((h) => (h === region.id ? null : h))}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    {/* Generous invisible hit area for tiny neutral micro-nodes */}
+                    {isMinorNode && (
+                      <circle cx={rs.x} cy={rs.y} r={9 * labelScale} fill="transparent" />
+                    )}
+
+                    {layers.policy && rs.isHighlighted && !rs.encircledLabel && !isMinorNode && (
+                      <circle
+                        cx={rs.x}
+                        cy={rs.y}
+                        r={dotR + 5.2 * labelScale}
+                        fill="none"
+                        stroke={rs.activePolicies[0]?.highlightColor || '#f4c95d'}
+                        strokeWidth={1.9 / Math.sqrt(zoom)}
+                        opacity={0.85}
+                      />
+                    )}
+
+                    {isMinorNode ? (
+                      <>
+                        {/* Soft muted outer ring for minor battlefield micro-nodes */}
+                        <circle
+                          cx={rs.x}
+                          cy={rs.y}
+                          r={(isHovered || isSelected ? 4.8 : 4.2) * labelScale}
+                          fill={isHovered || isSelected ? 'rgba(230,184,76,0.16)' : 'rgba(65,58,48,0.08)'}
+                          stroke={isSelected ? '#e6b84c' : isHovered ? '#6e6250' : 'rgba(72,64,52,0.42)'}
+                          strokeWidth={(isSelected ? 1.4 : 0.85) * labelScale}
+                        />
+                        <circle
+                          cx={rs.x}
+                          cy={rs.y}
+                          r={dotR}
+                          fill={isSelected ? '#5a503f' : isHovered ? '#4a5562' : '#586068'}
+                          stroke="#dfd5be"
+                          strokeWidth={0.7 * labelScale}
+                        />
+                      </>
+                    ) : (
+                      <>
+                        {(isMajor || isSelected || isSplit) && (
+                          <circle
+                            cx={rs.x}
+                            cy={rs.y}
+                            r={dotR + 2.2 * labelScale}
+                            fill="none"
+                            stroke={isSelected ? '#e6b84c' : isSplit ? '#f4c95d' : '#11161c'}
+                            strokeWidth={(isSelected ? 2 : 1.2) * labelScale}
+                          />
+                        )}
+                        <circle
+                          cx={rs.x}
+                          cy={rs.y}
+                          r={dotR}
+                          fill={pointFaction?.color ?? '#8f856d'}
+                          stroke="#11161c"
+                          strokeWidth={1.2 * labelScale}
+                        />
+                      </>
+                    )}
+
+                    {showLabel && (
+                      <g transform={`translate(${rs.x + ox * labelScale}, ${rs.y + oy * labelScale}) scale(${labelScale})`}>
+                        <text
+                          x={0}
+                          y={3}
+                          textAnchor="middle"
+                          fill={isMinorNode ? '#3b3328' : '#171d24'}
+                          fontSize={isMajor ? '10.4' : isMinorNode ? '8.4' : isFrontier ? '8.8' : '9.4'}
+                          fontWeight={isMajor ? '800' : isMinorNode ? '600' : '700'}
+                          style={{ paintOrder: 'stroke', stroke: '#f8f2e4', strokeWidth: isMinorNode ? 2.6 : 3.1 }}
+                        >
+                          {getCityShortLabel(rs)}
+                        </text>
+
+                        {showDetailPill && (
+                          <g transform="translate(0, 13)">
+                            <rect
+                              x={-36}
+                              y={-7}
+                              width={72}
+                              height={13}
+                              rx={2}
+                              fill="rgba(23,29,36,0.92)"
+                              stroke={isMinorNode ? '#8f856d' : pointFaction?.color ?? '#e6b84c'}
+                              strokeWidth={1.1}
+                            />
+                            <text
+                              x={0}
+                              y={2.5}
+                              textAnchor="middle"
+                              fill="#f7f2e7"
+                              fontSize="7.4"
+                              fontFamily="monospace"
+                            >
+                              {formatTroopsWan(rs.troopsWan)} · 经{rs.economyTotal}
+                            </text>
+                          </g>
+                        )}
+                      </g>
+                    )}
+
+                    {!focusedCampaign && clusterCount >= 2 && (
+                      <g
+                        transform={`translate(${rs.x + 11 * labelScale}, ${rs.y - 10 * labelScale}) scale(${labelScale})`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenEventsForRegion(region.id);
+                        }}
+                      >
+                        <title>{`当前事件（${clusterCount}）：${(eventTitlesByRegion.get(region.id) ?? []).join('、')}`}</title>
+                        <circle cx={0} cy={0} r={7.2} fill="#e6b84c" stroke="#11161c" strokeWidth={1.4} />
+                        <text x={0} y={3} textAnchor="middle" fill="#11161c" fontSize="8.2" fontWeight="800">
+                          {clusterCount}
+                        </text>
+                      </g>
+                    )}
+
+                    {layers.policy && rs.recentDeltaText && (isHovered || (isSelected && zoom >= 1.8 && !focusedCampaign)) && (
+                      <g transform={`translate(${rs.x}, ${rs.y - 20 * labelScale}) scale(${labelScale})`}>
+                        <rect
+                          x={-40}
+                          y={-8}
+                          width={80}
+                          height={13}
+                          fill="#171d24"
+                          stroke={rs.activePolicies[0]?.highlightColor || '#e6b84c'}
+                          strokeWidth={1.1}
+                        />
+                        <text
+                          x={0}
+                          y={1.5}
+                          textAnchor="middle"
+                          fill={rs.activePolicies[0]?.highlightColor || '#e6b84c'}
+                          fontSize="7.2"
+                          fontFamily="monospace"
+                          fontWeight="700"
+                        >
+                          {rs.recentDeltaText}
+                        </text>
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* Compact Tactical Geometric Counters + Intro Flash Labels (v6!) */}
+          {layers.military && (
+            <g className="layer-units">
+              {visibleUnits.map((us) => {
+                // v11.1: Smooth morph into segmented arc ring during encirclement (2-day fade out/in)
+                const morphAlpha = unitArcMorphMap.get(us.unit.id) ?? 1;
+                if (morphAlpha <= 0.02) return null;
+
+                const faction = factionMap.get(us.unit.factionId);
+                const isCovert = !us.spotted;
+                const isDetachment = us.unit.role === 'blocking' || us.unit.role === 'detachment';
+                const isUnitSelected = selectedUnitId === us.unit.id;
+                const isHovered = hoveredUnitId === us.unit.id;
+
+                const isEliminating = Boolean(us.inResolutionWindow && us.unit.outcome === 'eliminated');
+                const isDefecting = Boolean(us.inResolutionWindow && us.unit.outcome === 'defected');
+                const isPeaceful = Boolean(us.inResolutionWindow && us.unit.outcome === 'peaceful');
+                const isRippleOutcome = isDefecting || isPeaceful;
+                const resP = us.resolutionProgress ?? 0;
+                const isEnclosedTarget =
+                  !isEliminating &&
+                  !isRippleOutcome &&
+                  us.unit.factionId === 'kmt' &&
+                  activeSiegeRegionIds.has(us.unit.initialRegionId);
+                const resOpacity =
+                  (isEliminating ? Math.max(0.18, 1 - resP * 0.85) : isEnclosedTarget ? 0.45 : 1) * morphAlpha;
+                const resScale = isEliminating ? Math.max(0.56, 1 - resP * 0.42) : 1;
+
+                const unitFill = isRippleOutcome
+                  ? lerpHexColor('#2e67a3', '#c83e37', Math.min(1, resP * 1.25))
+                  : isCovert
+                  ? faction?.covertColor ?? 'rgba(200, 62, 55, 0.38)'
+                  : faction?.color ?? '#c83e37';
+                const accentBorder = isUnitSelected
+                  ? '#ffffff'
+                  : isRippleOutcome
+                  ? '#ffe082'
+                  : us.unit.commandGroup?.accentColor ?? '#11161c';
+                const parentState = us.unit.parentUnitId ? unitById.get(us.unit.parentUnitId) : undefined;
+                const counterSize = isDetachment ? 10 : isHovered || isUnitSelected ? 18 : 15;
+
+                // Show compact name tag on: toggle ON, hover, selected, resolution badge, OR brief intro flash!
+                const introOpacity = us.introLabelOpacity ?? 0;
+                const forceLabel = layers.unitLabels || isHovered || isUnitSelected;
+                const labelOpacity = forceLabel ? 1 : introOpacity;
+                const [ulx, uly] = us.unit.labelOffset ?? [0, -14];
+
+                return (
+                  <g key={us.unit.id}>
+                    {/* Subtle movement trail */}
+                    {us.trailPoints && us.trailPoints.length > 1 && (zoom >= 1.4 || isHovered || isUnitSelected) && (
+                      <polyline
+                        points={us.trailPoints.map((p) => `${p.x},${p.y}`).join(' ')}
+                        fill="none"
+                        stroke={faction?.color ?? '#e6b84c'}
+                        strokeWidth={1.1 / Math.sqrt(zoom)}
+                        strokeDasharray="3 3"
+                        opacity={isHovered || isUnitSelected ? 0.72 : 0.34}
+                      />
+                    )}
+
+                    {/* Dashed link to parent unit for split blocking detachments */}
+                    {isDetachment && parentState && (
+                      <line
+                        x1={parentState.x}
+                        y1={parentState.y}
+                        x2={us.x}
+                        y2={us.y}
+                        stroke={accentBorder}
+                        strokeWidth={(isHovered || isUnitSelected ? 1.8 : 1.1) / Math.sqrt(zoom)}
+                        strokeDasharray="3 3"
+                        opacity={0.78}
+                      />
+                    )}
+
+                    {/* Live maneuver / rail / curved sea & air transfer arrow */}
+                    {us.moving && us.fromPoint && us.toPoint && (() => {
+                      const fx = us.fromPoint.x;
+                      const fy = us.fromPoint.y;
+                      const tx = us.toPoint.x;
+                      const ty = us.toPoint.y;
+                      const isSea = us.transferMode === 'sea';
+                      const isAir = us.transferMode === 'air';
+                      const curveD = buildCurvedArcPath(us.fromPoint, us.toPoint, us.transferMode);
+
+                      if (isSea || isAir) {
+                        return (
+                          <g>
+                            <path
+                              d={curveD}
+                              fill="none"
+                              stroke={isSea ? 'rgba(114, 213, 255, 0.88)' : 'rgba(247, 227, 161, 0.86)'}
+                              strokeWidth={(isSea ? 2.0 : 1.7) / Math.sqrt(zoom)}
+                              strokeDasharray={isSea ? '5 3.5' : '2.5 3.5'}
+                              markerEnd={isSea ? 'url(#arrowSolid)' : 'url(#arrowChar)'}
+                            />
+                          </g>
+                        );
+                      }
+
+                      return (
+                        <g>
+                          {us.transferMode === 'rail' && (
+                            <line
+                              x1={fx}
+                              y1={fy}
+                              x2={tx}
+                              y2={ty}
+                              stroke="#11161c"
+                              strokeWidth={3.1 / Math.sqrt(zoom)}
+                              opacity={0.62}
+                            />
+                          )}
+                          <line
+                            x1={fx}
+                            y1={fy}
+                            x2={tx}
+                            y2={ty}
+                            stroke={
+                              us.transferMode === 'rail'
+                                ? '#f4c95d'
+                                : isCovert
+                                ? 'rgba(200, 62, 55, 0.85)'
+                                : faction?.color ?? '#f4c95d'
+                            }
+                            strokeWidth={(us.transferMode === 'rail' ? 1.9 : isCovert ? 1.9 : 2.1) / Math.sqrt(zoom)}
+                            strokeDasharray={
+                              us.transferMode === 'rail' ? '3.5 3.5' : isCovert ? '6 4' : undefined
+                            }
+                            opacity={0.82}
+                            markerEnd={isCovert ? 'url(#arrowDashed)' : 'url(#arrowSolid)'}
+                          />
+                        </g>
+                      );
+                    })()}
+
+                    {/* Compact Tactical Counter + Dignified Resolution Animations (v6.1) */}
+                    <g
+                      transform={`translate(${us.x}, ${us.y}) scale(${labelScale * resScale})`}
+                      opacity={resOpacity}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectUnit(us.unit.id);
+                      }}
+                      onMouseEnter={() => setHoveredUnitId(us.unit.id)}
+                      onMouseLeave={() => setHoveredUnitId((h) => (h === us.unit.id ? null : h))}
+                      style={{ cursor: 'pointer' }}
+                    >
+                      {isRippleOutcome && (
+                        <>
+                          <circle
+                            cx={0}
+                            cy={0}
+                            r={counterSize * (0.85 + resP * 1.45)}
+                            fill="none"
+                            stroke="#ffe082"
+                            strokeWidth={1.8 * (1 - resP * 0.6)}
+                            opacity={Math.max(0.12, 1 - resP * 0.85)}
+                          />
+                          <circle
+                            cx={0}
+                            cy={0}
+                            r={counterSize * (0.65 + resP * 0.85)}
+                            fill="none"
+                            stroke="#ffffff"
+                            strokeWidth={1.2}
+                            opacity={Math.max(0.1, 0.9 - resP * 0.8)}
+                          />
+                        </>
+                      )}
+
+                      {isEliminating && (
+                        <circle
+                          cx={0}
+                          cy={0}
+                          r={counterSize * 0.92}
+                          fill="none"
+                          stroke="#f4c95d"
+                          strokeWidth={1.4}
+                          strokeDasharray="4 4"
+                          opacity={0.78}
+                        />
+                      )}
+
+                      {(us.encircled || isUnitSelected) && !isEliminating && (
+                        <circle
+                          cx={0}
+                          cy={0}
+                          r={counterSize * 0.78}
+                          fill="none"
+                          stroke={isUnitSelected ? '#ffffff' : '#f4c95d'}
+                          strokeWidth={isUnitSelected ? 2.0 : 1.6}
+                          strokeDasharray={us.encircled ? '3 2' : undefined}
+                        />
+                      )}
+
+                      <CommandIcon
+                        symbol={us.unit.commandGroup?.symbol ?? 'circle'}
+                        x={0}
+                        y={0}
+                        size={counterSize}
+                        fill={unitFill}
+                        stroke={accentBorder}
+                        strokeWidth={isUnitSelected ? 2.1 : 1.4}
+                        strokeDasharray={isCovert ? '3 2' : undefined}
+                      />
+
+                      {isEliminating && (
+                        <path
+                          d={`M ${-counterSize * 0.28} ${-counterSize * 0.28} L ${counterSize * 0.28} ${counterSize * 0.28} M ${counterSize * 0.28} ${-counterSize * 0.28} L ${-counterSize * 0.28} ${counterSize * 0.28}`}
+                          stroke="#fff"
+                          strokeWidth={1.6}
+                          opacity={0.92}
+                        />
+                      )}
+
+                      {(isEliminating || isRippleOutcome) && us.unit.outcomeLabel && (
+                        <g transform={`translate(0, ${-counterSize * 0.85 - 7})`} style={{ pointerEvents: 'none' }}>
+                          <rect
+                            x={-22}
+                            y={-6.5}
+                            width={44}
+                            height={12}
+                            rx={2}
+                            fill={isRippleOutcome ? 'rgba(130, 32, 26, 0.92)' : 'rgba(20, 24, 30, 0.9)'}
+                            stroke={isRippleOutcome ? '#ffe082' : '#d6b672'}
+                            strokeWidth={0.9}
+                          />
+                          <text
+                            x={0}
+                            y={2}
+                            textAnchor="middle"
+                            fill={isRippleOutcome ? '#ffe082' : '#f1ede4'}
+                            fontSize="6.6"
+                            fontWeight="700"
+                          >
+                            {us.unit.outcomeLabel}
+                          </text>
+                        </g>
+                      )}
+
+                      {/* Tiny crisp name tag (brief intro flash, hover, selected, or toggle ON) */}
+                      {!isDetachment && labelOpacity > 0.04 && (
+                        <g
+                          transform={`translate(${ulx * 0.6}, ${uly})`}
+                          style={{ opacity: labelOpacity, transition: 'opacity 0.28s ease', pointerEvents: 'none' }}
+                        >
+                          <rect
+                            x={-26}
+                            y={-7}
+                            width={52}
+                            height={12}
+                            rx={2}
+                            fill="rgba(17,22,28,0.88)"
+                            stroke={accentBorder}
+                            strokeWidth={0.9}
+                          />
+                          <text
+                            x={0}
+                            y={2}
+                            textAnchor="middle"
+                            fill="#f7f2e7"
+                            fontSize="7.0"
+                            fontWeight="700"
+                          >
+                            {us.unit.shortLabel}
+                          </text>
+                        </g>
+                      )}
+                    </g>
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* Consistent Red Five-Pointed Star (★) for 中共中央 throughout 1945–1951 (smoothly interpolated along waypoints) */}
+          {(() => {
+            const cpcHq = worldState.activeHqs?.find((h) => h.timeline.id === 'hq_cpc');
+            if (!cpcHq) return null;
+            const st = cpcHq.currentStage;
+            let starX: number;
+            let starY: number;
+            let wpLabel = st.locationLabel;
+            if (st.waypoints && st.waypoints.length >= 2) {
+              const curMs = Date.parse(worldState.date + 'T00:00:00Z');
+              let ll: [number, number] = st.waypoints[st.waypoints.length - 1].lonLat;
+              wpLabel = st.waypoints[st.waypoints.length - 1].label || st.locationLabel;
+              if (curMs <= Date.parse(st.waypoints[0].date + 'T00:00:00Z')) {
+                ll = st.waypoints[0].lonLat;
+                wpLabel = st.waypoints[0].label || st.locationLabel;
+              } else {
+                for (let i = 0; i < st.waypoints.length - 1; i++) {
+                  const a = st.waypoints[i];
+                  const b = st.waypoints[i + 1];
+                  const aMs = Date.parse(a.date + 'T00:00:00Z');
+                  const bMs = Date.parse(b.date + 'T00:00:00Z');
+                  if (curMs >= aMs && curMs <= bMs) {
+                    const span = Math.max(1, bMs - aMs);
+                    const t = Math.max(0, Math.min(1, (curMs - aMs) / span));
+                    ll = [a.lonLat[0] + (b.lonLat[0] - a.lonLat[0]) * t, a.lonLat[1] + (b.lonLat[1] - a.lonLat[1]) * t];
+                    wpLabel = t < 0.5 ? (a.label || st.locationLabel) : (b.label || st.locationLabel);
+                    break;
+                  }
+                }
+              }
+              const pt = projectLonLat(ll);
+              // Subtle NW offset so the Central HQ star never sits atop front-line tactical counters or the '胡宗南暂占延安' label
+              const isShaanbei = worldState.date >= '1947-03-18' && worldState.date <= '1948-03-22';
+              const sNow = Math.max(0.55, Math.min(1.0, labelScale * 1.15));
+              starX = pt.x + (isShaanbei ? -16 * sNow : 1.5);
+              starY = pt.y + (isShaanbei ? -16 * sNow : -9 * sNow);
+            } else {
+              const reg = worldState.regions[st.regionId];
+              if (!reg) return null;
+              const sNow = Math.max(0.55, Math.min(1.0, labelScale * 1.15));
+              starX = reg.x + 1.5;
+              starY = reg.y - 9 * sNow;
+            }
+            const s = Math.max(0.55, Math.min(1.0, labelScale * 1.15));
+            const starPts = '0,-7.5 2.0,-2.3 7.5,-2.3 3.0,1.2 4.6,6.6 0,3.3 -4.6,6.6 -3.0,1.2 -7.5,-2.3 -2.0,-2.3';
+            return (
+              <g
+                className="layer-cpc-hq-star"
+                transform={`translate(${starX.toFixed(1)}, ${starY.toFixed(1)}) scale(${s.toFixed(3)})`}
+                style={{ cursor: 'pointer' }}
+                onClick={() => onSelectRegion(st.regionId)}
+              >
+                <title>{`中共中央 · ${wpLabel}（${st.from}–${st.to}）`}</title>
+                <polygon
+                  points={starPts}
+                  fill="#d93829"
+                  stroke="#f4c95d"
+                  strokeWidth={1.1}
+                  strokeLinejoin="round"
+                />
+              </g>
+            );
+          })()}
+
+          {/* Subtle Xibaipo HQ Telegraph Lines during the Three Great Campaigns */}
+          {layers.military && worldState.date >= '1948-05-26' && worldState.date <= '1949-03-25' && (() => {
+            const xbp = worldState.regions['xibaipo'];
+            if (!xbp) return null;
+            const targets = worldState.activeEvents.filter((e) =>
+              (e.id === 'evt_1948_liaoshen' || e.id === 'evt_1948_huaihai_stub' || e.id === 'evt_1948_pingjin') &&
+              e.theaterCenterLonLat
+            );
+            if (targets.length === 0) return null;
+            return (
+              <g className="layer-hq-telegraph" style={{ pointerEvents: 'none' }}>
+                {targets.map((t) => {
+                  const pt = projectLonLat(t.theaterCenterLonLat!);
+                  const mx = (xbp.x + pt.x) / 2;
+                  const my = (xbp.y + pt.y) / 2 - 18;
+                  return (
+                    <path
+                      key={`tel_${t.id}`}
+                      d={`M ${xbp.x.toFixed(1)},${xbp.y.toFixed(1)} Q ${mx.toFixed(1)},${my.toFixed(1)} ${pt.x.toFixed(1)},${pt.y.toFixed(1)}`}
+                      fill="none"
+                      stroke="rgba(244,201,93,0.36)"
+                      strokeWidth={1.1 * labelScale}
+                      strokeDasharray={`${3 * labelScale},${4 * labelScale}`}
+                    />
+                  );
+                })}
+              </g>
+            );
+          })()}
+
+          {/* Reusable Blockade / Defense Lines with Breakthrough Flash */}
+          {layers.military && worldState.activeBlockadeLines.length > 0 && (
+            <g className="layer-blockade-lines" style={{ pointerEvents: 'none' }}>
+              {worldState.activeBlockadeLines.map((bl) => {
+                if (bl.points.length < 2) return null;
+                const d = bl.points
+                  .map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+                  .join(' ');
+                const mid = bl.points[Math.floor(bl.points.length / 2)];
+                return (
+                  <g key={bl.id} opacity={bl.broken ? 0.52 : 0.9}>
+                    {bl.flashIntensity > 0 && (
+                      <path
+                        d={d}
+                        fill="none"
+                        stroke={`rgba(244,201,93,${(bl.flashIntensity * 0.85).toFixed(2)})`}
+                        strokeWidth={(5 + bl.flashIntensity * 4) * labelScale}
+                        strokeLinecap="round"
+                      />
+                    )}
+                    <path
+                      d={d}
+                      fill="none"
+                      stroke={bl.broken ? 'rgba(200,104,72,0.55)' : 'rgba(91,142,196,0.85)'}
+                      strokeWidth={2.0 * labelScale}
+                      strokeDasharray={bl.broken ? `${3 * labelScale},${6 * labelScale}` : `${6 * labelScale},${4 * labelScale}`}
+                      strokeLinecap="round"
+                    />
+                    <text
+                      x={mid.x}
+                      y={mid.y - 5 * labelScale}
+                      textAnchor="middle"
+                      fontSize={8.2 * labelScale}
+                      fontWeight={600}
+                      fill={bl.broken ? '#f4c95d' : '#c9e0f5'}
+                      stroke="rgba(22,26,32,0.88)"
+                      strokeWidth={2.4 * labelScale}
+                      paintOrder="stroke"
+                    >
+                      {bl.broken ? `${bl.label} · 已突破` : bl.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* Shanghai Beat 2 Protective Ring (1949-05-24..1949-05-27: 禁用重武器 · 完好接管) */}
+          {layers.military && worldState.date >= '1949-05-24' && worldState.date <= '1949-05-27' && (() => {
+            const sh = worldState.regions['shanghai'];
+            if (!sh) return null;
+            return (
+              <g className="layer-shanghai-protect" transform={`translate(${sh.x}, ${sh.y}) scale(${labelScale})`} style={{ pointerEvents: 'none' }}>
+                <circle cx={0} cy={0} r={19} fill="rgba(125,211,168,0.10)" stroke="#7dd3a8" strokeWidth={1.6} strokeDasharray="4,3" opacity={0.92} />
+                <circle cx={0} cy={0} r={22.5} fill="none" stroke="#f4c95d" strokeWidth={0.9} opacity={0.62} />
+                <text
+                  x={0}
+                  y={-25}
+                  textAnchor="middle"
+                  fontSize={7.8}
+                  fontWeight={600}
+                  fill="#9ef0c8"
+                  stroke="rgba(18,22,28,0.9)"
+                  strokeWidth={2.2}
+                  paintOrder="stroke"
+                >
+                  禁用重武器 · 完好接管
+                </text>
+              </g>
+            );
+          })()}
+
+          {/* Stage-Synchronized Battle Ripples, Ambush/Siege Pulses & Outcome Badges (v9) */}
+          {layers.military && worldState.activeStageBattles && worldState.activeStageBattles.length > 0 && (
+            <g className="layer-stage-battles" style={{ pointerEvents: 'none' }}>
+              {worldState.activeStageBattles.map((sb) => {
+                const isPeace = sb.kind === 'peaceful';
+                const isRetreat = sb.kind === 'retreat';
+                const isSupply = sb.kind === 'supply';
+                const isSiege = sb.kind === 'siege';
+                const ringColor = isPeace
+                  ? '#f4c95d'
+                  : isRetreat
+                    ? '#8ea8c3'
+                    : isSupply
+                      ? '#f2a65a'
+                      : isSiege
+                        ? '#ff7a59'
+                        : '#e64c44';
+                const coreFill = isPeace
+                  ? 'rgba(244,201,93,0.78)'
+                  : isRetreat
+                    ? 'rgba(110,138,168,0.68)'
+                    : 'rgba(220,62,55,0.76)';
+                const pillText = sb.eliminatedNote ? `${sb.label} · ${sb.eliminatedNote}` : sb.label;
+                const pillW = Math.max(48, Math.round(pillText.length * 7.0 + 14));
+                const showPill = zoom >= 1.25 || sb.kind === 'peaceful' || sb.kind === 'ambush' || sb.kind === 'victory';
+                return (
+                  <g key={sb.id} transform={`translate(${sb.x.toFixed(1)}, ${sb.y.toFixed(1)}) scale(${labelScale})`}>
+                    <title>{`${sb.label}${sb.eliminatedNote ? `（${sb.eliminatedNote}）` : ''} · ${sb.date}–${sb.endDate}`}</title>
+                    <circle
+                      cx={0}
+                      cy={0}
+                      r={13}
+                      fill="none"
+                      stroke={ringColor}
+                      strokeWidth={1.6}
+                      strokeDasharray={isRetreat ? '3 2' : isPeace ? '2 2' : undefined}
+                      opacity={0.85}
+                      className="crossing-ripple"
+                    />
+                    <circle
+                      cx={0}
+                      cy={0}
+                      r={7.5}
+                      fill="none"
+                      stroke={ringColor}
+                      strokeWidth={1.1}
+                      opacity={0.62}
+                    />
+                    <circle cx={0} cy={0} r={3.6} fill={coreFill} stroke="#fff" strokeWidth={0.9} />
+                    {showPill && (
+                      <g transform={`translate(0, ${isSiege || isRetreat ? 17 : -17})`}>
+                        <rect
+                          x={-pillW / 2}
+                          y={-7}
+                          width={pillW}
+                          height={13}
+                          rx={2}
+                          fill="rgba(17,22,28,0.9)"
+                          stroke={ringColor}
+                          strokeWidth={0.9}
+                        />
+                        <text
+                          x={0}
+                          y={2.5}
+                          textAnchor="middle"
+                          fill="#f7f1e3"
+                          fontSize="6.4"
+                          fontWeight="700"
+                        >
+                          {pillText}
+                        </text>
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* Subtle Yangtze / Yellow / Ru River Crossing Ripples */}
+          {layers.military && worldState.activeCrossings.length > 0 && (
+            <g className="layer-river-crossings" style={{ pointerEvents: 'none' }}>
+              {worldState.activeCrossings.map((cp) => (
+                <g key={cp.id} transform={`translate(${cp.x}, ${cp.y}) scale(${labelScale})`}>
+                  <circle cx={0} cy={0} r={9} fill="none" stroke="#8fd3ff" strokeWidth={1.3} opacity={0.78} className="crossing-ripple" />
+                  <circle cx={0} cy={0} r={4.5} fill="rgba(200,62,55,0.68)" stroke="#fff" strokeWidth={0.9} />
+                  {zoom >= 2.0 && (
+                    <text
+                      x={0}
+                      y={-11}
+                      textAnchor="middle"
+                      fill="#d6efff"
+                      fontSize="6.6"
+                      fontWeight="700"
+                      style={{ paintOrder: 'stroke', stroke: '#11161c', strokeWidth: 2 }}
+                    >
+                      {cp.label}
+                    </text>
+                  )}
+                </g>
+              ))}
+            </g>
+          )}
+
+          {/* Compact Theater Camera Zoom-In Shortcuts (auto-hide when zoom >= 2.2 so battlefields stay unobstructed) */}
+          {zoom < 2.2 && activeTheaterCampaigns.map((camp) => {
+            if (!camp.theaterCenterLonLat) return null;
+            const pt = projectLonLat(camp.theaterCenterLonLat, DEFAULT_CHINA_PROJECTION);
+            const rawTitle = (camp.milestoneLabel || camp.title)
+              .replace(/[（(][^）)]*[）)]/g, '')
+              .replace(/\s*·\s*放大战区/g, '')
+              .trim();
+            const labelText = `★ ${rawTitle}`;
+            const pillW = Math.max(58, Math.round(rawTitle.length * 9.2 + 24));
+            const halfW = pillW / 2;
+            let dx = 92;
+            let dy = -6;
+            if (camp.id === 'evt_1949_crossing') {
+              dx = -104;
+              dy = 14;
+            } else if (camp.id === 'evt_1949_shanghai_campaign') {
+              dx = 96;
+              dy = -10;
+            }
+            const badgeX = pt.x + dx * labelScale;
+            const badgeY = pt.y + dy * labelScale;
+            const lineEndX = dx < 0 ? badgeX + halfW * labelScale : badgeX - halfW * labelScale;
+            return (
+              <g
+                key={`camp-badge-${camp.id}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onEnterCampaign(camp.id);
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <line
+                  x1={pt.x + (dx < 0 ? -5 : 5) * labelScale}
+                  y1={pt.y}
+                  x2={lineEndX}
+                  y2={badgeY}
+                  stroke="#e6b84c"
+                  strokeWidth={1.1 / Math.sqrt(zoom)}
+                  strokeDasharray="3 2"
+                  opacity={0.85}
+                />
+                <g transform={`translate(${badgeX}, ${badgeY}) scale(${labelScale})`}>
+                  <rect
+                    x={-halfW}
+                    y={-11}
+                    width={pillW}
+                    height={20}
+                    rx={3}
+                    fill="rgba(23,29,36,0.93)"
+                    stroke="#e6b84c"
+                    strokeWidth={1.4}
+                  />
+                  <text x={0} y={-1.2} textAnchor="middle" fill="#e6b84c" fontSize="7.6" fontWeight="700">
+                    {labelText}
+                  </text>
+                  <text x={0} y={6.5} textAnchor="middle" fill="#cfd6df" fontSize="5.8" fontFamily="monospace">
+                    {camp.date.slice(0, 7)} – {camp.endDate?.slice(0, 7)}
+                  </text>
+                </g>
+              </g>
+            );
+          })}
+
+          {/* Character Movement Lifecycle Layer */}
+          {layers.characters && (
+            <g className="layer-characters">
+              {worldState.characters.map((cs) => {
+                const faction = factionMap.get(cs.character.factionId);
+                const pathStr =
+                  cs.fromPoint && cs.toPoint
+                    ? [
+                        `${cs.fromPoint.x},${cs.fromPoint.y}`,
+                        ...(cs.waypoints?.map((w) => `${w.x},${w.y}`) ?? []),
+                        `${cs.toPoint.x},${cs.toPoint.y}`,
+                      ].join(' ')
+                    : '';
+
+                return (
+                  <g
+                    key={`${cs.eventId}-${cs.character.id}`}
+                    opacity={cs.opacity}
+                    style={{ cursor: 'pointer' }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenEventsForRegion(cs.character.id === 'zhang_zhizhong' ? 'beiping' : 'chongqing');
+                    }}
+                  >
+                    <title>{`${cs.eventTitle}${cs.badgeText ? ` · ${cs.badgeText}` : ''}`}</title>
+                    {pathStr && (
+                      <polyline
+                        points={pathStr}
+                        fill="none"
+                        stroke="#f7e3a1"
+                        strokeWidth={2.0 / Math.sqrt(zoom)}
+                        strokeDasharray="5 3"
+                        markerEnd="url(#arrowChar)"
+                      />
+                    )}
+                    <g transform={`translate(${cs.x}, ${cs.y - 26 * labelScale}) scale(${labelScale})`}>
+                      <rect x={-18} y={-18} width={36} height={36} fill="#11161c" stroke="#e6b84c" strokeWidth={2} />
+                      <foreignObject x={-15} y={-15} width={30} height={30}>
+                        <PixelAvatar avatarId={cs.character.avatarId} size={30} factionColor={faction?.color} />
+                      </foreignObject>
+                      {cs.badgeText && (
+                        <g transform="translate(0, -26)">
+                          <rect x={-Math.max(46, cs.badgeText.length * 4.5 + 10)} y={-8} width={Math.max(92, cs.badgeText.length * 9 + 20)} height={14} fill="#171d24" stroke="#e6b84c" strokeWidth={1.4} />
+                          <text x={0} y={2} textAnchor="middle" fill="#e6b84c" fontSize="7.8" fontWeight="700">
+                            {cs.badgeText}
+                          </text>
+                        </g>
+                      )}
+                    </g>
+                  </g>
+                );
+              })}
+            </g>
+          )}
+        </g>
+
+        <text x={12} y={DEFAULT_CHINA_PROJECTION.height - 9} fill="rgba(255,255,255,0.34)" fontSize="9.5" fontFamily="monospace">
+          WGS84 · {placeNameMode === 'historical' ? '历史政区(1945–1949)' : '现代政区'} · ZOOM {Math.round(zoom * 100)}%
+        </text>
+      </svg>
+
+      {focusedCampaign && (
+        <div className="campaign-focus-banner">
+          <span>🎯 战区视角：{focusedCampaign.theaterLabel || focusedCampaign.title}</span>
+          <button type="button" className="pixel-btn active" onClick={onExitCampaign}>
+            返回全国视角
+          </button>
+        </div>
+      )}
+
+      {activeRailwayInfo && (
+        <div className="map-floating-card railway-card">
+          <div className="floating-card-head">
+            <span>🛤 {activeRailwayInfo.line.name}</span>
+            <span
+              className="rail-status-pill"
+              style={{
+                background: activeRailwayInfo.severedCount > 0 ? '#b45309' : '#2d7a56',
+              }}
+            >
+              {activeRailwayInfo.severedCount > 0 ? '局部阻断' : '畅通'}
+            </span>
+          </div>
+          <div className="floating-card-sub">{activeRailwayInfo.endpoints}</div>
+          <div className="floating-card-body">{activeRailwayInfo.line.strategicNote}</div>
+        </div>
+      )}
+
+      {/* Segmented Encirclement Arc Hover Tooltip */}
+      {hoveredArc && (
+        <div className="map-floating-card arc-hover-card">
+          <div className="floating-card-head">
+            <span>{hoveredArc.label}</span>
+            <span
+              className="rail-status-pill"
+              style={{
+                background: hoveredArc.task === 'siege' ? '#9f2b25' : '#9c6e18',
+              }}
+            >
+              {hoveredArc.task === 'siege' ? '围攻' : '阻援'}
+            </span>
+          </div>
+          <div className="floating-card-sub">{hoveredArc.troopsDisplay}</div>
+          <div className="floating-card-body">点击弧段可在右侧“编制”栏查看所属主力。</div>
+        </div>
+      )}
+
+      {/* Universal Unit Hover Tooltip (compact counters reveal full details on hover) */}
+      {hoveredUnit && (
+        <div className="map-floating-card unit-hover-card">
+          <div className="floating-card-head">
+            <span>{hoveredUnit.unit.fullName}</span>
+            <span style={{ fontFamily: 'monospace', color: '#ffcf70', flexShrink: 0 }}>
+              约 {formatTroopsWan(hoveredUnit.troopsWan)}人
+            </span>
+          </div>
+          {hoveredUnit.unit.commander && (
+            <div className="floating-card-sub">指挥：{hoveredUnit.unit.commander}</div>
+          )}
+          {hoveredUnit.unit.parentUnitId && unitById.get(hoveredUnit.unit.parentUnitId) && (
+            <div className="floating-card-sub">
+              隶属：{unitById.get(hoveredUnit.unit.parentUnitId)?.unit.fullName}
+            </div>
+          )}
+          <div className="floating-card-body">
+            {hoveredUnit.mission || hoveredUnit.unit.mission}
+          </div>
+        </div>
+      )}
+
+      <div className="map-layer-bar" role="toolbar" aria-label="图层显隐控制">
+        {LAYER_BUTTONS.map((btn) => (
+          <button
+            key={btn.key}
+            type="button"
+            className={`layer-chip ${layers[btn.key] ? 'on' : 'off'}`}
+            onClick={() => onToggleLayer(btn.key)}
+          >
+            {layers[btn.key] ? '☑' : '☐'} {btn.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="map-zoom-controls">
+        <button type="button" className="pixel-btn" onClick={() => adjustZoom(1.3)} title="放大 (最高 7.5x)">
+          +
+        </button>
+        <button type="button" className="pixel-btn" onClick={() => adjustZoom(0.77)} title="缩小">
+          −
+        </button>
+        <button type="button" className="pixel-btn" onClick={resetView} title="重置视角">
+          ↺
+        </button>
+      </div>
+
+      {layers.policy && activePolicyEvents.length > 0 && !focusedCampaign && (
+        <div className="map-overlay-hud">
+          {activePolicyEvents.map((pe) => (
+            <div className="hud-banner" key={pe.id}>
+              <div className="hud-banner-title">
+                <span>法令生效 · {pe.title}</span>
+                <span style={{ fontFamily: 'monospace', fontSize: 10 }}>{pe.date}</span>
+              </div>
+              <div className="hud-banner-body">
+                {pe.patches.policy?.badgeText} — 影响 {pe.patches.policy?.affectedRegionIds.length} 个控制区
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {showPatchPreview && (
+        <div className="hud-patch-drawer">
+          <div style={{ color: '#e6b84c', fontWeight: 700 }}>
+            当前生效事件补丁 ({worldState.activeEvents.length} 项)
+          </div>
+          <pre>
+            {worldState.activeEvents.length > 0
+              ? JSON.stringify(worldState.activeEvents, null, 2)
+              : '// 当前日期无处于活跃期内的事件补丁。'}
+          </pre>
+        </div>
+      )}
+    </div>
+  );
+};

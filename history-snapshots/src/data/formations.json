@@ -1,0 +1,420 @@
+[
+  {
+    "id": "fm_cpc_cmc",
+    "name": "中共中央军委",
+    "factionId": "cpc",
+    "level": "hq",
+    "parentFormationId": null,
+    "validFrom": "1945-08-01",
+    "validUntil": "1951-11-01",
+    "note": "统一指挥全国各野战军与军区部队",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_ne_early",
+    "name": "东北民主联军",
+    "factionId": "cpc",
+    "level": "field_army",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "ne_cpc_early"
+    ],
+    "validFrom": "1946-01-14",
+    "validUntil": "1947-12-31",
+    "note": "1948年初改称东北人民解放军（东北野战军）",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_dongye",
+    "name": "东北野战军",
+    "factionId": "cpc",
+    "level": "field_army",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "ls_dongye"
+    ],
+    "validFrom": "1948-01-01",
+    "validUntil": "1949-03-10",
+    "note": "1949-01-15决定、3月正式改称第四野战军",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_4ye",
+    "name": "第四野战军",
+    "factionId": "cpc",
+    "level": "field_army",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "dj_4ye",
+      "hn_4ye_crossing"
+    ],
+    "validFrom": "1949-03-11",
+    "validUntil": "1951-11-01",
+    "note": "林彪司令员、罗荣桓政委，南下至中南与海南",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_huanye",
+    "name": "华东野战军",
+    "factionId": "cpc",
+    "level": "field_army",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "sz_cpc_huazhong",
+      "cpc_huanye_1947",
+      "yd_cpc_huanye",
+      "wx_cpc_huanye_sd",
+      "hu_huaihai_huanye"
+    ],
+    "validFrom": "1947-01-21",
+    "validUntil": "1949-02-08",
+    "note": "由山东野战军与华中野战军合并；1949年改称第三野战军",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_3ye",
+    "name": "第三野战军",
+    "factionId": "cpc",
+    "level": "field_army",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "dj_3ye",
+      "sh_3ye_pincer",
+      "fz_3ye_10"
+    ],
+    "validFrom": "1949-02-09",
+    "validUntil": "1951-11-01",
+    "note": "陈毅司令员兼政委、粟裕副司令员",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_zhongye",
+    "name": "晋冀鲁豫 / 中原野战军",
+    "factionId": "cpc",
+    "level": "field_army",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "zz_cpc_zhongye",
+      "hu_huaihai_zhongye"
+    ],
+    "validFrom": "1945-08-20",
+    "validUntil": "1949-02-04",
+    "note": "1948年5月改称中原野战军；1949年改称第二野战军",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_2ye",
+    "name": "第二野战军",
+    "factionId": "cpc",
+    "level": "field_army",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "dj_2ye",
+      "sw_2ye",
+      "tb_cpc_18jun"
+    ],
+    "validFrom": "1949-02-05",
+    "validUntil": "1951-11-01",
+    "note": "刘伯承司令员、邓小平政委，进军大西南与西藏",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_xibei",
+    "name": "西北野战军",
+    "factionId": "cpc",
+    "level": "field_army",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "cpc_xibei_1947",
+      "cpc_xibei_1948"
+    ],
+    "validFrom": "1947-03-10",
+    "validUntil": "1949-01-31",
+    "note": "彭德怀司令员；1949年改称第一野战军",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_1ye",
+    "name": "第一野战军",
+    "factionId": "cpc",
+    "level": "field_army",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "cpc_1ye_1949",
+      "sw_1ye_south"
+    ],
+    "validFrom": "1949-02-01",
+    "validUntil": "1951-11-01",
+    "note": "解放陕甘青宁新",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_cpc_huabei",
+    "name": "华北军区野战部队",
+    "factionId": "cpc",
+    "level": "military_region",
+    "parentFormationId": "fm_cpc_cmc",
+    "linkedUnitIds": [
+      "jcj_cpc",
+      "pj_huabei"
+    ],
+    "validFrom": "1948-05-09",
+    "validUntil": "1951-11-01",
+    "note": "聂荣臻司令员，直属中央军委",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_kmt_ne_hq",
+    "name": "国民党军东北“剿总”",
+    "factionId": "kmt",
+    "level": "hq",
+    "parentFormationId": null,
+    "validFrom": "1948-01-17",
+    "validUntil": "1948-11-02",
+    "note": "卫立煌任总司令，辽沈战役期间覆没",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "复盘经典战例丨辽沈战役",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4911864.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_kmt_ne_fan",
+    "name": "锦州守备集团（范汉杰）",
+    "factionId": "kmt",
+    "level": "army_group",
+    "parentFormationId": "fm_kmt_ne_hq",
+    "linkedUnitIds": [
+      "ls_kmt_fan"
+    ],
+    "validFrom": "1948-09-12",
+    "validUntil": "1948-10-15",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "复盘经典战例丨辽沈战役",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4911864.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_kmt_ne_liao",
+    "name": "第9兵团（廖耀湘兵团）",
+    "factionId": "kmt",
+    "level": "army_group",
+    "parentFormationId": "fm_kmt_ne_hq",
+    "linkedUnitIds": [
+      "ls_kmt_liao"
+    ],
+    "validFrom": "1948-09-12",
+    "validUntil": "1948-10-28",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "复盘经典战例丨辽沈战役",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4911864.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_kmt_xz_hq",
+    "name": "国民党军徐州“剿总”",
+    "factionId": "kmt",
+    "level": "hq",
+    "parentFormationId": null,
+    "validFrom": "1948-06-01",
+    "validUntil": "1949-01-10",
+    "note": "刘峙总司令、杜聿明副总司令，淮海战役期间覆没",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_kmt_xz_7",
+    "name": "第7兵团（黄百韬）",
+    "factionId": "kmt",
+    "level": "army_group",
+    "parentFormationId": "fm_kmt_xz_hq",
+    "linkedUnitIds": [
+      "hu_huaihai_kmt_7"
+    ],
+    "validFrom": "1948-08-01",
+    "validUntil": "1948-11-22",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_kmt_xz_12",
+    "name": "第12兵团（黄维）",
+    "factionId": "kmt",
+    "level": "army_group",
+    "parentFormationId": "fm_kmt_xz_hq",
+    "linkedUnitIds": [
+      "hu_huaihai_kmt_12"
+    ],
+    "validFrom": "1948-09-01",
+    "validUntil": "1948-12-15",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_kmt_xz_du",
+    "name": "杜聿明集团（第2/13/16兵团）",
+    "factionId": "kmt",
+    "level": "army_group",
+    "parentFormationId": "fm_kmt_xz_hq",
+    "linkedUnitIds": [
+      "hu_huaihai_kmt_du"
+    ],
+    "validFrom": "1948-11-30",
+    "validUntil": "1949-01-10",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_kmt_nc_hq",
+    "name": "国民党军华北“剿总”",
+    "factionId": "kmt",
+    "level": "hq",
+    "parentFormationId": null,
+    "linkedUnitIds": [
+      "pj_kmt_fu"
+    ],
+    "validFrom": "1947-12-02",
+    "validUntil": "1949-01-31",
+    "note": "傅作义任总司令，1949-01-31北平和平解放后结束",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ]
+  },
+  {
+    "id": "fm_kmt_nc_tj",
+    "name": "天津警备司令部（陈长捷）",
+    "factionId": "kmt",
+    "level": "army_group",
+    "parentFormationId": "fm_kmt_nc_hq",
+    "linkedUnitIds": [
+      "pj_kmt_tj"
+    ],
+    "validFrom": "1948-12-15",
+    "validUntil": "1949-01-15",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ]
+  }
+]

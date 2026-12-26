@@ -1,0 +1,121 @@
+import type { Point } from '../types/schema';
+
+export interface VoronoiSite {
+  id: string;
+  x: number;
+  y: number;
+  /** Optional maximum influence radius in SVG pixels to stop edge bleed */
+  maxRadius?: number;
+}
+
+export interface VoronoiCell {
+  id: string;
+  polygon: Point[];
+  pathD: string;
+}
+
+/**
+ * Clips a convex polygon against the half-plane { p : (p - mid) · normal <= 0 }
+ * using Sutherland-Hodgman clipping. Pure TypeScript, zero dependencies.
+ */
+function clipPolygonByHalfPlane(
+  polygon: Point[],
+  midX: number,
+  midY: number,
+  nx: number,
+  ny: number
+): Point[] {
+  const out: Point[] = [];
+  const n = polygon.length;
+  if (n === 0) return out;
+
+  const dist = (p: Point) => (p.x - midX) * nx + (p.y - midY) * ny;
+
+  for (let i = 0; i < n; i++) {
+    const cur = polygon[i];
+    const prev = polygon[(i + n - 1) % n];
+    const dc = dist(cur);
+    const dp = dist(prev);
+
+    if (dc <= 0) {
+      if (dp > 0) {
+        const t = dp / (dp - dc);
+        out.push({ x: prev.x + t * (cur.x - prev.x), y: prev.y + t * (cur.y - prev.y) });
+      }
+      out.push(cur);
+    } else if (dp <= 0) {
+      const t = dp / (dp - dc);
+      out.push({ x: prev.x + t * (cur.x - prev.x), y: prev.y + t * (cur.y - prev.y) });
+    }
+  }
+  return out;
+}
+
+/**
+ * Builds a convex regular polygon approximating a circle of radius `r` centered at (cx, cy).
+ * Used to cap a Voronoi cell's maximum reach so isolated nodes never bleed across frontier regions.
+ */
+function buildRadiusDisk(cx: number, cy: number, r: number, sides = 24): Point[] {
+  const pts: Point[] = [];
+  for (let i = 0; i < sides; i++) {
+    const angle = (i / sides) * Math.PI * 2;
+    pts.push({
+      x: cx + Math.cos(angle) * r,
+      y: cy + Math.sin(angle) * r,
+    });
+  }
+  return pts;
+}
+
+/**
+ * Computes exact Voronoi cells for a set of 2D SVG-space sites inside a bounding box,
+ * optionally clamped to each site's `maxRadius`.
+ */
+export function computeVoronoiCells(
+  sites: VoronoiSite[],
+  width: number,
+  height: number
+): VoronoiCell[] {
+  const box: Point[] = [
+    { x: 0, y: 0 },
+    { x: width, y: 0 },
+    { x: width, y: height },
+    { x: 0, y: height },
+  ];
+
+  return sites.map((site) => {
+    let poly = box;
+    if (typeof site.maxRadius === 'number' && site.maxRadius > 0) {
+      poly = buildRadiusDisk(site.x, site.y, site.maxRadius, 24);
+      // Also clamp within bounding box half-planes
+      poly = clipPolygonByHalfPlane(poly, 0, 0, -1, 0);
+      poly = clipPolygonByHalfPlane(poly, width, 0, 1, 0);
+      poly = clipPolygonByHalfPlane(poly, 0, 0, 0, -1);
+      poly = clipPolygonByHalfPlane(poly, 0, height, 0, 1);
+    }
+
+    for (const other of sites) {
+      if (other.id === site.id) continue;
+      const nx = other.x - site.x;
+      const ny = other.y - site.y;
+      if (nx === 0 && ny === 0) continue;
+      const midX = (site.x + other.x) * 0.5;
+      const midY = (site.y + other.y) * 0.5;
+      poly = clipPolygonByHalfPlane(poly, midX, midY, nx, ny);
+      if (poly.length === 0) break;
+    }
+
+    const pathD =
+      poly.length > 2
+        ? poly
+            .map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+            .join(' ') + ' Z'
+        : '';
+
+    return {
+      id: site.id,
+      polygon: poly,
+      pathD,
+    };
+  });
+}

@@ -1,0 +1,3131 @@
+[
+  {
+    "id": "harbin",
+    "name": "哈尔滨",
+    "historicalName": "哈尔滨特别市",
+    "modernName": "哈尔滨市",
+    "historicalShortName": "哈尔滨",
+    "modernShortName": "哈尔滨",
+    "province": "松江省",
+    "historicalProvince": "松江省（1946–1954）",
+    "modernProvince": "黑龙江省",
+    "lonLat": [
+      126.53,
+      45.8
+    ],
+    "labelOffset": [
+      12,
+      -10
+    ],
+    "radius": 18,
+    "maxInfluenceRadius": 125,
+    "neighbors": [
+      "changchun"
+    ],
+    "initialPointOwner": "neutral",
+    "initialSurfaceOwner": "neutral",
+    "initialTroopsWan": 3.0,
+    "troopsDisplay": "约 3 万人",
+    "troopsScope": "地方治安及接收部队（1945-08基准估算）",
+    "economyBreakdown": {
+      "industrial": 16,
+      "commerceRail": 14,
+      "agriculture": 18,
+      "warModifier": -4
+    },
+    "importance": "major",
+    "note": "东北北部铁路枢纽与战略后方。",
+    "confidence": "estimated",
+    "confidenceNote": "1945年8月受降过渡期兵力与经济均为估算值。"
+  },
+  {
+    "id": "changchun",
+    "name": "长春",
+    "historicalName": "长春市",
+    "modernName": "长春市",
+    "historicalShortName": "长春",
+    "modernShortName": "长春",
+    "province": "吉林省",
+    "historicalProvince": "吉林省（民国时期）",
+    "modernProvince": "吉林省",
+    "lonLat": [
+      125.32,
+      43.82
+    ],
+    "labelOffset": [
+      14,
+      -4
+    ],
+    "radius": 16,
+    "maxInfluenceRadius": 100,
+    "neighbors": [
+      "harbin",
+      "shenyang"
+    ],
+    "initialPointOwner": "neutral",
+    "initialSurfaceOwner": "neutral",
+    "initialTroopsWan": 4.0,
+    "troopsDisplay": "约 4 万人",
+    "troopsScope": "过渡期驻防估算",
+    "economyBreakdown": {
+      "industrial": 14,
+      "commerceRail": 18,
+      "agriculture": 20,
+      "warModifier": -4
+    },
+    "importance": "hub",
+    "note": "东北中枢城市，中长铁路交汇点。"
+  },
+  {
+    "id": "shenyang",
+    "name": "沈阳",
+    "historicalName": "沈阳市（旧称奉天）",
+    "modernName": "沈阳市",
+    "historicalShortName": "沈阳",
+    "modernShortName": "沈阳",
+    "province": "辽宁省",
+    "historicalProvince": "辽宁省（民国时期）",
+    "modernProvince": "辽宁省",
+    "lonLat": [
+      123.43,
+      41.8
+    ],
+    "labelOffset": [
+      14,
+      10
+    ],
+    "radius": 19,
+    "maxInfluenceRadius": 95,
+    "neighbors": [
+      "changchun",
+      "jinzhou"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 8.5,
+    "troopsDisplay": "约 8.5 万人",
+    "troopsScope": "核心据点驻军概数",
+    "economyBreakdown": {
+      "industrial": 32,
+      "commerceRail": 22,
+      "agriculture": 18,
+      "warModifier": 0
+    },
+    "importance": "major",
+    "note": "东北重工业中心与核心补给基地。"
+  },
+  {
+    "id": "jinzhou",
+    "name": "锦州",
+    "historicalName": "锦州市（辽西走廊）",
+    "modernName": "锦州市",
+    "historicalShortName": "锦州",
+    "modernShortName": "锦州",
+    "province": "辽西省",
+    "historicalProvince": "辽北省 / 热河东缘",
+    "modernProvince": "辽宁省",
+    "lonLat": [
+      121.13,
+      41.1
+    ],
+    "labelOffset": [
+      -4,
+      -12
+    ],
+    "radius": 16,
+    "maxInfluenceRadius": 85,
+    "neighbors": [
+      "shenyang",
+      "tianjin",
+      "beiping"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 4.5,
+    "troopsDisplay": "约 4.5 万人",
+    "troopsScope": "北宁线辽西走廊防务概数",
+    "economyBreakdown": {
+      "industrial": 10,
+      "commerceRail": 22,
+      "agriculture": 14,
+      "warModifier": -2
+    },
+    "importance": "hub",
+    "note": "关内外咽喉，“关门打狗”战略枢纽，北宁铁路必经之地。"
+  },
+  {
+    "id": "beiping",
+    "name": "北平",
+    "historicalName": "北平市",
+    "modernName": "北京市",
+    "historicalShortName": "北平",
+    "modernShortName": "北京",
+    "province": "河北省",
+    "historicalProvince": "北平特别市（河北省境）",
+    "modernProvince": "北京市",
+    "lonLat": [
+      116.4,
+      39.9
+    ],
+    "labelOffset": [
+      -14,
+      -11
+    ],
+    "radius": 19,
+    "maxInfluenceRadius": 80,
+    "neighbors": [
+      "jinzhou",
+      "tianjin",
+      "guisui",
+      "taiyuan",
+      "handan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 11.0,
+    "troopsDisplay": "约 11 万人",
+    "troopsScope": "华北剿总/行辕系驻军概数",
+    "economyBreakdown": {
+      "industrial": 22,
+      "commerceRail": 28,
+      "agriculture": 16,
+      "warModifier": 2
+    },
+    "importance": "capital",
+    "note": "华北政治文化中心，连接平绥、平汉、北宁线。1949年9月改名北京。"
+  },
+  {
+    "id": "tianjin",
+    "name": "天津",
+    "historicalName": "天津特别市",
+    "modernName": "天津市",
+    "historicalShortName": "天津",
+    "modernShortName": "天津",
+    "province": "河北省",
+    "historicalProvince": "天津特别市（河北省境）",
+    "modernProvince": "天津市",
+    "lonLat": [
+      117.2,
+      39.08
+    ],
+    "labelOffset": [
+      18,
+      8
+    ],
+    "radius": 16,
+    "maxInfluenceRadius": 75,
+    "neighbors": [
+      "beiping",
+      "jinzhou",
+      "jinan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 6.0,
+    "troopsDisplay": "约 6 万人",
+    "troopsScope": "港口卫戍估算",
+    "economyBreakdown": {
+      "industrial": 28,
+      "commerceRail": 30,
+      "agriculture": 14,
+      "warModifier": 0
+    },
+    "importance": "hub",
+    "note": "华北最大海港与工商业门户。"
+  },
+  {
+    "id": "guisui",
+    "name": "归绥",
+    "historicalName": "归绥市（绥远省会）",
+    "modernName": "呼和浩特市",
+    "historicalShortName": "归绥",
+    "modernShortName": "呼和浩特",
+    "province": "绥远省",
+    "historicalProvince": "绥远省",
+    "modernProvince": "内蒙古自治区",
+    "lonLat": [
+      111.75,
+      40.84
+    ],
+    "labelOffset": [
+      -10,
+      -12
+    ],
+    "radius": 15,
+    "maxInfluenceRadius": 100,
+    "neighbors": [
+      "beiping",
+      "taiyuan",
+      "yinchuan"
+    ],
+    "initialPointOwner": "local",
+    "initialSurfaceOwner": "local",
+    "initialTroopsWan": 3.5,
+    "troopsDisplay": "约 3.5 万人",
+    "troopsScope": "绥远地方/傅作义系部队概数",
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 12,
+      "agriculture": 14,
+      "warModifier": 0
+    },
+    "importance": "frontier",
+    "note": "平绥线西端重镇，拱卫华北西北翼，1954年改名呼和浩特。"
+  },
+  {
+    "id": "taiyuan",
+    "name": "太原",
+    "historicalName": "太原市",
+    "modernName": "太原市",
+    "historicalShortName": "太原",
+    "modernShortName": "太原",
+    "province": "山西省",
+    "historicalProvince": "山西省",
+    "modernProvince": "山西省",
+    "lonLat": [
+      112.55,
+      37.87
+    ],
+    "labelOffset": [
+      -14,
+      -8
+    ],
+    "radius": 17,
+    "maxInfluenceRadius": 75,
+    "neighbors": [
+      "beiping",
+      "guisui",
+      "yanan",
+      "handan",
+      "xian"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 7.5,
+    "troopsDisplay": "约 7.5 万人",
+    "troopsScope": "晋绥军系主力概数",
+    "economyBreakdown": {
+      "industrial": 20,
+      "commerceRail": 14,
+      "agriculture": 16,
+      "warModifier": 0
+    },
+    "importance": "major",
+    "note": "山西盆地军政中心，兵工基础较强。"
+  },
+  {
+    "id": "yanan",
+    "name": "延安",
+    "historicalName": "延安（肤施县）",
+    "modernName": "延安市",
+    "historicalShortName": "延安",
+    "modernShortName": "延安",
+    "province": "陕西省",
+    "historicalProvince": "陕甘宁边区（陕西省北）",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      109.49,
+      36.59
+    ],
+    "labelOffset": [
+      -16,
+      -9
+    ],
+    "radius": 19,
+    "maxInfluenceRadius": 68,
+    "neighbors": [
+      "taiyuan",
+      "xian",
+      "handan",
+      "yinchuan",
+      "lanzhou"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 2.5,
+    "troopsDisplay": "约 2.5 万人",
+    "troopsScope": "陕甘宁野战/留守主力概数",
+    "economyBreakdown": {
+      "industrial": 5,
+      "commerceRail": 6,
+      "agriculture": 20,
+      "warModifier": 4
+    },
+    "importance": "capital",
+    "note": "陕甘宁边区首府，中共中央所在地（1945）。已设置最大影响半径以防红色误溢至内蒙古西部与新疆。",
+    "confidence": "estimated",
+    "confidenceNote": "西北野战兵团组建前后兵力波动较大，取约2.5万人作示范参考。"
+  },
+  {
+    "id": "yinchuan",
+    "name": "银川",
+    "historicalName": "银川市（宁夏省会）",
+    "modernName": "银川市",
+    "historicalShortName": "银川",
+    "modernShortName": "银川",
+    "province": "宁夏省",
+    "historicalProvince": "宁夏省",
+    "modernProvince": "宁夏回族自治区",
+    "lonLat": [
+      106.27,
+      38.47
+    ],
+    "labelOffset": [
+      -12,
+      -10
+    ],
+    "radius": 14,
+    "maxInfluenceRadius": 95,
+    "neighbors": [
+      "guisui",
+      "yanan",
+      "lanzhou"
+    ],
+    "initialPointOwner": "local",
+    "initialSurfaceOwner": "local",
+    "initialTroopsWan": 3.0,
+    "troopsDisplay": "约 3 万人",
+    "troopsScope": "宁马地方武装概数",
+    "economyBreakdown": {
+      "industrial": 4,
+      "commerceRail": 8,
+      "agriculture": 14,
+      "warModifier": 0
+    },
+    "importance": "frontier",
+    "note": "黄河河套西北门户，1945–1949年间长期由宁夏地方实力派控制。"
+  },
+  {
+    "id": "lanzhou",
+    "name": "兰州",
+    "historicalName": "兰州市",
+    "modernName": "兰州市",
+    "historicalShortName": "兰州",
+    "modernShortName": "兰州",
+    "province": "甘肃省",
+    "historicalProvince": "甘肃省",
+    "modernProvince": "甘肃省",
+    "lonLat": [
+      103.83,
+      36.06
+    ],
+    "labelOffset": [
+      -12,
+      12
+    ],
+    "radius": 15,
+    "maxInfluenceRadius": 95,
+    "neighbors": [
+      "yinchuan",
+      "xining",
+      "xian",
+      "yanan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 4.0,
+    "troopsDisplay": "约 4 万人",
+    "troopsScope": "西北行辕驻防概数",
+    "economyBreakdown": {
+      "industrial": 8,
+      "commerceRail": 14,
+      "agriculture": 14,
+      "warModifier": 0
+    },
+    "importance": "frontier",
+    "note": "西北陆路交通总枢纽，河西走廊东口。"
+  },
+  {
+    "id": "xining",
+    "name": "西宁",
+    "historicalName": "西宁市",
+    "modernName": "西宁市",
+    "historicalShortName": "西宁",
+    "modernShortName": "西宁",
+    "province": "青海省",
+    "historicalProvince": "青海省",
+    "modernProvince": "青海省",
+    "lonLat": [
+      101.78,
+      36.62
+    ],
+    "labelOffset": [
+      -14,
+      -8
+    ],
+    "radius": 14,
+    "maxInfluenceRadius": 100,
+    "neighbors": [
+      "lanzhou",
+      "dihua"
+    ],
+    "initialPointOwner": "local",
+    "initialSurfaceOwner": "local",
+    "initialTroopsWan": 3.5,
+    "troopsDisplay": "约 3.5 万人",
+    "troopsScope": "青马地方武装概数",
+    "economyBreakdown": {
+      "industrial": 3,
+      "commerceRail": 6,
+      "agriculture": 12,
+      "warModifier": 0
+    },
+    "importance": "frontier",
+    "note": "青藏高原东缘重镇，西北地方势力派重要据点。"
+  },
+  {
+    "id": "dihua",
+    "name": "迪化",
+    "historicalName": "迪化市（新疆省会）",
+    "modernName": "乌鲁木齐市",
+    "historicalShortName": "迪化",
+    "modernShortName": "乌鲁木齐",
+    "province": "新疆省",
+    "historicalProvince": "新疆省",
+    "modernProvince": "新疆维吾尔自治区",
+    "lonLat": [
+      87.62,
+      43.82
+    ],
+    "labelOffset": [
+      12,
+      -8
+    ],
+    "radius": 15,
+    "maxInfluenceRadius": 110,
+    "neighbors": [
+      "xining",
+      "lanzhou"
+    ],
+    "initialPointOwner": "local",
+    "initialSurfaceOwner": "local",
+    "initialTroopsWan": 4.0,
+    "troopsDisplay": "约 4 万人",
+    "troopsScope": "新疆警备及地方部队估算",
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 10,
+      "agriculture": 14,
+      "warModifier": -2
+    },
+    "importance": "frontier",
+    "note": "西北边疆锚点城市，有效防止内地红蓝 Voronoi 面无限西溢。1954年改名乌鲁木齐。"
+  },
+  {
+    "id": "handan",
+    "name": "邯郸",
+    "historicalName": "邯郸（晋冀鲁豫边区）",
+    "modernName": "邯郸市",
+    "historicalShortName": "邯郸",
+    "modernShortName": "邯郸",
+    "province": "河北省",
+    "historicalProvince": "河北省南部 / 晋冀鲁豫边区",
+    "modernProvince": "河北省",
+    "lonLat": [
+      114.49,
+      36.61
+    ],
+    "labelOffset": [
+      -16,
+      4
+    ],
+    "radius": 17,
+    "maxInfluenceRadius": 65,
+    "neighbors": [
+      "beiping",
+      "taiyuan",
+      "yanan",
+      "jinan",
+      "zhengzhou",
+      "xuzhou",
+      "dabieshan"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 9.0,
+    "troopsDisplay": "约 9 万人",
+    "troopsScope": "含地方武装",
+    "economyBreakdown": {
+      "industrial": 10,
+      "commerceRail": 14,
+      "agriculture": 24,
+      "warModifier": -2
+    },
+    "importance": "base",
+    "note": "晋冀鲁豫解放区重要枢纽，晋冀鲁豫野战军集结地。"
+  },
+  {
+    "id": "zhengzhou",
+    "name": "郑州",
+    "historicalName": "郑县（郑州）",
+    "modernName": "郑州市",
+    "historicalShortName": "郑州",
+    "modernShortName": "郑州",
+    "province": "河南省",
+    "historicalProvince": "河南省",
+    "modernProvince": "河南省",
+    "lonLat": [
+      113.62,
+      34.75
+    ],
+    "labelOffset": [
+      -14,
+      10
+    ],
+    "radius": 16,
+    "maxInfluenceRadius": 68,
+    "neighbors": [
+      "handan",
+      "xian",
+      "xuzhou",
+      "wuhan",
+      "dabieshan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 6.5,
+    "troopsDisplay": "约 6.5 万人",
+    "troopsScope": "郑州绥署守备概数",
+    "economyBreakdown": {
+      "industrial": 10,
+      "commerceRail": 24,
+      "agriculture": 20,
+      "warModifier": -2
+    },
+    "importance": "hub",
+    "note": "平汉与陇海铁路十字枢纽，中原机动防线核心节点。"
+  },
+  {
+    "id": "jinan",
+    "name": "济南",
+    "historicalName": "济南市",
+    "modernName": "济南市",
+    "historicalShortName": "济南",
+    "modernShortName": "济南",
+    "province": "山东省",
+    "historicalProvince": "山东省",
+    "modernProvince": "山东省",
+    "lonLat": [
+      117.12,
+      36.65
+    ],
+    "labelOffset": [
+      18,
+      -8
+    ],
+    "radius": 17,
+    "maxInfluenceRadius": 72,
+    "neighbors": [
+      "tianjin",
+      "handan",
+      "xuzhou"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 8.0,
+    "troopsDisplay": "约 8 万人",
+    "troopsScope": "孤立核心城市守备概数",
+    "economyBreakdown": {
+      "industrial": 18,
+      "commerceRail": 22,
+      "agriculture": 20,
+      "warModifier": -2
+    },
+    "importance": "hub",
+    "note": "点面分离示例：城点与津浦站场仍由国军守备，但外围广大乡村（Voronoi 面）已呈解放区态势。",
+    "confidence": "estimated",
+    "confidenceNote": "用于演示“占点不占面”的点面分离控制机制。"
+  },
+  {
+    "id": "xian",
+    "name": "西安",
+    "historicalName": "西安市（西京）",
+    "modernName": "西安市",
+    "historicalShortName": "西安",
+    "modernShortName": "西安",
+    "province": "陕西省",
+    "historicalProvince": "陕西省（曾设西京陪都筹备）",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      108.94,
+      34.34
+    ],
+    "labelOffset": [
+      -18,
+      8
+    ],
+    "radius": 18,
+    "maxInfluenceRadius": 78,
+    "neighbors": [
+      "yanan",
+      "lanzhou",
+      "taiyuan",
+      "zhengzhou",
+      "chengdu",
+      "wuhan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 9.5,
+    "troopsDisplay": "约 9.5 万人",
+    "troopsScope": "西北国军枢纽概数",
+    "economyBreakdown": {
+      "industrial": 14,
+      "commerceRail": 22,
+      "agriculture": 19,
+      "warModifier": 0
+    },
+    "importance": "major",
+    "note": "西北战略门户，陇海铁路西段重镇。"
+  },
+  {
+    "id": "xuzhou",
+    "name": "徐州",
+    "historicalName": "徐州市（铜山）",
+    "modernName": "徐州市",
+    "historicalShortName": "徐州",
+    "modernShortName": "徐州",
+    "province": "江苏省",
+    "historicalProvince": "江苏省北部（徐州绥署）",
+    "modernProvince": "江苏省",
+    "lonLat": [
+      117.28,
+      34.2
+    ],
+    "labelOffset": [
+      -24,
+      -14
+    ],
+    "radius": 18,
+    "maxInfluenceRadius": 65,
+    "neighbors": [
+      "jinan",
+      "handan",
+      "zhengzhou",
+      "suxian",
+      "nanjing",
+      "dabieshan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 15.0,
+    "troopsDisplay": "约 15 万人",
+    "troopsScope": "徐州绥署机动兵团概数",
+    "economyBreakdown": {
+      "industrial": 12,
+      "commerceRail": 24,
+      "agriculture": 18,
+      "warModifier": -2
+    },
+    "importance": "hub",
+    "note": "津浦与陇海铁路十字路口，淮海战役核心战区。"
+  },
+  {
+    "id": "suxian",
+    "name": "宿县",
+    "historicalName": "宿县（津浦南线）",
+    "modernName": "宿州市",
+    "historicalShortName": "宿县",
+    "modernShortName": "宿州",
+    "province": "安徽省",
+    "historicalProvince": "安徽省北部",
+    "modernProvince": "安徽省",
+    "lonLat": [
+      116.96,
+      33.64
+    ],
+    "labelOffset": [
+      -24,
+      14
+    ],
+    "radius": 14,
+    "maxInfluenceRadius": 55,
+    "neighbors": [
+      "xuzhou",
+      "nanjing",
+      "dabieshan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 2.0,
+    "troopsDisplay": "约 2 万人",
+    "troopsScope": "津浦铁路沿线守备概数",
+    "economyBreakdown": {
+      "industrial": 4,
+      "commerceRail": 14,
+      "agriculture": 16,
+      "warModifier": -2
+    },
+    "importance": "hub",
+    "note": "徐州以南门户，淮海战役中切断徐州—蚌埠补给的关键阻援支点。",
+    "isMinor": true
+  },
+  {
+    "id": "nanjing",
+    "name": "南京",
+    "historicalName": "南京特别市（首都）",
+    "modernName": "南京市",
+    "historicalShortName": "南京",
+    "modernShortName": "南京",
+    "province": "江苏省",
+    "historicalProvince": "南京特别市（中华民国首都）",
+    "modernProvince": "江苏省",
+    "lonLat": [
+      118.8,
+      32.06
+    ],
+    "labelOffset": [
+      -4,
+      -15
+    ],
+    "radius": 19,
+    "maxInfluenceRadius": 75,
+    "neighbors": [
+      "suxian",
+      "xuzhou",
+      "shanghai",
+      "dabieshan",
+      "wuhan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 12.0,
+    "troopsDisplay": "约 12 万人",
+    "troopsScope": "首都卫戍及长江下游机动部概数",
+    "economyBreakdown": {
+      "industrial": 24,
+      "commerceRail": 32,
+      "agriculture": 20,
+      "warModifier": 2
+    },
+    "importance": "capital",
+    "note": "国民政府首都，长江下游政治中枢。"
+  },
+  {
+    "id": "shanghai",
+    "name": "上海",
+    "historicalName": "上海特别市",
+    "modernName": "上海市",
+    "historicalShortName": "上海",
+    "modernShortName": "上海",
+    "province": "江苏省",
+    "historicalProvince": "上海特别市",
+    "modernProvince": "上海市",
+    "lonLat": [
+      121.47,
+      31.23
+    ],
+    "labelOffset": [
+      16,
+      10
+    ],
+    "radius": 18,
+    "maxInfluenceRadius": 75,
+    "neighbors": [
+      "nanjing",
+      "fuzhou",
+      "guangzhou"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 8.0,
+    "troopsDisplay": "约 8 万人",
+    "troopsScope": "淞沪警备估算",
+    "economyBreakdown": {
+      "industrial": 38,
+      "commerceRail": 40,
+      "agriculture": 12,
+      "warModifier": 4
+    },
+    "importance": "major",
+    "note": "全国金融、贸易与轻工业中心。"
+  },
+  {
+    "id": "dabieshan",
+    "name": "大别山",
+    "historicalName": "大别山区（鄂豫皖边）",
+    "modernName": "大别山（豫鄂皖交界）",
+    "historicalShortName": "大别山",
+    "modernShortName": "大别山",
+    "province": "鄂豫皖交界",
+    "historicalProvince": "鄂豫皖三省交界山区",
+    "modernProvince": "河南 / 湖北 / 安徽交界",
+    "lonLat": [
+      115.65,
+      31.25
+    ],
+    "labelOffset": [
+      16,
+      12
+    ],
+    "radius": 18,
+    "maxInfluenceRadius": 62,
+    "neighbors": [
+      "handan",
+      "zhengzhou",
+      "suxian",
+      "xuzhou",
+      "nanjing",
+      "wuhan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 2.5,
+    "troopsDisplay": "约 2.5 万人",
+    "troopsScope": "地方保安与守备分散兵力",
+    "economyBreakdown": {
+      "industrial": 4,
+      "commerceRail": 6,
+      "agriculture": 22,
+      "warModifier": -2
+    },
+    "importance": "base",
+    "note": "俯瞰长江、威逼南京与武汉的山地战略支点。"
+  },
+  {
+    "id": "wuhan",
+    "name": "武汉",
+    "historicalName": "汉口市 / 武昌 / 汉阳",
+    "modernName": "武汉市",
+    "historicalShortName": "汉口",
+    "modernShortName": "武汉",
+    "province": "湖北省",
+    "historicalProvince": "汉口特别市 · 湖北省",
+    "modernProvince": "湖北省",
+    "lonLat": [
+      114.31,
+      30.59
+    ],
+    "labelOffset": [
+      -20,
+      12
+    ],
+    "radius": 18,
+    "maxInfluenceRadius": 75,
+    "neighbors": [
+      "zhengzhou",
+      "xian",
+      "dabieshan",
+      "nanjing",
+      "chongqing",
+      "changsha"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 9.0,
+    "troopsDisplay": "约 9 万人",
+    "troopsScope": "华中重镇防务概数",
+    "economyBreakdown": {
+      "industrial": 24,
+      "commerceRail": 28,
+      "agriculture": 20,
+      "warModifier": 0
+    },
+    "importance": "hub",
+    "note": "九省通衢，长江中游核心水陆枢纽。1949年5月三镇合并为武汉市。"
+  },
+  {
+    "id": "changsha",
+    "name": "长沙",
+    "historicalName": "长沙市",
+    "modernName": "长沙市",
+    "historicalShortName": "长沙",
+    "modernShortName": "长沙",
+    "province": "湖南省",
+    "historicalProvince": "湖南省",
+    "modernProvince": "湖南省",
+    "lonLat": [
+      112.94,
+      28.23
+    ],
+    "labelOffset": [
+      -16,
+      8
+    ],
+    "radius": 16,
+    "maxInfluenceRadius": 80,
+    "neighbors": [
+      "wuhan",
+      "guangzhou",
+      "guiyang",
+      "nanning"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 5.0,
+    "troopsDisplay": "约 5 万人",
+    "troopsScope": "湘中守备估算",
+    "economyBreakdown": {
+      "industrial": 12,
+      "commerceRail": 20,
+      "agriculture": 24,
+      "warModifier": 0
+    },
+    "importance": "hub",
+    "note": "粤汉铁路中段重镇，湘江流域交通与粮仓中心。"
+  },
+  {
+    "id": "chongqing",
+    "name": "重庆",
+    "historicalName": "重庆特别市（陪都）",
+    "modernName": "重庆市",
+    "historicalShortName": "重庆",
+    "modernShortName": "重庆",
+    "province": "四川省",
+    "historicalProvince": "重庆特别市（战时陪都）",
+    "modernProvince": "重庆市",
+    "lonLat": [
+      106.55,
+      29.56
+    ],
+    "labelOffset": [
+      16,
+      12
+    ],
+    "radius": 19,
+    "maxInfluenceRadius": 85,
+    "neighbors": [
+      "chengdu",
+      "xian",
+      "wuhan",
+      "guiyang"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 7.0,
+    "troopsDisplay": "约 7 万人",
+    "troopsScope": "陪都卫戍估算",
+    "economyBreakdown": {
+      "industrial": 22,
+      "commerceRail": 22,
+      "agriculture": 22,
+      "warModifier": 0
+    },
+    "importance": "capital",
+    "note": "战时陪都，1945年国共重庆谈判举办地。"
+  },
+  {
+    "id": "chengdu",
+    "name": "成都",
+    "historicalName": "成都市",
+    "modernName": "成都市",
+    "historicalShortName": "成都",
+    "modernShortName": "成都",
+    "province": "四川省",
+    "historicalProvince": "四川省（邻近西康省）",
+    "modernProvince": "四川省",
+    "lonLat": [
+      104.07,
+      30.57
+    ],
+    "labelOffset": [
+      -18,
+      -6
+    ],
+    "radius": 17,
+    "maxInfluenceRadius": 90,
+    "neighbors": [
+      "chongqing",
+      "xian",
+      "kunming"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 5.5,
+    "troopsDisplay": "约 5.5 万人",
+    "troopsScope": "川西地方及后方部队概数",
+    "economyBreakdown": {
+      "industrial": 14,
+      "commerceRail": 14,
+      "agriculture": 32,
+      "warModifier": 0
+    },
+    "importance": "major",
+    "note": "川西平原核心城市，西南大后方。"
+  },
+  {
+    "id": "guiyang",
+    "name": "贵阳",
+    "historicalName": "贵阳市",
+    "modernName": "贵阳市",
+    "historicalShortName": "贵阳",
+    "modernShortName": "贵阳",
+    "province": "贵州省",
+    "historicalProvince": "贵州省",
+    "modernProvince": "贵州省",
+    "lonLat": [
+      106.63,
+      26.65
+    ],
+    "labelOffset": [
+      12,
+      10
+    ],
+    "radius": 14,
+    "maxInfluenceRadius": 85,
+    "neighbors": [
+      "chongqing",
+      "changsha",
+      "kunming",
+      "nanning"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 2.5,
+    "troopsDisplay": "约 2.5 万人",
+    "troopsScope": "贵州后方驻军概数",
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 10,
+      "agriculture": 16,
+      "warModifier": 0
+    },
+    "importance": "frontier",
+    "note": "黔中高原交通节点，连接重庆、昆明与桂系腹地。"
+  },
+  {
+    "id": "kunming",
+    "name": "昆明",
+    "historicalName": "昆明市",
+    "modernName": "昆明市",
+    "historicalShortName": "昆明",
+    "modernShortName": "昆明",
+    "province": "云南省",
+    "historicalProvince": "云南省",
+    "modernProvince": "云南省",
+    "lonLat": [
+      102.71,
+      25.04
+    ],
+    "labelOffset": [
+      -14,
+      10
+    ],
+    "radius": 15,
+    "maxInfluenceRadius": 95,
+    "neighbors": [
+      "chengdu",
+      "guiyang",
+      "nanning"
+    ],
+    "initialPointOwner": "local",
+    "initialSurfaceOwner": "local",
+    "initialTroopsWan": 4.0,
+    "troopsDisplay": "约 4 万人",
+    "troopsScope": "滇军及西南地方部队估算",
+    "economyBreakdown": {
+      "industrial": 10,
+      "commerceRail": 14,
+      "agriculture": 18,
+      "warModifier": 0
+    },
+    "importance": "frontier",
+    "note": "西南边陲重镇，地方实力派长期保持较高自主性。"
+  },
+  {
+    "id": "nanning",
+    "name": "南宁",
+    "historicalName": "南宁（邕宁）",
+    "modernName": "南宁市",
+    "historicalShortName": "南宁",
+    "modernShortName": "南宁",
+    "province": "广西省",
+    "historicalProvince": "广西省",
+    "modernProvince": "广西壮族自治区",
+    "lonLat": [
+      108.37,
+      22.82
+    ],
+    "labelOffset": [
+      -14,
+      10
+    ],
+    "radius": 14,
+    "maxInfluenceRadius": 85,
+    "neighbors": [
+      "kunming",
+      "guiyang",
+      "changsha",
+      "guangzhou"
+    ],
+    "initialPointOwner": "local",
+    "initialSurfaceOwner": "local",
+    "initialTroopsWan": 4.5,
+    "troopsDisplay": "约 4.5 万人",
+    "troopsScope": "桂系地方军政估算",
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 12,
+      "agriculture": 18,
+      "warModifier": 0
+    },
+    "importance": "frontier",
+    "note": "桂系根据地要冲，1945–1949年为华南西南地方实力派核心。"
+  },
+  {
+    "id": "guangzhou",
+    "name": "广州",
+    "historicalName": "广州特别市",
+    "modernName": "广州市",
+    "historicalShortName": "广州",
+    "modernShortName": "广州",
+    "province": "广东省",
+    "historicalProvince": "广东省 / 广州特别市",
+    "modernProvince": "广东省",
+    "lonLat": [
+      113.26,
+      23.13
+    ],
+    "labelOffset": [
+      18,
+      6
+    ],
+    "radius": 18,
+    "maxInfluenceRadius": 85,
+    "neighbors": [
+      "changsha",
+      "nanning",
+      "fuzhou",
+      "taipei"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 6.5,
+    "troopsDisplay": "约 6.5 万人",
+    "troopsScope": "华南绥署驻军概数",
+    "economyBreakdown": {
+      "industrial": 24,
+      "commerceRail": 30,
+      "agriculture": 22,
+      "warModifier": 0
+    },
+    "importance": "major",
+    "note": "华南中心城市与重要对外港口。"
+  },
+  {
+    "id": "fuzhou",
+    "name": "福州",
+    "historicalName": "福州市",
+    "modernName": "福州市",
+    "historicalShortName": "福州",
+    "modernShortName": "福州",
+    "province": "福建省",
+    "historicalProvince": "福建省",
+    "modernProvince": "福建省",
+    "lonLat": [
+      119.3,
+      26.08
+    ],
+    "labelOffset": [
+      14,
+      -4
+    ],
+    "radius": 14,
+    "maxInfluenceRadius": 80,
+    "neighbors": [
+      "shanghai",
+      "guangzhou",
+      "taipei"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 3.0,
+    "troopsDisplay": "约 3 万人",
+    "troopsScope": "闽海守备概数",
+    "economyBreakdown": {
+      "industrial": 8,
+      "commerceRail": 14,
+      "agriculture": 16,
+      "warModifier": 0
+    },
+    "importance": "frontier",
+    "note": "东南沿海省会，海峡西岸海防节点。"
+  },
+  {
+    "id": "taipei",
+    "name": "台北",
+    "historicalName": "台北市（台湾省会）",
+    "modernName": "台北市",
+    "historicalShortName": "台北",
+    "modernShortName": "台北",
+    "province": "台湾省",
+    "historicalProvince": "台湾省（1945年光复）",
+    "modernProvince": "台湾省",
+    "lonLat": [
+      121.56,
+      25.03
+    ],
+    "labelOffset": [
+      12,
+      4
+    ],
+    "radius": 14,
+    "maxInfluenceRadius": 70,
+    "neighbors": [
+      "fuzhou",
+      "guangzhou"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 3.0,
+    "troopsDisplay": "约 3 万人",
+    "troopsScope": "台湾光复后警备及驻军概数",
+    "economyBreakdown": {
+      "industrial": 14,
+      "commerceRail": 18,
+      "agriculture": 18,
+      "warModifier": 0
+    },
+    "importance": "frontier",
+    "note": "1945年10月光复后设立台湾省行政长官公署，后期成为国民政府退守海岛核心。"
+  },
+  {
+    "id": "nianzhuang",
+    "name": "碾庄",
+    "historicalName": "碾庄圩（邳县）",
+    "modernName": "碾庄镇（邳州市）",
+    "historicalShortName": "碾庄",
+    "modernShortName": "碾庄",
+    "province": "江苏省",
+    "historicalProvince": "江苏省北部（徐东）",
+    "modernProvince": "江苏省",
+    "lonLat": [
+      117.85,
+      34.33
+    ],
+    "labelOffset": [
+      20,
+      -10
+    ],
+    "radius": 11,
+    "theaterOnly": true,
+    "campaignId": "evt_1948_huaihai_stub",
+    "neighbors": [
+      "xuzhou"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 10.0,
+    "troopsDisplay": "约 10 万人",
+    "troopsScope": "第7兵团（黄百韬）集结概数",
+    "economyBreakdown": {
+      "industrial": 2,
+      "commerceRail": 10,
+      "agriculture": 12,
+      "warModifier": -4
+    },
+    "importance": "battlefield",
+    "note": "淮海战役第一阶段主战场：黄百韬第7兵团在此被华东野战军围歼（1948-11-06 至 11-22）。",
+    "confidence": "confirmed",
+    "isMinor": true
+  },
+  {
+    "id": "shuangduiji",
+    "name": "双堆集",
+    "historicalName": "双堆集（蒙城/宿县南）",
+    "modernName": "双堆集镇（濉溪县）",
+    "historicalShortName": "双堆集",
+    "modernShortName": "双堆集",
+    "province": "安徽省",
+    "historicalProvince": "安徽省北部",
+    "modernProvince": "安徽省",
+    "lonLat": [
+      116.87,
+      33.42
+    ],
+    "labelOffset": [
+      -28,
+      12
+    ],
+    "radius": 11,
+    "theaterOnly": true,
+    "campaignId": "evt_1948_huaihai_stub",
+    "neighbors": [
+      "suxian",
+      "bengbu"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 12.0,
+    "troopsDisplay": "约 12 万人",
+    "troopsScope": "第12兵团（黄维）合围区概数",
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 6,
+      "agriculture": 12,
+      "warModifier": -4
+    },
+    "importance": "battlefield",
+    "note": "淮海战役第二阶段主战场：黄维第12兵团东进至此被中原野战军等部围歼（1948-11-23 至 12-15）。",
+    "confidence": "confirmed",
+    "isMinor": true
+  },
+  {
+    "id": "chenguanzhuang",
+    "name": "陈官庄",
+    "historicalName": "陈官庄（永城东北）",
+    "modernName": "陈官庄镇（永城市）",
+    "historicalShortName": "陈官庄",
+    "modernShortName": "陈官庄",
+    "province": "河南省",
+    "historicalProvince": "豫皖交界（徐州西）",
+    "modernProvince": "河南省",
+    "lonLat": [
+      116.28,
+      34.04
+    ],
+    "labelOffset": [
+      -32,
+      -8
+    ],
+    "radius": 11,
+    "theaterOnly": true,
+    "campaignId": "evt_1948_huaihai_stub",
+    "neighbors": [
+      "xuzhou",
+      "suxian"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 30.0,
+    "troopsDisplay": "约 30 万人",
+    "troopsScope": "杜聿明集团（邱/李/孙兵团）西撤被围区域",
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 6,
+      "agriculture": 12,
+      "warModifier": -4
+    },
+    "importance": "battlefield",
+    "note": "淮海战役第三阶段决战地：徐州剿总前进指挥部西撤被截于此并最终覆没（1948-12 至 1949-01-10）。",
+    "confidence": "confirmed",
+    "isMinor": true
+  },
+  {
+    "id": "bengbu",
+    "name": "蚌埠",
+    "historicalName": "蚌埠市（津浦淮河重镇）",
+    "modernName": "蚌埠市",
+    "historicalShortName": "蚌埠",
+    "modernShortName": "蚌埠",
+    "province": "安徽省",
+    "historicalProvince": "安徽省北部",
+    "modernProvince": "安徽省",
+    "lonLat": [
+      117.39,
+      32.92
+    ],
+    "labelOffset": [
+      24,
+      10
+    ],
+    "radius": 12,
+    "theaterOnly": true,
+    "campaignId": "evt_1948_huaihai_stub",
+    "neighbors": [
+      "suxian",
+      "shuangduiji",
+      "nanjing"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 8.0,
+    "troopsDisplay": "约 8 万人",
+    "troopsScope": "李延年/刘汝明南线援军出发地概数",
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 16,
+      "agriculture": 14,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "津浦铁路淮河大桥枢纽，李延年兵团北援宿县与双堆集的出发基地。",
+    "confidence": "confirmed",
+    "isMinor": true
+  },
+  {
+    "id": "tashan",
+    "name": "塔山",
+    "historicalName": "塔山阻击阵地",
+    "modernName": "辽宁省葫芦岛市连山区塔山乡",
+    "historicalShortName": "塔山",
+    "modernShortName": "塔山",
+    "province": "辽西",
+    "historicalProvince": "辽西（热辽边区）",
+    "modernProvince": "辽宁省",
+    "lonLat": [
+      120.78,
+      40.96
+    ],
+    "labelOffset": [
+      -18,
+      12
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_liaoshen",
+    "neighbors": [
+      "jinzhou"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 2.5,
+    "troopsDisplay": "阻击纵队",
+    "troopsScope": "辽沈塔山阻击战微节点",
+    "economyBreakdown": {
+      "industrial": 4,
+      "commerceRail": 6,
+      "agriculture": 6,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "锦州西南关键阻击阵地，东野在此拦住侯镜如东进兵团。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "塔山阻击战地理坐标参考"
+      }
+    ]
+  },
+  {
+    "id": "heishan",
+    "name": "黑山",
+    "historicalName": "黑山大虎山阻击战区",
+    "modernName": "辽宁省锦州市黑山县",
+    "historicalShortName": "黑山",
+    "modernShortName": "黑山",
+    "province": "辽西",
+    "historicalProvince": "辽西省",
+    "modernProvince": "辽宁省",
+    "lonLat": [
+      122.12,
+      41.68
+    ],
+    "labelOffset": [
+      0,
+      -10
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_liaoshen",
+    "neighbors": [
+      "jinzhou",
+      "shenyang"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 3.0,
+    "troopsDisplay": "辽西会战",
+    "troopsScope": "辽沈黑山阻击战微节点",
+    "economyBreakdown": {
+      "industrial": 5,
+      "commerceRail": 8,
+      "agriculture": 8,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "东野在此死守阻击西进兵团，为合围歼灭廖耀湘第9兵团赢得时间。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "辽西会战坐标参考"
+      }
+    ]
+  },
+  {
+    "id": "xinbaoan",
+    "name": "新保安",
+    "historicalName": "新保安镇（察哈尔）",
+    "modernName": "河北省张家口市怀来县新保安镇",
+    "historicalShortName": "新保安",
+    "modernShortName": "新保安",
+    "province": "察哈尔",
+    "historicalProvince": "察哈尔省",
+    "modernProvince": "河北省",
+    "lonLat": [
+      115.27,
+      40.42
+    ],
+    "labelOffset": [
+      0,
+      -10
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_pingjin",
+    "neighbors": [
+      "beiping"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 1.6,
+    "troopsDisplay": "第35军",
+    "troopsScope": "平津战役新保安围歼微节点",
+    "economyBreakdown": {
+      "industrial": 3,
+      "commerceRail": 7,
+      "agriculture": 6,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "平绥线要隘，华北军区第2兵团在此合围并歼灭傅作义嫡系第35军。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "平津战役新保安战例"
+      }
+    ]
+  },
+  {
+    "id": "zhangjiakou",
+    "name": "张家口",
+    "historicalName": "张家口（察哈尔省会）",
+    "modernName": "河北省张家口市",
+    "historicalShortName": "张家口",
+    "modernShortName": "张家口",
+    "province": "察哈尔",
+    "historicalProvince": "察哈尔省",
+    "modernProvince": "河北省",
+    "lonLat": [
+      114.88,
+      40.82
+    ],
+    "labelOffset": [
+      -22,
+      -10
+    ],
+    "radius": 7,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_pingjin",
+    "neighbors": [
+      "beiping",
+      "guisui"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 2.5,
+    "troopsDisplay": "平绥西端",
+    "troopsScope": "平津战役西线微节点",
+    "economyBreakdown": {
+      "industrial": 7,
+      "commerceRail": 12,
+      "agriculture": 7,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "平津战役平绥线西端战略支点，1948年12月24日解放。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "平津战役文献资料",
+        "type": "reference",
+        "note": "平绥线西段地理与日期"
+      }
+    ]
+  },
+  {
+    "id": "changzhi",
+    "name": "长治",
+    "historicalName": "长治（上党地区）",
+    "modernName": "山西省长治市",
+    "historicalShortName": "长治",
+    "modernShortName": "长治",
+    "province": "山西",
+    "historicalProvince": "山西省",
+    "modernProvince": "山西省",
+    "lonLat": [
+      113.12,
+      36.2
+    ],
+    "labelOffset": [
+      0,
+      -10
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1945_shangdang",
+    "neighbors": [
+      "handan",
+      "taiyuan"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 3.1,
+    "troopsDisplay": "晋冀鲁豫主力",
+    "troopsScope": "上党战役微节点",
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 5,
+      "agriculture": 9,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1945年9–10月上党战役发生地，有力配合重庆谈判。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "上党战役概况"
+      }
+    ]
+  },
+  {
+    "id": "xuanhuadian",
+    "name": "宣化店",
+    "historicalName": "宣化店（鄂豫边）",
+    "modernName": "湖北省孝感市大悟县宣化店镇",
+    "historicalShortName": "宣化店",
+    "modernShortName": "宣化店",
+    "province": "湖北",
+    "historicalProvince": "湖北省",
+    "modernProvince": "湖北省",
+    "lonLat": [
+      114.43,
+      31.68
+    ],
+    "labelOffset": [
+      -24,
+      -8
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1946_zhongyuan_breakout",
+    "neighbors": [
+      "wuhan",
+      "dabieshan"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 5.0,
+    "troopsDisplay": "中原军区",
+    "troopsScope": "中原突围起始微节点",
+    "economyBreakdown": {
+      "industrial": 3,
+      "commerceRail": 4,
+      "agriculture": 8,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1946年6月26日中原突围爆发地，标志全国全面内战开始。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中原突围战史",
+        "type": "monograph",
+        "note": "宣化店地理位置与突围时间"
+      }
+    ]
+  },
+  {
+    "id": "taixing",
+    "name": "泰兴",
+    "historicalName": "泰兴/如皋（苏中）",
+    "modernName": "江苏省泰兴市/如皋市",
+    "historicalShortName": "泰兴",
+    "modernShortName": "泰兴",
+    "province": "江苏",
+    "historicalProvince": "江苏省",
+    "modernProvince": "江苏省",
+    "lonLat": [
+      120.02,
+      32.17
+    ],
+    "labelOffset": [
+      22,
+      -8
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1946_suzhong",
+    "neighbors": [
+      "nanjing",
+      "shanghai"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 3.0,
+    "troopsDisplay": "华中野战军",
+    "troopsScope": "苏中七战七捷微节点",
+    "economyBreakdown": {
+      "industrial": 5,
+      "commerceRail": 7,
+      "agriculture": 12,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1946年7–8月苏中战役（七战七捷）核心区域。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "苏中战役七战七捷"
+      }
+    ]
+  },
+  {
+    "id": "menglianggu",
+    "name": "孟良崮",
+    "historicalName": "孟良崮（鲁中沂蒙）",
+    "modernName": "山东省临沂市蒙阴县孟良崮",
+    "historicalShortName": "孟良崮",
+    "modernShortName": "孟良崮",
+    "province": "山东",
+    "historicalProvince": "山东省",
+    "modernProvince": "山东省",
+    "lonLat": [
+      118.18,
+      35.6
+    ],
+    "labelOffset": [
+      26,
+      -8
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_menglianggu",
+    "neighbors": [
+      "jinan",
+      "xuzhou"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 3.2,
+    "troopsDisplay": "整编第74师",
+    "troopsScope": "孟良崮围歼战微节点",
+    "economyBreakdown": {
+      "industrial": 3,
+      "commerceRail": 5,
+      "agriculture": 8,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1947年5月华东野战军在此全歼整编第74师（张灵甫部）。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "孟良崮战役部署与坐标"
+      }
+    ]
+  },
+  {
+    "id": "shijiazhuang",
+    "name": "石家庄",
+    "historicalName": "石门市（石家庄）",
+    "modernName": "河北省石家庄市",
+    "historicalShortName": "石家庄",
+    "modernShortName": "石家庄",
+    "province": "河北",
+    "historicalProvince": "河北省",
+    "modernProvince": "河北省",
+    "lonLat": [
+      114.51,
+      38.04
+    ],
+    "labelOffset": [
+      -26,
+      -8
+    ],
+    "radius": 7,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_shijiazhuang",
+    "neighbors": [
+      "beiping",
+      "handan",
+      "taiyuan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 2.4,
+    "troopsDisplay": "华北咽喉",
+    "troopsScope": "1947年11月解放城市",
+    "economyBreakdown": {
+      "industrial": 12,
+      "commerceRail": 18,
+      "agriculture": 10,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1947年11月12日解放，将晋察冀与晋冀鲁豫两大解放区连成一片。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争史",
+        "type": "monograph",
+        "note": "石家庄战役（夺取大城市之创例）"
+      }
+    ]
+  },
+  {
+    "id": "rugao",
+    "name": "如皋",
+    "historicalName": "如皋（苏中）",
+    "modernName": "江苏省南通市如皋市",
+    "historicalShortName": "如皋",
+    "modernShortName": "如皋",
+    "province": "江苏",
+    "historicalProvince": "江苏省",
+    "modernProvince": "江苏省",
+    "lonLat": [
+      120.56,
+      32.39
+    ],
+    "labelOffset": [
+      20,
+      -10
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1946_suzhong",
+    "neighbors": [
+      "taixing"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 3.0,
+    "troopsDisplay": "苏中战场",
+    "troopsScope": "苏中七战七捷微节点",
+    "economyBreakdown": {
+      "industrial": 4,
+      "commerceRail": 6,
+      "agriculture": 11,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1946年苏中七战七捷重要战场（宣泰、如南、海安一线）。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "苏中战役地理节点"
+      }
+    ]
+  },
+  {
+    "id": "zaozhuang",
+    "name": "枣庄",
+    "historicalName": "枣庄/峄县（鲁南）",
+    "modernName": "山东省枣庄市",
+    "historicalShortName": "枣庄",
+    "modernShortName": "枣庄",
+    "province": "山东",
+    "historicalProvince": "山东省",
+    "modernProvince": "山东省",
+    "lonLat": [
+      117.56,
+      34.86
+    ],
+    "labelOffset": [
+      -20,
+      -10
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_lunan",
+    "neighbors": [
+      "xuzhou",
+      "menglianggu"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 5.0,
+    "troopsDisplay": "鲁南战役",
+    "troopsScope": "枣庄/峄县微节点",
+    "economyBreakdown": {
+      "industrial": 8,
+      "commerceRail": 8,
+      "agriculture": 8,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1947年1月鲁南战役围歼整编第26师与第1快速纵队之地。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "鲁南战役地理坐标"
+      }
+    ]
+  },
+  {
+    "id": "laiwu",
+    "name": "莱芜",
+    "historicalName": "莱芜（鲁中）",
+    "modernName": "山东省济南市莱芜区",
+    "historicalShortName": "莱芜",
+    "modernShortName": "莱芜",
+    "province": "山东",
+    "historicalProvince": "山东省",
+    "modernProvince": "山东省",
+    "lonLat": [
+      117.68,
+      36.21
+    ],
+    "labelOffset": [
+      22,
+      -10
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_laiwu",
+    "neighbors": [
+      "jinan",
+      "menglianggu"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 5.6,
+    "troopsDisplay": "莱芜战役",
+    "troopsScope": "莱芜围歼战微节点",
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 6,
+      "agriculture": 8,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1947年2月华东野战军在此全歼李仙洲集团（第46、第73军等）约5.6万人。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "莱芜战役地理坐标"
+      }
+    ]
+  },
+  {
+    "id": "qingfengdian",
+    "name": "清风店",
+    "historicalName": "清风店（定县）",
+    "modernName": "河北省保定市定州市清风店镇",
+    "historicalShortName": "清风店",
+    "modernShortName": "清风店",
+    "province": "河北",
+    "historicalProvince": "河北省",
+    "modernProvince": "河北省",
+    "lonLat": [
+      115.05,
+      38.62
+    ],
+    "labelOffset": [
+      -28,
+      -8
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_shijiazhuang",
+    "neighbors": [
+      "shijiazhuang",
+      "beiping"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 1.7,
+    "troopsDisplay": "清风店战役",
+    "troopsScope": "清风店围歼第3军微节点",
+    "economyBreakdown": {
+      "industrial": 3,
+      "commerceRail": 7,
+      "agriculture": 7,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1947年10月晋察冀野战军急行军在此围歼第3军（罗历戎部）。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "晋察冀野战军战史",
+        "type": "monograph",
+        "note": "清风店战役日期与坐标"
+      }
+    ]
+  },
+  {
+    "id": "luoyang",
+    "name": "洛阳",
+    "historicalName": "洛阳",
+    "modernName": "洛阳",
+    "historicalShortName": "洛阳",
+    "modernShortName": "洛阳",
+    "province": "河南",
+    "historicalProvince": "河南省",
+    "modernProvince": "河南省",
+    "lonLat": [
+      112.45,
+      34.62
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_chenxie",
+    "neighbors": [
+      "zhengzhou",
+      "shanxian"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 12,
+      "agriculture": 10,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "豫西重镇，陈谢兵团挺进豫西与洛阳战役关键节点。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "shanxian",
+    "name": "陕县",
+    "historicalName": "陕县",
+    "modernName": "三门峡",
+    "historicalShortName": "陕县",
+    "modernShortName": "三门峡",
+    "province": "河南",
+    "historicalProvince": "河南省",
+    "modernProvince": "河南省",
+    "lonLat": [
+      111.2,
+      34.78
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_chenxie",
+    "neighbors": [
+      "xian",
+      "luoyang"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 2,
+      "commerceRail": 8,
+      "agriculture": 6,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "陇海线豫西咽喉，陈谢兵团南渡黄河后率先切断之要点。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "shajiadian",
+    "name": "沙家店",
+    "historicalName": "沙家店",
+    "modernName": "沙家店",
+    "historicalShortName": "沙家店",
+    "modernShortName": "沙家店",
+    "province": "陕西",
+    "historicalProvince": "陕西省",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      110.22,
+      37.72
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_yanan_withdraw",
+    "neighbors": [
+      "yanan"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 1,
+      "agriculture": 3,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "1947年8月沙家店战役主战场，西北野战军在此歼灭整编第36师主力。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "wazijie",
+    "name": "瓦子街",
+    "historicalName": "瓦子街",
+    "modernName": "瓦子街",
+    "historicalShortName": "瓦子街",
+    "modernShortName": "瓦子街",
+    "province": "陕西",
+    "historicalProvince": "陕西省",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      110.17,
+      36.05
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_yichuan",
+    "neighbors": [
+      "yanan",
+      "xian"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 1,
+      "agriculture": 3,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "1948年2月宜川（瓦子街）大捷发生地，西北野战军全歼整编第29军。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "fumei",
+    "name": "扶眉",
+    "historicalName": "扶眉",
+    "modernName": "扶风/眉县",
+    "historicalShortName": "扶眉",
+    "modernShortName": "扶眉",
+    "province": "陕西",
+    "historicalProvince": "陕西省",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      107.88,
+      34.28
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1949_northwest",
+    "neighbors": [
+      "xian",
+      "lanzhou"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 2,
+      "commerceRail": 4,
+      "agriculture": 8,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "1949年7月扶眉战役主战场，第一野战军由此打开西进甘青通道。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "xibaipo",
+    "name": "西柏坡",
+    "historicalName": "西柏坡",
+    "modernName": "西柏坡",
+    "historicalShortName": "西柏坡",
+    "modernShortName": "西柏坡",
+    "province": "河北",
+    "historicalProvince": "河北省",
+    "modernProvince": "河北省",
+    "lonLat": [
+      113.94,
+      38.34
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_xibaipo",
+    "neighbors": [
+      "shijiazhuang",
+      "beiping"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 1,
+      "agriculture": 4,
+      "warModifier": 0
+    },
+    "importance": "base",
+    "note": "1948年5月至1949年3月中共中央与中央军委所在地，三大战役指挥中枢与七届二中全会会址。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "kaifeng",
+    "name": "开封",
+    "historicalName": "开封",
+    "modernName": "开封",
+    "historicalShortName": "开封",
+    "modernShortName": "开封",
+    "province": "河南",
+    "historicalProvince": "河南省",
+    "modernProvince": "河南省",
+    "lonLat": [
+      114.35,
+      34.79
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_yudong",
+    "neighbors": [
+      "zhengzhou",
+      "suiqi"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 14,
+      "agriculture": 12,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "河南省会，1948年6月豫东战役首克、10月24日最终解放。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "suiqi",
+    "name": "睢杞",
+    "historicalName": "睢县/杞县",
+    "modernName": "睢县/杞县",
+    "historicalShortName": "睢杞",
+    "modernShortName": "睢杞",
+    "province": "河南",
+    "historicalProvince": "河南省",
+    "modernProvince": "河南省",
+    "lonLat": [
+      115.05,
+      34.45
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_yudong",
+    "neighbors": [
+      "kaifeng",
+      "xuzhou"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 3,
+      "agriculture": 8,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "1948年6月底至7月初豫东战役睢杞围歼区兵团主战场。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "qinghuabian",
+    "name": "青化砭",
+    "historicalName": "青化砭",
+    "modernName": "青化砭",
+    "historicalShortName": "青化砭",
+    "modernShortName": "青化砭",
+    "province": "陕西",
+    "historicalProvince": "陕西省",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      109.78,
+      36.82
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_yanan_withdraw",
+    "neighbors": [
+      "yanan"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 1,
+      "agriculture": 2,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1947年3月25日西北野战军伏击歼灭整编第31旅。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "yangmahe",
+    "name": "羊马河",
+    "historicalName": "羊马河",
+    "modernName": "羊马河",
+    "historicalShortName": "羊马河",
+    "modernShortName": "羊马河",
+    "province": "陕西",
+    "historicalProvince": "陕西省",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      109.68,
+      37.06
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_yanan_withdraw",
+    "neighbors": [
+      "yanan"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 1,
+      "agriculture": 2,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1947年4月14日西北野战军伏击歼灭整编第135旅。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "panlong",
+    "name": "蟠龙",
+    "historicalName": "蟠龙镇",
+    "modernName": "蟠龙镇",
+    "historicalShortName": "蟠龙",
+    "modernShortName": "蟠龙",
+    "province": "陕西",
+    "historicalProvince": "陕西省",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      109.65,
+      36.93
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_yanan_withdraw",
+    "neighbors": [
+      "yanan"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 2,
+      "agriculture": 3,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1947年5月初西北野战军攻克胡宗南军补给基地蟠龙镇。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "baoji",
+    "name": "宝鸡",
+    "historicalName": "宝鸡",
+    "modernName": "宝鸡",
+    "historicalShortName": "宝鸡",
+    "modernShortName": "宝鸡",
+    "province": "陕西",
+    "historicalProvince": "陕西省",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      107.14,
+      34.37
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_xifu_longdong",
+    "neighbors": [
+      "xian",
+      "fumei"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 5,
+      "commerceRail": 10,
+      "agriculture": 7,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "陇海西端重镇，1948年4月下旬西府陇东战役拉锯要点。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "haikou",
+    "name": "海口",
+    "historicalName": "海口",
+    "modernName": "海口",
+    "historicalShortName": "海口",
+    "modernShortName": "海口",
+    "province": "广东",
+    "historicalProvince": "广东省琼崖",
+    "modernProvince": "海南省",
+    "lonLat": [
+      110.33,
+      20.03
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1950_hainan",
+    "neighbors": [
+      "guangzhou",
+      "nanning"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 3,
+      "commerceRail": 8,
+      "agriculture": 9,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "1950年4月渡海解放海南岛登陆与解放核心城市。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "wusongkou",
+    "name": "吴淞口",
+    "historicalName": "吴淞口",
+    "modernName": "吴淞口",
+    "historicalShortName": "吴淞口",
+    "modernShortName": "吴淞口",
+    "province": "上海",
+    "historicalProvince": "上海市",
+    "modernProvince": "上海市",
+    "lonLat": [
+      121.5,
+      31.42
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1949_shanghai_campaign",
+    "neighbors": [
+      "shanghai",
+      "gaoqiao"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 4,
+      "commerceRail": 8,
+      "agriculture": 1,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "上海战役外围钳击核心节点与汤恩伯部海上撤离咽喉。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "gaoqiao",
+    "name": "高桥",
+    "historicalName": "高桥",
+    "modernName": "高桥",
+    "historicalShortName": "高桥",
+    "modernShortName": "高桥",
+    "province": "上海",
+    "historicalProvince": "上海市",
+    "modernProvince": "上海市",
+    "lonLat": [
+      121.66,
+      31.34
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1949_shanghai_campaign",
+    "neighbors": [
+      "wusongkou",
+      "shanghai"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 3,
+      "commerceRail": 6,
+      "agriculture": 2,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "上海战役浦东东翼主攻要点，保障海上逃路被压缩。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "jilin",
+    "name": "吉林",
+    "historicalName": "吉林市",
+    "modernName": "吉林市",
+    "historicalShortName": "吉林",
+    "modernShortName": "吉林",
+    "province": "吉林省",
+    "historicalProvince": "吉林省（民国时期）",
+    "modernProvince": "吉林省",
+    "lonLat": [
+      126.55,
+      43.84
+    ],
+    "labelOffset": [
+      12,
+      4
+    ],
+    "radius": 11,
+    "neighbors": [
+      "changchun",
+      "harbin"
+    ],
+    "initialPointOwner": "neutral",
+    "initialSurfaceOwner": "neutral",
+    "initialTroopsWan": 2.0,
+    "economyBreakdown": {
+      "industrial": 9,
+      "commerceRail": 10,
+      "agriculture": 12,
+      "warModifier": -2
+    },
+    "importance": "major",
+    "note": "吉长铁路东端重镇，1946年5月国民党军进占。"
+  },
+  {
+    "id": "siping",
+    "name": "四平",
+    "historicalName": "四平市",
+    "modernName": "四平市",
+    "historicalShortName": "四平",
+    "modernShortName": "四平",
+    "province": "辽北省",
+    "historicalProvince": "辽北省（民国时期）",
+    "modernProvince": "吉林省",
+    "lonLat": [
+      124.35,
+      43.17
+    ],
+    "labelOffset": [
+      -14,
+      -6
+    ],
+    "radius": 11,
+    "neighbors": [
+      "changchun",
+      "shenyang"
+    ],
+    "initialPointOwner": "neutral",
+    "initialSurfaceOwner": "neutral",
+    "initialTroopsWan": 2.5,
+    "economyBreakdown": {
+      "industrial": 6,
+      "commerceRail": 16,
+      "agriculture": 10,
+      "warModifier": -4
+    },
+    "importance": "hub",
+    "note": "中长铁路咽喉，“四战四平”决定东北早期战略格局。"
+  },
+  {
+    "id": "linjiang",
+    "name": "临江",
+    "historicalName": "临江",
+    "modernName": "临江市",
+    "historicalShortName": "临江",
+    "modernShortName": "临江",
+    "province": "安东省",
+    "historicalProvince": "安东省（民国时期）",
+    "modernProvince": "吉林省",
+    "lonLat": [
+      126.91,
+      41.81
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "shenyang"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 2,
+      "commerceRail": 2,
+      "agriculture": 4,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "南满根据地核心，1947年春“四保临江”主战场。"
+  },
+  {
+    "id": "dehui",
+    "name": "德惠",
+    "historicalName": "德惠",
+    "modernName": "德惠市",
+    "historicalShortName": "德惠",
+    "modernShortName": "德惠",
+    "province": "吉林省",
+    "historicalProvince": "吉林省（民国时期）",
+    "modernProvince": "吉林省",
+    "lonLat": [
+      125.71,
+      44.53
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "changchun",
+      "harbin"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 4,
+      "agriculture": 5,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1947年初“三下江南”北满主力渡松花江牵制要点。"
+  },
+  {
+    "id": "jiutai",
+    "name": "九台",
+    "historicalName": "九台",
+    "modernName": "九台区",
+    "historicalShortName": "九台",
+    "modernShortName": "九台",
+    "province": "吉林省",
+    "historicalProvince": "吉林省（民国时期）",
+    "modernProvince": "吉林省",
+    "lonLat": [
+      125.84,
+      44.15
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "changchun",
+      "jilin"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 3,
+      "agriculture": 4,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1947年初“三下江南”长春东北方向牵制要点。"
+  },
+  {
+    "id": "datong",
+    "name": "大同",
+    "historicalName": "大同",
+    "modernName": "大同市",
+    "historicalShortName": "大同",
+    "modernShortName": "大同",
+    "province": "山西省",
+    "historicalProvince": "山西省",
+    "modernProvince": "山西省",
+    "lonLat": [
+      113.3,
+      40.08
+    ],
+    "labelOffset": [
+      -10,
+      -8
+    ],
+    "radius": 11,
+    "neighbors": [
+      "zhangjiakou",
+      "guisui",
+      "taiyuan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 3.0,
+    "economyBreakdown": {
+      "industrial": 10,
+      "commerceRail": 12,
+      "agriculture": 6,
+      "warModifier": -2
+    },
+    "importance": "major",
+    "note": "晋北重镇，1946年夏大同集宁战役主战场。"
+  },
+  {
+    "id": "jining",
+    "name": "集宁",
+    "historicalName": "集宁",
+    "modernName": "乌兰察布（集宁）",
+    "historicalShortName": "集宁",
+    "modernShortName": "集宁",
+    "province": "绥远省",
+    "historicalProvince": "绥远省（民国时期）",
+    "modernProvince": "内蒙古自治区",
+    "lonLat": [
+      113.11,
+      41.03
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "datong",
+      "guisui"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 2,
+      "commerceRail": 6,
+      "agriculture": 4,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "1946年9月集宁战役激战地。"
+  },
+  {
+    "id": "changdu",
+    "name": "昌都",
+    "historicalName": "昌都",
+    "modernName": "昌都市",
+    "historicalShortName": "昌都",
+    "modernShortName": "昌都",
+    "province": "西康省",
+    "historicalProvince": "西康省/昌都地区",
+    "modernProvince": "西藏自治区",
+    "lonLat": [
+      97.18,
+      31.14
+    ],
+    "labelOffset": [
+      8,
+      -8
+    ],
+    "radius": 10,
+    "neighbors": [
+      "chengdu",
+      "lasa"
+    ],
+    "initialPointOwner": "local",
+    "initialSurfaceOwner": "local",
+    "initialTroopsWan": 0.8,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 2,
+      "agriculture": 4,
+      "warModifier": -1
+    },
+    "importance": "major",
+    "note": "藏东门户，1950年10月昌都战役“以打促和”打开和平解放西藏大门。"
+  },
+  {
+    "id": "lasa",
+    "name": "拉萨",
+    "historicalName": "拉萨",
+    "modernName": "拉萨市",
+    "historicalShortName": "拉萨",
+    "modernShortName": "拉萨",
+    "province": "西藏",
+    "historicalProvince": "西藏地方",
+    "modernProvince": "西藏自治区",
+    "lonLat": [
+      91.13,
+      29.65
+    ],
+    "labelOffset": [
+      10,
+      -8
+    ],
+    "radius": 14,
+    "neighbors": [
+      "changdu"
+    ],
+    "initialPointOwner": "local",
+    "initialSurfaceOwner": "local",
+    "initialTroopsWan": 1.0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 2,
+      "agriculture": 5,
+      "warModifier": 0
+    },
+    "importance": "capital",
+    "note": "西藏地方政权中心，1951年10月26日解放军举行入城式。"
+  },
+  {
+    "id": "weixian",
+    "name": "潍县",
+    "historicalName": "潍县",
+    "modernName": "潍坊",
+    "historicalShortName": "潍县",
+    "modernShortName": "潍坊",
+    "province": "山东省",
+    "historicalProvince": "山东省",
+    "modernProvince": "山东省",
+    "lonLat": [
+      119.16,
+      36.71
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "jinan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 4,
+      "commerceRail": 6,
+      "agriculture": 6,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "1948年4月27日华东野战军山东兵团攻克潍县，打通胶济线中段。"
+  },
+  {
+    "id": "dingtao",
+    "name": "定陶",
+    "historicalName": "定陶（大杨湖）",
+    "modernName": "菏泽市定陶区",
+    "historicalShortName": "定陶",
+    "modernShortName": "定陶",
+    "province": "山东省",
+    "historicalProvince": "山东省 / 冀鲁豫边区",
+    "modernProvince": "山东省",
+    "lonLat": [
+      115.57,
+      35.07
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "kaifeng",
+      "xuzhou"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 2,
+      "commerceRail": 2,
+      "agriculture": 6,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1946年9月晋冀鲁豫野战军在定陶（大杨湖）地区全歼整编第3师等部。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "subei",
+    "name": "宿北",
+    "historicalName": "宿北（峰山/晓店子）",
+    "modernName": "宿迁市北部",
+    "historicalShortName": "宿北",
+    "modernShortName": "宿北",
+    "province": "江苏省",
+    "historicalProvince": "江苏省北部",
+    "modernProvince": "江苏省",
+    "lonLat": [
+      118.28,
+      33.96
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "xuzhou",
+      "suxian"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 2,
+      "commerceRail": 3,
+      "agriculture": 6,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1946年12月山东野战军与华中野战军协同在宿迁以北全歼整编第69师。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "yangshanji",
+    "name": "羊山集",
+    "historicalName": "羊山集",
+    "modernName": "济宁市金乡县羊山镇",
+    "historicalShortName": "羊山集",
+    "modernShortName": "羊山集",
+    "province": "山东省",
+    "historicalProvince": "山东省西南",
+    "modernProvince": "山东省",
+    "lonLat": [
+      116.29,
+      35.12
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "xuzhou",
+      "jinan"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 1,
+      "agriculture": 4,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1947年7月鲁西南战役关键攻坚点，刘邓大军全歼整编第66师主力，打开南进通道。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "laiyang",
+    "name": "莱阳",
+    "historicalName": "莱阳（胶东）",
+    "modernName": "烟台市莱阳市",
+    "historicalShortName": "莱阳",
+    "modernShortName": "莱阳",
+    "province": "山东省",
+    "historicalProvince": "山东省胶东区",
+    "modernProvince": "山东省",
+    "lonLat": [
+      120.71,
+      36.98
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "weixian",
+      "jinan"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 2,
+      "commerceRail": 3,
+      "agriculture": 5,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1947年9—11月胶东保卫战核心区域，华东野战军东线兵团挫败国民党军重点进攻。",
+    "confidence": "estimated"
+  },
+  {
+    "id": "xiangfan",
+    "name": "襄樊",
+    "historicalName": "襄阳 / 樊城",
+    "modernName": "襄阳市",
+    "historicalShortName": "襄樊",
+    "modernShortName": "襄阳",
+    "province": "湖北省",
+    "historicalProvince": "湖北省西北",
+    "modernProvince": "湖北省",
+    "lonLat": [
+      112.14,
+      32.04
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "wuhan",
+      "luoyang"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 4,
+      "commerceRail": 5,
+      "agriculture": 8,
+      "warModifier": -2
+    },
+    "importance": "battlefield",
+    "note": "1948年7月襄樊战役攻克襄阳、樊城，活捉康泽，打通鄂西北与中原联系。",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "xichang",
+    "name": "西昌",
+    "historicalName": "西昌（西康省）",
+    "modernName": "凉山州西昌市",
+    "historicalShortName": "西昌",
+    "modernShortName": "西昌",
+    "province": "四川省",
+    "historicalProvince": "西康省",
+    "modernProvince": "四川省",
+    "lonLat": [
+      102.26,
+      27.89
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "neighbors": [
+      "chengdu",
+      "kunming"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 2,
+      "commerceRail": 2,
+      "agriculture": 4,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1950年3—4月西昌战役，西南大陆最后一座国民党军核心据点解放。",
+    "confidence": "confirmed"
+  }
+]

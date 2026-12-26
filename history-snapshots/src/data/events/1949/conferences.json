@@ -1,0 +1,130 @@
+[
+  {
+    "id": "evt_1949_chiang_retire",
+    "date": "1949-01-21",
+    "endDate": "1949-02-05",
+    "type": "conference",
+    "category": "conference",
+    "title": "蒋介石下野 / 李宗仁代总统",
+    "summary": "三大战役败局已定，1949年1月21日蒋介石宣告“引退”，由副总统李宗仁代行总统职权并寻求与中共和谈。",
+    "regionIds": [
+      "nanjing"
+    ],
+    "milestone": false,
+    "factionId": "kmt",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "民国史大事年表",
+        "type": "chronicle",
+        "note": "1949年1月21日蒋介石宣告引退"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1949_7th_plenum",
+    "date": "1949-03-05",
+    "endDate": "1949-03-25",
+    "type": "character_move",
+    "category": "conference",
+    "title": "七届二中全会与“进京赶考”",
+    "summary": "1949年3月5日至13日中共七届二中全会在西柏坡举行，确立党的工作重心由乡村转向城市；3月23日中共中央自西柏坡启程迁往北平，毛泽东喻为“进京赶考”。",
+    "regionIds": [
+      "xibaipo",
+      "beiping"
+    ],
+    "milestone": true,
+    "milestoneLabel": "七届二中全会",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党历史",
+        "type": "monograph",
+        "note": "七届二中全会与中共中央进驻北平"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1949_beiping_talks",
+    "date": "1949-04-01",
+    "endDate": "1949-04-15",
+    "type": "character_move",
+    "category": "conference",
+    "title": "国共北平和谈",
+    "summary": "1949年4月1日，张治中率南京国民政府和平商谈代表团赴北平与中共代表团谈判，最终因南京方面拒绝签署《国内和平协定》而破裂。",
+    "regionIds": [
+      "nanjing",
+      "beiping"
+    ],
+    "milestone": false,
+    "factionId": "kmt",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "北平和谈史料",
+        "type": "archive",
+        "note": "1949年4月国共和谈过程"
+      }
+    ],
+    "patches": {
+      "characterMove": {
+        "characterId": "zhang_zhizhong",
+        "fromRegionId": "nanjing",
+        "toRegionId": "beiping",
+        "travelDays": 10,
+        "badgeText": "北平和谈 · 张治中"
+      }
+    }
+  },
+  {
+    "id": "evt_1949_cppcc_founding",
+    "date": "1949-09-21",
+    "endDate": "1949-10-01",
+    "type": "conference",
+    "category": "conference",
+    "title": "第一届全国政协与开国大典",
+    "summary": "1949年9月21日中国人民政治协商会议第一届全体会议在北平召开，通过《共同纲领》；10月1日举行开国大典，中华人民共和国宣告成立。",
+    "regionIds": [
+      "beiping"
+    ],
+    "milestone": true,
+    "milestoneLabel": "开国大典",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中华人民共和国史",
+        "type": "monograph",
+        "note": "第一届全国政协与开国大典"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1949_field_army_reorg",
+    "date": "1949-01-15",
+    "endDate": "1949-01-15",
+    "type": "policy_update",
+    "category": "conference",
+    "title": "四大野战军番号调整",
+    "summary": "中央军委决定将西北、中原、华东、东北野战军依次改称中国人民解放军第一、第二、第三、第四野战军（关联 cpc_1ye_1949、dj_2ye、dj_3ye、dj_4ye）。",
+    "regionIds": [
+      "xibaipo"
+    ],
+    "milestone": true,
+    "milestoneLabel": "四大野战军",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ],
+    "patches": {}
+  }
+]

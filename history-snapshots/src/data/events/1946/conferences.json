@@ -1,0 +1,59 @@
+[
+  {
+    "id": "evt_1946_pcc",
+    "date": "1946-01-10",
+    "endDate": "1946-01-31",
+    "type": "conference",
+    "category": "conference",
+    "title": "政治协商会议",
+    "summary": "各党派及无党派代表在重庆举行政治协商会议，通过五项和平建国协议，但不久即被内战烽火打破。",
+    "regionIds": [
+      "chongqing"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "resolutions": [
+      "改组国民政府，扩大各党派代表参与。",
+      "和平建国纲领与军事整编原则。",
+      "国民大会及宪草修改原则。"
+    ],
+    "relatedEventIds": [
+      "evt_1945_chongqing_talks",
+      "evt_1946_zhongyuan_breakout"
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "政治协商会议档案文献",
+        "type": "archive",
+        "note": "1946年1月重庆会议五项协议"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1946_armistice",
+    "date": "1946-01-05",
+    "endDate": "1946-01-10",
+    "type": "policy_update",
+    "category": "conference",
+    "title": "停战协定与停战令",
+    "summary": "1946年1月5日国共双方达成关于停止国内军事冲突的协议，1月10日双方发布停战令，并在北平设立军事调处执行部（军调部）。",
+    "regionIds": [
+      "chongqing",
+      "beiping"
+    ],
+    "milestone": true,
+    "milestoneLabel": "一月停战令",
+    "factionId": "neutral",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1946年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      }
+    ],
+    "patches": {}
+  }
+]

@@ -1,0 +1,1429 @@
+[
+  {
+    "id": "evt_1948_liaoshen",
+    "date": "1948-09-12",
+    "endDate": "1948-11-02",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "辽沈战役",
+    "summary": "解放战争三大战役首战：东北野战军南下北宁线攻克锦州（塔山阻援拦住侯镜如东进兵团），长春和平解放，回师辽西在黑山阻击并全歼廖耀湘兵团，11月2日解放沈阳、东北全境解放。",
+    "regionIds": [
+      "jinzhou",
+      "changchun",
+      "shenyang",
+      "tashan",
+      "heishan"
+    ],
+    "milestone": true,
+    "milestoneLabel": "辽沈战役",
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      122.4,
+      41.95
+    ],
+    "theaterZoom": 3.6,
+    "theaterLabel": "东北战区（辽西·沈长）",
+    "childStages": [
+      {
+        "id": "stage_ls_jinzhou",
+        "date": "1948-09-12",
+        "endDate": "1948-10-15",
+        "title": "第一阶段：锦州攻坚与塔山阻援",
+        "summary": "东野主力合围范汉杰集团于锦州，并在西南塔山一线死守阻击侯镜如东进兵团；10月15日攻克锦州。 北宁线切断，东北国军陆上退路被封锁。",
+        "regionId": "jinzhou",
+        "encirclementStage": 2,
+        "convergingFromRegionIds": [
+          "shenyang",
+          "harbin"
+        ],
+        "blockingPointLonLat": [
+          120.78,
+          40.96
+        ],
+        "blockingLabel": "塔山阻援",
+        "labelOffset": [
+          28,
+          -26
+        ],
+        "arcSegments": [
+          {
+            "id": "ls_jz_siege",
+            "startAngle": -108,
+            "endAngle": 95,
+            "task": "siege",
+            "label": "东野锦州攻坚集团",
+            "troopsDisplay": "约 25 万人",
+            "unitId": "ls_dongye"
+          },
+          {
+            "id": "ls_tashan_block",
+            "startAngle": 122,
+            "endAngle": 204,
+            "task": "blocking",
+            "label": "塔山阻援（面向葫芦岛）",
+            "troopsDisplay": "约 6 万人",
+            "unitId": "ls_dongye"
+          },
+          {
+            "id": "ls_beining_close_door",
+            "startAngle": 214,
+            "endAngle": 242,
+            "task": "blocking",
+            "label": "关门打狗（截断北宁线）",
+            "troopsDisplay": "封锁集团",
+            "unitId": "ls_dongye"
+          }
+        ],
+        "unitIds": [
+          "ls_dongye"
+        ],
+        "targetUnitIds": [
+          "ls_kmt_fan"
+        ]
+      },
+      {
+        "id": "stage_ls_changchun_liaoxi",
+        "date": "1948-10-16",
+        "endDate": "1948-10-28",
+        "title": "第二阶段：长春解放与辽西围歼",
+        "summary": "10月17日第60军阵前起义、19日新7军投诚、21日郑洞国率残部放下武器长春和平解放；东野主力回师辽西，于黑山/大虎山一线合围全歼廖耀湘第9兵团。",
+        "regionId": "heishan",
+        "encirclementStage": 2,
+        "convergingFromRegionIds": [
+          "jinzhou",
+          "changchun"
+        ],
+        "labelOffset": [
+          0,
+          -34
+        ],
+        "arcSegments": [
+          {
+            "id": "ls_lx_north",
+            "startAngle": 185,
+            "endAngle": 325,
+            "task": "siege",
+            "label": "东野辽西围歼（北/西翼）",
+            "troopsDisplay": "约 20 万人",
+            "unitId": "ls_dongye"
+          },
+          {
+            "id": "ls_lx_south",
+            "startAngle": 45,
+            "endAngle": 170,
+            "task": "siege",
+            "label": "东野辽西围歼（南翼）",
+            "troopsDisplay": "约 16 万人",
+            "unitId": "ls_dongye"
+          },
+          {
+            "id": "ls_heishan_block",
+            "startAngle": -28,
+            "endAngle": 32,
+            "task": "blocking",
+            "label": "黑山阻击（拦截东突）",
+            "troopsDisplay": "约 4 万人",
+            "unitId": "ls_dongye"
+          }
+        ],
+        "blockingLabel": "黑山阻击",
+        "unitIds": [
+          "ls_dongye"
+        ],
+        "targetUnitIds": [
+          "ls_kmt_liao",
+          "ls_cc_kmt_60",
+          "ls_cc_kmt_new7",
+          "ls_cc_kmt_zheng"
+        ]
+      },
+      {
+        "id": "stage_ls_shenyang",
+        "date": "1948-10-29",
+        "endDate": "1948-11-02",
+        "title": "第三阶段：解放沈阳",
+        "summary": "11月2日解放沈阳（范汉杰已于10月15日锦州被俘，此阶段不关联范汉杰集团），东北全境解放。",
+        "regionId": "shenyang",
+        "encirclementStage": 3,
+        "labelOffset": [
+          0,
+          -24
+        ],
+        "unitIds": [
+          "ls_dongye"
+        ],
+        "targetUnitIds": []
+      }
+    ],
+    "relatedEventIds": [
+      "evt_1948_huaihai_stub",
+      "evt_1948_pingjin"
+    ],
+    "confidence": "confirmed",
+    "confidenceNote": "战役三阶段时间节点（锦州10-15、长春10-21、辽西10-28、沈阳11-02）史料确凿。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "辽沈战役全过程与兵力数据",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4911864.html"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "jinzhou",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "关门打狗·锦州解放"
+        },
+        {
+          "regionId": "changchun",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "长春和平解放"
+        },
+        {
+          "regionId": "heishan",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "shenyang",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "东北全境解放"
+        }
+      ],
+      "encirclement": {
+        "regionId": "jinzhou",
+        "unitIds": [
+          "ls_kmt_fan"
+        ],
+        "label": "锦州合围圈",
+        "ringColor": "#f4c95d",
+        "stage": 2,
+        "convergingFromRegionIds": [
+          "harbin",
+          "shenyang"
+        ],
+        "blockingPointLonLat": [
+          120.78,
+          40.96
+        ],
+        "blockingLabel": "塔山阻援"
+      }
+    }
+  },
+  {
+    "id": "evt_1948_jinan",
+    "date": "1948-09-16",
+    "endDate": "1948-09-24",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "济南战役",
+    "summary": "华东野战军经8昼夜激战攻克济南，期间9月19日吴化文部阵前起义；南侧阻援防线拦住徐州援军，战后直通淮海战役。",
+    "regionIds": [
+      "jinan",
+      "xuzhou"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      117.12,
+      36.45
+    ],
+    "theaterZoom": 4,
+    "theaterLabel": "济南战区",
+    "childStages": [
+      {
+        "id": "stage_jn_siege",
+        "date": "1948-09-16",
+        "endDate": "1948-09-24",
+        "title": "攻克济南与吴化文起义",
+        "summary": "华野攻城集团合围王耀武集团，9月19日吴化文部起义，南侧阻援线面向徐州。",
+        "regionId": "jinan",
+        "encirclementStage": 2,
+        "blockingLabel": "南线阻援（面向徐州）",
+        "labelOffset": [
+          38,
+          -24
+        ],
+        "arcSegments": [
+          {
+            "id": "jn_siege",
+            "startAngle": 140,
+            "endAngle": 390,
+            "task": "siege",
+            "label": "华野攻城集团",
+            "troopsDisplay": "约 14 万人",
+            "unitId": "cpc_huanye_1947"
+          },
+          {
+            "id": "jn_block",
+            "startAngle": 48,
+            "endAngle": 122,
+            "task": "blocking",
+            "label": "南线打援（面向徐州）",
+            "troopsDisplay": "约 18 万人",
+            "unitId": "cpc_huanye_1947"
+          }
+        ],
+        "unitIds": [
+          "cpc_huanye_1947"
+        ],
+        "targetUnitIds": [
+          "jn_kmt_wang",
+          "jn_wuhuawen_defection"
+        ]
+      }
+    ],
+    "relatedEventIds": [
+      "evt_1947_menglianggu",
+      "evt_1948_huaihai_stub"
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "济南战役与吴化文起义"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "jinan",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "济南解放"
+        }
+      ],
+      "encirclement": {
+        "regionId": "jinan",
+        "unitIds": [
+          "jn_kmt_wang"
+        ],
+        "label": "济南合围圈",
+        "ringColor": "#f4c95d",
+        "stage": 2
+      }
+    },
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  },
+  {
+    "id": "evt_1948_huaihai_stub",
+    "date": "1948-11-06",
+    "endDate": "1949-01-10",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "淮海战役",
+    "summary": "以徐州为中心、跨越苏鲁豫皖的战略决战：华东野战军（■）与中原野战军（◆）协同作战，通过分段包围弧圈（实线围攻 / 虚线阻援）先后歼灭碾庄黄百韬、双堆集黄维与陈官庄杜聿明集团主力，期间11月8日何基沣·张克侠部于贾汪阵前起义。",
+    "regionIds": [
+      "xuzhou",
+      "suxian",
+      "nianzhuang",
+      "shuangduiji",
+      "chenguanzhuang",
+      "bengbu"
+    ],
+    "milestone": true,
+    "milestoneLabel": "淮海战役",
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      117.08,
+      33.76
+    ],
+    "theaterZoom": 4.2,
+    "theaterLabel": "淮海战区（苏鲁豫皖）",
+    "childStages": [
+      {
+        "id": "stage_hh_nian_zhuang",
+        "date": "1948-11-06",
+        "endDate": "1948-11-22",
+        "title": "第一阶段：围歼碾庄",
+        "summary": "华野主力自北/东/南三面合围黄百韬第7兵团于碾庄圩，西侧部署徐东阻援线截住徐州东援部队；11月8日贾汪起义敞开徐州东北通道。",
+        "regionId": "nianzhuang",
+        "encirclementStage": 2,
+        "convergingFromRegionIds": [
+          "jinan",
+          "xuzhou"
+        ],
+        "blockingPointLonLat": [
+          117.5,
+          34.25
+        ],
+        "blockingLabel": "徐东阻援",
+        "labelOffset": [
+          38,
+          -28
+        ],
+        "arcSegments": [
+          {
+            "id": "nz_east_siege",
+            "startAngle": -115,
+            "endAngle": 125,
+            "task": "siege",
+            "label": "华野主攻纵队（东/北/南）",
+            "troopsDisplay": "约 20 万人",
+            "unitId": "hu_huaihai_huanye"
+          },
+          {
+            "id": "nz_west_block",
+            "startAngle": 145,
+            "endAngle": 225,
+            "task": "blocking",
+            "label": "徐东阻援（面向徐州）",
+            "troopsDisplay": "约 16 万人",
+            "unitId": "hu_huaihai_huanye"
+          }
+        ],
+        "unitIds": [
+          "hu_huaihai_huanye"
+        ],
+        "targetUnitIds": [
+          "hu_huaihai_kmt_7",
+          "hu_huaihai_jiawang_defection"
+        ]
+      },
+      {
+        "id": "stage_hh_shuangduiji",
+        "date": "1948-11-23",
+        "endDate": "1948-12-15",
+        "title": "第二阶段：双堆集围歼",
+        "summary": "黄维第12兵团东进至双堆集陷入中野重围；南侧虚线阻援弧拦截自蚌埠北援的李延年兵团。 津浦线/陇海线徐蚌段阻断，黄维兵团与徐州主力铁路联系被切断。",
+        "regionId": "shuangduiji",
+        "encirclementStage": 2,
+        "convergingFromRegionIds": [
+          "suxian",
+          "zhengzhou"
+        ],
+        "blockingPointLonLat": [
+          117.16,
+          33.24
+        ],
+        "blockingLabel": "南线阻援",
+        "supplyFromRegionId": "nanjing",
+        "supplyLabel": "空投/补给切断",
+        "labelOffset": [
+          -46,
+          -24
+        ],
+        "arcSegments": [
+          {
+            "id": "sdj_main_siege",
+            "startAngle": 135,
+            "endAngle": 395,
+            "task": "siege",
+            "label": "中野主攻纵队（西/北/东）",
+            "troopsDisplay": "约 12 万人",
+            "unitId": "hu_huaihai_zhongye"
+          },
+          {
+            "id": "sdj_south_block",
+            "startAngle": 55,
+            "endAngle": 118,
+            "task": "blocking",
+            "label": "南线阻援（面向蚌埠）",
+            "troopsDisplay": "约 4.5 万人",
+            "unitId": "hu_huaihai_blocking"
+          }
+        ],
+        "unitIds": [
+          "hu_huaihai_zhongye"
+        ],
+        "targetUnitIds": [
+          "hu_huaihai_kmt_12"
+        ],
+        "parallelGroup": "hh_dec_1948",
+        "operationType": "main_phase"
+      },
+      {
+        "id": "stage_hh_cgz_encircle",
+        "date": "1948-12-04",
+        "endDate": "1948-12-15",
+        "title": "陈官庄合围形成（围而不打）",
+        "summary": "1948年12月4日杜聿明集团已在陈官庄地区被华野合围；配合双堆集作战，对陈官庄采取围困与调整部署。",
+        "regionId": "chenguanzhuang",
+        "unitIds": [
+          "hu_huaihai_huanye"
+        ],
+        "targetUnitIds": [
+          "hu_huaihai_kmt_du"
+        ],
+        "parallelGroup": "hh_dec_1948",
+        "operationType": "parallel_operation"
+      },
+      {
+        "id": "stage_hh_chenguanzhuang",
+        "date": "1948-12-16",
+        "endDate": "1949-01-10",
+        "title": "第三阶段：陈官庄决战",
+        "summary": "注：杜聿明集团已于1948年12月4日在陈官庄地区被合围；12月16日至1949年1月10日为围困、休整调整部署与最后总攻阶段。",
+        "regionId": "chenguanzhuang",
+        "encirclementStage": 3,
+        "convergingFromRegionIds": [
+          "xuzhou",
+          "suxian"
+        ],
+        "blockingPointLonLat": [
+          116.06,
+          34.18
+        ],
+        "blockingLabel": "西撤拦截",
+        "supplyFromRegionId": "nanjing",
+        "supplyLabel": "补给切断",
+        "labelOffset": [
+          -44,
+          30
+        ],
+        "arcSegments": [
+          {
+            "id": "cgz_north_siege",
+            "startAngle": 195,
+            "endAngle": 345,
+            "task": "siege",
+            "label": "华野主力围攻（北翼）",
+            "troopsDisplay": "约 18 万人",
+            "unitId": "hu_huaihai_huanye"
+          },
+          {
+            "id": "cgz_south_siege",
+            "startAngle": 15,
+            "endAngle": 165,
+            "task": "siege",
+            "label": "华野/中野协同（南翼）",
+            "troopsDisplay": "约 18 万人",
+            "unitId": "hu_huaihai_huanye"
+          }
+        ],
+        "unitIds": [
+          "hu_huaihai_huanye",
+          "hu_huaihai_zhongye"
+        ],
+        "targetUnitIds": [
+          "hu_huaihai_kmt_du"
+        ]
+      }
+    ],
+    "relatedEventIds": [
+      "evt_1947_dabieshan_leap",
+      "evt_1948_gold_yuan_reform"
+    ],
+    "confidence": "confirmed",
+    "confidenceNote": "战役起止日期、三阶段严格顺序（碾庄→双堆集→陈官庄）及参战主要兵团建制确凿。",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "淮海战役三阶段划分与碾庄/陈官庄战例",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      },
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "宿县破击与双堆集围歼协同记录"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      },
+      {
+        "title": "淮海战役：以60万战胜80万的战争奇迹",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4834146.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "xuzhou",
+          "surfaceOwner": "cpc",
+          "label": "徐州解放",
+          "pointOwner": "cpc"
+        },
+        {
+          "regionId": "suxian",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "津浦南线切断"
+        },
+        {
+          "regionId": "nianzhuang",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "shuangduiji",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "chenguanzhuang",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        }
+      ],
+      "encirclement": {
+        "regionId": "nianzhuang",
+        "unitIds": [
+          "hu_huaihai_kmt_7"
+        ],
+        "label": "淮海合围圈",
+        "ringColor": "#f4c95d",
+        "stage": 2,
+        "convergingFromRegionIds": [
+          "jinan",
+          "suxian"
+        ],
+        "blockingPointLonLat": [
+          117.16,
+          33.24
+        ],
+        "blockingLabel": "南线阻援"
+      }
+    }
+  },
+  {
+    "id": "evt_1948_pingjin",
+    "date": "1948-11-29",
+    "endDate": "1949-01-31",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "平津战役",
+    "summary": "东北野战军沿北宁铁路秘密入关，与华北军区野战军协同采取“隔而不围、围而不打”方针：先克新保安、张家口，1949年1月15日解放天津，1月31日北平和平解放。",
+    "regionIds": [
+      "beiping",
+      "tianjin",
+      "xinbaoan",
+      "zhangjiakou",
+      "guisui"
+    ],
+    "milestone": true,
+    "milestoneLabel": "平津战役",
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      116.25,
+      39.88
+    ],
+    "theaterZoom": 4.2,
+    "theaterLabel": "平津战区（平绥·津塘）",
+    "childStages": [
+      {
+        "id": "stage_pj_xinbaoan",
+        "date": "1948-11-29",
+        "endDate": "1948-12-22",
+        "title": "第一阶段：东野入关与新保安围歼",
+        "summary": "东野沿北宁铁路入关；华北野战军于1948年12月22日结束新保安战斗，全歼第35军。",
+        "regionId": "xinbaoan",
+        "encirclementStage": 2,
+        "convergingFromRegionIds": [
+          "beiping"
+        ],
+        "blockingLabel": "阻援北平",
+        "labelOffset": [
+          -54,
+          -30
+        ],
+        "arcSegments": [
+          {
+            "id": "pj_xba_siege",
+            "startAngle": 100,
+            "endAngle": 300,
+            "task": "siege",
+            "label": "华北第2兵团（围攻第35军）",
+            "troopsDisplay": "约 10 万人",
+            "unitId": "pj_huabei"
+          },
+          {
+            "id": "pj_xba_block",
+            "startAngle": -38,
+            "endAngle": 52,
+            "task": "blocking",
+            "label": "东侧阻援（面向北平）",
+            "troopsDisplay": "约 4 万人",
+            "unitId": "pj_huabei"
+          },
+          {
+            "id": "pj_isolate_west",
+            "startAngle": 62,
+            "endAngle": 92,
+            "task": "blocking",
+            "label": "隔而不围（截断平绥西撤）",
+            "troopsDisplay": "分割阻援",
+            "unitId": "pj_huabei"
+          }
+        ],
+        "unitIds": [
+          "pj_huabei",
+          "ls_dongye"
+        ],
+        "targetUnitIds": [
+          "pj_kmt_35"
+        ],
+        "parallelGroup": "pj_west_1948",
+        "operationType": "main_phase",
+        "battleMarker": {
+          "kind": "victory",
+          "label": "新保安大捷·全歼第35军",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_pj_zhangjiakou",
+        "date": "1948-12-23",
+        "endDate": "1948-12-24",
+        "title": "第二阶段：张家口解放",
+        "summary": "1948年12月24日解放张家口，全歼第11兵团主力，彻底切断平绥线。",
+        "regionId": "zhangjiakou",
+        "unitIds": [
+          "pj_huabei"
+        ],
+        "targetUnitIds": [
+          "pj_kmt_11"
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "张家口解放",
+          "factionId": "cpc"
+        },
+        "parallelGroup": "pj_west_1948",
+        "operationType": "coordinated_operation"
+      },
+      {
+        "id": "stage_pj_tianjin",
+        "date": "1948-12-25",
+        "endDate": "1949-01-15",
+        "title": "第三阶段：天津攻坚解放",
+        "summary": "东野主力东西对进合围天津警备司令部，1949年1月15日29小时总攻解放天津。",
+        "regionId": "tianjin",
+        "encirclementStage": 2,
+        "blockingLabel": "塘沽阻援",
+        "labelOffset": [
+          46,
+          22
+        ],
+        "arcSegments": [
+          {
+            "id": "pj_tj_west",
+            "startAngle": 108,
+            "endAngle": 262,
+            "task": "siege",
+            "label": "东野天津攻坚西翼",
+            "troopsDisplay": "约 17 万人",
+            "unitId": "ls_dongye"
+          },
+          {
+            "id": "pj_tj_east",
+            "startAngle": -78,
+            "endAngle": 36,
+            "task": "siege",
+            "label": "东野天津攻坚东翼",
+            "troopsDisplay": "约 17 万人",
+            "unitId": "ls_dongye"
+          },
+          {
+            "id": "pj_tj_block",
+            "startAngle": 46,
+            "endAngle": 98,
+            "task": "blocking",
+            "label": "塘沽方向阻援",
+            "troopsDisplay": "约 5 万人",
+            "unitId": "ls_dongye"
+          }
+        ],
+        "unitIds": [
+          "ls_dongye"
+        ],
+        "targetUnitIds": [
+          "pj_kmt_tj"
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "天津攻坚解放",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_pj_tanggu",
+        "date": "1949-01-16",
+        "endDate": "1949-01-17",
+        "title": "第四阶段：塘沽解放",
+        "summary": "1949年1月17日塘沽守军海撤、解放军接收塘沽，彻底切断海逃通道。",
+        "regionId": "tianjin",
+        "unitIds": [
+          "ls_dongye"
+        ],
+        "battleMarker": {
+          "kind": "retreat",
+          "label": "塘沽守军海撤·接收塘沽",
+          "lonLat": [
+            117.65,
+            39.02
+          ],
+          "factionId": "kmt"
+        },
+        "targetUnitIds": [
+          "pj_kmt_tanggu"
+        ]
+      },
+      {
+        "id": "stage_pj_bp_agreement",
+        "date": "1949-01-18",
+        "endDate": "1949-01-21",
+        "title": "第五阶段：北平和平协议签字",
+        "summary": "1949年1月21日双方达成并签署关于和平解决北平问题的协议。",
+        "regionId": "beiping",
+        "unitIds": [
+          "ls_dongye",
+          "pj_huabei"
+        ],
+        "targetUnitIds": [
+          "pj_kmt_fu"
+        ],
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "北平和平协议签字",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_pj_beiping",
+        "date": "1949-01-22",
+        "endDate": "1949-01-31",
+        "title": "第六阶段：解放军进驻北平（和平解放）",
+        "summary": "1949年1月31日解放军正式进驻北平，平津战役胜利结束。",
+        "regionId": "beiping",
+        "encirclementStage": 3,
+        "labelOffset": [
+          0,
+          -30
+        ],
+        "unitIds": [
+          "ls_dongye",
+          "pj_huabei"
+        ],
+        "targetUnitIds": [
+          "pj_kmt_fu"
+        ],
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "解放军进驻北平（和平解放）",
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "relatedEventIds": [
+      "evt_1948_liaoshen",
+      "evt_1949_crossing"
+    ],
+    "confidence": "confirmed",
+    "confidenceNote": "东野入关路线（北宁铁路）、天津1月15日解放与北平1月31日和平解放日期确凿。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "平津战役与北平和平解放",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      },
+      {
+        "title": "平津战役：铸就伟大胜利的关键一役",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/16104241.html"
+      },
+      {
+        "title": "中国军网：平津战役战史",
+        "type": "reference",
+        "url": "https://www.81.mil.cn/2018zt/2018-04/11/content_7992665.htm"
+      },
+      {
+        "title": "平津战役纪念资料",
+        "type": "archive",
+        "url": "https://www.samr.gov.cn/zt/ndzt/2021n/fdbnlqhxzc/zrsy/art/2023/art_cc0f71b2904a40928cb9bf11e8932e35.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "xinbaoan",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "zhangjiakou",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "tianjin",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "天津解放"
+        },
+        {
+          "regionId": "beiping",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "北平和平解放"
+        }
+      ],
+      "encirclement": {
+        "regionId": "xinbaoan",
+        "unitIds": [
+          "pj_kmt_35"
+        ],
+        "label": "平津合围圈",
+        "ringColor": "#f4c95d",
+        "stage": 2
+      }
+    }
+  },
+  {
+    "id": "evt_1948_yichuan",
+    "date": "1948-02-24",
+    "endDate": "1948-04-22",
+    "type": "encirclement",
+    "category": "campaign",
+    "title": "宜川（瓦子街）大捷与收复延安",
+    "summary": "西北野战军采取围城打援战法，在瓦子街峡谷全歼胡宗南部整编第29军（刘戡部），扭转西北战局；1948年4月22日乘胜收复延安。",
+    "regionIds": [
+      "wazijie",
+      "yanan"
+    ],
+    "milestone": true,
+    "milestoneLabel": "收复延安",
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      109.9,
+      36.32
+    ],
+    "theaterZoom": 3.5,
+    "theaterLabel": "陕北反攻",
+    "childStages": [
+      {
+        "id": "stage_yc_wazijie",
+        "date": "1948-02-24",
+        "endDate": "1948-03-03",
+        "title": "瓦子街围歼整编第29军",
+        "summary": "西北野战军于瓦子街合围并全歼驰援宜川之整编第29军。",
+        "regionId": "wazijie",
+        "encirclementStage": 2,
+        "arcSegments": [
+          {
+            "id": "wzj_siege_1",
+            "startAngle": -155,
+            "endAngle": -25,
+            "task": "siege",
+            "label": "西野北翼围攻",
+            "troopsDisplay": "主攻纵队",
+            "unitId": "cpc_xibei_1948"
+          },
+          {
+            "id": "wzj_siege_2",
+            "startAngle": 25,
+            "endAngle": 155,
+            "task": "siege",
+            "label": "西野南翼合围",
+            "troopsDisplay": "预伏纵队",
+            "unitId": "cpc_xibei_1948"
+          }
+        ]
+      },
+      {
+        "id": "stage_yc_yanan",
+        "date": "1948-04-15",
+        "endDate": "1948-04-22",
+        "title": "乘胜收复延安",
+        "summary": "胡宗南部主动放弃延安南撤，4月22日延安回到人民手中。",
+        "regionId": "yanan"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "宜川瓦子街战役与收复延安"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "wazijie",
+          "pointOwner": "cpc",
+          "label": "瓦子街大捷"
+        },
+        {
+          "regionId": "yanan",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "延安光复"
+        }
+      ]
+    },
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  },
+  {
+    "id": "evt_1948_xifu_longdong",
+    "date": "1948-04-23",
+    "endDate": "1948-05-12",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "西府陇东战役（宝鸡拉锯）",
+    "summary": "收复延安后，西北野战军挥师西府陇东一度攻克宝鸡，吸引并消耗胡宗南及马步芳援军后撤出。",
+    "regionIds": [
+      "baoji",
+      "xian"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "西府陇东战役"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1948_jinzhong",
+    "date": "1948-06-11",
+    "endDate": "1948-07-21",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "晋中战役",
+    "summary": "徐向前指挥华北第一兵团约6万人以少胜多，歼灭阎锡山主力10万余人，使太原陷入孤城围困。",
+    "regionIds": [
+      "taiyuan"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "华北解放战争战史",
+        "type": "monograph",
+        "note": "晋中战役"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {},
+    "confidenceNote": "党史大事记明确记载6月11日至7月21日；参战兵力及战果数字应保留来源统计口径。"
+  },
+  {
+    "id": "evt_1948_yudong",
+    "date": "1948-06-17",
+    "endDate": "1948-07-06",
+    "type": "encirclement",
+    "category": "campaign",
+    "title": "豫东战役（开封首克与睢杞围歼）",
+    "summary": "华东野战军与中原野战军协同发动豫东战役：先于6月22日攻克河南省会开封，随即于睢杞地区围歼区寿年兵团主力。",
+    "regionIds": [
+      "kaifeng",
+      "suiqi"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_yd_kaifeng",
+        "date": "1948-06-17",
+        "endDate": "1948-06-25",
+        "title": "开封首克",
+        "summary": "华野陈唐兵团等攻克开封，随后主动撤出诱敌出援。",
+        "regionId": "kaifeng",
+        "unitIds": [
+          "yd_cpc_huanye"
+        ]
+      },
+      {
+        "id": "stage_yd_suiqi",
+        "date": "1948-06-27",
+        "endDate": "1948-07-06",
+        "title": "睢杞围歼区寿年兵团",
+        "summary": "中野、华野协同于睢杞地区歼灭区寿年兵团主力。",
+        "regionId": "suiqi",
+        "encirclementStage": 2,
+        "arcSegments": [
+          {
+            "id": "yd_siege",
+            "startAngle": 100,
+            "endAngle": 305,
+            "task": "siege",
+            "label": "华野合围区寿年",
+            "troopsDisplay": "主攻纵队",
+            "unitId": "yd_cpc_huanye"
+          },
+          {
+            "id": "yd_block",
+            "startAngle": -50,
+            "endAngle": 55,
+            "task": "blocking",
+            "label": "阻援黄百韬/邱清泉",
+            "troopsDisplay": "阻援纵队",
+            "unitId": "yd_cpc_huanye"
+          }
+        ],
+        "battleMarker": {
+          "kind": "ambush",
+          "label": "睢杞合围",
+          "eliminatedNote": "歼区寿年兵团",
+          "factionId": "cpc"
+        },
+        "unitIds": [
+          "yd_cpc_huanye"
+        ],
+        "targetUnitIds": [
+          "yd_kmt_qu"
+        ]
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "豫东战役"
+      },
+      {
+        "title": "解放战争（中国共产党新闻网资料中心）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/64162/64167/4512540.html"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {},
+    "confidenceNote": "中国共产党大事记·1948年明确记载为6月17日至7月6日；原初版日期6月27日有误，已更正。战役分段及部队序列仍需军史复核。"
+  },
+  {
+    "id": "evt_1948_zhengzhou_kaifeng",
+    "date": "1948-10-22",
+    "endDate": "1948-10-24",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "郑州与开封解放",
+    "summary": "1948年10月22日中原野战军解放交通枢纽郑州，10月24日开封最终解放，为淮海战役扫清西侧威胁。",
+    "regionIds": [
+      "zhengzhou",
+      "kaifeng"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_zz_1948",
+        "date": "1948-10-22",
+        "endDate": "1948-10-23",
+        "title": "郑州解放",
+        "summary": "中野解放陇海与平汉交汇点郑州。",
+        "regionId": "zhengzhou"
+      },
+      {
+        "id": "stage_kf_1948",
+        "date": "1948-10-24",
+        "endDate": "1948-10-24",
+        "title": "开封解放",
+        "summary": "开封守军弃城逃窜，河南省会最终解放。",
+        "regionId": "kaifeng"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "郑州与开封解放"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "zhengzhou",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "郑州解放"
+        },
+        {
+          "regionId": "kaifeng",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "开封解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1948_siping_4",
+    "date": "1948-03-04",
+    "endDate": "1948-03-13",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "四战四平（四平收复战）",
+    "summary": "1948年3月东北人民解放军再次强攻四平，经一昼夜总攻于3月13日最终解放四平。",
+    "regionIds": [
+      "siping"
+    ],
+    "milestone": true,
+    "milestoneLabel": "解放四平",
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_sp4_win",
+        "date": "1948-03-04",
+        "endDate": "1948-03-13",
+        "title": "最终解放四平",
+        "summary": "3月12日总攻，13日四平宣告解放。",
+        "regionId": "siping",
+        "battleMarker": {
+          "kind": "victory",
+          "label": "四战四平",
+          "eliminatedNote": "最终收复",
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "四战四平"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "siping",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "四平解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1948_weixian",
+    "date": "1948-04-27",
+    "endDate": "1948-04-27",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "潍县战役",
+    "summary": "1948年4月27日华东野战军山东兵团攻克潍县，歼灭守军约4.5万人，胶东、鲁中与渤海解放区连成一片。",
+    "regionIds": [
+      "weixian"
+    ],
+    "milestone": true,
+    "milestoneLabel": "潍县解放",
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_wx_win",
+        "date": "1948-04-27",
+        "endDate": "1948-04-27",
+        "title": "攻克潍县",
+        "summary": "华野山东兵团突破城防，解放潍县。",
+        "regionId": "weixian",
+        "battleMarker": {
+          "kind": "victory",
+          "label": "潍县战役",
+          "eliminatedNote": "打通胶济线",
+          "factionId": "cpc"
+        },
+        "unitIds": [
+          "wx_cpc_huanye_sd"
+        ]
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "weixian",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "潍县解放"
+        }
+      ]
+    },
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  },
+  {
+    "id": "evt_1948_jilin_lib",
+    "date": "1948-03-09",
+    "endDate": "1948-03-09",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "吉林市解放",
+    "summary": "1948年3月9日国民党第60军撤往长春，东北人民解放军进驻吉林市，吉林与松花江北岸解放区连成一片。",
+    "regionIds": [
+      "jilin",
+      "dehui",
+      "jiutai"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_jl_lib_1948",
+        "date": "1948-03-09",
+        "endDate": "1948-03-09",
+        "title": "解放军进驻吉林",
+        "summary": "国民党第60军撤往长春，吉林市宣告解放。",
+        "regionId": "jilin",
+        "battleMarker": {
+          "kind": "victory",
+          "label": "吉林解放",
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "冬季攻势收复吉林"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "jilin",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "吉林解放"
+        },
+        {
+          "regionId": "dehui",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "jiutai",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1948_xiangfan",
+    "date": "1948-07-02",
+    "endDate": "1948-07-16",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "襄樊战役",
+    "summary": "中原野战军第6纵队及桐柏、陕南军区部队发起襄樊战役，先后扫清外围并采取“撇开两翼、刀劈三关”战法攻克樊城与襄阳，活捉国民党第15绥靖区司令官康泽。",
+    "regionIds": [
+      "xiangfan"
+    ],
+    "milestone": true,
+    "milestoneLabel": "襄樊战役",
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_xf_win",
+        "date": "1948-07-02",
+        "endDate": "1948-07-16",
+        "title": "刀劈三关克襄阳",
+        "summary": "7月16日攻克襄阳核心城防，生擒康泽，全歼守军约2万人。",
+        "regionId": "xiangfan",
+        "battleMarker": {
+          "kind": "victory",
+          "label": "襄樊战役",
+          "eliminatedNote": "活捉康泽",
+          "factionId": "cpc"
+        },
+        "arcSegments": [
+          {
+            "id": "xf_siege",
+            "startAngle": 125,
+            "endAngle": 375,
+            "task": "siege",
+            "label": "合围襄阳·樊城",
+            "troopsDisplay": "中野6纵等",
+            "unitId": "xf_cpc_zy"
+          }
+        ],
+        "unitIds": [
+          "xf_cpc_zy"
+        ],
+        "targetUnitIds": [
+          "xf_kmt_kang"
+        ]
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "“襄阳特功团”战旗——刀劈三关力克襄阳（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0514/c443712-32685598.html"
+      },
+      {
+        "title": "解放战争（中国共产党新闻网资料中心）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/64162/64167/4512540.html"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "xiangfan",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "襄樊解放"
+        }
+      ]
+    },
+    "confidenceNote": "战役日期为通行编年口径；具体阶段、参战部队及伤亡数字需核对战史。"
+  }
+]

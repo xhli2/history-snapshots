@@ -1,0 +1,497 @@
+[
+  {
+    "id": "mao_zedong",
+    "name": "毛泽东",
+    "title": "中共中央主席",
+    "factionId": "cpc",
+    "avatarId": "mao",
+    "description": "1945年8月28日率中共代表团飞抵重庆参加国共谈判。"
+  },
+  {
+    "id": "zhou_enlai",
+    "name": "周恩来",
+    "title": "中共代表团成员",
+    "factionId": "cpc",
+    "avatarId": "zhou",
+    "description": "参与重庆谈判等关键政治交涉。"
+  },
+  {
+    "id": "chiang_kaishek",
+    "name": "蒋介石",
+    "title": "国民政府主席",
+    "factionId": "kmt",
+    "avatarId": "chiang",
+    "description": "1945年在重庆主持战后和平谈判。",
+    "activeFrom": "1945-08-15",
+    "activeUntil": "1951-11-01",
+    "roles": [
+      {
+        "from": "1945-08-15",
+        "to": "1948-05-19",
+        "title": "国民政府主席兼军事委员会委员长"
+      },
+      {
+        "from": "1948-05-20",
+        "to": "1949-01-20",
+        "title": "中华民国总统"
+      },
+      {
+        "from": "1949-01-21",
+        "to": "1950-02-28",
+        "title": "国民党总裁（下野后仍实质影响决策）"
+      },
+      {
+        "from": "1950-03-01",
+        "to": "1951-11-01",
+        "title": "恢复总统职务（复行视事）"
+      }
+    ],
+    "historicalNote": "1948年5月就任总统；1949年1月21日宣告引退下野，但仍以国民党总裁身份实际掌控核心军政决策。"
+  },
+  {
+    "id": "liu_bocheng",
+    "name": "刘伯承",
+    "title": "晋冀鲁豫野战军（后中原/第二野战军）司令员",
+    "factionId": "cpc",
+    "avatarId": "liu_deng",
+    "description": "与邓小平共同指挥上党、邯郸、定陶、鲁西南战役，1947年夏率部千里跃进大别山，后参加淮海、渡江与西南战役。"
+  },
+  {
+    "id": "deng_xiaoping",
+    "name": "邓小平",
+    "title": "晋冀鲁豫野战军（后中原/第二野战军）政治委员",
+    "factionId": "cpc",
+    "avatarId": "liu_deng",
+    "description": "与刘伯承搭档指挥晋冀鲁豫/中原/二野战略反攻，并在淮海战役中任总前委书记。"
+  },
+  {
+    "id": "zhang_zhizhong",
+    "name": "张治中",
+    "title": "南京政府和平商谈首席代表",
+    "factionId": "kmt",
+    "avatarId": "scroll",
+    "description": "1949年4月率南京国民政府和平商谈代表团飞赴北平，与中共代表团举行和平谈判。"
+  },
+  {
+    "id": "zhu_de",
+    "name": "朱德",
+    "title": "中国人民解放军总司令",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "统筹全军作战部署，主持总部军事工作。",
+    "commandUnitIds": []
+  },
+  {
+    "id": "liu_shaoqi",
+    "name": "刘少奇",
+    "title": "中共中央书记处书记",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "1947年主持中央工委，推进土地改革与华北工作。",
+    "commandUnitIds": []
+  },
+  {
+    "id": "ren_bishi",
+    "name": "任弼时",
+    "title": "中共中央书记处书记",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "转战陕北与筹备新中国期间负责中央秘书与统筹工作。",
+    "commandUnitIds": []
+  },
+  {
+    "id": "lin_biao",
+    "name": "林彪",
+    "title": "东北野战军/第四野战军司令员",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "指挥辽沈、平津与南下中南作战。",
+    "commandUnitIds": [
+      "ls_dongye",
+      "dj_4ye"
+    ]
+  },
+  {
+    "id": "luo_ronghuan",
+    "name": "罗荣桓",
+    "title": "东北野战军/第四野战军政委",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "负责东北与四野政治工作及战略协同。",
+    "commandUnitIds": [
+      "ls_dongye",
+      "dj_4ye"
+    ]
+  },
+  {
+    "id": "liu_yalou",
+    "name": "刘亚楼",
+    "title": "东北野战军参谋长/天津前线指挥",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "参与辽沈战役组织与天津攻坚前线指挥。",
+    "commandUnitIds": [
+      "ls_dongye"
+    ]
+  },
+  {
+    "id": "chen_yi",
+    "name": "陈毅",
+    "title": "华东野战军/第三野战军司令员兼政委",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "参与指挥孟良崮、淮海、渡江与上海战役。",
+    "commandUnitIds": [
+      "cpc_huanye_1947",
+      "dj_3ye"
+    ]
+  },
+  {
+    "id": "su_yu",
+    "name": "粟裕",
+    "title": "华东野战军代司令员/三野副司令员",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "策划并指挥苏中、孟良崮、豫东、济南、淮海与渡江作战。",
+    "commandUnitIds": [
+      "sz_cpc_huazhong",
+      "cpc_huanye_1947",
+      "hu_huaihai_huanye",
+      "dj_3ye"
+    ]
+  },
+  {
+    "id": "chen_geng",
+    "name": "陈赓",
+    "title": "陈谢兵团/第二野战军第4兵团司令员",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "挺进豫西并率第4兵团参加两广追击。",
+    "commandUnitIds": [
+      "chenxie_bingtuan",
+      "lg_4bg_chengeng"
+    ]
+  },
+  {
+    "id": "tan_zhenlin",
+    "name": "谭震林",
+    "title": "华东野战军副政委/三野第7兵团政委",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "协同组织山东战场与淮海、渡江作战。",
+    "commandUnitIds": [
+      "cpc_huanye_1947",
+      "dj_3ye"
+    ]
+  },
+  {
+    "id": "peng_dehuai",
+    "name": "彭德怀",
+    "title": "西北野战军/第一野战军司令员兼政委",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "指挥陕北三战三捷、宜川、扶眉与兰州战役。",
+    "commandUnitIds": [
+      "cpc_xibei_1948",
+      "cpc_1ye_1949"
+    ]
+  },
+  {
+    "id": "he_long",
+    "name": "贺龙",
+    "title": "西北军区司令员",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "统筹西北后方与入川南下进军。",
+    "commandUnitIds": [
+      "cpc_1ye_1949",
+      "sw_1ye_south"
+    ]
+  },
+  {
+    "id": "nie_rongzhen",
+    "name": "聂荣臻",
+    "title": "华北军区司令员",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "指挥石家庄解放与平津战役华北方向作战。",
+    "commandUnitIds": [
+      "jcj_cpc",
+      "pj_huabei"
+    ]
+  },
+  {
+    "id": "xu_xiangqian",
+    "name": "徐向前",
+    "title": "华北军区副司令员兼第1兵团司令员",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "指挥临汾、晋中与太原战役。",
+    "commandUnitIds": [
+      "pj_huabei"
+    ]
+  },
+  {
+    "id": "li_zongren",
+    "name": "李宗仁",
+    "title": "中华民国副总统/代总统",
+    "factionId": "kmt",
+    "avatarId": "scroll",
+    "description": "1949年1月蒋介石下野后出任代总统，主持北平和谈。",
+    "commandUnitIds": [],
+    "roles": [
+      {
+        "from": "1948-05-20",
+        "to": "1949-01-20",
+        "title": "中华民国副总统"
+      },
+      {
+        "from": "1949-01-21",
+        "to": "1950-02-28",
+        "title": "中华民国代总统"
+      }
+    ]
+  },
+  {
+    "id": "fu_zuoyi",
+    "name": "傅作义",
+    "title": "华北“剿总”总司令",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "率北平守军接受和平改编，促成北平和平解放。",
+    "commandUnitIds": [
+      "pj_kmt_fu"
+    ]
+  },
+  {
+    "id": "bai_chongxi",
+    "name": "白崇禧",
+    "title": "华中军政长官",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "指挥桂系集团参与衡宝与广西战役。",
+    "commandUnitIds": [
+      "hn_kmt_bai"
+    ]
+  },
+  {
+    "id": "hu_zongnan",
+    "name": "胡宗南",
+    "title": "西安绥靖公署主任",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "进攻延安并在关中、西南方向作战。",
+    "commandUnitIds": [
+      "kmt_hu_1947",
+      "sw_kmt_hu_song"
+    ]
+  },
+  {
+    "id": "du_yuming",
+    "name": "杜聿明",
+    "title": "徐州“剿总”副总司令",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "淮海战役第三阶段在陈官庄被合围被俘。",
+    "commandUnitIds": [
+      "hu_huaihai_kmt_du"
+    ]
+  },
+  {
+    "id": "huang_baitao",
+    "name": "黄百韬",
+    "title": "第7兵团司令官",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "孟良崮援军及淮海战役碾庄被歼。",
+    "commandUnitIds": [
+      "mlg_kmt_25",
+      "hu_huaihai_kmt_7"
+    ]
+  },
+  {
+    "id": "huang_wei",
+    "name": "黄维",
+    "title": "第12兵团司令官",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "淮海战役双堆集围歼战中被俘。",
+    "commandUnitIds": [
+      "hu_huaihai_kmt_12"
+    ]
+  },
+  {
+    "id": "liao_yaoxiang",
+    "name": "廖耀湘",
+    "title": "第9兵团司令官",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "辽沈战役黑山/辽西围歼战中被俘。",
+    "commandUnitIds": [
+      "ls_kmt_liao"
+    ]
+  },
+  {
+    "id": "ma_bufang",
+    "name": "马步芳",
+    "title": "西北军政长官公署长官（青马）",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "青海地方实力派，兰州战役主力被歼。",
+    "commandUnitIds": [
+      "kmt_mabufang"
+    ]
+  },
+  {
+    "id": "ma_hongkui",
+    "name": "马鸿逵",
+    "title": "宁夏省主席（宁马）",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "宁夏地方实力派，银川和平解放前夕瓦解。",
+    "commandUnitIds": [
+      "kmt_mahongkui"
+    ]
+  },
+  {
+    "id": "lu_han",
+    "name": "卢汉",
+    "title": "云南省主席兼绥靖主任",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "1949年12月9日率部在昆明通电起义，随后组织昆明保卫战。",
+    "commandUnitIds": [
+      "km_kmt_luhan"
+    ]
+  },
+  {
+    "id": "han_xianchu",
+    "name": "韩先楚",
+    "title": "第40军军长/海南岛渡海前线指挥",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "率第40军先遣偷渡及主力强渡琼州海峡解放海南岛。",
+    "commandUnitIds": [
+      "hn_40_vanguard",
+      "hn_40_main"
+    ],
+    "roles": [
+      {
+        "from": "1948-11-01",
+        "to": "1950-05-01",
+        "title": "第40军军长/海南岛渡海前线指挥"
+      }
+    ]
+  },
+  {
+    "id": "deng_hua",
+    "name": "邓华",
+    "title": "第15兵团司令员",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "统筹组织海南岛渡海战役。",
+    "commandUnitIds": [
+      "hn_40_main",
+      "hn_43_main"
+    ],
+    "roles": [
+      {
+        "from": "1949-05-01",
+        "to": "1950-05-01",
+        "title": "第15兵团司令员（统筹海南岛战役）"
+      }
+    ]
+  },
+  {
+    "id": "yang_yong",
+    "name": "杨勇",
+    "title": "二野第5兵团司令员",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "进军贵州并派第49师驰援昆明保卫战。",
+    "commandUnitIds": [
+      "sw_2ye",
+      "km_cpc_49div"
+    ],
+    "roles": [
+      {
+        "from": "1949-02-01",
+        "to": "1950-04-01",
+        "title": "二野第5兵团司令员"
+      }
+    ]
+  },
+  {
+    "id": "zhang_guohua",
+    "name": "张国华",
+    "title": "第18军军长",
+    "factionId": "cpc",
+    "avatarId": "star",
+    "description": "率第18军进军西藏，完成昌都战役与和平解放西藏。",
+    "commandUnitIds": [
+      "tb_cpc_18jun"
+    ],
+    "roles": [
+      {
+        "from": "1949-02-01",
+        "to": "1951-11-01",
+        "title": "第18军军长（进军西藏）"
+      }
+    ]
+  },
+  {
+    "id": "cao_tiange",
+    "name": "曹天戈",
+    "title": "国民党第8军军长（12-09后）",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "李弥被扣押后率第8军从北线反扑昆明。",
+    "commandUnitIds": [
+      "km_kmt_8"
+    ],
+    "roles": [
+      {
+        "from": "1949-12-09",
+        "to": "1950-01-31",
+        "title": "国民党第8军军长"
+      }
+    ]
+  },
+  {
+    "id": "peng_zuoxi",
+    "name": "彭佐熙",
+    "title": "国民党第26军军长（12-09后）",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "余程万被扣押后率第26军从东/东南方向反扑昆明。",
+    "commandUnitIds": [
+      "km_kmt_26"
+    ],
+    "roles": [
+      {
+        "from": "1949-12-09",
+        "to": "1950-01-31",
+        "title": "国民党第26军军长"
+      }
+    ]
+  },
+  {
+    "id": "tang_yao",
+    "name": "汤尧",
+    "title": "国民党军副总参谋长（西南方向）",
+    "factionId": "kmt",
+    "avatarId": "shield",
+    "description": "昆明外围撤退后在滇南战役指挥第8、26军残部。",
+    "commandUnitIds": [
+      "km_kmt_8",
+      "km_kmt_26"
+    ],
+    "roles": [
+      {
+        "from": "1949-11-01",
+        "to": "1950-01-31",
+        "title": "国民党军副总参谋长（西南方向指挥）"
+      }
+    ]
+  }
+]

@@ -1,0 +1,234 @@
+import React, { useMemo, useState } from 'react';
+import type { EventCategory, ForceBalancePoint, HistoricalEvent } from '../types/schema';
+import { addDays, daysBetween, parseDateUTC } from '../engine/timelineEngine';
+
+interface TimelineBarProps {
+  startDate: string;
+  endDate: string;
+  currentDate: string;
+  onChangeDate: (date: string) => void;
+  isPlaying: boolean;
+  onTogglePlay: () => void;
+  speed: number;
+  onChangeSpeed: (speed: number) => void;
+  milestones: HistoricalEvent[];
+  categoryFilter: EventCategory | 'all';
+  focusedCampaign: HistoricalEvent | null;
+  onExitCampaign: () => void;
+  forceBalance: ForceBalancePoint[];
+  smartPacing?: boolean;
+  onToggleSmartPacing?: () => void;
+  smartPacingLabel?: string;
+  stageToast?: string | null;
+}
+
+const SPEED_OPTIONS = [0.5, 1, 2, 5, 10];
+
+function interpolateForceBalance(
+  dateStr: string,
+  points: ForceBalancePoint[]
+): { kmtWan: number; cpcWan: number; kmtPct: number; cpcPct: number; note?: string } {
+  if (!points || points.length === 0) {
+    return { kmtWan: 0, cpcWan: 0, kmtPct: 50, cpcPct: 50 };
+  }
+  const sorted = [...points].sort((a, b) => parseDateUTC(a.date) - parseDateUTC(b.date));
+  const tMs = parseDateUTC(dateStr);
+  const firstMs = parseDateUTC(sorted[0].date);
+  const lastMs = parseDateUTC(sorted[sorted.length - 1].date);
+
+  let kmtWan = sorted[0].kmtWan;
+  let cpcWan = sorted[0].cpcWan;
+  let note = sorted[0].note;
+
+  if (tMs <= firstMs) {
+    kmtWan = sorted[0].kmtWan;
+    cpcWan = sorted[0].cpcWan;
+    note = sorted[0].note;
+  } else if (tMs >= lastMs) {
+    const last = sorted[sorted.length - 1];
+    kmtWan = last.kmtWan;
+    cpcWan = last.cpcWan;
+    note = last.note;
+  } else {
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const a = sorted[i];
+      const b = sorted[i + 1];
+      const aMs = parseDateUTC(a.date);
+      const bMs = parseDateUTC(b.date);
+      if (tMs >= aMs && tMs <= bMs) {
+        const ratio = (tMs - aMs) / Math.max(1, bMs - aMs);
+        kmtWan = Math.round(a.kmtWan + (b.kmtWan - a.kmtWan) * ratio);
+        cpcWan = Math.round(a.cpcWan + (b.cpcWan - a.cpcWan) * ratio);
+        note = ratio < 0.5 ? a.note : b.note;
+        break;
+      }
+    }
+  }
+
+  const total = Math.max(1, kmtWan + cpcWan);
+  const cpcPct = Number(((cpcWan / total) * 100).toFixed(1));
+  const kmtPct = Number((100 - cpcPct).toFixed(1));
+  return { kmtWan, cpcWan, kmtPct, cpcPct, note };
+}
+
+export const TimelineBar: React.FC<TimelineBarProps> = ({
+  startDate,
+  endDate,
+  currentDate,
+  onChangeDate,
+  isPlaying,
+  onTogglePlay,
+  speed,
+  onChangeSpeed,
+  milestones,
+  categoryFilter,
+  focusedCampaign,
+  onExitCampaign,
+  forceBalance,
+  smartPacing = false,
+  onToggleSmartPacing,
+  smartPacingLabel,
+  stageToast,
+}) => {
+  const [hoverBalance, setHoverBalance] = useState(false);
+  const totalDays = Math.max(1, daysBetween(startDate, endDate));
+  const currentDay = Math.max(0, Math.min(totalDays, daysBetween(startDate, currentDate)));
+
+  const fb = useMemo(
+    () => interpolateForceBalance(currentDate, forceBalance),
+    [currentDate, forceBalance]
+  );
+
+  return (
+    <footer className={`timeline-bar ${focusedCampaign ? 'timeline-zoomed-hint' : ''}`}>
+      <div className="timeline-controls">
+        <button
+          type="button"
+          className={`pixel-btn ${isPlaying ? 'active' : 'primary'}`}
+          onClick={onTogglePlay}
+        >
+          {isPlaying ? '⏸ 暂停' : '▶ 播放'}
+        </button>
+        <button
+          type="button"
+          className="pixel-btn"
+          onClick={() => onChangeDate(startDate)}
+          title="回到起点 1945-08-01"
+        >
+          ↺ 重置
+        </button>
+        <select
+          className="speed-select"
+          value={speed}
+          onChange={(e) => onChangeSpeed(Number(e.target.value))}
+          aria-label="播放速度"
+        >
+          {SPEED_OPTIONS.map((s) => (
+            <option key={s} value={s}>
+              {s}x
+            </option>
+          ))}
+        </select>
+        {onToggleSmartPacing && (
+          <button
+            type="button"
+            className={`pixel-btn ${smartPacing ? 'active' : ''}`}
+            onClick={onToggleSmartPacing}
+            title="根据事件与战斗脉冲密度自动平滑调速"
+            style={{ fontSize: 10, padding: '2px 6px' }}
+          >
+            智能节奏
+          </button>
+        )}
+        {smartPacing && smartPacingLabel && (
+          <span style={{ fontSize: 10, color: smartPacingLabel.includes('慢放') ? '#ff9e7d' : smartPacingLabel.includes('快进') ? '#8fd3ff' : '#d8c38c', whiteSpace: 'nowrap' }}>
+            {smartPacingLabel}
+          </span>
+        )}
+        {stageToast && (
+          <span style={{ fontSize: 10, color: '#f4c95d', background: 'rgba(17,22,28,0.9)', border: '1px solid #e6b84c', borderRadius: 3, padding: '1px 6px', whiteSpace: 'nowrap' }}>
+            {stageToast}
+          </span>
+        )}
+        {focusedCampaign && (
+          <button
+            type="button"
+            className="pixel-btn active"
+            onClick={onExitCampaign}
+            title="回到全国视角（时间轴始终连续可拖）"
+          >
+            ↩ 全国
+          </button>
+        )}
+      </div>
+
+      <div className="scrubber-wrap">
+        <div
+          className="force-balance-row"
+          onMouseEnter={() => setHoverBalance(true)}
+          onMouseLeave={() => setHoverBalance(false)}
+          aria-label="全国兵力态势（估算口径）"
+        >
+          <span className="fb-label">全国兵力态势</span>
+          <div className="fb-track">
+            <div className="fb-fill-cpc" style={{ width: `${fb.cpcPct}%` }} />
+            <div className="fb-fill-kmt" style={{ width: `${fb.kmtPct}%` }} />
+            <div className="fb-mid-mark" />
+          </div>
+          <span className="fb-numbers">
+            <em className="fb-cpc-txt">共约{fb.cpcWan}万</em> / <em className="fb-kmt-txt">国约{fb.kmtWan}万</em>
+          </span>
+          {hoverBalance && (
+            <div className="fb-tooltip">
+              <strong>{currentDate.slice(0, 7)} 全国兵力估算口径</strong>
+              <div>
+                中共武装约 {fb.cpcWan} 万（{fb.cpcPct}%） · 国民党军约 {fb.kmtWan} 万（{fb.kmtPct}%）
+              </div>
+              {fb.note && <div className="fb-note">{fb.note}</div>}
+              <div className="fb-note">注：基于历史阶段总量节点线性插值，仅供教学参考。</div>
+            </div>
+          )}
+        </div>
+
+        <div className="scrubber-pins">
+          {milestones.map((m) => {
+            const d = Math.max(0, Math.min(totalDays, daysBetween(startDate, m.date)));
+            const pct = (d / totalDays) * 100;
+            const matchesFilter = categoryFilter === 'all' || m.category === categoryFilter;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                className={`milestone-pin ${matchesFilter ? 'pin-match' : 'pin-dim'}`}
+                style={{ left: `${pct}%` }}
+                onClick={() => onChangeDate(m.date)}
+                title={`${m.date} · ${m.title}`}
+              >
+                {m.milestoneLabel || m.title}
+              </button>
+            );
+          })}
+        </div>
+
+        <input
+          type="range"
+          className="scrubber-input"
+          min={0}
+          max={totalDays}
+          value={currentDay}
+          onChange={(e) => onChangeDate(addDays(startDate, Number(e.target.value)))}
+          aria-label="历史时间轴滑块"
+        />
+
+        <div className="scrubber-ticks">
+          <span>1945-08</span>
+          <span>1946-06</span>
+          <span>1947-04</span>
+          <span>1948-02</span>
+          <span>1948-12</span>
+          <span>1949-10</span>
+        </div>
+      </div>
+    </footer>
+  );
+};

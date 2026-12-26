@@ -1,0 +1,8477 @@
+[
+  {
+    "id": "unit_liu_deng",
+    "shortLabel": "刘邓大军",
+    "fullName": "晋冀鲁豫野战军（刘邓大军）",
+    "factionId": "cpc",
+    "initialRegionId": "yangshanji",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约 12 万人",
+    "troopsScope": "野战军（1947年6月出击前概数）",
+    "initialSpotted": true,
+    "activeFrom": "1947-07-29",
+    "activeUntil": "1948-10-15",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "中野",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "commander": "刘伯承（司令员）、邓小平（政委）",
+    "equipment": "步兵主力为主，配属野山炮与工兵分队；轻装机动力强",
+    "mission": "1947年夏强渡黄河、千里跃进大别山，将战争引向国统区腹地",
+    "historicalNote": "1947年千里跃进大别山；1948年5月9日中央决定重建中原军区，刘邓大军及陈谢部队改称中原野战军，经宛西/宛东、豫东、襄樊作战后衔接zz_cpc_zhongye（1948-10-15）。",
+    "confidence": "estimated",
+    "confidenceNote": "各史料对出击时兵力多记为12万至12.4万人，纵队具体人数为阶段估算值。",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "author": "二野战史编写组",
+        "type": "monograph",
+        "note": "千里跃进大别山战役编制与日程概览"
+      },
+      {
+        "title": "刘伯承军事文选",
+        "author": "刘伯承",
+        "type": "archive",
+        "note": "战略进攻阶段作战电报与部署"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "第1纵队",
+        "commander": "杨得志（后杨勇）/ 苏振华",
+        "troopsWan": 3.1,
+        "note": "冀鲁豫主力纵队，攻坚突出"
+      },
+      {
+        "name": "第2纵队",
+        "commander": "陈再道 / 宋任穷",
+        "troopsWan": 2.9,
+        "note": "承担侧翼掩护与宽正面机动穿插"
+      },
+      {
+        "name": "第3纵队",
+        "commander": "陈锡联 / 彭涛",
+        "troopsWan": 3.1,
+        "note": "太行主力纵队，先期强渡淮河"
+      },
+      {
+        "name": "第6纵队",
+        "commander": "王近山 / 杜义德",
+        "troopsWan": 2.9,
+        "note": "尖刀突击纵队"
+      }
+    ],
+    "labelOffset": [
+      -18,
+      -14
+    ],
+    "keyframes": [
+      {
+        "date": "1947-07-29",
+        "lonLat": [
+          116.29,
+          35.12
+        ],
+        "spotted": false,
+        "mission": "鲁西南战后隐蔽休整，甩掉追兵准备南进"
+      },
+      {
+        "date": "1947-08-07",
+        "lonLat": [
+          115.25,
+          34.48
+        ],
+        "spotted": false,
+        "mission": "隐蔽南下，跨越陇海封锁线（对齐 bl_longhai_1947）"
+      },
+      {
+        "date": "1947-08-14",
+        "lonLat": [
+          114.95,
+          33.75
+        ],
+        "spotted": false,
+        "mission": "轻装急进，隐蔽穿越黄泛区与沙河一线"
+      },
+      {
+        "date": "1947-08-23",
+        "lonLat": [
+          115.1,
+          32.85
+        ],
+        "spotted": true,
+        "mission": "强渡汝河突破堵截线（对齐 cp_ruhe_1947 与整编第85师）"
+      },
+      {
+        "date": "1947-08-27",
+        "lonLat": [
+          115.65,
+          31.25
+        ],
+        "spotted": true,
+        "encircled": true,
+        "mission": "进抵大别山展开，站稳战略支点"
+      },
+      {
+        "date": "1947-09-12",
+        "lonLat": [
+          115.55,
+          31.35
+        ],
+        "spotted": true,
+        "encircled": false,
+        "mission": "在大别山立足生根，牵制国军中原机动主力"
+      },
+      {
+        "date": "1948-05-09",
+        "lonLat": [
+          114.62,
+          32.35
+        ],
+        "mission": "中央决定重建中原军区，刘邓大军与陈谢部队改称中原野战军"
+      },
+      {
+        "date": "1948-05-17",
+        "lonLat": [
+          112.53,
+          33
+        ],
+        "mission": "发起宛西/宛东战役，协同转战南阳、平汉线"
+      },
+      {
+        "date": "1948-06-27",
+        "lonLat": [
+          113.88,
+          34.02
+        ],
+        "mission": "配合豫东战役阻击援军"
+      },
+      {
+        "date": "1948-07-16",
+        "lonLat": [
+          112.14,
+          32.04
+        ],
+        "mission": "襄樊战役大捷"
+      },
+      {
+        "date": "1948-10-08",
+        "lonLat": [
+          112.45,
+          34.62
+        ],
+        "mission": "休整后向洛阳/郑州方向集结，无缝衔接郑州/开封与淮海战役"
+      }
+    ],
+    "nameTransitions": [
+      {
+        "date": "1947-07-29",
+        "name": "刘邓大军",
+        "fullName": "晋冀鲁豫野战军（刘邓大军）",
+        "note": "千里跃进大别山时期"
+      },
+      {
+        "date": "1948-05-09",
+        "name": "中原野战军",
+        "fullName": "中国人民解放军中原野战军",
+        "note": "1948年5月9日，中央决定重建中原军区，刘邓大军及陈谢部队改称中原野战军。"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "chenxie_bingtuan",
+        "type": "merge",
+        "note": "1948-05-09 陈谢兵团合并入中原野战军"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "zz_cpc_zhongye",
+        "type": "reorganize",
+        "note": "1948年10月起参与郑州/开封作战"
+      }
+    ]
+  },
+  {
+    "id": "unit_kmt_central",
+    "shortLabel": "整编第11师",
+    "fullName": "国民革命军整编第11师（中原机动主力）",
+    "factionId": "kmt",
+    "initialRegionId": "xuzhou",
+    "initialTroopsWan": 3.2,
+    "troopsDisplay": "约 3.2 万人",
+    "troopsScope": "单一整编师满编概数（原第18军）",
+    "initialSpotted": true,
+    "activeFrom": "1947-06-30",
+    "activeUntil": "1947-09-25",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "commander": "胡琏（师长）",
+    "equipment": "五大主力之一，美械轻重武器配备齐全，炮火优势明显",
+    "mission": "沿津浦、陇海线机动防御，并奉命南下追堵大别山穿插主力",
+    "historicalNote": "徐州绥署及中原战区最核心的机动兵团之一。v6 中仅在千里跃进大别山追堵期间（1947-06-30 至 1947-09-25）活跃，与刘邓大军同步向南机动；1948年秋扩编恢复第18军编入黄维兵团。",
+    "confidence": "estimated",
+    "confidenceNote": "实际作战阶段随伤亡与补编存在波动，约3.0–3.5万人为常见参考口径。",
+    "sources": [
+      {
+        "title": "国民革命军第18军战史资料选编",
+        "type": "archive",
+        "note": "整编第11师建制与各旅序列参考"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "整编第11旅",
+        "commander": "杨伯涛",
+        "troopsWan": 1,
+        "note": "主力步兵旅"
+      },
+      {
+        "name": "整编第18旅",
+        "commander": "覃道善",
+        "troopsWan": 0.9,
+        "note": "前卫搜索与阵地防御"
+      },
+      {
+        "name": "整编第118旅",
+        "commander": "高魁元",
+        "troopsWan": 0.9,
+        "note": "师部机动预备旅"
+      },
+      {
+        "name": "师属炮兵与工兵营",
+        "commander": "直属",
+        "troopsWan": 0.4,
+        "note": "榴弹炮及工兵保障"
+      }
+    ],
+    "labelOffset": [
+      20,
+      12
+    ],
+    "keyframes": [
+      {
+        "date": "1947-06-30",
+        "lonLat": [
+          117.28,
+          34.2
+        ],
+        "mission": "奉命集结徐州西线，准备堵截南下主力",
+        "spotted": true
+      },
+      {
+        "date": "1947-07-25",
+        "lonLat": [
+          116.1,
+          33.3
+        ],
+        "mission": "沿津浦/豫皖边西进南下追堵刘邓大军",
+        "spotted": true
+      },
+      {
+        "date": "1947-08-24",
+        "lonLat": [
+          115.88,
+          31.85
+        ],
+        "mission": "追抵淮河南岸，试图阻截进入大别山",
+        "spotted": true
+      },
+      {
+        "date": "1947-09-08",
+        "lonLat": [
+          115.72,
+          31.55
+        ],
+        "mission": "在大别山北麓转入机动对峙",
+        "spotted": true
+      }
+    ]
+  },
+  {
+    "id": "unit_cpc_ne",
+    "shortLabel": "东北民主联军",
+    "fullName": "东北民主联军（主力集团参考）",
+    "factionId": "cpc",
+    "initialRegionId": "harbin",
+    "initialTroopsWan": 45,
+    "troopsDisplay": "约 45 万人",
+    "troopsScope": "含野战纵队及地方武装（1947年中参考）",
+    "initialSpotted": true,
+    "activeFrom": "1948-08-15",
+    "activeUntil": "1948-09-11",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "东野",
+      "symbol": "triangle",
+      "accentColor": "#ff9e7d"
+    },
+    "role": "main",
+    "commander": "林彪（司令员）、罗荣桓（政委）",
+    "equipment": "逐步完成改编与整训，接收部分缴获日式装备与炮兵火炮",
+    "mission": "完成夏季整训后主力秘密南下辽西，准备发起辽沈战役",
+    "historicalNote": "1946年初组建，v6 收紧活跃窗口至 1947年夏季攻势至 1948年辽沈战役收官阶段，避免 1946 年静置挂图。",
+    "confidence": "estimated",
+    "confidenceNote": "1946—1947年扩编极快，地图数字取1947年中含地方武装参考口径。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "author": "四野战史编写组",
+        "type": "monograph",
+        "note": "东北民主联军扩编与纵队序列"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "第1纵队",
+        "commander": "李天佑 / 万毅",
+        "troopsWan": 4.2,
+        "note": "东北头号主力纵队"
+      },
+      {
+        "name": "第2纵队",
+        "commander": "刘震 / 吴法宪",
+        "troopsWan": 4,
+        "note": "北满机动骨干"
+      },
+      {
+        "name": "第6纵队",
+        "commander": "陈光 / 洪学智",
+        "troopsWan": 3.8,
+        "note": "擅长快速穿插迂回"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "ls_dongye",
+        "type": "rename",
+        "note": "1948年改称东北野战军投入辽沈战役"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-08-15",
+        "lonLat": [
+          125.6,
+          44.35
+        ],
+        "mission": "长春外围及北满主力完成整训集结",
+        "spotted": false
+      },
+      {
+        "date": "1948-08-29",
+        "lonLat": [
+          123.6,
+          42.9
+        ],
+        "mission": "主力沿中长/北宁沿线隐蔽南下",
+        "transferMode": "rail",
+        "spotted": false
+      },
+      {
+        "date": "1948-09-11",
+        "lonLat": [
+          121.85,
+          41.55
+        ],
+        "mission": "前出辽西，改称东北野战军展开锦州战役",
+        "transferMode": "rail",
+        "spotted": true
+      }
+    ]
+  },
+  {
+    "id": "hu_huaihai_huanye",
+    "shortLabel": "华东野战军",
+    "fullName": "华东野战军（淮海主攻集群）",
+    "factionId": "cpc",
+    "initialRegionId": "jinan",
+    "initialTroopsWan": 36,
+    "troopsDisplay": "约 36 万人",
+    "troopsScope": "淮海战役参战野战纵队概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-06",
+    "activeUntil": "1949-01-10",
+    "commandGroup": {
+      "id": "huaye",
+      "label": "华野",
+      "symbol": "square",
+      "accentColor": "#ffd166"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_huaihai_stub",
+    "labelOffset": [
+      0,
+      -18
+    ],
+    "commander": "陈毅 / 粟裕（代司令员兼代政委）",
+    "equipment": "济南战役后炮兵与攻坚装备显著增强，配属特种兵纵队",
+    "mission": "南下围歼碾庄黄百韬兵团，随后西进陈官庄决战杜聿明集团",
+    "historicalNote": "与中原野战军组成总前委统一指挥，是淮海战役承担主攻与打援双重任务的主力。",
+    "confidence": "estimated",
+    "confidenceNote": "按淮海战役初期参战主力概数取约36万人。",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "淮海战役华野参战纵队序列与三阶段部署"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-06",
+        "lonLat": [
+          117.55,
+          35.15
+        ],
+        "mission": "南下突击，切断黄百韬兵团西撤退路"
+      },
+      {
+        "date": "1948-11-12",
+        "lonLat": [
+          117.9,
+          34.62
+        ],
+        "mission": "合围碾庄圩第7兵团"
+      },
+      {
+        "date": "1948-11-22",
+        "lonLat": [
+          117.85,
+          34.55
+        ],
+        "mission": "碾庄围歼战收尾，准备转兵西线"
+      },
+      {
+        "date": "1948-12-01",
+        "lonLat": [
+          116.65,
+          34.45
+        ],
+        "mission": "疾驰西进，截击西撤的杜聿明集团"
+      },
+      {
+        "date": "1948-12-16",
+        "lonLat": [
+          116.38,
+          34.28
+        ],
+        "mission": "陈官庄外围铁桶合围"
+      },
+      {
+        "date": "1949-01-10",
+        "lonLat": [
+          116.28,
+          34.18
+        ],
+        "mission": "总攻陈官庄，淮海战役胜利结束"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "山东兵团（第7/9/13纵队）",
+        "commander": "许世友 / 谭震林",
+        "troopsWan": 11,
+        "note": "担负东线主攻与迂回"
+      },
+      {
+        "name": "第1/4/6/8/10纵队",
+        "commander": "粟裕直辖指挥",
+        "troopsWan": 18,
+        "note": "碾庄围歼与徐东阻援骨干"
+      },
+      {
+        "name": "特种兵纵队",
+        "commander": "陈锐霆",
+        "troopsWan": 2.5,
+        "note": "重炮及装甲支援"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "dj_3ye",
+        "type": "rename",
+        "note": "1949年2月整编为中国人民解放军第三野战军"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "cpc_huanye_1947",
+        "type": "reorganize",
+        "note": "自孟良崮战役后发展壮大投入淮海战役"
+      }
+    ]
+  },
+  {
+    "id": "hu_huaihai_zhongye",
+    "shortLabel": "中原野战军",
+    "fullName": "中原野战军（淮海协同集群）",
+    "factionId": "cpc",
+    "initialRegionId": "zhengzhou",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约 12 万人",
+    "troopsScope": "淮海战役参战野战纵队概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-06",
+    "activeUntil": "1949-01-10",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "中野",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_huaihai_stub",
+    "labelOffset": [
+      -28,
+      -16
+    ],
+    "commander": "刘伯承 / 邓小平 / 陈毅",
+    "equipment": "历经大别山艰苦作战后恢复整编，擅长运动穿插与阵地阻援",
+    "mission": "东进宿县切断津浦线，在双堆集与华野协同合围黄维第12兵团",
+    "historicalNote": "原晋冀鲁豫野战军主力整编改称中原野战军，1948年11月直插徐蚌线心脏宿县。",
+    "confidence": "estimated",
+    "confidenceNote": "取淮海战役初期主力野战纵队估算。",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "淮海战役中原野战军攻取宿县与双堆集作战"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-06",
+        "lonLat": [
+          115.65,
+          34.05
+        ],
+        "mission": "自豫东东进，直指津浦南线宿县"
+      },
+      {
+        "date": "1948-11-16",
+        "lonLat": [
+          116.88,
+          33.74
+        ],
+        "mission": "攻占宿县，斩断徐州—蚌埠铁路动脉"
+      },
+      {
+        "date": "1948-11-23",
+        "lonLat": [
+          116.66,
+          33.5
+        ],
+        "mission": "诱敌深入，向双堆集收口合围黄维兵团"
+      },
+      {
+        "date": "1948-12-15",
+        "lonLat": [
+          116.72,
+          33.44
+        ],
+        "mission": "全歼双堆集黄维第12兵团"
+      },
+      {
+        "date": "1949-01-10",
+        "lonLat": [
+          116.5,
+          33.76
+        ],
+        "mission": "北移作为预备队协同陈官庄总攻"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "第1/2/3/4/6/9纵队",
+        "commander": "各纵队司令员",
+        "troopsWan": 12,
+        "note": "协同实施战役分割与合围"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "dj_2ye",
+        "type": "rename",
+        "note": "1949年2月整编为中国人民解放军第二野战军"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "zz_cpc_zhongye",
+        "type": "reorganize",
+        "note": "郑州/开封后挥师东进投入淮海战役"
+      }
+    ]
+  },
+  {
+    "id": "hu_huaihai_kmt_7",
+    "shortLabel": "黄百韬兵团",
+    "fullName": "国民革命军第7兵团（黄百韬兵团）",
+    "factionId": "kmt",
+    "initialRegionId": "nianzhuang",
+    "initialTroopsWan": 10,
+    "troopsDisplay": "约 10 万人",
+    "troopsScope": "第7兵团参战概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-06",
+    "activeUntil": "1948-11-25",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_huaihai_stub",
+    "labelOffset": [
+      32,
+      14
+    ],
+    "commander": "黄百韬（兵团司令）",
+    "equipment": "第25军等老牌主力，重武器较强但缺乏重炮压制优势",
+    "mission": "奉命自新安镇西撤徐州，被华野截阻于碾庄圩孤立坚守",
+    "historicalNote": "第一阶段淮海战役核心目标。11月22日碾庄圩陷落，第7兵团覆没。",
+    "confidence": "estimated",
+    "confidenceNote": "含海州撤出暂编及配属部队约10万人。",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "碾庄圩围歼战兵力序列"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-06",
+        "lonLat": [
+          118.35,
+          34.37
+        ],
+        "mission": "自新安镇启程西撤徐州"
+      },
+      {
+        "date": "1948-11-11",
+        "lonLat": [
+          117.85,
+          34.33
+        ],
+        "mission": "西撤被截，于碾庄圩转入固守",
+        "encircled": true
+      },
+      {
+        "date": "1948-11-22",
+        "lonLat": [
+          117.85,
+          34.33
+        ],
+        "mission": "碾庄圩围歼结束，第7兵团覆没",
+        "encircled": true,
+        "troopsWan": 0.8
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "第25军",
+        "commander": "陈士章",
+        "troopsWan": 2.4,
+        "note": "第7兵团核心主力"
+      },
+      {
+        "name": "第63/64/100军",
+        "commander": "各军长",
+        "troopsWan": 6.2,
+        "note": "分据碾庄外围村落"
+      }
+    ],
+    "outcome": "eliminated",
+    "resolvedAt": "1948-11-22",
+    "outcomeLabel": "被围歼"
+  },
+  {
+    "id": "hu_huaihai_kmt_12",
+    "shortLabel": "黄维兵团",
+    "fullName": "国民革命军第12兵团（黄维兵团）",
+    "factionId": "kmt",
+    "initialRegionId": "shuangduiji",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约 12 万人",
+    "troopsScope": "第12兵团全机械化/美械骨干概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-06",
+    "activeUntil": "1948-12-18",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_huaihai_stub",
+    "labelOffset": [
+      -32,
+      -10
+    ],
+    "commander": "黄维（兵团司令）、胡琏（副司令）",
+    "equipment": "含第18军（原整编第11师）等美械王牌，汽车与炮兵配备突出",
+    "mission": "自豫南东进增援徐州，在双堆集陷入中原野战军重围",
+    "historicalNote": "第二阶段核心作战对象，12月15日全兵团在双堆集被歼。",
+    "confidence": "estimated",
+    "confidenceNote": "总兵力约12万人，下辖四个主力军。",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "双堆集围歼战兵力序列"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-06",
+        "lonLat": [
+          114.65,
+          33.15
+        ],
+        "mission": "自豫南驻马店方向集结东进"
+      },
+      {
+        "date": "1948-11-18",
+        "lonLat": [
+          116.15,
+          33.36
+        ],
+        "mission": "越过涡河奔赴宿县方向增援"
+      },
+      {
+        "date": "1948-11-25",
+        "lonLat": [
+          116.87,
+          33.42
+        ],
+        "mission": "陷入双堆集合围圈",
+        "encircled": true
+      },
+      {
+        "date": "1948-12-15",
+        "lonLat": [
+          116.87,
+          33.42
+        ],
+        "mission": "双堆集围歼战结束",
+        "encircled": true,
+        "troopsWan": 0.9
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "第18军",
+        "commander": "杨伯涛",
+        "troopsWan": 3.5,
+        "note": "五大主力核心，双堆集主防方向"
+      },
+      {
+        "name": "第10/14/85军",
+        "commander": "各军长",
+        "troopsWan": 8.5,
+        "note": "协同构筑汽车环形阵地"
+      }
+    ],
+    "outcome": "eliminated",
+    "resolvedAt": "1948-12-15",
+    "outcomeLabel": "被围歼"
+  },
+  {
+    "id": "hu_huaihai_kmt_du",
+    "shortLabel": "杜聿明集团",
+    "fullName": "徐州“剿总”前进指挥部（杜聿明集团）",
+    "factionId": "kmt",
+    "initialRegionId": "xuzhou",
+    "initialTroopsWan": 30,
+    "troopsDisplay": "约 30 万人",
+    "troopsScope": "含邱清泉、李弥、孙元良三兵团概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-06",
+    "activeUntil": "1949-01-17",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_huaihai_stub",
+    "labelOffset": [
+      -10,
+      -18
+    ],
+    "commander": "杜聿明（副总司令）、邱清泉 / 李弥 / 孙元良",
+    "equipment": "美械第5军等重装主力集中，空投补给依赖度极高",
+    "mission": "先集结徐州企图东援碾庄，后弃城西撤并于陈官庄陷入决战包围",
+    "historicalNote": "1949年1月10日杜聿明集团覆没，标志着淮海战役全面结束。",
+    "confidence": "estimated",
+    "confidenceNote": "三个兵团合计约30万人，撤退途中持续减员。",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "陈官庄决战与杜聿明集团西撤经过"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-06",
+        "lonLat": [
+          117.28,
+          34.2
+        ],
+        "mission": "集结徐州，筹划东援黄百韬兵团"
+      },
+      {
+        "date": "1948-11-28",
+        "lonLat": [
+          117.05,
+          34.16
+        ],
+        "mission": "准备放弃徐州向西南撤退"
+      },
+      {
+        "date": "1948-12-03",
+        "lonLat": [
+          116.45,
+          34.08
+        ],
+        "mission": "西撤途中在永城东北受阻"
+      },
+      {
+        "date": "1948-12-06",
+        "lonLat": [
+          116.28,
+          34.04
+        ],
+        "mission": "被华野主力包围于陈官庄地区",
+        "encircled": true
+      },
+      {
+        "date": "1949-01-10",
+        "lonLat": [
+          116.28,
+          34.04
+        ],
+        "mission": "陈官庄阵地瓦解，淮海战役终结",
+        "encircled": true,
+        "troopsWan": 2
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "第2兵团（邱清泉）",
+        "commander": "邱清泉",
+        "troopsWan": 12,
+        "note": "含第5军等精锐机械化主力"
+      },
+      {
+        "name": "第13兵团（李弥）",
+        "commander": "李弥",
+        "troopsWan": 10,
+        "note": "担负东翼掩护与西撤阵线"
+      },
+      {
+        "name": "第16兵团（孙元良）",
+        "commander": "孙元良",
+        "troopsWan": 8,
+        "note": "西撤初期突围溃散"
+      }
+    ],
+    "outcome": "eliminated",
+    "resolvedAt": "1949-01-10",
+    "outcomeLabel": "全歼"
+  },
+  {
+    "id": "hu_huaihai_kmt_li",
+    "shortLabel": "李延年兵团",
+    "fullName": "国民革命军第6兵团（李延年南线援军）",
+    "factionId": "kmt",
+    "initialRegionId": "bengbu",
+    "initialTroopsWan": 7.5,
+    "troopsDisplay": "约 7.5 万人",
+    "troopsScope": "南线北援兵团（李延年方向）概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-12",
+    "activeUntil": "1948-12-18",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_huaihai_stub",
+    "labelOffset": [
+      30,
+      14
+    ],
+    "commander": "李延年（兵团司令）",
+    "equipment": "依托津浦铁路淮河大桥补给北上",
+    "mission": "自蚌埠北进增援宿县与双堆集黄维兵团，遭华野/中野阻击受挫",
+    "historicalNote": "南线援军在固镇、宿县南线一线被解放军阻援兵力牢牢钉住。",
+    "confidence": "estimated",
+    "confidenceNote": "南线北援含刘汝明部分配合部队，取第6兵团主力约7.5万人作示范。",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "南线阻援战例参考"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-12",
+        "lonLat": [
+          117.56,
+          32.56
+        ],
+        "mission": "自蚌埠以南集结北上"
+      },
+      {
+        "date": "1948-11-26",
+        "lonLat": [
+          117.46,
+          32.64
+        ],
+        "mission": "沿津浦线向固镇、宿县南线推进"
+      },
+      {
+        "date": "1948-12-06",
+        "lonLat": [
+          117.4,
+          32.68
+        ],
+        "mission": "受阻于南线阻援线外侧，无法突入双堆集"
+      },
+      {
+        "date": "1948-12-16",
+        "lonLat": [
+          117.56,
+          32.56
+        ],
+        "mission": "黄维覆没后退回蚌埠淮河防线"
+      }
+    ]
+  },
+  {
+    "id": "hu_huaihai_blocking",
+    "shortLabel": "阻援支队",
+    "fullName": "华野徐蚌南线阻援支队（分兵阻击）",
+    "factionId": "cpc",
+    "initialRegionId": "suxian",
+    "initialTroopsWan": 4.5,
+    "troopsDisplay": "约 4.5 万人",
+    "troopsScope": "分兵阻击偏师估算",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-12",
+    "activeUntil": "1948-12-20",
+    "commandGroup": {
+      "id": "huaye",
+      "label": "华野",
+      "symbol": "square",
+      "accentColor": "#ffd166"
+    },
+    "parentUnitId": "hu_huaihai_huanye",
+    "role": "blocking",
+    "campaignId": "evt_1948_huaihai_stub",
+    "commander": "谭震林 / 宋时轮（方向指挥示意）",
+    "equipment": "步兵及反坦克/野炮防御配置",
+    "mission": "楔入蚌埠—宿县之间，依托 × 阻援线截击李延年兵团北援",
+    "historicalNote": "隶属华东野战军（■）的分兵阻击力量，地图上以极简几何小图标呈现，悬停或点击后显示所属主力、兵力与拦截任务。",
+    "confidence": "estimated",
+    "confidenceNote": "教学示意图：体现淮海战役南线打援阻击协同。",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "打援与阻击战例参考"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-12",
+        "lonLat": [
+          117.1,
+          33.72
+        ],
+        "mission": "前出宿县以南构筑阻援阵地"
+      },
+      {
+        "date": "1948-11-23",
+        "lonLat": [
+          117.12,
+          33.34
+        ],
+        "mission": "在蚌埠—宿县之间硬抗李延年兵团北援"
+      },
+      {
+        "date": "1948-12-15",
+        "lonLat": [
+          117.12,
+          33.34
+        ],
+        "mission": "完成南线阻援任务"
+      }
+    ]
+  },
+  {
+    "id": "hu_huaihai_jiawang_defection",
+    "shortLabel": "贾汪起义",
+    "fullName": "何基沣·张克侠部阵前起义（第3绥靖区）",
+    "factionId": "kmt",
+    "initialRegionId": "xuzhou",
+    "initialTroopsWan": 2.3,
+    "troopsDisplay": "约 2.3 万人",
+    "troopsScope": "第59军、第77军主力（贾汪/台儿庄防区）",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-06",
+    "activeUntil": "1948-11-18",
+    "outcome": "defected",
+    "resolvedAt": "1948-11-08",
+    "outcomeLabel": "阵前起义",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "起义部队",
+      "symbol": "circle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1948_huaihai_stub",
+    "labelOffset": [
+      16,
+      -18
+    ],
+    "commander": "何基沣、张克侠",
+    "mission": "1948年11月8日于贾汪、台儿庄阵前起义，敞开徐州东北门户，直接配合华野切断黄百韬西撤通道",
+    "historicalNote": "起义部队约2.3万余人，使华东野战军主力迅速直抵碾庄以西，对淮海战役首战告捷起关键作用。",
+    "confidence": "confirmed",
+    "confidenceNote": "起义日期（1948-11-08）、指挥官及防区位置确凿。",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "第3绥靖区贾汪、台儿庄起义记录"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-06",
+        "lonLat": [
+          117.44,
+          34.44
+        ],
+        "mission": "驻防贾汪/台儿庄运河一线"
+      },
+      {
+        "date": "1948-11-08",
+        "lonLat": [
+          117.44,
+          34.44
+        ],
+        "mission": "宣布阵前起义，让开通道配合华野合围"
+      },
+      {
+        "date": "1948-11-18",
+        "lonLat": [
+          117.44,
+          34.44
+        ],
+        "mission": "后撤整编，纳入解放军序列"
+      }
+    ],
+    "factionTransitions": [
+      {
+        "date": "1948-11-08",
+        "factionId": "cpc",
+        "note": "贾汪起义，让开通道配合华野合围"
+      }
+    ]
+  },
+  {
+    "id": "ls_dongye",
+    "shortLabel": "东北野战军",
+    "fullName": "中国人民解放军东北野战军",
+    "factionId": "cpc",
+    "initialRegionId": "jinzhou",
+    "initialTroopsWan": 70,
+    "troopsDisplay": "约 70 万人",
+    "troopsScope": "野战军主力（含二线兵团约103万）",
+    "initialSpotted": true,
+    "activeFrom": "1948-09-12",
+    "activeUntil": "1949-01-31",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "东野",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_liaoshen",
+    "labelOffset": [
+      0,
+      -16
+    ],
+    "commander": "林彪（司令员）、罗荣桓（政委）、刘亚楼（参谋长）",
+    "equipment": "步兵主力配属较强炮兵纵队（日式与美式缴获火炮）",
+    "mission": "南下北宁线攻克锦州，围歼廖耀湘西进兵团，解放东北全境；随后沿北宁铁路入关参加平津战役",
+    "historicalNote": "东北野战军完成辽沈战役后未作长休整，即秘密沿北宁铁路及公路入关，实现连续跨战区机动。",
+    "predecessors": [
+      {
+        "unitId": "unit_cpc_ne",
+        "type": "rename",
+        "note": "东北民主联军整编为东北人民解放军/东北野战军"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "dj_4ye",
+        "type": "rename",
+        "note": "1949年3月改称中国人民解放军第四野战军"
+      }
+    ],
+    "confidence": "confirmed",
+    "confidenceNote": "主力兵力与跨战区入关路线（北宁铁路）史料确凿。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "辽沈、平津两大战役连续作战与编制"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-09-12",
+        "lonLat": [
+          121.85,
+          41.55
+        ],
+        "mission": "南下切断北宁线，准备围攻锦州"
+      },
+      {
+        "date": "1948-10-14",
+        "lonLat": [
+          121.25,
+          41.18
+        ],
+        "mission": "主力总攻锦州，并部署塔山阻援"
+      },
+      {
+        "date": "1948-10-26",
+        "lonLat": [
+          122.25,
+          41.72
+        ],
+        "mission": "回师辽西，于黑山/大虎山合围廖耀湘兵团"
+      },
+      {
+        "date": "1948-11-02",
+        "lonLat": [
+          123.43,
+          41.8
+        ],
+        "mission": "解放沈阳，东北全境解放"
+      },
+      {
+        "date": "1948-11-29",
+        "lonLat": [
+          121.13,
+          41.1
+        ],
+        "mission": "奉命秘密入关，沿北宁铁路西进",
+        "transferMode": "rail",
+        "railRouteId": "rail_beining",
+        "transportNote": "北宁线铁路转运与徒步机动相结合"
+      },
+      {
+        "date": "1948-12-12",
+        "lonLat": [
+          119.6,
+          39.94
+        ],
+        "mission": "经山海关沿北宁铁路向津塘方向机动",
+        "transferMode": "rail",
+        "railRouteId": "rail_beining",
+        "transportNote": "北宁线铁路转运与徒步机动相结合"
+      },
+      {
+        "date": "1948-12-22",
+        "lonLat": [
+          117.55,
+          39.32
+        ],
+        "mission": "进抵津唐地区，分割包围平津",
+        "transferMode": "rail",
+        "railRouteId": "rail_beining",
+        "transportNote": "北宁线铁路转运与徒步机动相结合"
+      },
+      {
+        "date": "1949-01-15",
+        "lonLat": [
+          117.2,
+          39.08
+        ],
+        "mission": "29小时总攻解放天津"
+      },
+      {
+        "date": "1949-01-31",
+        "lonLat": [
+          116.46,
+          39.9
+        ],
+        "mission": "进驻北平，平津战役胜利结束"
+      }
+    ],
+    "transportNote": "铁路转运与徒步机动相结合（北宁线局部抢修分段运行）"
+  },
+  {
+    "id": "ls_kmt_fan",
+    "shortLabel": "范汉杰集团",
+    "fullName": "国民革命军锦州守军（冀热辽边区司令部）",
+    "factionId": "kmt",
+    "initialRegionId": "jinzhou",
+    "initialTroopsWan": 10,
+    "troopsDisplay": "约 10 万人",
+    "troopsScope": "锦州核心防区守军概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-09-12",
+    "activeUntil": "1948-10-18",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_liaoshen",
+    "outcome": "eliminated",
+    "resolvedAt": "1948-10-15",
+    "outcomeLabel": "被围歼",
+    "commander": "范汉杰（东北剿总副总司令）",
+    "mission": "固守锦州枢纽，待关内东进与沈阳西进两路援军会师",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "锦州战役守军结局"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-09-12",
+        "lonLat": [
+          121.13,
+          41.1
+        ],
+        "mission": "据守锦州城防"
+      },
+      {
+        "date": "1948-10-14",
+        "lonLat": [
+          121.13,
+          41.1
+        ],
+        "mission": "遭东野主力围攻",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "ls_kmt_liao",
+    "shortLabel": "廖耀湘兵团",
+    "fullName": "国民革命军第9兵团（廖耀湘西进兵团）",
+    "factionId": "kmt",
+    "initialRegionId": "shenyang",
+    "initialTroopsWan": 10,
+    "troopsDisplay": "约 10 万人",
+    "troopsScope": "沈阳出动西进兵团概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-10-08",
+    "activeUntil": "1948-10-31",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_liaoshen",
+    "outcome": "eliminated",
+    "resolvedAt": "1948-10-28",
+    "outcomeLabel": "全歼",
+    "commander": "廖耀湘（兵团司令）",
+    "mission": "自沈阳西出援救锦州，锦州失守后受阻于黑山，在辽西被全歼",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "辽西围歼战"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-10-08",
+        "lonLat": [
+          123.43,
+          41.8
+        ],
+        "mission": "自沈阳西进增援锦州"
+      },
+      {
+        "date": "1948-10-20",
+        "lonLat": [
+          122.42,
+          41.72
+        ],
+        "mission": "向黑山、大虎山方向推进受阻"
+      },
+      {
+        "date": "1948-10-28",
+        "lonLat": [
+          122.12,
+          41.68
+        ],
+        "mission": "在辽西/黑山一线陷入重围，全军覆没",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "ls_kmt_hou",
+    "shortLabel": "侯镜如兵团",
+    "fullName": "国民革命军东进兵团（侯镜如部）",
+    "factionId": "kmt",
+    "initialRegionId": "jinzhou",
+    "initialTroopsWan": 11,
+    "troopsDisplay": "约 11 万人",
+    "troopsScope": "葫芦岛方向东进援军概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-10-08",
+    "activeUntil": "1948-10-20",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_liaoshen",
+    "labelOffset": [
+      -28,
+      14
+    ],
+    "commander": "侯镜如（东进兵团司令）",
+    "mission": "自葫芦岛/绥中东进援锦州，始终被牢牢阻于塔山防线之外",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "塔山阻击战态势"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-10-08",
+        "lonLat": [
+          119.6,
+          39.94
+        ],
+        "mission": "自秦皇岛/葫芦岛方向集结东进"
+      },
+      {
+        "date": "1948-10-14",
+        "lonLat": [
+          120.34,
+          40.33
+        ],
+        "mission": "受阻于塔山防线外侧，未能突破"
+      },
+      {
+        "date": "1948-10-18",
+        "lonLat": [
+          119.95,
+          40.12
+        ],
+        "mission": "锦州失守后停止进攻退回关内"
+      }
+    ]
+  },
+  {
+    "id": "ls_cc_kmt_60",
+    "shortLabel": "第60军(起义)",
+    "fullName": "国民党军第60军（曾泽生部，起义后编为第50军）",
+    "factionId": "kmt",
+    "initialRegionId": "changchun",
+    "initialTroopsWan": null,
+    "troopsDisplay": "原长春守军一部（待核实细分）",
+    "troopsScope": "1948-10-17 阵前起义，后整编为中国人民解放军第50军",
+    "initialSpotted": true,
+    "activeFrom": "1948-10-15",
+    "activeUntil": "1948-10-20",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#ffe082"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1948_liaoshen",
+    "outcome": "defected",
+    "resolvedAt": "1948-10-17",
+    "outcomeLabel": "阵前起义（后编第50军）",
+    "factionTransitions": [
+      {
+        "date": "1948-10-17",
+        "factionId": "cpc",
+        "transitionType": "uprising",
+        "note": "曾泽生率第60军主动阵前起义，后整编为解放军第50军"
+      }
+    ],
+    "commander": "曾泽生",
+    "mission": "1948年10月17日率第60军在长春阵前起义",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "10月17日第60军起义"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-10-15",
+        "lonLat": [
+          125.36,
+          43.84
+        ],
+        "mission": "长春东半城被围困"
+      },
+      {
+        "date": "1948-10-17",
+        "lonLat": [
+          125.36,
+          43.84
+        ],
+        "mission": "曾泽生率第60军正式阵前起义"
+      }
+    ]
+  },
+  {
+    "id": "ls_cc_kmt_new7",
+    "shortLabel": "新7军(投诚)",
+    "fullName": "国民党军新编第7军（李鸿部）",
+    "factionId": "kmt",
+    "initialRegionId": "changchun",
+    "initialTroopsWan": null,
+    "troopsDisplay": "原长春守军一部（待核实细分）",
+    "troopsScope": "1948-10-19 在长春放下武器投诚",
+    "initialSpotted": true,
+    "activeFrom": "1948-10-15",
+    "activeUntil": "1948-10-22",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#ffe082"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1948_liaoshen",
+    "outcome": "defected",
+    "resolvedAt": "1948-10-19",
+    "outcomeLabel": "投诚·解除武装",
+    "commander": "李鸿",
+    "mission": "1948年10月19日新编第7军放下武器投诚",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "10月19日新7军投诚"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-10-15",
+        "lonLat": [
+          125.28,
+          43.81
+        ],
+        "mission": "长春西半城固守"
+      },
+      {
+        "date": "1948-10-19",
+        "lonLat": [
+          125.28,
+          43.81
+        ],
+        "mission": "李鸿率新编第7军放下武器投诚"
+      }
+    ],
+    "factionTransitions": [
+      {
+        "date": "1948-10-19",
+        "factionId": "kmt",
+        "transitionType": "surrender",
+        "note": "投诚·解除武装（区别于第60军主动起义）"
+      }
+    ]
+  },
+  {
+    "id": "ls_cc_kmt_zheng",
+    "shortLabel": "郑洞国部(残部)",
+    "fullName": "东北“剿总”副总司令兼第1兵团部（郑洞国部）",
+    "factionId": "kmt",
+    "initialRegionId": "changchun",
+    "initialTroopsWan": null,
+    "troopsDisplay": "原长春守军一部（待核实细分）",
+    "troopsScope": "1948-10-21 郑洞国率兵团部残部放下武器，长春解放",
+    "initialSpotted": true,
+    "activeFrom": "1948-10-15",
+    "activeUntil": "1948-10-24",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#ffe082"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1948_liaoshen",
+    "outcome": "defected",
+    "resolvedAt": "1948-10-21",
+    "outcomeLabel": "放下武器·长春解放",
+    "commander": "郑洞国",
+    "mission": "1948年10月21日郑洞国率残部放下武器，长春和平解放",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "10月21日长春解放"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-10-15",
+        "lonLat": [
+          125.32,
+          43.88
+        ],
+        "mission": "退守长春中央银行大楼一带"
+      },
+      {
+        "date": "1948-10-21",
+        "lonLat": [
+          125.32,
+          43.88
+        ],
+        "mission": "郑洞国率残部放下武器，长春解放"
+      }
+    ],
+    "factionTransitions": [
+      {
+        "date": "1948-10-21",
+        "factionId": "kmt",
+        "transitionType": "surrender",
+        "note": "放下武器·长春解放（兵团部及残部退出战斗序列）"
+      }
+    ]
+  },
+  {
+    "id": "pj_huabei",
+    "shortLabel": "华北野战军",
+    "fullName": "华北军区野战军（第2、第3兵团）",
+    "factionId": "cpc",
+    "initialRegionId": "xinbaoan",
+    "initialTroopsWan": 22,
+    "troopsDisplay": "约 22 万人",
+    "troopsScope": "平津西线主力概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-29",
+    "activeUntil": "1949-01-31",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "华北",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_pingjin",
+    "commander": "聂荣臻（军区司令员）/ 杨得志·罗瑞卿·耿飚等",
+    "mission": "在平绥线发起进攻，围歼新保安第35军并解放张家口，阻断傅作义西撤通道",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "平津战役战史",
+        "type": "monograph",
+        "note": "华北军区兵力与新保安战斗"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-29",
+        "lonLat": [
+          114.88,
+          40.82
+        ],
+        "mission": "东出平绥线，先期包围张家口"
+      },
+      {
+        "date": "1948-12-22",
+        "lonLat": [
+          115.27,
+          40.42
+        ],
+        "mission": "围歼新保安第35军，切断西撤"
+      },
+      {
+        "date": "1949-01-20",
+        "lonLat": [
+          116.2,
+          39.96
+        ],
+        "mission": "向北平外围推进，促成和平改编"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "jcj_cpc",
+        "type": "rename",
+        "note": "由晋察冀野战军发展为华北野战军第2/3兵团"
+      }
+    ]
+  },
+  {
+    "id": "pj_kmt_fu",
+    "shortLabel": "傅作义集团",
+    "fullName": "华北剿总主力（傅作义集团）",
+    "factionId": "kmt",
+    "initialRegionId": "beiping",
+    "initialTroopsWan": 25,
+    "troopsDisplay": "约 25 万人",
+    "troopsScope": "北平守军和平改编概数（不含天津守军）",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-29",
+    "activeUntil": "1949-02-03",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#ffe082"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_pingjin",
+    "outcome": "defected",
+    "resolvedAt": "1949-01-31",
+    "outcomeLabel": "和平改编（分批整编）",
+    "commander": "傅作义（华北剿总总司令）",
+    "mission": "经多轮谈判接受和平改编方案，1949年1月31日北平和平解放",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "北平和平解放档案文献",
+        "type": "archive",
+        "note": "1949年1月和平协议与入城日程"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-29",
+        "lonLat": [
+          116.4,
+          39.9
+        ],
+        "mission": "集结北平—天津—张家口一线"
+      },
+      {
+        "date": "1949-01-31",
+        "lonLat": [
+          116.4,
+          39.9
+        ],
+        "mission": "北平城内守军出城接受和平改编"
+      }
+    ],
+    "factionTransitions": [
+      {
+        "date": "1949-01-31",
+        "factionId": "kmt",
+        "transitionType": "peaceful",
+        "note": "北平守军接受和平改编（非此前被歼第35军等部；后续分批整编）"
+      }
+    ]
+  },
+  {
+    "id": "dj_2ye",
+    "shortLabel": "第二野战军",
+    "fullName": "中国人民解放军第二野战军（原中原野战军）",
+    "factionId": "cpc",
+    "initialRegionId": "dabieshan",
+    "initialTroopsWan": 28,
+    "troopsDisplay": "约 28 万人",
+    "troopsScope": "渡江战役西集团主力",
+    "initialSpotted": true,
+    "activeFrom": "1949-04-01",
+    "activeUntil": "1949-06-15",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "二野",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_crossing",
+    "commander": "刘伯承（司令员）、邓小平（政委）",
+    "mission": "作为渡江战役西集团横渡长江，直插浙赣线（解放九江、南昌），截断汤恩伯与白崇禧联系",
+    "predecessors": [
+      {
+        "unitId": "hu_huaihai_zhongye",
+        "type": "rename",
+        "note": "1949年2月由中原野战军整编改称"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "1949年整编与渡江战役西集团部署"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-04-01",
+        "lonLat": [
+          116.5,
+          30.85
+        ],
+        "mission": "在皖西南长江北岸隐蔽集结"
+      },
+      {
+        "date": "1949-04-21",
+        "lonLat": [
+          116.98,
+          30.15
+        ],
+        "mission": "强渡长江，突破江防"
+      },
+      {
+        "date": "1949-05-17",
+        "lonLat": [
+          116,
+          29.71
+        ],
+        "mission": "向赣北推进，解放九江"
+      },
+      {
+        "date": "1949-05-22",
+        "lonLat": [
+          115.86,
+          28.68
+        ],
+        "mission": "解放南昌，截断浙赣线"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "sw_2ye",
+        "type": "reorganize",
+        "note": "渡江休整后挥师大西南"
+      }
+    ]
+  },
+  {
+    "id": "dj_3ye",
+    "shortLabel": "第三野战军",
+    "fullName": "中国人民解放军第三野战军（原华东野战军）",
+    "factionId": "cpc",
+    "initialRegionId": "nanjing",
+    "initialTroopsWan": 35,
+    "troopsDisplay": "约 35 万人",
+    "troopsScope": "渡江战役东/中集团主力",
+    "initialSpotted": true,
+    "activeFrom": "1949-04-01",
+    "activeUntil": "1949-06-15",
+    "commandGroup": {
+      "id": "huanye",
+      "label": "三野",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_crossing",
+    "commander": "陈毅（司令员兼政委）、粟裕（副司令员）",
+    "mission": "作为东、中集团强渡长江，解放南京、杭州，并于5月27日解放上海",
+    "predecessors": [
+      {
+        "unitId": "hu_huaihai_huanye",
+        "type": "rename",
+        "note": "1949年2月由华东野战军整编改称"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "渡江战役东中集团及解放南京、上海"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-04-01",
+        "lonLat": [
+          118.45,
+          32.55
+        ],
+        "mission": "在江北靖江至芜湖段集结待命"
+      },
+      {
+        "date": "1949-04-23",
+        "lonLat": [
+          118.8,
+          32.06
+        ],
+        "mission": "横渡长江天险，解放南京"
+      },
+      {
+        "date": "1949-05-12",
+        "lonLat": [
+          120.45,
+          31.38
+        ],
+        "mission": "向淞沪外围合围推进"
+      },
+      {
+        "date": "1949-05-27",
+        "lonLat": [
+          121.47,
+          31.23
+        ],
+        "mission": "解放上海，渡江战役胜利结束"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "fz_3ye_10",
+        "type": "split",
+        "note": "第10兵团南下福建解放福州"
+      }
+    ],
+    "labelOffset": [
+      -42,
+      -24
+    ]
+  },
+  {
+    "id": "dj_4ye",
+    "shortLabel": "第四野战军",
+    "fullName": "中国人民解放军第四野战军（原东北野战军）",
+    "factionId": "cpc",
+    "initialRegionId": "beiping",
+    "initialTroopsWan": 50,
+    "troopsDisplay": "约 50 万人",
+    "troopsScope": "沿平汉线、粤汉线南下解放华中与华南",
+    "initialSpotted": true,
+    "activeFrom": "1949-04-10",
+    "activeUntil": "1949-12-19",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "四野",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_crossing",
+    "commander": "林彪（司令员）、罗荣桓（政委）",
+    "mission": "先遣兵团沿平汉铁路南下逼近武汉，策应渡江战役并解放汉口",
+    "predecessors": [
+      {
+        "unitId": "ls_dongye",
+        "type": "rename",
+        "note": "1949年3月由东北野战军改称第四野战军"
+      }
+    ],
+    "confidence": "estimated",
+    "confidenceNote": "先遣兵团抵达武汉日期与南下主力分批推进。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "先遣南下与武汉解放"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-04-10",
+        "lonLat": [
+          114.4,
+          35.85
+        ],
+        "mission": "先遣兵团沿平汉铁路南下",
+        "transferMode": "rail",
+        "railRouteId": "rail_pinghan"
+      },
+      {
+        "date": "1949-05-16",
+        "lonLat": [
+          114.31,
+          30.59
+        ],
+        "mission": "进驻汉口，次日（5月17日）解放武昌与汉阳，武汉三镇全部解放",
+        "transferMode": "rail",
+        "railRouteId": "rail_yuehan"
+      },
+      {
+        "date": "1949-08-05",
+        "lonLat": [
+          112.94,
+          28.23
+        ],
+        "mission": "程潜、陈明仁起义，长沙和平解放",
+        "transferMode": "rail",
+        "railRouteId": "rail_yuehan"
+      },
+      {
+        "date": "1949-10-14",
+        "lonLat": [
+          113.26,
+          23.13
+        ],
+        "mission": "衡宝战役后南下解放广州"
+      },
+      {
+        "date": "1949-12-04",
+        "lonLat": [
+          108.37,
+          22.82
+        ],
+        "mission": "广西战役追歼白崇禧集团，解放南宁"
+      },
+      {
+        "date": "1949-12-11",
+        "lonLat": [
+          107.85,
+          22.35
+        ],
+        "mission": "协同第4兵团收口广西战役，全歼白崇禧主力"
+      }
+    ],
+    "transportNote": "铁路转运与徒步机动相结合（平汉线→粤汉线南下）",
+    "historicalNote": "1949年3月由东北野战军改称第四野战军（林彪司令员、罗荣桓政委）。渡江后以多兵团平行南下：5月解放汉口，8月长沙起义，9–10月衡宝战役歼灭白崇禧主力，10月解放广州，12月解放南宁。"
+  },
+  {
+    "id": "pj_kmt_35",
+    "shortLabel": "第35军",
+    "fullName": "国民革命军第35军（郭景云部）",
+    "factionId": "kmt",
+    "initialRegionId": "zhangjiakou",
+    "initialTroopsWan": 1.6,
+    "troopsDisplay": "约 1.6 万人",
+    "troopsScope": "傅作义嫡系主力军概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-29",
+    "activeUntil": "1948-12-29",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_pingjin",
+    "outcome": "eliminated",
+    "resolvedAt": "1948-12-22",
+    "outcomeLabel": "被围歼",
+    "commander": "郭景云（军长）",
+    "mission": "自张家口东返驰援北平，在新保安遭华北野战军合围全歼",
+    "historicalNote": "第35军在新保安覆灭，切断了傅作义集团西撤绥远的希望。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "新保安围歼第35军"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-29",
+        "lonLat": [
+          114.88,
+          40.82
+        ],
+        "mission": "驻守张家口，随后奉命东返北平"
+      },
+      {
+        "date": "1948-12-08",
+        "lonLat": [
+          115.27,
+          40.42
+        ],
+        "mission": "行至新保安陷入华北第2兵团重围",
+        "encircled": true
+      },
+      {
+        "date": "1948-12-22",
+        "lonLat": [
+          115.27,
+          40.42
+        ],
+        "mission": "新保安失守，第35军被全歼",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "pj_kmt_11",
+    "shortLabel": "第11兵团",
+    "fullName": "国民革命军第11兵团（孙兰峰部）",
+    "factionId": "kmt",
+    "initialRegionId": "zhangjiakou",
+    "initialTroopsWan": 5.4,
+    "troopsDisplay": "约 5.4 万人",
+    "troopsScope": "张家口守军兵团概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-11-29",
+    "activeUntil": "1948-12-31",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_pingjin",
+    "outcome": "eliminated",
+    "resolvedAt": "1948-12-24",
+    "outcomeLabel": "溃灭",
+    "commander": "孙兰峰（兵团司令）",
+    "mission": "固守张家口，新保安失守后突围西撤遭截击溃灭",
+    "confidence": "estimated",
+    "confidenceNote": "兵团主力于12月24日张家口解放时遭歼灭，少量残部西逃。",
+    "sources": [
+      {
+        "title": "平津战役文献资料",
+        "type": "reference",
+        "note": "张家口解放与第11兵团结局"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-11-29",
+        "lonLat": [
+          114.88,
+          40.82
+        ],
+        "mission": "据守平绥线西端张家口"
+      },
+      {
+        "date": "1948-12-18",
+        "lonLat": [
+          114.88,
+          40.82
+        ],
+        "mission": "遭华北第3兵团合围",
+        "encircled": true
+      },
+      {
+        "date": "1948-12-24",
+        "lonLat": [
+          114.88,
+          40.82
+        ],
+        "mission": "张家口解放，兵团主体覆灭",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "pj_kmt_tj",
+    "shortLabel": "天津警备司令部",
+    "fullName": "国民革命军天津警备司令部（陈长捷部）",
+    "factionId": "kmt",
+    "initialRegionId": "tianjin",
+    "initialTroopsWan": 13,
+    "troopsDisplay": "约 13 万人",
+    "troopsScope": "天津守备部队（第62、第86军等）概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-12-15",
+    "activeUntil": "1949-01-18",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_pingjin",
+    "outcome": "eliminated",
+    "resolvedAt": "1949-01-15",
+    "outcomeLabel": "被围歼",
+    "commander": "陈长捷（天津警备司令）",
+    "mission": "依托天津城防与海河水网顽抗，29小时总攻后全军覆没",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "天津攻坚战与陈长捷被俘"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-12-15",
+        "lonLat": [
+          117.2,
+          39.08
+        ],
+        "mission": "收缩固守天津城区"
+      },
+      {
+        "date": "1949-01-14",
+        "lonLat": [
+          117.2,
+          39.08
+        ],
+        "mission": "遭东野主力东西对进合围",
+        "encircled": true
+      },
+      {
+        "date": "1949-01-15",
+        "lonLat": [
+          117.2,
+          39.08
+        ],
+        "mission": "天津解放，守军全歼",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "kmt_air_vanguard",
+    "shortLabel": "空运先遣队",
+    "fullName": "国民党军战后空运接管先遣部队",
+    "factionId": "kmt",
+    "initialRegionId": "chongqing",
+    "initialTroopsWan": 3,
+    "troopsDisplay": "约 3 万人",
+    "troopsScope": "空运接管京沪平津先遣概数",
+    "initialSpotted": true,
+    "activeFrom": "1945-10-01",
+    "activeUntil": "1945-12-10",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1945_kmt_rush",
+    "commander": "杜聿明 / 孙立人等接收体系",
+    "mission": "依托美援空运迅速自重庆/昆明飞赴上海、北平等战略要地抢占受降权",
+    "confidence": "estimated",
+    "confidenceNote": "示意战后空运接收主力流向。",
+    "sources": [
+      {
+        "title": "战后东北与华北受降接收档案参考",
+        "type": "reference",
+        "note": "空运与海运接收时间段"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1945-10-01",
+        "lonLat": [
+          106.55,
+          29.56
+        ],
+        "mission": "自重庆集结登机",
+        "transferMode": "air"
+      },
+      {
+        "date": "1945-10-28",
+        "lonLat": [
+          121.47,
+          31.23
+        ],
+        "mission": "空运抵上海抢占京沪枢纽",
+        "transferMode": "air"
+      },
+      {
+        "date": "1945-12-05",
+        "lonLat": [
+          116.4,
+          39.9
+        ],
+        "mission": "续飞北平完成受降接管",
+        "transferMode": "air"
+      }
+    ]
+  },
+  {
+    "id": "kmt_sea_new1",
+    "shortLabel": "新一军/新六军",
+    "fullName": "国民革命军新一军、新六军（海运入东北代表部队）",
+    "factionId": "kmt",
+    "initialRegionId": "guangzhou",
+    "initialTroopsWan": 6.5,
+    "troopsDisplay": "约 6.5 万人",
+    "troopsScope": "驻印军美械主力海运赴东北概数",
+    "initialSpotted": true,
+    "activeFrom": "1945-10-15",
+    "activeUntil": "1946-03-20",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1945_kmt_rush",
+    "commander": "孙立人 / 廖耀湘",
+    "mission": "经华南港口海运至秦皇岛、葫芦岛登陆，沿北宁线进占沈阳",
+    "confidence": "estimated",
+    "confidenceNote": "示意1945秋–1946春海运赴东北航线。",
+    "sources": [
+      {
+        "title": "中国现代史参考资料",
+        "type": "reference",
+        "note": "战后新一军、新六军海运东北"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1945-10-15",
+        "lonLat": [
+          113.26,
+          23.13
+        ],
+        "mission": "自华南港口集结登船",
+        "transferMode": "sea"
+      },
+      {
+        "date": "1945-11-25",
+        "lonLat": [
+          121.47,
+          31.23
+        ],
+        "mission": "经东海航线北上中转",
+        "transferMode": "sea"
+      },
+      {
+        "date": "1946-01-15",
+        "lonLat": [
+          119.6,
+          39.94
+        ],
+        "mission": "抵秦皇岛登陆",
+        "transferMode": "sea"
+      },
+      {
+        "date": "1946-03-15",
+        "lonLat": [
+          123.43,
+          41.8
+        ],
+        "mission": "沿北宁线进占沈阳",
+        "transferMode": "rail"
+      }
+    ]
+  },
+  {
+    "id": "cpc_zhongyuan_1946",
+    "shortLabel": "中原军区",
+    "fullName": "中原军区主力（李先念·郑位三部）",
+    "factionId": "cpc",
+    "initialRegionId": "xuanhuadian",
+    "initialTroopsWan": 5,
+    "troopsDisplay": "约 5 万人",
+    "troopsScope": "中原突围主力概数",
+    "initialSpotted": false,
+    "activeFrom": "1946-06-20",
+    "activeUntil": "1946-08-15",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "中原",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1946_zhongyuan_breakout",
+    "commander": "李先念（司令员）、郑位三（政委）",
+    "mission": "突破国民党军30万重围，分路向鄂西北/陕南战略转移，拉开全面内战序幕",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中原突围战史",
+        "type": "monograph",
+        "note": "1946年6月26日突围路线"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1946-06-20",
+        "lonLat": [
+          114.43,
+          31.68
+        ],
+        "mission": "宣化店外围秘密准备突围",
+        "spotted": false
+      },
+      {
+        "date": "1946-07-08",
+        "lonLat": [
+          112.4,
+          32.35
+        ],
+        "mission": "突破平汉线封锁，西进豫西南",
+        "spotted": false
+      },
+      {
+        "date": "1946-08-05",
+        "lonLat": [
+          110.2,
+          32.85
+        ],
+        "mission": "进抵鄂西北、陕南开展游击",
+        "spotted": true
+      }
+    ]
+  },
+  {
+    "id": "cpc_xibei_1947",
+    "shortLabel": "西北野战军",
+    "fullName": "西北野战兵团 / 西北野战军（彭德怀部）",
+    "factionId": "cpc",
+    "initialRegionId": "yanan",
+    "initialTroopsWan": 2.6,
+    "troopsDisplay": "约 2.6 万人",
+    "troopsScope": "陕北转战初期兵力概数",
+    "initialSpotted": true,
+    "activeFrom": "1947-03-10",
+    "activeUntil": "1948-02-20",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "西北",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_yanan_withdraw",
+    "commander": "彭德怀（司令员兼政委）、习仲勋",
+    "mission": "主动撤离延安，采用“蘑菇”战术在陕北连续取得青化砭、羊马河、沙家店胜利",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "陕北转战三战三捷与沙家店战役"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-03-10",
+        "lonLat": [
+          109.49,
+          36.59
+        ],
+        "mission": "延安外围阻击掩护撤离"
+      },
+      {
+        "date": "1947-03-19",
+        "lonLat": [
+          109.78,
+          36.82
+        ],
+        "mission": "主动撤离延安，隐蔽移师青化砭东北"
+      },
+      {
+        "date": "1947-03-25",
+        "lonLat": [
+          109.88,
+          36.86
+        ],
+        "mission": "青化砭伏击歼灭整编第31旅",
+        "spotted": false
+      },
+      {
+        "date": "1947-04-14",
+        "lonLat": [
+          109.66,
+          37.06
+        ],
+        "mission": "北移羊马河伏击整编第135旅",
+        "spotted": true
+      },
+      {
+        "date": "1947-04-26",
+        "lonLat": [
+          109.76,
+          36.96
+        ],
+        "mission": "诱敌北上绥德后，沿东侧南下机动",
+        "spotted": false
+      },
+      {
+        "date": "1947-05-02",
+        "lonLat": [
+          109.65,
+          36.93
+        ],
+        "mission": "调虎离山，突袭攻克蟠龙补给基地",
+        "spotted": true
+      },
+      {
+        "date": "1947-08-18",
+        "lonLat": [
+          110.26,
+          37.74
+        ],
+        "mission": "沙家店战役歼灭整编第36师，转入反攻",
+        "spotted": true
+      },
+      {
+        "date": "1947-10-15",
+        "lonLat": [
+          110.16,
+          37.35
+        ],
+        "note": "清涧战役与转入外线休整"
+      },
+      {
+        "date": "1947-12-20",
+        "lonLat": [
+          110.18,
+          36.85
+        ],
+        "note": "冬季新式整军"
+      },
+      {
+        "date": "1948-02-20",
+        "lonLat": [
+          110.22,
+          36.45
+        ],
+        "note": "南下宜川展开反攻"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "cpc_xibei_1948",
+        "type": "reorganize",
+        "note": "1948年冬春转入陕北内线外线大反攻"
+      }
+    ]
+  },
+  {
+    "id": "kmt_hu_1947",
+    "shortLabel": "胡宗南集团",
+    "fullName": "国民革命军西安绥靖公署（胡宗南集团）",
+    "factionId": "kmt",
+    "initialRegionId": "xian",
+    "initialTroopsWan": 23,
+    "troopsDisplay": "约 23 万人",
+    "troopsScope": "进攻陕甘宁边区总兵力概数",
+    "initialSpotted": true,
+    "activeFrom": "1947-03-10",
+    "activeUntil": "1948-04-20",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_yanan_withdraw",
+    "commander": "胡宗南",
+    "mission": "重点进攻陕甘宁边区，3月19日占领延安空城，随后在陕北山区屡遭伏击消耗",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "胡宗南进占延安与陕北作战"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-03-10",
+        "lonLat": [
+          108.94,
+          34.34
+        ],
+        "mission": "自西安沿咸榆公路北上"
+      },
+      {
+        "date": "1947-03-14",
+        "lonLat": [
+          109.12,
+          35.15
+        ],
+        "mission": "经洛川北进逼近延安"
+      },
+      {
+        "date": "1947-03-19",
+        "lonLat": [
+          109.49,
+          36.59
+        ],
+        "mission": "进占延安空城"
+      },
+      {
+        "date": "1947-03-25",
+        "lonLat": [
+          109.64,
+          36.74
+        ],
+        "mission": "沿川道东进青化砭西南遭伏击"
+      },
+      {
+        "date": "1947-04-14",
+        "lonLat": [
+          109.7,
+          36.9
+        ],
+        "mission": "尾随北追至羊马河以南再遭痛击"
+      },
+      {
+        "date": "1947-04-26",
+        "lonLat": [
+          110.22,
+          37.48
+        ],
+        "mission": "主力被诱北上绥德一线扑空"
+      },
+      {
+        "date": "1947-05-02",
+        "lonLat": [
+          110.18,
+          37.45
+        ],
+        "mission": "滞留绥德附近，后方蟠龙基地失守"
+      },
+      {
+        "date": "1947-08-18",
+        "lonLat": [
+          110.12,
+          37.62
+        ],
+        "mission": "沙家店受挫，主力被迫转入守势"
+      },
+      {
+        "date": "1947-11-05",
+        "lonLat": [
+          109.49,
+          36.59
+        ],
+        "note": "延安周边收缩防御"
+      },
+      {
+        "date": "1948-02-28",
+        "lonLat": [
+          109.52,
+          35.65
+        ],
+        "note": "宜川惨败后南撤关中"
+      },
+      {
+        "date": "1948-04-20",
+        "lonLat": [
+          108.94,
+          34.34
+        ],
+        "note": "退守西安与关中"
+      }
+    ]
+  },
+  {
+    "id": "cpc_huanye_1947",
+    "shortLabel": "华东野战军",
+    "fullName": "华东野战军（孟良崮战役阶段）",
+    "factionId": "cpc",
+    "initialRegionId": "menglianggu",
+    "initialTroopsWan": 27,
+    "troopsDisplay": "约 27 万人",
+    "troopsScope": "鲁中围歼与阻援主力概数",
+    "initialSpotted": true,
+    "activeFrom": "1947-01-21",
+    "activeUntil": "1948-09-26",
+    "commandGroup": {
+      "id": "huanye",
+      "label": "华野",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_menglianggu",
+    "commander": "陈毅（司令员兼政委）、粟裕（副司令员）",
+    "mission": "从国民党军重点进攻阵势中央实施“百万军中取上将首级”，合围全歼整编第74师",
+    "successors": [
+      {
+        "unitId": "hu_huaihai_huanye",
+        "type": "reorganize",
+        "note": "发展壮大后投入1948年淮海战役"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "孟良崮战役部署"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-01-21",
+        "lonLat": [
+          117.85,
+          35.12
+        ],
+        "mission": "鲁南大捷后整编为华东野战军"
+      },
+      {
+        "date": "1947-02-22",
+        "lonLat": [
+          117.68,
+          36.21
+        ],
+        "mission": "北上发起莱芜战役，全歼李仙洲集团"
+      },
+      {
+        "date": "1947-05-14",
+        "lonLat": [
+          118.18,
+          35.6
+        ],
+        "mission": "孟良崮合围全歼整编第74师"
+      },
+      {
+        "date": "1948-09-16",
+        "lonLat": [
+          117.12,
+          36.65
+        ],
+        "mission": "发动济南战役，攻克鲁省首府"
+      },
+      {
+        "date": "1948-09-26",
+        "lonLat": [
+          117.3,
+          35.85
+        ],
+        "mission": "整军南下准备淮海战役"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "sz_cpc_huazhong",
+        "type": "merge",
+        "note": "1947年1月华中野战军与山东野战军合并"
+      },
+      {
+        "unitId": "sd_cpc_shanye",
+        "type": "merge",
+        "note": "1947年1月山东野战军与华中野战军合并"
+      }
+    ]
+  },
+  {
+    "id": "kmt_74_div",
+    "shortLabel": "整编第74师",
+    "fullName": "国民革命军整编第74师（张灵甫部）",
+    "factionId": "kmt",
+    "initialRegionId": "menglianggu",
+    "initialTroopsWan": 3.2,
+    "troopsDisplay": "约 3.2 万人",
+    "troopsScope": "全副美械五大主力之一",
+    "initialSpotted": true,
+    "activeFrom": "1947-05-08",
+    "activeUntil": "1947-05-23",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_menglianggu",
+    "outcome": "eliminated",
+    "resolvedAt": "1947-05-16",
+    "outcomeLabel": "全歼",
+    "commander": "张灵甫（师长）",
+    "mission": "担任山东重点进攻中路突击矛头，误入沂蒙山区遭华野分割围歼于孟良崮",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "整编第74师结局"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-05-08",
+        "lonLat": [
+          118.02,
+          35.38
+        ],
+        "mission": "自临沂/垛庄方向北进"
+      },
+      {
+        "date": "1947-05-13",
+        "lonLat": [
+          118.18,
+          35.6
+        ],
+        "mission": "退守孟良崮高地陷入重围",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "sz_cpc_huazhong",
+    "shortLabel": "华中野战军",
+    "fullName": "华中野战军（粟裕·谭震林部）",
+    "factionId": "cpc",
+    "initialRegionId": "taixing",
+    "initialTroopsWan": 3,
+    "troopsDisplay": "约 3 万人",
+    "troopsScope": "苏中战役野战主力",
+    "initialSpotted": true,
+    "activeFrom": "1946-07-10",
+    "activeUntil": "1946-09-02",
+    "commandGroup": {
+      "id": "huanye",
+      "label": "华野",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1946_suzhong",
+    "commander": "粟裕（司令员）、谭震林（政委）",
+    "mission": "内线集中优势兵力连续机动歼敌，在泰兴、如皋一线取得七战七捷",
+    "successors": [
+      {
+        "unitId": "cpc_huanye_1947",
+        "type": "merge",
+        "note": "1947年1月与山东野战军整编为华东野战军"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "苏中七战七捷编制与机动"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1946-07-10",
+        "lonLat": [
+          120.22,
+          32.38
+        ],
+        "mission": "隐蔽集结准备宣泰战斗"
+      },
+      {
+        "date": "1946-07-15",
+        "lonLat": [
+          120.02,
+          32.17
+        ],
+        "mission": "泰兴/宣家堡首战告捷"
+      },
+      {
+        "date": "1946-07-22",
+        "lonLat": [
+          120.56,
+          32.39
+        ],
+        "mission": "东移如皋南侧歼敌"
+      },
+      {
+        "date": "1946-08-12",
+        "lonLat": [
+          120.38,
+          32.52
+        ],
+        "mission": "李堡/丁林机动穿插"
+      },
+      {
+        "date": "1946-08-27",
+        "lonLat": [
+          120.56,
+          32.39
+        ],
+        "mission": "如黄路战斗重创进攻之敌"
+      },
+      {
+        "date": "1946-08-31",
+        "lonLat": [
+          120.18,
+          32.62
+        ],
+        "mission": "北移休整，七战七捷胜利结束"
+      }
+    ]
+  },
+  {
+    "id": "sz_kmt_49_83",
+    "shortLabel": "苏中进攻国军",
+    "fullName": "苏中进攻国军（整编第49师、第83师等代表）",
+    "factionId": "kmt",
+    "initialRegionId": "taixing",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "参战约12万 / 损失约5.3万",
+    "troopsScope": "苏中战役多师合击代表箭头",
+    "initialSpotted": true,
+    "activeFrom": "1946-07-10",
+    "activeUntil": "1946-09-03",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1946_suzhong",
+    "outcome": "eliminated",
+    "resolvedAt": "1946-08-27",
+    "outcomeLabel": "重创退场",
+    "commander": "李默庵（第一绥靖区司令）",
+    "mission": "沿南京/南通一线北进苏中解放区，遭华中野战军连续分割歼灭",
+    "confidence": "estimated",
+    "confidenceNote": "以单个代表单位示意苏中多路进攻兵团；参战总数约12万人、损失约5.3万人。",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "苏中七战七捷敌方兵力与损员"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1946-07-10",
+        "lonLat": [
+          119.62,
+          32.02
+        ],
+        "mission": "自长江北岸/南通方向发起进攻"
+      },
+      {
+        "date": "1946-07-22",
+        "lonLat": [
+          120.28,
+          32.16
+        ],
+        "mission": "向泰兴—如皋一线推进"
+      },
+      {
+        "date": "1946-08-22",
+        "lonLat": [
+          120.48,
+          32.35
+        ],
+        "mission": "在如黄路遭华中主力分割合围",
+        "encircled": true
+      },
+      {
+        "date": "1946-08-27",
+        "lonLat": [
+          120.56,
+          32.39
+        ],
+        "mission": "多部受创被迫转入守势",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "zy_kmt_north",
+    "shortLabel": "中原围攻(北)",
+    "fullName": "中原围攻国军北路（郑州绥靖公署·刘峙等）",
+    "factionId": "kmt",
+    "initialRegionId": "zhengzhou",
+    "initialTroopsWan": 15,
+    "troopsDisplay": "约 15 万人（估）",
+    "troopsScope": "平汉北段信阳方向南压合围兵力代表",
+    "initialSpotted": true,
+    "activeFrom": "1946-06-20",
+    "activeUntil": "1946-08-15",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1946_zhongyuan_breakout",
+    "commander": "刘峙（郑州绥靖公署主任）",
+    "mission": "自豫南信阳方向南压宣化店合围中原军区，突围后转入西向追击",
+    "confidence": "estimated",
+    "confidenceNote": "国民党军围攻中原军区总数约22–30万，此处拆分为北路与南东路两支代表部队示意合围。",
+    "sources": [
+      {
+        "title": "中原突围战史",
+        "type": "monograph",
+        "note": "南北合围部署与西向追堵"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1946-06-20",
+        "lonLat": [
+          114.08,
+          32.32
+        ],
+        "mission": "自豫南信阳一带向南逼近宣化店"
+      },
+      {
+        "date": "1946-06-28",
+        "lonLat": [
+          114.42,
+          31.82
+        ],
+        "mission": "进扑宣化店扑空，形成北侧封锁"
+      },
+      {
+        "date": "1946-07-15",
+        "lonLat": [
+          112.75,
+          32.42
+        ],
+        "mission": "沿豫西南方向追击突围主力"
+      },
+      {
+        "date": "1946-08-08",
+        "lonLat": [
+          111.15,
+          32.78
+        ],
+        "mission": "追击至鄂西北/陕南外围"
+      }
+    ]
+  },
+  {
+    "id": "zy_kmt_south",
+    "shortLabel": "中原围攻(南)",
+    "fullName": "中原围攻国军南东路（汉口/鄂东合围兵团）",
+    "factionId": "kmt",
+    "initialRegionId": "wuhan",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约 12 万人（估）",
+    "troopsScope": "汉口/鄂东方向北上合围代表",
+    "initialSpotted": true,
+    "activeFrom": "1946-06-20",
+    "activeUntil": "1946-08-12",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1946_zhongyuan_breakout",
+    "commander": "程潜（武汉行营）协调方面",
+    "mission": "自汉口与大别山南麓北上收口，与北路形成向心钳形合围",
+    "confidence": "estimated",
+    "confidenceNote": "示意南东方向钳形收口兵团。",
+    "sources": [
+      {
+        "title": "中原突围战史",
+        "type": "monograph",
+        "note": "南东方向围攻与阻击"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1946-06-20",
+        "lonLat": [
+          114.62,
+          31.12
+        ],
+        "mission": "自汉口/黄陂方向北上收口"
+      },
+      {
+        "date": "1946-06-28",
+        "lonLat": [
+          114.55,
+          31.54
+        ],
+        "mission": "收紧宣化店东南合围圈"
+      },
+      {
+        "date": "1946-07-18",
+        "lonLat": [
+          113.15,
+          31.78
+        ],
+        "mission": "向鄂西北方向跟进堵截"
+      }
+    ]
+  },
+  {
+    "id": "sd_cpc_shanye",
+    "shortLabel": "山东野战军",
+    "fullName": "山东野战军（陈毅部）",
+    "factionId": "cpc",
+    "initialRegionId": "zaozhuang",
+    "initialTroopsWan": 5,
+    "troopsDisplay": "约 5 万人",
+    "initialSpotted": true,
+    "activeFrom": "1947-01-01",
+    "activeUntil": "1947-01-21",
+    "commandGroup": {
+      "id": "huanye",
+      "label": "华野",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_lunan",
+    "commander": "陈毅（司令员）",
+    "mission": "协同华中野战军发起鲁南战役，全歼整编第26师与第1快速纵队",
+    "successors": [
+      {
+        "unitId": "cpc_huanye_1947",
+        "type": "merge",
+        "note": "1947年1月与华中野战军合并为华东野战军"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "鲁南战役与华野整编"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-01-01",
+        "lonLat": [
+          117.92,
+          35.12
+        ],
+        "mission": "向鲁南枣庄/峄县隐蔽开进"
+      },
+      {
+        "date": "1947-01-11",
+        "lonLat": [
+          117.56,
+          34.86
+        ],
+        "mission": "合围整编第26师与第1快速纵队"
+      },
+      {
+        "date": "1947-01-20",
+        "lonLat": [
+          117.65,
+          34.98
+        ],
+        "mission": "鲁南大捷，准备合编为华东野战军"
+      }
+    ]
+  },
+  {
+    "id": "ln_kmt_26",
+    "shortLabel": "整编第26师",
+    "fullName": "整编第26师及第1快速纵队（马励武部）",
+    "factionId": "kmt",
+    "initialRegionId": "zaozhuang",
+    "initialTroopsWan": 5.3,
+    "troopsDisplay": "约 5.3 万人",
+    "initialSpotted": true,
+    "activeFrom": "1947-01-01",
+    "activeUntil": "1947-01-20",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_lunan",
+    "outcome": "eliminated",
+    "resolvedAt": "1947-01-16",
+    "outcomeLabel": "全歼",
+    "commander": "马励武（整26师师长）",
+    "mission": "依托机械化快速纵队进占鲁南枣庄，遭陈毅·粟裕合围全歼",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "鲁南战役歼敌统计"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-01-01",
+        "lonLat": [
+          117.42,
+          34.72
+        ],
+        "mission": "沿津浦线向枣庄推进"
+      },
+      {
+        "date": "1947-01-11",
+        "lonLat": [
+          117.56,
+          34.86
+        ],
+        "mission": "被合围于枣庄/峄县",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "lw_kmt_lixianzhou",
+    "shortLabel": "李仙洲集团",
+    "fullName": "国民革命军第2绥靖区北线集团（李仙洲部）",
+    "factionId": "kmt",
+    "initialRegionId": "laiwu",
+    "initialTroopsWan": 5.6,
+    "troopsDisplay": "约 5.6 万人",
+    "initialSpotted": true,
+    "activeFrom": "1947-02-15",
+    "activeUntil": "1947-03-01",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_laiwu",
+    "outcome": "eliminated",
+    "resolvedAt": "1947-02-23",
+    "outcomeLabel": "全歼",
+    "commander": "李仙洲（副司令长官）",
+    "mission": "自鲁北南下莱芜企图南北夹击华野，遭华东野战军北上兜歼",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "莱芜战役"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-02-15",
+        "lonLat": [
+          117.35,
+          36.52
+        ],
+        "mission": "由鲁北南进博山/莱芜"
+      },
+      {
+        "date": "1947-02-20",
+        "lonLat": [
+          117.68,
+          36.21
+        ],
+        "mission": "陷于莱芜重围",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "mlg_kmt_25",
+    "shortLabel": "整编第25师",
+    "fullName": "国民革命军整编第25师（黄百韬部）",
+    "factionId": "kmt",
+    "initialRegionId": "xuzhou",
+    "initialTroopsWan": 2.5,
+    "troopsDisplay": "约 2.5 万人",
+    "initialSpotted": true,
+    "activeFrom": "1947-05-10",
+    "activeUntil": "1947-05-19",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_menglianggu",
+    "commander": "黄百韬",
+    "mission": "自西侧猛攻天马山企图驰援孟良崮，始终被阻于西侧阻援线之外",
+    "successors": [
+      {
+        "unitId": "hu_huaihai_kmt_7",
+        "type": "reorganize",
+        "note": "黄百韬后升任第7兵团司令参加淮海战役"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "孟良崮西侧阻援态势"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-05-10",
+        "lonLat": [
+          116.82,
+          35.6
+        ],
+        "mission": "西侧集结向东增援"
+      },
+      {
+        "date": "1947-05-15",
+        "lonLat": [
+          117.12,
+          35.62
+        ],
+        "mission": "受阻于西侧阻援弧线外"
+      }
+    ]
+  },
+  {
+    "id": "mlg_kmt_83",
+    "shortLabel": "整编83/11师",
+    "fullName": "整编第83师及整编第11师（西南援军）",
+    "factionId": "kmt",
+    "initialRegionId": "xuzhou",
+    "initialTroopsWan": 4.5,
+    "troopsDisplay": "约 4.5 万人",
+    "initialSpotted": true,
+    "activeFrom": "1947-05-10",
+    "activeUntil": "1947-05-19",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_menglianggu",
+    "commander": "李天霞 / 胡琏",
+    "mission": "自西南方向增援孟良崮，受阻于西南阻援弧线外未能及时打通",
+    "successors": [
+      {
+        "unitId": "hu_huaihai_kmt_12",
+        "type": "reorganize",
+        "note": "整编第11师后扩编为第18军隶属黄维第12兵团"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "孟良崮西南方向阻援"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-05-10",
+        "lonLat": [
+          117.18,
+          34.58
+        ],
+        "mission": "由西南向垛庄北援"
+      },
+      {
+        "date": "1947-05-15",
+        "lonLat": [
+          117.42,
+          34.86
+        ],
+        "mission": "被拦阻于西南阻援线外"
+      }
+    ]
+  },
+  {
+    "id": "mlg_kmt_5",
+    "shortLabel": "第5军(邱清泉)",
+    "fullName": "国民革命军第5军（邱清泉部）",
+    "factionId": "kmt",
+    "initialRegionId": "xuzhou",
+    "initialTroopsWan": 3.5,
+    "troopsDisplay": "约 3.5 万人",
+    "initialSpotted": true,
+    "activeFrom": "1947-05-10",
+    "activeUntil": "1947-05-19",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_menglianggu",
+    "commander": "邱清泉",
+    "mission": "自东南侧翼迂回增援，遭华野阻援纵队死守外线无法突破",
+    "successors": [
+      {
+        "unitId": "hu_huaihai_kmt_du",
+        "type": "reorganize",
+        "note": "第5军后作为杜聿明集团主力参加淮海战役"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "第5军翼侧阻援"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-05-10",
+        "lonLat": [
+          119.35,
+          34.68
+        ],
+        "mission": "翼侧迂回北援"
+      },
+      {
+        "date": "1947-05-15",
+        "lonLat": [
+          119.08,
+          34.96
+        ],
+        "mission": "受阻于东南侧阻援线外"
+      }
+    ]
+  },
+  {
+    "id": "jn_kmt_wang",
+    "shortLabel": "王耀武集团",
+    "fullName": "国民革命军第2绥靖区（王耀武济南守军）",
+    "factionId": "kmt",
+    "initialRegionId": "jinan",
+    "initialTroopsWan": 10.4,
+    "troopsDisplay": "约 10.4 万人",
+    "initialSpotted": true,
+    "activeFrom": "1948-09-14",
+    "activeUntil": "1948-10-01",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_jinan",
+    "outcome": "eliminated",
+    "resolvedAt": "1948-09-24",
+    "outcomeLabel": "全歼",
+    "commander": "王耀武（第2绥靖区司令）",
+    "mission": "固守鲁省首府济南，8昼夜激战后全军覆没",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "济南战役"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-09-14",
+        "lonLat": [
+          117.12,
+          36.65
+        ],
+        "mission": "收缩固守济南城防"
+      },
+      {
+        "date": "1948-09-24",
+        "lonLat": [
+          117.12,
+          36.65
+        ],
+        "mission": "济南城破，守军覆灭",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "jn_wuhuawen_defection",
+    "shortLabel": "吴化文起义",
+    "fullName": "整编第96军军长吴化文部阵前起义",
+    "factionId": "kmt",
+    "initialRegionId": "jinan",
+    "initialTroopsWan": 2,
+    "troopsDisplay": "约 2 万人",
+    "initialSpotted": true,
+    "activeFrom": "1948-09-16",
+    "activeUntil": "1948-09-27",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#ffe082"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1948_jinan",
+    "outcome": "defected",
+    "resolvedAt": "1948-09-19",
+    "outcomeLabel": "阵前起义",
+    "commander": "吴化文",
+    "mission": "1948年9月19日于济南西郊机场防区阵前起义，动摇济南防御体系",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "吴化文部9月19日起义记录"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-09-16",
+        "lonLat": [
+          116.88,
+          36.62
+        ],
+        "mission": "驻防济南西郊机场一带"
+      },
+      {
+        "date": "1948-09-19",
+        "lonLat": [
+          116.88,
+          36.62
+        ],
+        "mission": "宣布阵前起义"
+      }
+    ],
+    "factionTransitions": [
+      {
+        "date": "1948-09-19",
+        "factionId": "cpc",
+        "note": "吴化文部阵前起义"
+      }
+    ]
+  },
+  {
+    "id": "jcj_cpc",
+    "shortLabel": "晋察冀野战军",
+    "fullName": "晋察冀野战军（杨得志·罗瑞卿·杨成武部）",
+    "factionId": "cpc",
+    "initialRegionId": "qingfengdian",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约 12 万人",
+    "initialSpotted": true,
+    "activeFrom": "1947-10-18",
+    "activeUntil": "1947-11-16",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "晋察冀",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_shijiazhuang",
+    "commander": "杨得志（司令员）、罗瑞卿（政委）、杨成武",
+    "mission": "先在清风店急行军围歼第3军，随即乘胜攻克石家庄，将华北两大解放区连成一片",
+    "successors": [
+      {
+        "unitId": "pj_huabei",
+        "type": "rename",
+        "note": "后发展为华北军区野战军第2/3兵团投入平津战役"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "晋察冀野战军战史",
+        "type": "monograph",
+        "note": "清风店—石家庄连续作战"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-10-18",
+        "lonLat": [
+          115.28,
+          38.92
+        ],
+        "mission": "徐水一带急行军南下"
+      },
+      {
+        "date": "1947-10-22",
+        "lonLat": [
+          115.05,
+          38.62
+        ],
+        "mission": "清风店围歼第3军（罗历戎部）"
+      },
+      {
+        "date": "1947-11-06",
+        "lonLat": [
+          114.51,
+          38.04
+        ],
+        "mission": "转兵南下合围石家庄"
+      },
+      {
+        "date": "1947-11-12",
+        "lonLat": [
+          114.51,
+          38.04
+        ],
+        "mission": "攻克石家庄（开创夺取大城市先例）"
+      }
+    ]
+  },
+  {
+    "id": "qfd_kmt_3",
+    "shortLabel": "第3军(罗历戎)",
+    "fullName": "国民革命军第3军（罗历戎部）",
+    "factionId": "kmt",
+    "initialRegionId": "qingfengdian",
+    "initialTroopsWan": 1.7,
+    "troopsDisplay": "约 1.7 万人",
+    "initialSpotted": true,
+    "activeFrom": "1947-10-18",
+    "activeUntil": "1947-10-29",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_shijiazhuang",
+    "outcome": "eliminated",
+    "resolvedAt": "1947-10-22",
+    "outcomeLabel": "全歼",
+    "commander": "罗历戎（军长）",
+    "mission": "自石家庄北援保定，在清风店遭晋察冀野战军拦截围歼",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "晋察冀野战军战史",
+        "type": "monograph",
+        "note": "清风店围歼第3军"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-10-18",
+        "lonLat": [
+          114.78,
+          38.28
+        ],
+        "mission": "自石家庄沿平汉线北援"
+      },
+      {
+        "date": "1947-10-22",
+        "lonLat": [
+          115.05,
+          38.62
+        ],
+        "mission": "在清风店被全歼",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "sjz_kmt_32",
+    "shortLabel": "整编第32师",
+    "fullName": "国民革命军整编第32师（刘英部）",
+    "factionId": "kmt",
+    "initialRegionId": "shijiazhuang",
+    "initialTroopsWan": 2.4,
+    "troopsDisplay": "约 2.4 万人",
+    "initialSpotted": true,
+    "activeFrom": "1947-11-04",
+    "activeUntil": "1947-11-19",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_shijiazhuang",
+    "outcome": "eliminated",
+    "resolvedAt": "1947-11-12",
+    "outcomeLabel": "被围歼",
+    "commander": "刘英（师长）",
+    "mission": "孤守石家庄坚固工事，1947年11月12日全军覆没",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "晋察冀野战军战史",
+        "type": "monograph",
+        "note": "石家庄解放战果"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-11-04",
+        "lonLat": [
+          114.51,
+          38.04
+        ],
+        "mission": "退守石家庄城防"
+      },
+      {
+        "date": "1947-11-12",
+        "lonLat": [
+          114.51,
+          38.04
+        ],
+        "mission": "石家庄解放，守军全歼",
+        "encircled": true
+      }
+    ]
+  },
+  {
+    "id": "kmt_85_ruhuai",
+    "shortLabel": "整编第85师",
+    "fullName": "国民党军整编第85师（汝河/淮河阻截部队）",
+    "factionId": "kmt",
+    "initialRegionId": "dabieshan",
+    "initialTroopsWan": 2.5,
+    "troopsDisplay": "约 2.5 万人",
+    "troopsScope": "汝河—淮河一线阻截部队概数",
+    "initialSpotted": true,
+    "activeFrom": "1947-08-05",
+    "activeUntil": "1947-09-05",
+    "commandGroup": {
+      "id": "kmt_central",
+      "label": "堵截",
+      "symbol": "circle",
+      "accentColor": "#5b8ec4"
+    },
+    "role": "blocking",
+    "campaignId": "evt_1947_dabieshan_leap",
+    "commander": "吴绍周",
+    "mission": "在汝河、淮河南岸布防堵截刘邓大军，形成前堵后追态势",
+    "confidence": "estimated",
+    "confidenceNote": "堵截位置与抵达大别山后南撤路线为教学示意。",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "强渡汝河、淮河突破国军堵截"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-08-05",
+        "lonLat": [
+          115.25,
+          32.35
+        ],
+        "mission": "前出淮河南岸构筑阻击阵地"
+      },
+      {
+        "date": "1947-08-23",
+        "lonLat": [
+          115.1,
+          32.68
+        ],
+        "mission": "汝河一线阻截刘邓大军先头部队"
+      },
+      {
+        "date": "1947-09-02",
+        "lonLat": [
+          114.65,
+          31.85
+        ],
+        "mission": "防线被突破后向信阳方向收缩"
+      }
+    ]
+  },
+  {
+    "id": "chenxie_bingtuan",
+    "shortLabel": "陈谢兵团",
+    "fullName": "晋冀鲁豫野战军太岳兵团（陈谢兵团）",
+    "factionId": "cpc",
+    "initialRegionId": "changzhi",
+    "initialTroopsWan": 8,
+    "troopsDisplay": "约 8 万人",
+    "troopsScope": "挺进豫西主力概数",
+    "initialSpotted": true,
+    "activeFrom": "1947-08-18",
+    "activeUntil": "1948-05-09",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "陈谢",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_chenxie",
+    "commander": "陈赓（司令员）、谢富治（政委）",
+    "mission": "南渡黄河挺进豫西，切断陇海线陕县—洛阳段，构成“品字形”战略反攻右翼",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "陈谢兵团挺进豫西与洛阳战役"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "unit_liu_deng",
+        "type": "merge",
+        "note": "1948-05-09 改称/合并入中原野战军（与刘邓大军合编）"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-08-18",
+        "lonLat": [
+          111.55,
+          35.15
+        ],
+        "mission": "晋南隐蔽集结准备强渡黄河",
+        "spotted": false
+      },
+      {
+        "date": "1947-08-22",
+        "lonLat": [
+          111.2,
+          34.78
+        ],
+        "mission": "茅津渡强渡黄河，直插陕县切断陇海线",
+        "spotted": true
+      },
+      {
+        "date": "1947-10-10",
+        "lonLat": [
+          112.1,
+          34.55
+        ],
+        "mission": "展开于伏牛山与豫西广大地区",
+        "spotted": true
+      },
+      {
+        "date": "1948-03-14",
+        "lonLat": [
+          112.45,
+          34.62
+        ],
+        "mission": "协同攻克洛阳，巩固“品字形”中原反攻态势",
+        "spotted": true
+      },
+      {
+        "date": "1948-04-28",
+        "lonLat": [
+          113.25,
+          34.15
+        ],
+        "mission": "东移豫东与中野、华野主力会师",
+        "spotted": true
+      }
+    ],
+    "historicalNote": "1948-04-28 末帧至 1948-05-09 属原地待命与编制转换期，非新行军。"
+  },
+  {
+    "id": "cpc_xibei_1948",
+    "shortLabel": "西北野战军",
+    "fullName": "西北野战军（彭德怀部 · 宜川反攻与收复延安）",
+    "factionId": "cpc",
+    "initialRegionId": "yanan",
+    "initialTroopsWan": 7.5,
+    "troopsDisplay": "约 7.5 万人",
+    "troopsScope": "1948年春季攻势兵力概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-02-20",
+    "activeUntil": "1949-05-12",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "西北",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_yichuan",
+    "commander": "彭德怀（司令员兼政委）",
+    "mission": "围点打援于瓦子街全歼整编第29军，随后乘胜收复延安",
+    "predecessors": [
+      {
+        "unitId": "cpc_xibei_1947",
+        "type": "reorganize",
+        "note": "陕北转战后展开外线反攻"
+      }
+    ],
+    "successors": [
+      {
+        "unitId": "cpc_1ye_1949",
+        "type": "rename",
+        "note": "1949年2月整编为中国人民解放军第一野战军"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "宜川瓦子街大捷与收复延安"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-02-20",
+        "lonLat": [
+          110.22,
+          36.45
+        ],
+        "mission": "围城打援，于宜川西南瓦子街预设伏击圈"
+      },
+      {
+        "date": "1948-03-01",
+        "lonLat": [
+          110.17,
+          36.05
+        ],
+        "mission": "瓦子街大捷，全歼胡宗南部整编第29军"
+      },
+      {
+        "date": "1948-04-22",
+        "lonLat": [
+          109.49,
+          36.59
+        ],
+        "mission": "乘胜收复延安"
+      },
+      {
+        "date": "1948-04-26",
+        "lonLat": [
+          107.14,
+          34.37
+        ],
+        "mission": "西府陇东战役一度攻克宝鸡"
+      },
+      {
+        "date": "1948-05-12",
+        "lonLat": [
+          108.35,
+          35.12
+        ],
+        "mission": "避开敌合围主动北撤"
+      },
+      {
+        "date": "1948-08-10",
+        "lonLat": [
+          109.12,
+          35.42
+        ],
+        "note": "澄郃战役"
+      },
+      {
+        "date": "1948-11-20",
+        "lonLat": [
+          109.38,
+          34.95
+        ],
+        "note": "荔北与冬季战役"
+      },
+      {
+        "date": "1949-02-01",
+        "lonLat": [
+          109.32,
+          35.12
+        ],
+        "note": "改称第一野战军前整编"
+      },
+      {
+        "date": "1949-05-12",
+        "lonLat": [
+          109.18,
+          35.15
+        ],
+        "note": "转入关中春季攻势"
+      }
+    ]
+  },
+  {
+    "id": "kmt_hu_29",
+    "shortLabel": "整编第29军",
+    "fullName": "胡宗南部整编第29军（刘戡部）",
+    "factionId": "kmt",
+    "initialRegionId": "xian",
+    "initialTroopsWan": 3,
+    "troopsDisplay": "约 3 万人",
+    "troopsScope": "宜川驰援主力概数",
+    "initialSpotted": true,
+    "activeFrom": "1948-02-22",
+    "activeUntil": "1948-03-05",
+    "commandGroup": {
+      "id": "kmt_central",
+      "label": "胡部",
+      "symbol": "circle",
+      "accentColor": "#5b8ec4"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_yichuan",
+    "commander": "刘戡",
+    "mission": "驰援宜川途中于瓦子街陷入伏击圈",
+    "outcome": "eliminated",
+    "resolvedAt": "1948-03-01",
+    "outcomeLabel": "瓦子街被全歼",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "整编第29军于瓦子街覆没"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-02-22",
+        "lonLat": [
+          109.85,
+          35.65
+        ],
+        "mission": "奉命自洛川北上增援宜川"
+      },
+      {
+        "date": "1948-02-28",
+        "lonLat": [
+          110.17,
+          36.05
+        ],
+        "mission": "在瓦子街峡谷遭围攻合围"
+      }
+    ]
+  },
+  {
+    "id": "cpc_1ye_1949",
+    "shortLabel": "第一野战军",
+    "fullName": "中国人民解放军第一野战军（原西北野战军）",
+    "factionId": "cpc",
+    "initialRegionId": "xian",
+    "initialTroopsWan": 15,
+    "troopsDisplay": "约 15 万人",
+    "troopsScope": "1949年夏西进甘青主力概数",
+    "initialSpotted": true,
+    "activeFrom": "1949-05-12",
+    "activeUntil": "1949-09-28",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "一野",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_northwest",
+    "commander": "彭德怀（司令员兼政委）",
+    "mission": "扶眉战役击破胡宗南主力后挥师西进兰州，推进西北及新疆和平解放",
+    "predecessors": [
+      {
+        "unitId": "cpc_xibei_1948",
+        "type": "rename",
+        "note": "1949年2月由西北野战军改称第一野战军"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "扶眉、兰州战役与进军新疆"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-05-12",
+        "lonLat": [
+          109.18,
+          35.15
+        ],
+        "mission": "发起春季攻势南逼关中"
+      },
+      {
+        "date": "1949-05-20",
+        "lonLat": [
+          108.94,
+          34.34
+        ],
+        "mission": "解放西北重镇西安"
+      },
+      {
+        "date": "1949-07-14",
+        "lonLat": [
+          107.88,
+          34.28
+        ],
+        "mission": "扶眉大捷，打开西进甘青通道"
+      },
+      {
+        "date": "1949-08-26",
+        "lonLat": [
+          103.83,
+          36.06
+        ],
+        "mission": "攻克兰州，歼灭马步芳主力"
+      },
+      {
+        "date": "1949-09-05",
+        "lonLat": [
+          101.78,
+          36.62
+        ],
+        "mission": "第1军进驻西宁，青海解放"
+      },
+      {
+        "date": "1949-09-23",
+        "lonLat": [
+          106.27,
+          38.47
+        ],
+        "mission": "第19兵团和平解放银川",
+        "note": "第19兵团和平解放银川"
+      },
+      {
+        "date": "1949-09-25",
+        "lonLat": [
+          96.5,
+          39.8
+        ],
+        "mission": "挥师河西走廊，迎接新疆和平解放",
+        "note": "第1兵团平行推进抵河西，新疆和平起义"
+      }
+    ],
+    "historicalNote": "1949年2月由西北野战军改称第一野战军（彭德怀司令员）。兰州战役后第19兵团北上银川、第1兵团西进西宁、第1兵团主力与第2兵团沿河西走廊多路平行进军新疆（9月25日新疆和平起义），并非单一纵队两日跨越。"
+  },
+  {
+    "id": "kmt_mabufang",
+    "shortLabel": "马步芳集团",
+    "fullName": "青海马步芳集团军（兰州防线主力）",
+    "factionId": "kmt",
+    "initialRegionId": "lanzhou",
+    "initialTroopsWan": 5,
+    "troopsDisplay": "约 5 万人",
+    "troopsScope": "兰州外围决战兵力概数",
+    "initialSpotted": true,
+    "activeFrom": "1949-07-10",
+    "activeUntil": "1949-08-30",
+    "commandGroup": {
+      "id": "kmt_central",
+      "label": "青马",
+      "symbol": "circle",
+      "accentColor": "#5b8ec4"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_northwest",
+    "commander": "马继援",
+    "mission": "依托兰州沈家岭、营盘岭要隘固守西北门户",
+    "outcome": "eliminated",
+    "resolvedAt": "1949-08-26",
+    "outcomeLabel": "兰州主力被歼",
+    "confidence": "estimated",
+    "confidenceNote": "兰州守军兵力各史料在4万至5万余人之间。",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "兰州战役"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-07-10",
+        "lonLat": [
+          105.05,
+          35.55
+        ],
+        "mission": "东出陇东策应扶眉战局"
+      },
+      {
+        "date": "1949-08-20",
+        "lonLat": [
+          103.83,
+          36.06
+        ],
+        "mission": "退守兰州沈家岭等核心阵地"
+      }
+    ],
+    "politicalAffiliation": "国民政府系统（青海地方实力派·青马）",
+    "operationalCommand": "西北军政长官公署（马步芳）"
+  },
+  {
+    "id": "kmt_xinjiang_peace",
+    "shortLabel": "新疆起义部队",
+    "fullName": "新疆国民党驻军（陶峙岳/包尔汉和平起义）",
+    "factionId": "kmt",
+    "initialRegionId": "dihua",
+    "initialTroopsWan": 7,
+    "troopsDisplay": "约 7 万人",
+    "troopsScope": "新疆和平起义部队概数",
+    "initialSpotted": true,
+    "activeFrom": "1949-09-10",
+    "activeUntil": "1949-10-05",
+    "commandGroup": {
+      "id": "kmt_central",
+      "label": "和平",
+      "symbol": "circle",
+      "accentColor": "#5b8ec4"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_northwest",
+    "commander": "陶峙岳 / 包尔汉",
+    "mission": "通电脱离国民党政府，实现新疆和平解放",
+    "outcome": "defected",
+    "resolvedAt": "1949-09-25",
+    "outcomeLabel": "和平起义",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "新疆和平解放史料选编",
+        "type": "archive",
+        "note": "1949年9月25日陶峙岳通电起义"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-09-10",
+        "lonLat": [
+          87.62,
+          43.82
+        ],
+        "mission": "迪化驻军接洽和平起义事宜"
+      },
+      {
+        "date": "1949-09-25",
+        "lonLat": [
+          87.62,
+          43.82
+        ],
+        "mission": "正式通电起义，新疆和平解放"
+      }
+    ],
+    "factionTransitions": [
+      {
+        "date": "1949-09-25",
+        "factionId": "cpc",
+        "note": "陶峙岳、包尔汉通电起义，新疆和平解放"
+      }
+    ]
+  },
+  {
+    "id": "kmt_hu_xifu",
+    "shortLabel": "胡宗南集团",
+    "fullName": "西安绥靖公署（西府陇东反扑）",
+    "factionId": "kmt",
+    "initialRegionId": "xian",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约 12 万人",
+    "initialSpotted": true,
+    "activeFrom": "1948-04-20",
+    "activeUntil": "1948-05-15",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "胡部",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_xifu_longdong",
+    "commander": "胡宗南",
+    "mission": "西府陇东方向反扑宝鸡企图围堵西野",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-04-20",
+        "lonLat": [
+          108.94,
+          34.34
+        ],
+        "mission": "弃守延安后集中主力保卫关中"
+      },
+      {
+        "date": "1948-04-28",
+        "lonLat": [
+          107.45,
+          34.36
+        ],
+        "mission": "西援宝鸡与西北野战军激战"
+      },
+      {
+        "date": "1948-05-14",
+        "lonLat": [
+          108.94,
+          34.34
+        ],
+        "mission": "西野北撤后收缩回西安防线"
+      }
+    ]
+  },
+  {
+    "id": "kmt_mahongkui",
+    "shortLabel": "马鸿逵集团",
+    "fullName": "宁夏兵团（马鸿逵部）",
+    "factionId": "kmt",
+    "initialRegionId": "yinchuan",
+    "initialTroopsWan": 4,
+    "troopsDisplay": "约 4 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-08-25",
+    "activeUntil": "1949-09-26",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "宁马",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_northwest",
+    "commander": "马鸿逵 / 马敦静",
+    "mission": "兰州失守后退守宁夏银川",
+    "outcome": "eliminated",
+    "resolvedAt": "1949-09-23",
+    "outcomeLabel": "银川瓦解",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-08-25",
+        "lonLat": [
+          105.65,
+          37.45
+        ],
+        "mission": "兰州告急后收缩银川南线"
+      },
+      {
+        "date": "1949-09-20",
+        "lonLat": [
+          106.27,
+          38.47
+        ],
+        "mission": "兵团主力瓦解，银川和平解放"
+      }
+    ],
+    "politicalAffiliation": "国民政府系统（宁夏地方实力派·宁马）",
+    "operationalCommand": "西北军政长官公署（马鸿逵）"
+  },
+  {
+    "id": "fz_3ye_10",
+    "shortLabel": "三野第十兵团",
+    "fullName": "第三野战军第10兵团（叶飞部）",
+    "factionId": "cpc",
+    "initialRegionId": "shanghai",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约 12 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-07-20",
+    "activeUntil": "1949-08-25",
+    "commandGroup": {
+      "id": "huanye",
+      "label": "三野",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_fuzhou",
+    "commander": "叶飞（司令员）、韦国清（政委）",
+    "mission": "南下浙闽发起福州战役，解放福建",
+    "predecessors": [
+      {
+        "unitId": "dj_3ye",
+        "type": "split",
+        "note": "上海战役后挥师南下福建"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-07-20",
+        "lonLat": [
+          120.15,
+          29.1
+        ],
+        "mission": "自浙西南向闽北挺进"
+      },
+      {
+        "date": "1949-08-17",
+        "lonLat": [
+          119.3,
+          26.08
+        ],
+        "mission": "攻克福建省会福州"
+      }
+    ]
+  },
+  {
+    "id": "fz_kmt_zhu",
+    "shortLabel": "福州守军",
+    "fullName": "福州绥靖公署（朱绍良/汤恩伯残部）",
+    "factionId": "kmt",
+    "initialRegionId": "fuzhou",
+    "initialTroopsWan": 5,
+    "troopsDisplay": "约 5 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-07-25",
+    "activeUntil": "1949-08-20",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "守军",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_fuzhou",
+    "commander": "朱绍良 / 汤恩伯",
+    "mission": "依托闽江防线固守福州",
+    "outcome": "eliminated",
+    "resolvedAt": "1949-08-17",
+    "outcomeLabel": "福州失守",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-07-25",
+        "lonLat": [
+          119.15,
+          26.35
+        ],
+        "mission": "闽北一线外围布防"
+      },
+      {
+        "date": "1949-08-16",
+        "lonLat": [
+          119.3,
+          26.08
+        ],
+        "mission": "退守福州城防"
+      }
+    ]
+  },
+  {
+    "id": "cs_kmt_defection",
+    "shortLabel": "长沙起义部队",
+    "fullName": "长沙绥靖公署/第1兵团（程潜、陈明仁起义）",
+    "factionId": "kmt",
+    "initialRegionId": "changsha",
+    "initialTroopsWan": 7,
+    "troopsDisplay": "约 7 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-07-25",
+    "activeUntil": "1949-08-12",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "起义",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_changsha_peace",
+    "commander": "程潜 / 陈明仁",
+    "mission": "通电起义，长沙和平解放",
+    "outcome": "defected",
+    "resolvedAt": "1949-08-04",
+    "outcomeLabel": "和平起义",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-07-25",
+        "lonLat": [
+          112.94,
+          28.23
+        ],
+        "mission": "接洽和平起义"
+      },
+      {
+        "date": "1949-08-04",
+        "lonLat": [
+          112.94,
+          28.23
+        ],
+        "mission": "正式通电起义"
+      }
+    ],
+    "factionTransitions": [
+      {
+        "date": "1949-08-04",
+        "factionId": "cpc",
+        "note": "程潜、陈明仁通电起义，长沙和平解放"
+      }
+    ]
+  },
+  {
+    "id": "hn_kmt_bai",
+    "shortLabel": "白崇禧集团",
+    "fullName": "华中军政长官公署（桂系白崇禧集团）",
+    "factionId": "kmt",
+    "initialRegionId": "wuhan",
+    "initialTroopsWan": 20,
+    "troopsDisplay": "约 20 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-08-05",
+    "activeUntil": "1949-12-08",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "桂系",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_hengbao",
+    "commander": "白崇禧",
+    "mission": "在衡宝受创后退入广西，被四野追歼瓦解",
+    "outcome": "eliminated",
+    "resolvedAt": "1949-12-04",
+    "outcomeLabel": "主力被歼",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-08-05",
+        "lonLat": [
+          112.61,
+          26.89
+        ],
+        "mission": "湘中衡阳/宝庆一线布防"
+      },
+      {
+        "date": "1949-10-12",
+        "lonLat": [
+          110.29,
+          25.27
+        ],
+        "mission": "衡宝战役失利后南撤桂林"
+      },
+      {
+        "date": "1949-12-02",
+        "lonLat": [
+          108.37,
+          22.82
+        ],
+        "mission": "广西战役在南宁周边被击溃"
+      }
+    ]
+  },
+  {
+    "id": "sw_2ye",
+    "shortLabel": "第二野战军",
+    "fullName": "中国人民解放军第二野战军（西南战役）",
+    "factionId": "cpc",
+    "initialRegionId": "wuhan",
+    "initialTroopsWan": 28,
+    "troopsDisplay": "约 28 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-10-20",
+    "activeUntil": "1949-12-31",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "二野",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_southwest",
+    "commander": "刘伯承（司令员）、邓小平（政委）",
+    "mission": "大迂回进军大西南，先后解放贵阳、重庆、成都",
+    "predecessors": [
+      {
+        "unitId": "dj_2ye",
+        "type": "reorganize",
+        "note": "渡江后西进西南"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-10-20",
+        "lonLat": [
+          110.65,
+          28.45
+        ],
+        "mission": "自湖南/鄂西发起西南大迂回"
+      },
+      {
+        "date": "1949-11-15",
+        "lonLat": [
+          106.63,
+          26.65
+        ],
+        "mission": "解放贵阳，腰斩西南敌退路"
+      },
+      {
+        "date": "1949-11-30",
+        "lonLat": [
+          106.55,
+          29.56
+        ],
+        "mission": "解放陪都重庆"
+      },
+      {
+        "date": "1949-12-27",
+        "lonLat": [
+          104.07,
+          30.57
+        ],
+        "mission": "与一野会师，解放成都"
+      }
+    ]
+  },
+  {
+    "id": "sw_1ye_south",
+    "shortLabel": "一野南下分队",
+    "fullName": "第一野战军南下兵团（贺龙部）",
+    "factionId": "cpc",
+    "initialRegionId": "xian",
+    "initialTroopsWan": 10,
+    "troopsDisplay": "约 10 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-11-10",
+    "activeUntil": "1949-12-31",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "一野",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_southwest",
+    "commander": "贺龙",
+    "mission": "翻越秦岭入川北，与二野南北合围成都盆地",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-11-10",
+        "lonLat": [
+          107.02,
+          33.07
+        ],
+        "mission": "翻越秦岭进抵汉中"
+      },
+      {
+        "date": "1949-12-27",
+        "lonLat": [
+          104.25,
+          30.88
+        ],
+        "mission": "自川北合围成都盆地"
+      }
+    ]
+  },
+  {
+    "id": "sw_kmt_hu_song",
+    "shortLabel": "胡宗南/宋希濂",
+    "fullName": "西南军政长官公署（胡宗南、宋希濂集团）",
+    "factionId": "kmt",
+    "initialRegionId": "chongqing",
+    "initialTroopsWan": 35,
+    "troopsDisplay": "约 35 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-10-20",
+    "activeUntil": "1949-12-30",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "西南",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_southwest",
+    "commander": "胡宗南 / 宋希濂",
+    "mission": "退缩成都盆地企图负隅顽抗",
+    "outcome": "eliminated",
+    "resolvedAt": "1949-12-27",
+    "outcomeLabel": "成都覆灭/起义",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-10-20",
+        "lonLat": [
+          107.8,
+          31.25
+        ],
+        "mission": "川东川陕防线布防"
+      },
+      {
+        "date": "1949-11-28",
+        "lonLat": [
+          106.55,
+          29.56
+        ],
+        "mission": "放弃重庆向成都溃退"
+      },
+      {
+        "date": "1949-12-24",
+        "lonLat": [
+          104.07,
+          30.57
+        ],
+        "mission": "陷入成都盆地重围"
+      }
+    ]
+  },
+  {
+    "id": "km_kmt_luhan",
+    "shortLabel": "卢汉起义部队",
+    "fullName": "卢汉起义部队（云南地方军政力量）",
+    "factionId": "kmt",
+    "initialRegionId": "kunming",
+    "initialTroopsWan": 4,
+    "troopsDisplay": "约 4 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-12-01",
+    "activeUntil": "1949-12-23",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "起义",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_southwest",
+    "commander": "卢汉",
+    "mission": "1949年12月9日通电起义，云南和平解放",
+    "outcome": "defected",
+    "resolvedAt": "1949-12-09",
+    "outcomeLabel": "和平起义",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-12-01",
+        "lonLat": [
+          102.71,
+          25.04
+        ],
+        "mission": "酝酿和平起义"
+      },
+      {
+        "date": "1949-12-09",
+        "lonLat": [
+          102.71,
+          25.04
+        ],
+        "mission": "正式通电起义"
+      },
+      {
+        "date": "1949-12-20",
+        "lonLat": [
+          102.71,
+          25.04
+        ],
+        "mission": "协同边纵守住昆明，保卫战胜利"
+      }
+    ],
+    "factionTransitions": [
+      {
+        "date": "1949-12-09",
+        "factionId": "cpc",
+        "note": "卢汉通电起义，云南和平解放"
+      }
+    ],
+    "politicalAffiliation": "国民政府系统（云南地方实力派）",
+    "operationalCommand": "云南省主席兼绥靖主任（卢汉，1949-12-09通电起义）",
+    "troopsScope": "含第93军、第74军及省市政府保安力量（约4万人统筹口径）",
+    "historicalNote": "1949年12月9日卢汉通电起义，整合云南省政府、第93军、第74军等地方军政力量协同边纵守卫昆明。"
+  },
+  {
+    "id": "hn_40_vanguard",
+    "shortLabel": "40军先遣",
+    "fullName": "第四野战军第40军先遣偷渡团",
+    "factionId": "cpc",
+    "initialRegionId": "haikou",
+    "initialTroopsWan": null,
+    "troopsDisplay": "先遣偷渡（待核实细分）",
+    "initialSpotted": false,
+    "activeFrom": "1950-03-05",
+    "activeUntil": "1950-04-18",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "四野",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1950_hainan",
+    "commander": "韩先楚（第40军）",
+    "mission": "1950年3月5日率先偷渡琼州海峡，建立岛内接应桥头堡",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "第40军先遣偷渡"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1950-03-05",
+        "lonLat": [
+          109.95,
+          20.42
+        ],
+        "spotted": false,
+        "transferMode": "sea",
+        "mission": "第一批先遣偷渡琼州海峡"
+      },
+      {
+        "date": "1950-03-06",
+        "lonLat": [
+          109.76,
+          19.93
+        ],
+        "spotted": true,
+        "mission": "在儋县白马井登陆，与琼崖纵队会合"
+      },
+      {
+        "date": "1950-03-26",
+        "lonLat": [
+          109.9,
+          20.02
+        ],
+        "spotted": true,
+        "transferMode": "sea",
+        "mission": "第二批先遣偷渡登陆（第40/43军第二批合计约6600人，不单列各军精确人数）"
+      },
+      {
+        "date": "1950-04-15",
+        "lonLat": [
+          110.05,
+          19.95
+        ],
+        "spotted": true,
+        "mission": "巩固接应阵地，配合主力总攻渡海"
+      }
+    ],
+    "initialLocationLabel": "雷州半岛",
+    "initialLonLat": [
+      109.95,
+      20.42
+    ]
+  },
+  {
+    "id": "hn_43_vanguard",
+    "shortLabel": "43军先遣",
+    "fullName": "第四野战军第43军先遣偷渡团",
+    "factionId": "cpc",
+    "initialRegionId": "haikou",
+    "initialTroopsWan": null,
+    "troopsDisplay": "先遣偷渡（待核实细分）",
+    "initialSpotted": false,
+    "activeFrom": "1950-03-10",
+    "activeUntil": "1950-04-18",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "四野",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1950_hainan",
+    "commander": "李作鹏（第43军）",
+    "mission": "1950年3月10日起分批偷渡琼州海峡东段接应主力",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "第43军先遣偷渡"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1950-03-10",
+        "lonLat": [
+          110.52,
+          20.38
+        ],
+        "spotted": false,
+        "transferMode": "sea",
+        "mission": "第一批东段先遣偷渡琼州海峡"
+      },
+      {
+        "date": "1950-03-11",
+        "lonLat": [
+          110.65,
+          20.02
+        ],
+        "spotted": true,
+        "mission": "在文昌赤水港一带登陆接应"
+      },
+      {
+        "date": "1950-03-26",
+        "lonLat": [
+          110.55,
+          20.08
+        ],
+        "spotted": true,
+        "transferMode": "sea",
+        "mission": "第二批先遣偷渡登陆（第40/43军第二批合计约6600人，不单列各军精确人数）"
+      },
+      {
+        "date": "1950-04-15",
+        "lonLat": [
+          110.48,
+          19.92
+        ],
+        "spotted": true,
+        "mission": "巩固东线登陆场，策应主力强渡"
+      }
+    ],
+    "initialLocationLabel": "雷州半岛",
+    "initialLonLat": [
+      110.52,
+      20.38
+    ]
+  },
+  {
+    "id": "hn_40_main",
+    "shortLabel": "40军主力",
+    "fullName": "第四野战军第40军主力",
+    "factionId": "cpc",
+    "initialRegionId": "haikou",
+    "initialTroopsWan": null,
+    "troopsDisplay": "渡海主力（待核实细分）",
+    "initialSpotted": true,
+    "activeFrom": "1950-04-16",
+    "activeUntil": "1950-05-04",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "四野",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1950_hainan",
+    "commander": "韩先楚",
+    "mission": "1950年4月16日强渡琼州海峡西翼，解放海口并追击至海南西部",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "第40军主力强渡"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1950-04-16",
+        "lonLat": [
+          110.12,
+          20.22
+        ],
+        "transferMode": "sea",
+        "mission": "木帆船强渡琼州海峡"
+      },
+      {
+        "date": "1950-04-17",
+        "lonLat": [
+          110.12,
+          20.05
+        ],
+        "mission": "突破“伯陵防线”登陆临高角"
+      },
+      {
+        "date": "1950-04-23",
+        "lonLat": [
+          110.3,
+          20.03
+        ],
+        "mission": "协同解放海口"
+      },
+      {
+        "date": "1950-05-01",
+        "lonLat": [
+          109.52,
+          19.12
+        ],
+        "mission": "西线追击至北黎/八所，海南全岛解放"
+      }
+    ],
+    "initialLocationLabel": "雷州半岛",
+    "initialLonLat": [
+      110.12,
+      20.22
+    ]
+  },
+  {
+    "id": "hn_43_main",
+    "shortLabel": "43军主力",
+    "fullName": "第四野战军第43军主力",
+    "factionId": "cpc",
+    "initialRegionId": "haikou",
+    "initialTroopsWan": null,
+    "troopsDisplay": "渡海主力（待核实细分）",
+    "initialSpotted": true,
+    "activeFrom": "1950-04-16",
+    "activeUntil": "1950-05-04",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "四野",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1950_hainan",
+    "commander": "李作鹏",
+    "mission": "1950年4月16日强渡琼州海峡东翼，进占海口并东线追击至三亚/榆林",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "第43军主力强渡"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1950-04-16",
+        "lonLat": [
+          110.32,
+          20.2
+        ],
+        "transferMode": "sea",
+        "mission": "木帆船强渡琼州海峡东翼"
+      },
+      {
+        "date": "1950-04-17",
+        "lonLat": [
+          110.38,
+          20.06
+        ],
+        "mission": "突破海防阵地登陆东侧"
+      },
+      {
+        "date": "1950-04-23",
+        "lonLat": [
+          110.36,
+          20.02
+        ],
+        "mission": "进占海口"
+      },
+      {
+        "date": "1950-05-01",
+        "lonLat": [
+          109.52,
+          18.25
+        ],
+        "mission": "进抵榆林/三亚，海南全岛解放"
+      }
+    ],
+    "initialLocationLabel": "雷州半岛",
+    "initialLonLat": [
+      110.32,
+      20.2
+    ]
+  },
+  {
+    "id": "hn_qiongya_col",
+    "shortLabel": "琼崖纵队",
+    "fullName": "中国人民解放军琼崖纵队（冯白驹部）",
+    "factionId": "cpc",
+    "initialRegionId": "haikou",
+    "initialTroopsWan": null,
+    "troopsDisplay": "岛内接应（待核实细分）",
+    "initialSpotted": true,
+    "activeFrom": "1950-03-05",
+    "activeUntil": "1950-05-04",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "四野",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1950_hainan",
+    "commander": "冯白驹",
+    "mission": "岛内坚持斗争并全力接应第40、第43军偷渡与主力强渡",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "琼崖纵队接应作战"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1950-03-05",
+        "lonLat": [
+          109.85,
+          19.35
+        ],
+        "mission": "自五指山根据地出击接应先遣偷渡"
+      },
+      {
+        "date": "1950-04-16",
+        "lonLat": [
+          110.22,
+          19.72
+        ],
+        "mission": "牵制守军，掩护主力强渡突破防线"
+      },
+      {
+        "date": "1950-05-01",
+        "lonLat": [
+          109.9,
+          19.1
+        ],
+        "mission": "协同第15兵团解放海南全岛"
+      }
+    ],
+    "initialLocationLabel": "五指山根据地",
+    "initialLonLat": [
+      109.85,
+      19.35
+    ]
+  },
+  {
+    "id": "hn_kmt_xueyue",
+    "shortLabel": "薛岳海南守军",
+    "fullName": "海南防卫总司令部（薛岳部）",
+    "factionId": "kmt",
+    "initialRegionId": "haikou",
+    "initialTroopsWan": 10,
+    "troopsDisplay": "约 10 万人",
+    "initialSpotted": true,
+    "activeFrom": "1950-03-01",
+    "activeUntil": "1950-05-04",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "琼防",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1950_hainan",
+    "commander": "薛岳",
+    "mission": "依托“伯陵防线”固守海南",
+    "outcome": "eliminated",
+    "resolvedAt": "1950-05-01",
+    "outcomeLabel": "撤退/溃败",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1950-03-01",
+        "lonLat": [
+          110.33,
+          20.03
+        ],
+        "mission": "固守琼北沿海防线"
+      },
+      {
+        "date": "1950-04-26",
+        "lonLat": [
+          109.62,
+          18.65
+        ],
+        "mission": "防线被突破后南撤",
+        "note": "一部被歼、一部海撤台湾，海南全岛解放（1950-05-01退场）"
+      }
+    ]
+  },
+  {
+    "id": "sh_3ye_pincer",
+    "shortLabel": "三野第9/10兵团",
+    "fullName": "第三野战军上海战役东西钳击兵团",
+    "factionId": "cpc",
+    "initialRegionId": "shanghai",
+    "initialTroopsWan": 35,
+    "troopsDisplay": "约 35 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-05-12",
+    "activeUntil": "1949-05-28",
+    "commandGroup": {
+      "id": "huanye",
+      "label": "三野",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_shanghai_campaign",
+    "commander": "陈毅 / 粟裕 / 宋时轮 / 叶飞",
+    "mission": "先钳击吴淞口、高桥压缩敌军，再以禁用重武器方式完好接管上海市区",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-05-12",
+        "lonLat": [
+          121.02,
+          31.32
+        ],
+        "mission": "外围展开，自西/南两翼逼近吴淞口"
+      },
+      {
+        "date": "1949-05-23",
+        "lonLat": [
+          121.5,
+          31.42
+        ],
+        "mission": "钳击吴淞口、高桥，切断守军主力"
+      },
+      {
+        "date": "1949-05-27",
+        "lonLat": [
+          121.47,
+          31.23
+        ],
+        "mission": "禁用重武器轻装进城，完好接管上海"
+      }
+    ],
+    "labelOffset": [
+      -14,
+      24
+    ]
+  },
+  {
+    "id": "sh_kmt_retreat",
+    "shortLabel": "汤恩伯海撤部",
+    "fullName": "京沪杭警备总司令部海上撤离部队（汤恩伯部）",
+    "factionId": "kmt",
+    "initialRegionId": "wusongkou",
+    "initialTroopsWan": 5,
+    "troopsDisplay": "约 5 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-05-12",
+    "activeUntil": "1949-05-29",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "海撤",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_shanghai_campaign",
+    "commander": "汤恩伯",
+    "mission": "经吴淞口海上通道撤往舟山及台湾",
+    "outcome": "withdrew",
+    "resolvedAt": "1949-05-27",
+    "outcomeLabel": "海上撤离",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-05-12",
+        "lonLat": [
+          121.5,
+          31.42
+        ],
+        "mission": "依托吴淞口、高桥外围固守",
+        "transferMode": "sea"
+      },
+      {
+        "date": "1949-05-24",
+        "lonLat": [
+          121.58,
+          31.38
+        ],
+        "mission": "吴淞口外围吃紧，一部开始登舰海撤",
+        "transferMode": "sea"
+      },
+      {
+        "date": "1949-05-27",
+        "lonLat": [
+          122.45,
+          29.85
+        ],
+        "mission": "主力一部经吴淞口海撤舟山/台湾"
+      }
+    ],
+    "labelOffset": [
+      34,
+      -22
+    ],
+    "historicalNote": "上海战役（1949-05-12至05-27）后期，汤恩伯部主力一部于5月24日前后起陆续经吴淞口登舰海撤舟山/台湾，5月27日撤离结束（activeUntil: 1949-05-29，+2d收口）。"
+  },
+  {
+    "id": "sh_kmt_eliminated",
+    "shortLabel": "上海被歼残部",
+    "fullName": "国民党军上海城区被歼残部",
+    "factionId": "kmt",
+    "initialRegionId": "shanghai",
+    "initialTroopsWan": null,
+    "troopsDisplay": "残部（待核实细分）",
+    "initialSpotted": true,
+    "activeFrom": "1949-05-20",
+    "activeUntil": "1949-05-30",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#ffe082"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_shanghai_campaign",
+    "outcome": "eliminated",
+    "resolvedAt": "1949-05-27",
+    "outcomeLabel": "残部被歼",
+    "commander": "汤恩伯（一部留守）",
+    "mission": "上海战役后期城区及吴淞方向被歼残部",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "上海战役城区歼敌"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-05-20",
+        "lonLat": [
+          121.45,
+          31.26
+        ],
+        "mission": "退守市区北侧及吴淞外围阵地"
+      },
+      {
+        "date": "1949-05-27",
+        "lonLat": [
+          121.45,
+          31.26
+        ],
+        "mission": "核心残部被歼"
+      }
+    ]
+  },
+  {
+    "id": "sh_kmt_disarmed",
+    "shortLabel": "上海缴械守军",
+    "fullName": "国民党军上海放下武器接受改编守军",
+    "factionId": "kmt",
+    "initialRegionId": "shanghai",
+    "initialTroopsWan": null,
+    "troopsDisplay": "缴械守军（待核实细分）",
+    "initialSpotted": true,
+    "activeFrom": "1949-05-20",
+    "activeUntil": "1949-05-30",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#ffe082"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_shanghai_campaign",
+    "outcome": "defected",
+    "resolvedAt": "1949-05-27",
+    "outcomeLabel": "放下武器·接受改编",
+    "factionTransitions": [
+      {
+        "date": "1949-05-27",
+        "factionId": "kmt",
+        "transitionType": "surrender",
+        "note": "苏州河以北一部守军放下武器接受改编（灰暗虚线退场，区别于主动起义）"
+      }
+    ],
+    "commander": "刘昌义（第51军）等部",
+    "mission": "1949年5月27日放下武器接受解放军改编，上海完整解放",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "苏州河以北守军放下武器"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-05-20",
+        "lonLat": [
+          121.5,
+          31.21
+        ],
+        "mission": "退守市区核心地带"
+      },
+      {
+        "date": "1949-05-27",
+        "lonLat": [
+          121.5,
+          31.21
+        ],
+        "mission": "放下武器接受改编，上海解放"
+      }
+    ]
+  },
+  {
+    "id": "zz_kmt_sun",
+    "shortLabel": "孙元良集团",
+    "fullName": "郑州守军（孙元良集团/第41军）",
+    "factionId": "kmt",
+    "initialRegionId": "zhengzhou",
+    "initialTroopsWan": 4,
+    "troopsDisplay": "约 4 万人",
+    "initialSpotted": true,
+    "activeFrom": "1948-10-15",
+    "activeUntil": "1948-10-28",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "撤退",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_zhengzhou_kaifeng",
+    "commander": "孙元良",
+    "mission": "弃守郑州经开封沿陇海铁路东撤徐州，并入杜聿明集团",
+    "successors": [
+      {
+        "unitId": "hu_huaihai_kmt_du",
+        "type": "merge",
+        "note": "沿陇海线东撤徐州加入淮海战场"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-10-15",
+        "lonLat": [
+          113.62,
+          34.75
+        ],
+        "mission": "固守陇海/平汉枢纽郑州",
+        "transferMode": "rail",
+        "railRouteId": "rail_longhai"
+      },
+      {
+        "date": "1948-10-22",
+        "lonLat": [
+          114.35,
+          34.79
+        ],
+        "mission": "弃守郑州沿陇海线东撤开封",
+        "transferMode": "rail",
+        "railRouteId": "rail_longhai"
+      },
+      {
+        "date": "1948-10-26",
+        "lonLat": [
+          117.28,
+          34.2
+        ],
+        "mission": "抵徐州并入杜聿明集团"
+      }
+    ]
+  },
+  {
+    "id": "zz_cpc_zhongye",
+    "shortLabel": "中原野战军",
+    "fullName": "中原野战军（豫西东进解放郑州、开封）",
+    "factionId": "cpc",
+    "initialRegionId": "luoyang",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约 12 万人",
+    "initialSpotted": true,
+    "activeFrom": "1948-10-15",
+    "activeUntil": "1948-10-26",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "中野",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_zhengzhou_kaifeng",
+    "commander": "刘伯承 / 邓小平 / 陈毅",
+    "mission": "自豫西东进解放郑州、开封，为淮海战役扫清西侧",
+    "successors": [
+      {
+        "unitId": "hu_huaihai_zhongye",
+        "type": "reorganize",
+        "note": "随后挥师东进投入淮海战役"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-10-15",
+        "lonLat": [
+          112.45,
+          34.62
+        ],
+        "mission": "自洛阳东进逼近郑州"
+      },
+      {
+        "date": "1948-10-22",
+        "lonLat": [
+          113.62,
+          34.75
+        ],
+        "mission": "解放郑州"
+      },
+      {
+        "date": "1948-10-24",
+        "lonLat": [
+          114.35,
+          34.79
+        ],
+        "mission": "最终解放开封"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "unit_liu_deng",
+        "type": "reorganize",
+        "note": "承接中原野战军（原刘邓大军及陈谢兵团）"
+      }
+    ]
+  },
+  {
+    "id": "yd_kmt_qu",
+    "shortLabel": "区寿年兵团",
+    "fullName": "国民党军第7兵团（区寿年部）",
+    "factionId": "kmt",
+    "initialRegionId": "suiqi",
+    "initialTroopsWan": 5,
+    "troopsDisplay": "约 5 万人",
+    "initialSpotted": true,
+    "activeFrom": "1948-06-25",
+    "activeUntil": "1948-07-08",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "援军",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_yudong",
+    "commander": "区寿年",
+    "mission": "驰援开封途中于睢杞遭华野合围",
+    "outcome": "eliminated",
+    "resolvedAt": "1948-07-06",
+    "outcomeLabel": "睢杞被歼",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-06-25",
+        "lonLat": [
+          115.65,
+          34.42
+        ],
+        "mission": "自商丘西援开封"
+      },
+      {
+        "date": "1948-07-01",
+        "lonLat": [
+          115.05,
+          34.45
+        ],
+        "mission": "陷入睢杞合围圈"
+      }
+    ]
+  },
+  {
+    "id": "ty_cpc_18",
+    "shortLabel": "华北第18/19/20兵团",
+    "fullName": "华北军区太原前线司令部（徐向前部）",
+    "factionId": "cpc",
+    "initialRegionId": "taiyuan",
+    "initialTroopsWan": 25,
+    "troopsDisplay": "约 25 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-04-15",
+    "activeUntil": "1949-04-28",
+    "commandGroup": {
+      "id": "huabei",
+      "label": "华北",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_taiyuan",
+    "commander": "徐向前 / 彭德怀 / 周士第",
+    "mission": "发动太原总攻，结束阎锡山晋绥统治",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "华北解放战争战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-04-15",
+        "lonLat": [
+          112.18,
+          37.58
+        ],
+        "mission": "完成太原总攻部署"
+      },
+      {
+        "date": "1949-04-24",
+        "lonLat": [
+          112.55,
+          37.87
+        ],
+        "mission": "攻克太原"
+      }
+    ]
+  },
+  {
+    "id": "ty_kmt_yan",
+    "shortLabel": "太原守军",
+    "fullName": "太原绥靖公署（阎锡山残部）",
+    "factionId": "kmt",
+    "initialRegionId": "taiyuan",
+    "initialTroopsWan": 8,
+    "troopsDisplay": "约 8 万人",
+    "initialSpotted": true,
+    "activeFrom": "1949-04-15",
+    "activeUntil": "1949-04-26",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "晋绥",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_taiyuan",
+    "commander": "王靖国 / 孙楚",
+    "mission": "孤城固守太原",
+    "outcome": "eliminated",
+    "resolvedAt": "1949-04-24",
+    "outcomeLabel": "全歼/投诚",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "华北解放战争战史",
+        "type": "monograph"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-04-15",
+        "lonLat": [
+          112.55,
+          37.87
+        ],
+        "mission": "依托碉堡群死守太原"
+      },
+      {
+        "date": "1949-04-24",
+        "lonLat": [
+          112.55,
+          37.87
+        ],
+        "mission": "总攻破城覆灭"
+      }
+    ]
+  },
+  {
+    "id": "yd_cpc_huanye",
+    "shortLabel": "华野豫东兵团",
+    "fullName": "华东野战军（豫东兵团 / 粟裕）",
+    "factionId": "cpc",
+    "initialRegionId": "kaifeng",
+    "initialTroopsWan": 20,
+    "troopsDisplay": "约20万",
+    "troopsScope": "campaign",
+    "initialSpotted": true,
+    "activeFrom": "1948-06-15",
+    "activeUntil": "1948-07-08",
+    "commandGroup": {
+      "id": "huaye",
+      "label": "华野",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "机动主力",
+    "commander": "粟裕",
+    "equipment": "步兵纵队与特种兵炮兵纵队",
+    "mission": "攻克开封并回师睢杞围歼区寿年兵团",
+    "historicalNote": "1948年6–7月，粟裕指挥华野主力先克开封，随即挥师睢杞平原围歼国民党军区寿年兵团（整编第75师等），扭转中原战局。",
+    "confidence": "confirmed",
+    "confidenceNote": "依据豫东战役战史整理",
+    "sources": [
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph",
+        "note": "豫东战役开封首克与睢杞围歼"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "华野第1、4、6纵队",
+        "commander": "叶飞等",
+        "troopsWan": 9.5
+      },
+      {
+        "name": "华野第3、8纵队",
+        "commander": "孙继先等",
+        "troopsWan": 6.5
+      },
+      {
+        "name": "华野第10纵队等",
+        "commander": "宋时轮等",
+        "troopsWan": 4
+      }
+    ],
+    "labelOffset": [
+      -14,
+      -14
+    ],
+    "keyframes": [
+      {
+        "date": "1948-06-15",
+        "lonLat": [
+          114.92,
+          35.12
+        ],
+        "note": "鲁西南南下奔袭开封"
+      },
+      {
+        "date": "1948-06-22",
+        "lonLat": [
+          114.35,
+          34.79
+        ],
+        "note": "攻克开封"
+      },
+      {
+        "date": "1948-06-27",
+        "lonLat": [
+          114.92,
+          34.48
+        ],
+        "note": "回师睢杞合围区寿年兵团"
+      },
+      {
+        "date": "1948-07-02",
+        "lonLat": [
+          115.05,
+          34.45
+        ],
+        "note": "睢杞核心歼灭区寿年兵团"
+      },
+      {
+        "date": "1948-07-08",
+        "lonLat": [
+          115.18,
+          34.68
+        ],
+        "note": "胜利撤出休整"
+      }
+    ]
+  },
+  {
+    "id": "ne_cpc_early",
+    "shortLabel": "东北民主联军",
+    "fullName": "东北民主联军（林彪 / 罗荣桓）",
+    "factionId": "cpc",
+    "initialRegionId": "siping",
+    "initialTroopsWan": 30,
+    "troopsDisplay": "约30万",
+    "troopsScope": "campaign",
+    "initialSpotted": true,
+    "activeFrom": "1946-03-10",
+    "activeUntil": "1948-03-20",
+    "commandGroup": {
+      "id": "dongye",
+      "label": "东北",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "机动主力",
+    "commander": "林彪",
+    "equipment": "步兵纵队与炮兵",
+    "mission": "一至四战四平、长春首克及三下江南四保临江",
+    "historicalNote": "1946–1948年初东北民主联军经四平保卫战、北撤休整与三下江南四保临江，转入战略反攻并于1948年3月最终解放四平。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "东北早期战局"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "北满主力纵队",
+        "commander": "林彪等",
+        "troopsWan": 20
+      },
+      {
+        "name": "南满第3、4纵队",
+        "commander": "肖劲光、陈云",
+        "troopsWan": 10
+      }
+    ],
+    "labelOffset": [
+      -14,
+      -14
+    ],
+    "keyframes": [
+      {
+        "date": "1946-03-10",
+        "lonLat": [
+          124.85,
+          43.45
+        ],
+        "note": "向四平集结"
+      },
+      {
+        "date": "1946-03-17",
+        "lonLat": [
+          124.35,
+          43.17
+        ],
+        "note": "一战四平首克"
+      },
+      {
+        "date": "1946-04-14",
+        "lonLat": [
+          125.32,
+          43.82
+        ],
+        "note": "首次解放长春"
+      },
+      {
+        "date": "1946-04-18",
+        "lonLat": [
+          124.35,
+          43.17
+        ],
+        "note": "二战四平保卫战"
+      },
+      {
+        "date": "1946-05-19",
+        "lonLat": [
+          124.65,
+          43.55
+        ],
+        "note": "撤出四平"
+      },
+      {
+        "date": "1946-05-23",
+        "lonLat": [
+          125.6,
+          44.35
+        ],
+        "note": "北撤松花江以北"
+      },
+      {
+        "date": "1947-01-05",
+        "lonLat": [
+          125.84,
+          44.15
+        ],
+        "note": "一下江南逼九台"
+      },
+      {
+        "date": "1947-02-21",
+        "lonLat": [
+          125.71,
+          44.53
+        ],
+        "note": "二下江南围德惠"
+      },
+      {
+        "date": "1947-03-10",
+        "lonLat": [
+          125.78,
+          44.38
+        ],
+        "note": "三下江南"
+      },
+      {
+        "date": "1947-03-27",
+        "lonLat": [
+          126.91,
+          41.81
+        ],
+        "note": "四保临江决胜"
+      },
+      {
+        "date": "1947-06-11",
+        "lonLat": [
+          124.35,
+          43.17
+        ],
+        "note": "三战四平攻坚"
+      },
+      {
+        "date": "1947-06-30",
+        "lonLat": [
+          124.75,
+          43.65
+        ],
+        "note": "主动撤出四平"
+      },
+      {
+        "date": "1948-03-04",
+        "lonLat": [
+          124.35,
+          43.17
+        ],
+        "note": "四战四平总攻"
+      },
+      {
+        "date": "1948-03-13",
+        "lonLat": [
+          124.35,
+          43.17
+        ],
+        "note": "最终解放四平"
+      },
+      {
+        "date": "1948-03-20",
+        "lonLat": [
+          124.55,
+          43.4
+        ],
+        "note": "整训待命"
+      }
+    ]
+  },
+  {
+    "id": "ne_kmt_early",
+    "shortLabel": "东北国军主力",
+    "fullName": "国民党军东北保安司令长官部主力（杜聿明）",
+    "factionId": "kmt",
+    "initialRegionId": "shenyang",
+    "initialTroopsWan": 28,
+    "troopsDisplay": "约28万",
+    "troopsScope": "campaign",
+    "initialSpotted": true,
+    "activeFrom": "1946-04-15",
+    "activeUntil": "1948-03-15",
+    "commandGroup": {
+      "id": "kmt_ne",
+      "label": "东北",
+      "symbol": "circle",
+      "accentColor": "#8fd3ff"
+    },
+    "role": "机动主力",
+    "commander": "杜聿明",
+    "equipment": "美械新1军、新6军等",
+    "mission": "北进抢占四平、长春与吉林",
+    "historicalNote": "1946年春国民党军北进夺取四平、长春、吉林；1947年6月援救四平解围。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "1946-1948东北国军进退"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "新编第1军",
+        "commander": "孙立人",
+        "troopsWan": 4.5
+      },
+      {
+        "name": "新编第6军",
+        "commander": "廖耀湘",
+        "troopsWan": 4.2
+      }
+    ],
+    "labelOffset": [
+      14,
+      12
+    ],
+    "keyframes": [
+      {
+        "date": "1946-04-15",
+        "lonLat": [
+          123.43,
+          41.8
+        ],
+        "note": "自沈阳北进"
+      },
+      {
+        "date": "1946-05-19",
+        "lonLat": [
+          124.35,
+          43.17
+        ],
+        "note": "占领四平"
+      },
+      {
+        "date": "1946-05-23",
+        "lonLat": [
+          125.32,
+          43.82
+        ],
+        "note": "占领长春"
+      },
+      {
+        "date": "1946-05-28",
+        "lonLat": [
+          126.55,
+          43.84
+        ],
+        "note": "占领吉林"
+      },
+      {
+        "date": "1947-06-28",
+        "lonLat": [
+          124.2,
+          42.95
+        ],
+        "note": "北援四平解围"
+      },
+      {
+        "date": "1948-03-15",
+        "lonLat": [
+          123.43,
+          41.8
+        ],
+        "note": "收缩沈阳"
+      }
+    ]
+  },
+  {
+    "id": "nc_cpc_1946",
+    "shortLabel": "晋察冀晋绥军",
+    "fullName": "晋察冀/晋绥野战军（贺龙 / 聂荣臻）",
+    "factionId": "cpc",
+    "initialRegionId": "datong",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约12万",
+    "troopsScope": "campaign",
+    "initialSpotted": true,
+    "activeFrom": "1946-07-28",
+    "activeUntil": "1946-10-15",
+    "commandGroup": {
+      "id": "north_china",
+      "label": "华北",
+      "symbol": "triangle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "机动主力",
+    "commander": "贺龙、聂荣臻",
+    "equipment": "步兵旅与地方武装",
+    "mission": "大同集宁战役与张家口防御",
+    "historicalNote": "1946年夏秋晋察冀与晋绥野战军围攻大同、激战集宁后转入张家口防御战。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph",
+        "note": "大同集宁与张家口"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "晋察冀主力",
+        "commander": "杨得志等",
+        "troopsWan": 7
+      },
+      {
+        "name": "晋绥主力",
+        "commander": "张宗逊等",
+        "troopsWan": 5
+      }
+    ],
+    "labelOffset": [
+      -14,
+      -12
+    ],
+    "keyframes": [
+      {
+        "date": "1946-07-28",
+        "lonLat": [
+          113.55,
+          40.25
+        ],
+        "note": "向大同展开"
+      },
+      {
+        "date": "1946-07-31",
+        "lonLat": [
+          113.3,
+          40.08
+        ],
+        "note": "围攻大同"
+      },
+      {
+        "date": "1946-09-05",
+        "lonLat": [
+          113.11,
+          41.03
+        ],
+        "note": "激战集宁"
+      },
+      {
+        "date": "1946-09-29",
+        "lonLat": [
+          114.88,
+          40.82
+        ],
+        "note": "张家口阻击"
+      },
+      {
+        "date": "1946-10-15",
+        "lonLat": [
+          114.62,
+          40.22
+        ],
+        "note": "主动撤往晋察冀腹地"
+      }
+    ]
+  },
+  {
+    "id": "nc_kmt_fu_1946",
+    "shortLabel": "傅作义集团",
+    "fullName": "国民党军傅作义集团（驰援大同/占张家口）",
+    "factionId": "kmt",
+    "initialRegionId": "guisui",
+    "initialTroopsWan": 9,
+    "troopsDisplay": "约9万",
+    "troopsScope": "campaign",
+    "initialSpotted": true,
+    "activeFrom": "1946-08-20",
+    "activeUntil": "1946-10-15",
+    "commandGroup": {
+      "id": "kmt_nc",
+      "label": "华北",
+      "symbol": "circle",
+      "accentColor": "#8fd3ff"
+    },
+    "role": "机动主力",
+    "commander": "傅作义",
+    "equipment": "骑兵与快速纵队",
+    "mission": "东援集宁解围大同并进占张家口",
+    "historicalNote": "傅作义集团自归绥东援集宁解大同之围，并于1946年10月11日进占张家口。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph",
+        "note": "大同集宁与张家口"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "第35军",
+        "commander": "鲁英麟",
+        "troopsWan": 3.5
+      }
+    ],
+    "labelOffset": [
+      12,
+      -10
+    ],
+    "keyframes": [
+      {
+        "date": "1946-08-20",
+        "lonLat": [
+          111.75,
+          40.84
+        ],
+        "note": "自归绥东进"
+      },
+      {
+        "date": "1946-09-08",
+        "lonLat": [
+          113.11,
+          41.03
+        ],
+        "note": "援救集宁"
+      },
+      {
+        "date": "1946-10-11",
+        "lonLat": [
+          114.88,
+          40.82
+        ],
+        "note": "进占张家口"
+      },
+      {
+        "date": "1946-10-15",
+        "lonLat": [
+          114.88,
+          40.82
+        ],
+        "note": "进驻察哈尔"
+      }
+    ]
+  },
+  {
+    "id": "tb_cpc_18jun",
+    "shortLabel": "第18军（进藏）",
+    "fullName": "中国人民解放军第18军（张国华 / 谭冠三）",
+    "factionId": "cpc",
+    "initialRegionId": "chengdu",
+    "initialTroopsWan": 3.2,
+    "troopsDisplay": "约3.2万",
+    "troopsScope": "campaign",
+    "initialSpotted": true,
+    "activeFrom": "1950-02-15",
+    "activeUntil": "1951-11-01",
+    "commandGroup": {
+      "id": "er_ye",
+      "label": "二野/西南",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "机动主力",
+    "commander": "张国华、谭冠三",
+    "equipment": "高原山地行军与修路装备",
+    "mission": "进军西藏，发起昌都战役以打促和，和平进驻拉萨",
+    "historicalNote": "1950年2月展开政治动员与备战；10月6日至19日发起昌都战役；《十七条协议》签订后于1951年10月26日举行拉萨入城式。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第18军进藏战史",
+        "type": "monograph",
+        "note": "昌都战役与拉萨入城"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "第52师",
+        "commander": "吴忠",
+        "troopsWan": 1.1
+      },
+      {
+        "name": "第53师",
+        "commander": "金绍山",
+        "troopsWan": 1.1
+      },
+      {
+        "name": "第54师",
+        "commander": "王其梅",
+        "troopsWan": 1
+      }
+    ],
+    "labelOffset": [
+      -10,
+      -14
+    ],
+    "keyframes": [
+      {
+        "date": "1950-02-15",
+        "lonLat": [
+          104.07,
+          30.57
+        ],
+        "note": "西南动员筹备进藏"
+      },
+      {
+        "date": "1950-09-25",
+        "lonLat": [
+          99.98,
+          31.62
+        ],
+        "note": "集结甘孜、金沙江东岸"
+      },
+      {
+        "date": "1950-10-06",
+        "lonLat": [
+          98.82,
+          31.62
+        ],
+        "note": "强渡金沙江"
+      },
+      {
+        "date": "1950-10-19",
+        "lonLat": [
+          97.18,
+          31.14
+        ],
+        "note": "解放昌都（以打促和）"
+      },
+      {
+        "date": "1951-08-15",
+        "lonLat": [
+          94.36,
+          29.65
+        ],
+        "note": "经林芝/工布和平西进"
+      },
+      {
+        "date": "1951-10-26",
+        "lonLat": [
+          91.13,
+          29.65
+        ],
+        "note": "拉萨入城式"
+      },
+      {
+        "date": "1951-11-01",
+        "lonLat": [
+          91.13,
+          29.65
+        ],
+        "note": "进驻拉萨"
+      }
+    ]
+  },
+  {
+    "id": "wx_cpc_huanye_sd",
+    "shortLabel": "华野山东兵团",
+    "fullName": "华东野战军山东兵团（许世友 / 谭震林）",
+    "factionId": "cpc",
+    "initialRegionId": "weixian",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约12万",
+    "troopsScope": "campaign",
+    "initialSpotted": true,
+    "activeFrom": "1948-04-18",
+    "activeUntil": "1948-05-02",
+    "commandGroup": {
+      "id": "huaye",
+      "label": "华野",
+      "symbol": "square",
+      "accentColor": "#ffd166"
+    },
+    "role": "机动主力",
+    "commander": "许世友、谭震林",
+    "equipment": "步兵纵队与炮兵",
+    "mission": "胶济线春季攻势，攻克潍县",
+    "historicalNote": "1948年4月华东野战军山东兵团经激战于4月27日解放潍县，使渤海与胶东、鲁中解放区连成一片。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "subUnits": [
+      {
+        "name": "第7、9、13纵队等",
+        "commander": "许世友等",
+        "troopsWan": 12
+      }
+    ],
+    "labelOffset": [
+      -12,
+      -12
+    ],
+    "keyframes": [
+      {
+        "date": "1948-04-18",
+        "lonLat": [
+          118.68,
+          36.78
+        ],
+        "note": "向潍县西城逼近"
+      },
+      {
+        "date": "1948-04-27",
+        "lonLat": [
+          119.16,
+          36.71
+        ],
+        "note": "攻克潍县，打通胶济线"
+      },
+      {
+        "date": "1948-05-02",
+        "lonLat": [
+          118.92,
+          36.68
+        ],
+        "note": "转入整训与西进准备"
+      }
+    ]
+  },
+  {
+    "id": "hd_cpc_jjly",
+    "shortLabel": "晋冀鲁豫主力",
+    "fullName": "晋冀鲁豫军区第1、2、3纵队",
+    "factionId": "cpc",
+    "initialRegionId": "handan",
+    "initialTroopsWan": 6,
+    "troopsDisplay": "约 6 万人",
+    "troopsScope": "含军区配合部队",
+    "initialSpotted": true,
+    "activeFrom": "1945-10-22",
+    "activeUntil": "1945-11-05",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "晋冀鲁豫",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1945_handan",
+    "labelOffset": [
+      -18,
+      -14
+    ],
+    "commander": "刘伯承、邓小平",
+    "mission": "诱敌深入邯郸以南，围歼北上国民党军并争取新8军起义",
+    "historicalNote": "1945年10月24日至11月2日打赢平汉（邯郸）战役，有力迟滞国军北进东北。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "邯郸战役：大规模歼灭战的典范（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0911/c443712-40074767.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1945-10-22",
+        "lonLat": [
+          114.32,
+          36.74
+        ],
+        "note": "集结于邯郸以西、以北准备围歼"
+      },
+      {
+        "date": "1945-10-24",
+        "lonLat": [
+          114.42,
+          36.56
+        ],
+        "note": "对北进国军形成三面包围"
+      },
+      {
+        "date": "1945-10-30",
+        "lonLat": [
+          114.47,
+          36.49
+        ],
+        "note": "策应高树勋新8军起义"
+      },
+      {
+        "date": "1945-11-02",
+        "lonLat": [
+          114.51,
+          36.42
+        ],
+        "note": "围歼马法五部主力结束战斗"
+      }
+    ]
+  },
+  {
+    "id": "hd_kmt_ma",
+    "shortLabel": "马法五部",
+    "fullName": "国民党军第11战区北进主力（第30/40军）",
+    "factionId": "kmt",
+    "initialRegionId": "handan",
+    "initialTroopsWan": 3,
+    "troopsDisplay": "约 3 万人",
+    "troopsScope": "第30军、第40军主力",
+    "initialSpotted": true,
+    "activeFrom": "1945-10-20",
+    "activeUntil": "1945-11-06",
+    "outcome": "eliminated",
+    "resolvedAt": "1945-11-02",
+    "outcomeLabel": "主力被歼",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1945_handan",
+    "labelOffset": [
+      20,
+      10
+    ],
+    "commander": "马法五",
+    "mission": "沿平汉线北上企图打通华北至东北通道",
+    "historicalNote": "11月2日南突失败，马法五被俘。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "邯郸战役：大规模歼灭战的典范（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0911/c443712-40074767.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1945-10-20",
+        "lonLat": [
+          114.42,
+          36.15
+        ],
+        "note": "自漳河一带北上"
+      },
+      {
+        "date": "1945-10-24",
+        "lonLat": [
+          114.49,
+          36.45
+        ],
+        "note": "在邯郸以南被合围"
+      },
+      {
+        "date": "1945-11-02",
+        "lonLat": [
+          114.49,
+          36.38
+        ],
+        "note": "南突受阻主力被歼"
+      }
+    ]
+  },
+  {
+    "id": "hd_kmt_gao",
+    "shortLabel": "高树勋新8军",
+    "fullName": "国民党军新编第8军（高树勋部）",
+    "factionId": "kmt",
+    "initialRegionId": "handan",
+    "initialTroopsWan": 1,
+    "troopsDisplay": "约 1 万人",
+    "troopsScope": "新编第8军",
+    "initialSpotted": true,
+    "activeFrom": "1945-10-22",
+    "activeUntil": "1945-11-03",
+    "outcome": "defected",
+    "resolvedAt": "1945-10-30",
+    "outcomeLabel": "马头镇起义",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "起义部队",
+      "symbol": "circle",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1945_handan",
+    "labelOffset": [
+      18,
+      -14
+    ],
+    "commander": "高树勋",
+    "mission": "原属北进集团西翼，于马头镇通电起义",
+    "historicalNote": "10月30日高树勋率部起义，推动邯郸战役迅速获胜。 1945年10月30日马头镇起义后改编为民主建国军，是解放战争首次成建制起义。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "邯郸战役：大规模歼灭战的典范（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0911/c443712-40074767.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1945-10-22",
+        "lonLat": [
+          114.37,
+          36.41
+        ],
+        "note": "随北进集团展开"
+      },
+      {
+        "date": "1945-10-30",
+        "lonLat": [
+          114.44,
+          36.46
+        ],
+        "note": "马头镇通电起义"
+      }
+    ],
+    "factionTransitions": [
+      {
+        "date": "1945-10-30",
+        "factionId": "cpc",
+        "transitionType": "uprising",
+        "note": "高树勋率新8军在马头镇阵前起义，后改编为民主建国军"
+      }
+    ]
+  },
+  {
+    "id": "dt_cpc_jjly",
+    "shortLabel": "晋冀鲁豫主力",
+    "fullName": "晋冀鲁豫野战军主力",
+    "factionId": "cpc",
+    "initialRegionId": "dingtao",
+    "initialTroopsWan": 5,
+    "troopsDisplay": "约 5 万人",
+    "troopsScope": "参战主力概数",
+    "initialSpotted": true,
+    "activeFrom": "1946-09-01",
+    "activeUntil": "1946-09-12",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "晋冀鲁豫",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1946_dingtao",
+    "labelOffset": [
+      -18,
+      -14
+    ],
+    "commander": "刘伯承、邓小平",
+    "mission": "集中优势兵力于大杨湖一带诱歼整编第3师",
+    "historicalNote": "定陶战役共歼敌4个旅约1.7万人。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "定陶战役：“杀鸡用牛刀”（中国共产党新闻网）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2017/0123/c410539-29044077.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1946-09-01",
+        "lonLat": [
+          115.32,
+          35.18
+        ],
+        "note": "定陶以西隐蔽集结"
+      },
+      {
+        "date": "1946-09-03",
+        "lonLat": [
+          115.52,
+          35.09
+        ],
+        "note": "发起大杨湖围攻"
+      },
+      {
+        "date": "1946-09-08",
+        "lonLat": [
+          115.57,
+          35.07
+        ],
+        "note": "全歼整编第3师等部"
+      }
+    ]
+  },
+  {
+    "id": "dt_kmt_3div",
+    "shortLabel": "整编第3师",
+    "fullName": "国民党军整编第3师（赵锡田部）",
+    "factionId": "kmt",
+    "initialRegionId": "dingtao",
+    "initialTroopsWan": 1.7,
+    "troopsDisplay": "约 1.7 万人",
+    "troopsScope": "含配属旅概数",
+    "initialSpotted": true,
+    "activeFrom": "1946-09-01",
+    "activeUntil": "1946-09-12",
+    "outcome": "eliminated",
+    "resolvedAt": "1946-09-08",
+    "outcomeLabel": "大杨湖被歼",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1946_dingtao",
+    "labelOffset": [
+      20,
+      12
+    ],
+    "commander": "赵锡田",
+    "mission": "进犯冀鲁豫解放区，孤军突出至定陶大杨湖",
+    "historicalNote": "1946年9月7日被全歼，师长赵锡田被俘。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "定陶战役：“杀鸡用牛刀”（中国共产党新闻网）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2017/0123/c410539-29044077.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1946-09-01",
+        "lonLat": [
+          115.68,
+          34.86
+        ],
+        "note": "自兰封/曹县方向北进"
+      },
+      {
+        "date": "1946-09-03",
+        "lonLat": [
+          115.57,
+          35.07
+        ],
+        "note": "于定陶大杨湖陷围"
+      },
+      {
+        "date": "1946-09-08",
+        "lonLat": [
+          115.57,
+          35.07
+        ],
+        "note": "主力覆没"
+      }
+    ]
+  },
+  {
+    "id": "sb_cpc_huanye",
+    "shortLabel": "山野·华野主力",
+    "fullName": "山东野战军与华中野战军联合部队",
+    "factionId": "cpc",
+    "initialRegionId": "subei",
+    "initialTroopsWan": null,
+    "troopsDisplay": "参战主力",
+    "troopsScope": "山野与华野协同部队",
+    "initialSpotted": true,
+    "activeFrom": "1946-12-13",
+    "activeUntil": "1946-12-22",
+    "commandGroup": {
+      "id": "huaye",
+      "label": "华野",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1946_subei",
+    "labelOffset": [
+      -18,
+      -14
+    ],
+    "commander": "陈毅、粟裕",
+    "mission": "分割整编第69师与整编第11师，集中歼灭戴之奇部",
+    "historicalNote": "宿北战役为山野、华野首次统一指挥协同大捷。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "宿北战役：华东战区第一个转折的标志（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0418/c443712-32666915.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1946-12-13",
+        "lonLat": [
+          118.42,
+          34.18
+        ],
+        "note": "宿迁东北集结待机"
+      },
+      {
+        "date": "1946-12-15",
+        "lonLat": [
+          118.31,
+          34.01
+        ],
+        "note": "抢占峰山发起合围"
+      },
+      {
+        "date": "1946-12-19",
+        "lonLat": [
+          118.28,
+          33.96
+        ],
+        "note": "全歼整编第69师"
+      }
+    ]
+  },
+  {
+    "id": "sb_kmt_69div",
+    "shortLabel": "整编第69师",
+    "fullName": "国民党军整编第69师（戴之奇部）",
+    "factionId": "kmt",
+    "initialRegionId": "subei",
+    "initialTroopsWan": null,
+    "troopsDisplay": "整编师主力",
+    "troopsScope": "含师部及所属各旅",
+    "initialSpotted": true,
+    "activeFrom": "1946-12-13",
+    "activeUntil": "1946-12-23",
+    "outcome": "eliminated",
+    "resolvedAt": "1946-12-19",
+    "outcomeLabel": "峰山覆没",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1946_subei",
+    "labelOffset": [
+      20,
+      12
+    ],
+    "commander": "戴之奇",
+    "mission": "沿宿迁向新安镇推进，在峰山/晓店子陷入孤立",
+    "historicalNote": "12月18—19日全军覆没，师长戴之奇自杀。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "宿北战役：华东战区第一个转折的标志（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0418/c443712-32666915.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1946-12-13",
+        "lonLat": [
+          118.18,
+          33.82
+        ],
+        "note": "由宿迁北进"
+      },
+      {
+        "date": "1946-12-15",
+        "lonLat": [
+          118.28,
+          33.96
+        ],
+        "note": "在峰山一带遭分割包围"
+      },
+      {
+        "date": "1946-12-19",
+        "lonLat": [
+          118.28,
+          33.96
+        ],
+        "note": "全军覆没"
+      }
+    ]
+  },
+  {
+    "id": "lxn_cpc_ld",
+    "shortLabel": "刘邓大军",
+    "fullName": "晋冀鲁豫野战军第1、2、3、6纵队",
+    "factionId": "cpc",
+    "initialRegionId": "dingtao",
+    "initialTroopsWan": 12,
+    "troopsDisplay": "约 12 万人",
+    "troopsScope": "4个主力纵队渡河概数",
+    "initialSpotted": true,
+    "activeFrom": "1947-06-28",
+    "activeUntil": "1947-07-28",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "晋冀鲁豫",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_luxinan",
+    "labelOffset": [
+      -18,
+      -14
+    ],
+    "commander": "刘伯承、邓小平",
+    "mission": "强渡黄河发起鲁西南战役，围歼整编第66师打通南进通道",
+    "historicalNote": "1947年6月30日夜强渡黄河，7月28日攻克羊山集，随即由同一主力编组衔接挺进大别山（无双线重复）。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "鲁西南战役：刘邓大军千里跃进的奠基之战（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0918/c443712-40079792.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-06-28",
+        "lonLat": [
+          115.6,
+          35.85
+        ],
+        "note": "冀鲁豫黄河北岸待渡"
+      },
+      {
+        "date": "1947-06-30",
+        "lonLat": [
+          115.65,
+          35.62
+        ],
+        "note": "强渡黄河突破防线"
+      },
+      {
+        "date": "1947-07-10",
+        "lonLat": [
+          115.57,
+          35.07
+        ],
+        "note": "攻克定陶/六营集方向"
+      },
+      {
+        "date": "1947-07-14",
+        "lonLat": [
+          116.22,
+          35.16
+        ],
+        "note": "向羊山集合围"
+      },
+      {
+        "date": "1947-07-28",
+        "lonLat": [
+          116.29,
+          35.12
+        ],
+        "note": "攻克羊山集全歼整编66师"
+      }
+    ]
+  },
+  {
+    "id": "lxn_kmt_66div",
+    "shortLabel": "整编第66师",
+    "fullName": "国民党军整编第66师（宋瑞珂部）",
+    "factionId": "kmt",
+    "initialRegionId": "yangshanji",
+    "initialTroopsWan": null,
+    "troopsDisplay": "整编师主力",
+    "troopsScope": "含师部及所属各旅",
+    "initialSpotted": true,
+    "activeFrom": "1947-07-10",
+    "activeUntil": "1947-08-01",
+    "outcome": "eliminated",
+    "resolvedAt": "1947-07-28",
+    "outcomeLabel": "羊山集被歼",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_luxinan",
+    "labelOffset": [
+      20,
+      12
+    ],
+    "commander": "宋瑞珂",
+    "mission": "固守羊山集要点阻遏刘邓大军南进",
+    "historicalNote": "7月28日羊山集制高点失守，师长宋瑞珂被俘。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "鲁西南战役：刘邓大军千里跃进的奠基之战（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0918/c443712-40079792.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-07-10",
+        "lonLat": [
+          116.42,
+          35.06
+        ],
+        "note": "退守金乡以北羊山集"
+      },
+      {
+        "date": "1947-07-14",
+        "lonLat": [
+          116.29,
+          35.12
+        ],
+        "note": "依托羊山集固守待援"
+      },
+      {
+        "date": "1947-07-28",
+        "lonLat": [
+          116.29,
+          35.12
+        ],
+        "note": "被全歼于羊山集"
+      }
+    ]
+  },
+  {
+    "id": "xf_cpc_zy",
+    "shortLabel": "中野6纵·军区",
+    "fullName": "中原野战军第6纵队及桐柏/陕南军区部队",
+    "factionId": "cpc",
+    "initialRegionId": "xiangfan",
+    "initialTroopsWan": null,
+    "troopsDisplay": "共14个团",
+    "troopsScope": "中野6纵及桐柏、陕南主力",
+    "initialSpotted": true,
+    "activeFrom": "1948-06-30",
+    "activeUntil": "1948-07-20",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "中野",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_xiangfan",
+    "labelOffset": [
+      -18,
+      -14
+    ],
+    "commander": "王宏坤、王近山",
+    "mission": "刀劈三关攻克樊城、襄阳，活捉康泽",
+    "historicalNote": "1948年7月16日解放襄樊，全歼守军约2万人。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "“襄阳特功团”战旗——刀劈三关力克襄阳（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0514/c443712-32685598.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-06-30",
+        "lonLat": [
+          111.96,
+          32.16
+        ],
+        "note": "向襄樊外围机动合围"
+      },
+      {
+        "date": "1948-07-02",
+        "lonLat": [
+          112.1,
+          32.07
+        ],
+        "note": "展开外围突破"
+      },
+      {
+        "date": "1948-07-16",
+        "lonLat": [
+          112.14,
+          32.04
+        ],
+        "note": "攻克襄阳核心城防"
+      }
+    ]
+  },
+  {
+    "id": "xf_kmt_kang",
+    "shortLabel": "康泽守军",
+    "fullName": "国民党第15绥靖区（康泽部）",
+    "factionId": "kmt",
+    "initialRegionId": "xiangfan",
+    "initialTroopsWan": 2,
+    "troopsDisplay": "约 2 万人",
+    "troopsScope": "第15绥靖区守军",
+    "initialSpotted": true,
+    "activeFrom": "1948-06-30",
+    "activeUntil": "1948-07-20",
+    "outcome": "eliminated",
+    "resolvedAt": "1948-07-16",
+    "outcomeLabel": "襄阳被克",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军守军",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1948_xiangfan",
+    "labelOffset": [
+      20,
+      12
+    ],
+    "commander": "康泽",
+    "mission": "据守汉水南北襄阳、樊城要冲",
+    "historicalNote": "7月16日城破，司令官康泽被活捉。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "“襄阳特功团”战旗——刀劈三关力克襄阳（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0514/c443712-32685598.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-06-30",
+        "lonLat": [
+          112.14,
+          32.04
+        ],
+        "note": "凭城固守襄阳、樊城"
+      },
+      {
+        "date": "1948-07-16",
+        "lonLat": [
+          112.14,
+          32.04
+        ],
+        "note": "守军覆没，康泽被俘"
+      }
+    ]
+  },
+  {
+    "id": "jd_cpc_dongxian",
+    "shortLabel": "华野东线兵团",
+    "fullName": "华东野战军东线兵团（许世友部）",
+    "factionId": "cpc",
+    "initialRegionId": "laiyang",
+    "initialTroopsWan": null,
+    "troopsDisplay": "东线兵团主力",
+    "troopsScope": "含第9、13纵队等",
+    "initialSpotted": true,
+    "activeFrom": "1947-09-01",
+    "activeUntil": "1947-12-03",
+    "commandGroup": {
+      "id": "huaye",
+      "label": "华野",
+      "symbol": "square",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_jiaodong",
+    "labelOffset": [
+      -18,
+      -14
+    ],
+    "commander": "许世友、谭震林",
+    "mission": "胶东内线机动牵制并反击国民党军重点进攻",
+    "historicalNote": "按月级范围 1947-09-01—11-30 轻量呈现东线拉锯与反攻。",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "反客为主的胶东保卫战（中国共产党新闻网）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2022/1025/c443712-32551124.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-09-01",
+        "lonLat": [
+          120.42,
+          36.88
+        ],
+        "note": "胶东内线防御部署"
+      },
+      {
+        "date": "1947-10-15",
+        "lonLat": [
+          120.95,
+          37.18
+        ],
+        "note": "向东机动诱敌反击"
+      },
+      {
+        "date": "1947-11-30",
+        "lonLat": [
+          120.71,
+          36.98
+        ],
+        "note": "转入反攻稳守莱阳一带"
+      }
+    ]
+  },
+  {
+    "id": "jd_kmt_fan",
+    "shortLabel": "范汉杰集团",
+    "fullName": "国民党军胶东兵团（范汉杰集团）",
+    "factionId": "kmt",
+    "initialRegionId": "laiyang",
+    "initialTroopsWan": null,
+    "troopsDisplay": "胶东进攻兵团",
+    "troopsScope": "多路重点进攻部队",
+    "initialSpotted": true,
+    "activeFrom": "1947-09-01",
+    "activeUntil": "1947-12-04",
+    "outcome": "withdrew",
+    "resolvedAt": "1947-11-30",
+    "outcomeLabel": "攻势受挫",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1947_jiaodong",
+    "labelOffset": [
+      20,
+      12
+    ],
+    "commander": "范汉杰",
+    "mission": "向胶东半岛实施重点进攻",
+    "historicalNote": "因损兵严重且遭反击被迫收缩。",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "反客为主的胶东保卫战（中国共产党新闻网）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2022/1025/c443712-32551124.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-09-01",
+        "lonLat": [
+          120.02,
+          36.68
+        ],
+        "note": "自胶济路东进胶东"
+      },
+      {
+        "date": "1947-10-15",
+        "lonLat": [
+          120.78,
+          37.02
+        ],
+        "note": "深入莱阳以东遭袭"
+      },
+      {
+        "date": "1947-11-30",
+        "lonLat": [
+          120.22,
+          36.75
+        ],
+        "note": "攻势受挫西撤"
+      }
+    ]
+  },
+  {
+    "id": "xc_cpc_sw",
+    "shortLabel": "西南军区进军部",
+    "fullName": "解放军第44师、第184师等部",
+    "factionId": "cpc",
+    "initialRegionId": "xichang",
+    "initialTroopsWan": null,
+    "troopsDisplay": "南北两路夹击",
+    "troopsScope": "第184师（北）与第44师（南）",
+    "initialSpotted": true,
+    "activeFrom": "1950-03-12",
+    "activeUntil": "1950-04-10",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "二野/西南",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1950_xichang",
+    "labelOffset": [
+      -18,
+      -14
+    ],
+    "commander": "向守志、林彬",
+    "mission": "南北夹击解放西昌，结束祖国大陆正面战事",
+    "historicalNote": "3月27日解放西昌城，4月初战役胜利结束。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "西昌战役：歼灭大陆国民党军最后一仗（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0228/c443712-32632759.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1950-03-12",
+        "lonLat": [
+          102.72,
+          26.82
+        ],
+        "note": "南路部队自滇北渡金沙江北进"
+      },
+      {
+        "date": "1950-03-27",
+        "lonLat": [
+          102.26,
+          27.89
+        ],
+        "note": "攻占西昌机场并入城"
+      },
+      {
+        "date": "1950-04-07",
+        "lonLat": [
+          102.26,
+          27.89
+        ],
+        "note": "肃清残敌战役结束"
+      }
+    ]
+  },
+  {
+    "id": "xc_kmt_he",
+    "shortLabel": "西昌守军残部",
+    "fullName": "国民党西昌军政残部（胡宗南/贺国光）",
+    "factionId": "kmt",
+    "initialRegionId": "xichang",
+    "initialTroopsWan": 1.8,
+    "troopsDisplay": "约 1.8 万人",
+    "troopsScope": "歼灭/起义/投诚合计概数",
+    "initialSpotted": true,
+    "activeFrom": "1950-03-12",
+    "activeUntil": "1950-04-10",
+    "outcome": "eliminated",
+    "resolvedAt": "1950-04-07",
+    "outcomeLabel": "被歼/溃散",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军残部",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1950_xichang",
+    "labelOffset": [
+      20,
+      12
+    ],
+    "commander": "胡宗南、贺国光",
+    "mission": "企图固守西昌作为西南大陆最后据点",
+    "historicalNote": "3月27日胡宗南乘机逃往海南，4月初残部被肃清。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "西昌战役：歼灭大陆国民党军最后一仗（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0228/c443712-32632759.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1950-03-12",
+        "lonLat": [
+          102.26,
+          27.89
+        ],
+        "note": "固守西昌地区"
+      },
+      {
+        "date": "1950-04-07",
+        "lonLat": [
+          102.26,
+          27.89
+        ],
+        "note": "残部覆灭/溃散"
+      }
+    ]
+  },
+  {
+    "id": "sd_cpc_jjly",
+    "shortLabel": "晋冀鲁豫主力",
+    "fullName": "晋冀鲁豫军区太行、太岳、冀南纵队",
+    "factionId": "cpc",
+    "initialRegionId": "changzhi",
+    "initialTroopsWan": 3.1,
+    "troopsDisplay": "约 3.1 万人",
+    "troopsScope": "太行、太岳、冀南纵队主力",
+    "initialSpotted": true,
+    "activeFrom": "1945-09-10",
+    "activeUntil": "1945-10-15",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "晋冀鲁豫",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "main",
+    "campaignId": "evt_1945_shangdang",
+    "labelOffset": [
+      -18,
+      -14
+    ],
+    "commander": "刘伯承、邓小平",
+    "mission": "围点打援收复上党，歼灭阎锡山进攻部队",
+    "historicalNote": "1945年9月10日至10月12日进行上党战役，有力配合重庆谈判。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "上党战役兵力部署与战果"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1945-09-10",
+        "lonLat": [
+          113.45,
+          36.42
+        ],
+        "note": "太行、太岳、冀南主力集结进击上党"
+      },
+      {
+        "date": "1945-09-18",
+        "lonLat": [
+          113.24,
+          36.28
+        ],
+        "note": "收复襄垣、屯留，迫近长治"
+      },
+      {
+        "date": "1945-09-29",
+        "lonLat": [
+          113.18,
+          36.22
+        ],
+        "note": "合围长治并部署老爷山打援"
+      },
+      {
+        "date": "1945-10-08",
+        "lonLat": [
+          113.05,
+          36.14
+        ],
+        "note": "击溃太原援军后围歼突围之敌"
+      },
+      {
+        "date": "1945-10-12",
+        "lonLat": [
+          112.96,
+          36.12
+        ],
+        "note": "于沁河东岸围歼史泽波部主力"
+      }
+    ]
+  },
+  {
+    "id": "sd_kmt_shi",
+    "shortLabel": "史泽波第19军",
+    "fullName": "阎锡山部第19军及上党守备部队",
+    "factionId": "kmt",
+    "initialRegionId": "changzhi",
+    "initialTroopsWan": null,
+    "troopsDisplay": "待核实（全役歼阎军约3.5万人）",
+    "troopsScope": "含第19军及守备、增援各部，无分部精确核实人数",
+    "initialSpotted": true,
+    "activeFrom": "1945-09-10",
+    "activeUntil": "1945-10-15",
+    "outcome": "eliminated",
+    "resolvedAt": "1945-10-12",
+    "outcomeLabel": "突围被歼",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "阎锡山部",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1945_shangdang",
+    "labelOffset": [
+      20,
+      10
+    ],
+    "commander": "史泽波",
+    "mission": "进占长治及上党各县，突围西逃失败",
+    "historicalNote": "10月8日弃城向西突围，10月12日于沁河东岸被歼，史泽波被俘。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "上党战役第19军突围被歼"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1945-09-10",
+        "lonLat": [
+          113.12,
+          36.2
+        ],
+        "note": "进占长治及上党各县"
+      },
+      {
+        "date": "1945-09-29",
+        "lonLat": [
+          113.12,
+          36.2
+        ],
+        "note": "固守长治待援"
+      },
+      {
+        "date": "1945-10-08",
+        "lonLat": [
+          113.03,
+          36.16
+        ],
+        "note": "弃城向西突围"
+      },
+      {
+        "date": "1945-10-12",
+        "lonLat": [
+          112.94,
+          36.12
+        ],
+        "note": "于沁河东岸被歼，史泽波被俘"
+      }
+    ]
+  },
+  {
+    "id": "nw_19bg_clamp",
+    "shortLabel": "第19兵团(钳马)",
+    "fullName": "中国人民解放军第19兵团（杨得志部）",
+    "factionId": "cpc",
+    "initialRegionId": "xian",
+    "initialTroopsWan": null,
+    "troopsDisplay": "牵制兵团（待核实）",
+    "troopsScope": "礼泉/乾县/泾河钳制二马及六盘山任山河分割青马宁马（含于一野编制内，不计入兵力总和）",
+    "initialSpotted": true,
+    "activeFrom": "1949-07-09",
+    "activeUntil": "1949-08-08",
+    "commandGroup": {
+      "id": "nw_clamp",
+      "label": "钳制集团",
+      "symbol": "square",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "blocking",
+    "campaignId": "evt_1949_northwest",
+    "labelOffset": [
+      16,
+      -14
+    ],
+    "commander": "杨得志",
+    "mission": "乾县、礼泉、泾河一线牵制青马与宁马，8月1日于六盘山任山河方向分割二马",
+    "historicalNote": "扶眉战役期间执行“钳马打胡”牵制任务，随后在六盘山任山河地区隔开马步芳与马鸿逵集团。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "第19兵团钳制二马与任山河作战"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-07-09",
+        "lonLat": [
+          108.45,
+          34.48
+        ],
+        "mission": "礼泉一线展开，准备牵制"
+      },
+      {
+        "date": "1949-07-10",
+        "lonLat": [
+          108.23,
+          34.53
+        ],
+        "mission": "乾县、泾河一线钳制“青马”“宁马”"
+      },
+      {
+        "date": "1949-07-14",
+        "lonLat": [
+          108.15,
+          34.58
+        ],
+        "mission": "保持北翼钳制态势，保障扶眉收口"
+      },
+      {
+        "date": "1949-07-26",
+        "lonLat": [
+          106.75,
+          35.42
+        ],
+        "mission": "西进六盘山方向"
+      },
+      {
+        "date": "1949-08-01",
+        "lonLat": [
+          106.25,
+          35.98
+        ],
+        "mission": "六盘山任山河一线分割“青马”与“宁马”"
+      },
+      {
+        "date": "1949-08-05",
+        "lonLat": [
+          105.95,
+          36.12
+        ],
+        "mission": "巩固分割态势，配合兰州方向"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "cpc_1ye_1949",
+        "type": "reorganize",
+        "note": "一野战斗编成（第19兵团），负责钳马与分割"
+      }
+    ]
+  },
+  {
+    "id": "nw_2bg_4corps_infil",
+    "shortLabel": "第4军(穿插断路)",
+    "fullName": "第一野战军第2兵团第4军",
+    "factionId": "cpc",
+    "initialRegionId": "fumei",
+    "initialTroopsWan": null,
+    "troopsDisplay": "穿插主力（待核实）",
+    "troopsScope": "连夜急行穿插罗局镇、眉县车站，切断胡部西逃宝鸡退路（含于一野编制内，不计入兵力总和）",
+    "initialSpotted": false,
+    "activeFrom": "1949-07-10",
+    "activeUntil": "1949-07-17",
+    "commandGroup": {
+      "id": "nw_infil",
+      "label": "穿插迂回",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_fumei",
+    "labelOffset": [
+      -20,
+      14
+    ],
+    "commander": "许光达（第2兵团）",
+    "mission": "从胡、马结合部大胆隐蔽穿插，抢占罗局镇、眉县车站切断陇海线退路",
+    "historicalNote": "1949年7月10日晚第4军冒雨急行绕后堵口（坐标直线约46 km，绕行山地实际行军70余公里），成为扶眉战役全歼胡宗南主力的关键一击。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "第2兵团第4军罗局镇穿插堵口"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-07-10",
+        "lonLat": [
+          108.18,
+          34.42
+        ],
+        "spotted": false,
+        "mission": "自胡、马防区结合部隐蔽穿插"
+      },
+      {
+        "date": "1949-07-11",
+        "lonLat": [
+          107.72,
+          34.25
+        ],
+        "spotted": true,
+        "mission": "急行70余公里抢占罗局镇、眉县车站，切断陇海线退路"
+      },
+      {
+        "date": "1949-07-12",
+        "lonLat": [
+          107.74,
+          34.26
+        ],
+        "spotted": true,
+        "mission": "堵口死守，抗击胡部西突宝鸡"
+      },
+      {
+        "date": "1949-07-14",
+        "lonLat": [
+          107.84,
+          34.28
+        ],
+        "spotted": true,
+        "mission": "配合第1、第18兵团合围收口"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "cpc_1ye_1949",
+        "type": "reorganize",
+        "note": "一野第2兵团第4军穿插分队"
+      }
+    ]
+  },
+  {
+    "id": "nw_1bg_linxia_flank",
+    "shortLabel": "第1兵团(迂回临夏)",
+    "fullName": "第一野战军第1兵团（王震部，附第62军）",
+    "factionId": "cpc",
+    "initialRegionId": "lanzhou",
+    "initialTroopsWan": null,
+    "troopsDisplay": "左兵团（第1/2/62军）",
+    "troopsScope": "左兵团（第1/2/62军）西南大迂回临夏、威胁西宁（含于一野编制内，不计入兵力总和）",
+    "initialSpotted": false,
+    "activeFrom": "1949-08-12",
+    "activeUntil": "1949-09-08",
+    "commandGroup": {
+      "id": "nw_flank",
+      "label": "迂回临夏",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_lanzhou",
+    "labelOffset": [
+      -24,
+      14
+    ],
+    "commander": "王震",
+    "mission": "经武山、陇西、渭源、临洮、康乐大迂回临夏威胁西宁；兰州破城后渡河追击西宁",
+    "historicalNote": "8月22日进占临夏形成北逼西宁态势，迫使马步芳回防，9月5日解放西宁。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "第1兵团迂回临夏与解放西宁"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-08-12",
+        "lonLat": [
+          104.89,
+          34.72
+        ],
+        "spotted": false,
+        "mission": "自武山出发，实施西南大迂回"
+      },
+      {
+        "date": "1949-08-15",
+        "lonLat": [
+          104.63,
+          35
+        ],
+        "spotted": false,
+        "mission": "经陇西隐蔽西进"
+      },
+      {
+        "date": "1949-08-17",
+        "lonLat": [
+          104.21,
+          35.14
+        ],
+        "spotted": false,
+        "mission": "经渭源向临洮方向穿插"
+      },
+      {
+        "date": "1949-08-19",
+        "lonLat": [
+          103.86,
+          35.38
+        ],
+        "spotted": false,
+        "mission": "经临洮继续向西南机动"
+      },
+      {
+        "date": "1949-08-20",
+        "lonLat": [
+          103.71,
+          35.37
+        ],
+        "spotted": false,
+        "mission": "经康乐逼近临夏"
+      },
+      {
+        "date": "1949-08-22",
+        "lonLat": [
+          103.21,
+          35.6
+        ],
+        "spotted": true,
+        "mission": "迂回进占临夏，威胁西宁迫马回防"
+      },
+      {
+        "date": "1949-08-26",
+        "lonLat": [
+          103.05,
+          35.88
+        ],
+        "spotted": true,
+        "mission": "兰州破城后准备渡河追击西宁"
+      },
+      {
+        "date": "1949-09-05",
+        "lonLat": [
+          101.82,
+          36.55
+        ],
+        "spotted": true,
+        "mission": "兵临西宁南郊，协同第1军进驻西宁"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "cpc_1ye_1949",
+        "type": "reorganize",
+        "note": "一野第1兵团迂回临夏/西宁方向"
+      }
+    ]
+  },
+  {
+    "id": "sw_2ye_cut_yunnan",
+    "shortLabel": "二野迂回支队",
+    "fullName": "第二野战军川南/入滇迂回兵团",
+    "factionId": "cpc",
+    "initialRegionId": "guiyang",
+    "initialTroopsWan": null,
+    "troopsDisplay": "迂回主力（待核实）",
+    "troopsScope": "自贵阳分兵西出宜宾/泸州、乐山大迂回截断胡宗南集团南逃入滇退路（含于二野编制内，不计入兵力总和）",
+    "initialSpotted": true,
+    "activeFrom": "1949-11-15",
+    "activeUntil": "1950-01-05",
+    "commandGroup": {
+      "id": "zhongye_flank",
+      "label": "迂回断路",
+      "symbol": "square",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "blocking",
+    "campaignId": "evt_1949_southwest",
+    "labelOffset": [
+      -28,
+      16
+    ],
+    "commander": "刘伯承、邓小平（二野前委）",
+    "mission": "绕南线经贵阳、川南大迂回，封死胡宗南集团南逃入滇退路",
+    "historicalNote": "按“大迂回、大包围、断其退路”方针，二野主力南出贵州后西指川南，配合一野南下形成对成都盆地的袋形合围。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "西南战役南线大迂回断敌入滇退路"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-11-15",
+        "lonLat": [
+          106.58,
+          26.72
+        ],
+        "spotted": true,
+        "mission": "自贵阳分兵西出，腰斩西南敌军退往云南通道"
+      },
+      {
+        "date": "1949-12-05",
+        "lonLat": [
+          104.64,
+          28.75
+        ],
+        "spotted": true,
+        "mission": "西出川南宜宾/泸州，封死入滇干道"
+      },
+      {
+        "date": "1949-12-20",
+        "lonLat": [
+          103.77,
+          29.55
+        ],
+        "spotted": true,
+        "mission": "控制乐山方向，阻断胡宗南集团南逃"
+      },
+      {
+        "date": "1949-12-27",
+        "lonLat": [
+          103.65,
+          30.6
+        ],
+        "spotted": true,
+        "mission": "合围成都西侧，配合解放成都"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "sw_2ye",
+        "type": "reorganize",
+        "note": "解放贵阳后自二野主力分兵西进川南封死入滇"
+      }
+    ]
+  },
+  {
+    "id": "hb_4ye_135",
+    "shortLabel": "第135师(钢钉)",
+    "fullName": "第四野战军第45军第135师",
+    "factionId": "cpc",
+    "initialRegionId": "changsha",
+    "initialTroopsWan": null,
+    "troopsDisplay": "穿插钢钉（待核实）",
+    "troopsScope": "衡宝战役孤军深入沙坪/灵官殿，阻截白崇禧主力南逃",
+    "initialSpotted": false,
+    "activeFrom": "1949-09-28",
+    "activeUntil": "1949-10-20",
+    "commandGroup": {
+      "id": "hb_infil",
+      "label": "穿插钢钉",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_hengbao",
+    "labelOffset": [
+      14,
+      16
+    ],
+    "commander": "丁盛（第135师师长）",
+    "mission": "隐蔽穿插沙坪/灵官殿，如钢钉般卡住白崇禧主力南撤退路",
+    "historicalNote": "衡宝战役中第135师孤军楔入白崇禧集团腹地灵官殿一带死战不退，为四野主力远距离包抄合围赢得决定性时间。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "衡宝战役第135师灵官殿穿插"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-09-28",
+        "lonLat": [
+          111.55,
+          27.25
+        ],
+        "spotted": false,
+        "mission": "隐蔽向沙坪/灵官殿方向纵深穿插"
+      },
+      {
+        "date": "1949-10-03",
+        "lonLat": [
+          111.72,
+          27.08
+        ],
+        "spotted": false,
+        "mission": "楔入白崇禧主力腹地灵官殿"
+      },
+      {
+        "date": "1949-10-07",
+        "lonLat": [
+          111.72,
+          27.08
+        ],
+        "spotted": true,
+        "mission": "暴露死扛，死死钉住敌第7军主力"
+      },
+      {
+        "date": "1949-10-16",
+        "lonLat": [
+          111.88,
+          26.95
+        ],
+        "spotted": true,
+        "mission": "配合四野主力完成衡宝大合围"
+      }
+    ]
+  },
+  {
+    "id": "lg_4bg_chengeng",
+    "shortLabel": "第4兵团(陈赓)",
+    "fullName": "第二野战军第4兵团（陈赓）",
+    "factionId": "cpc",
+    "initialRegionId": "guangzhou",
+    "initialTroopsWan": null,
+    "troopsDisplay": "追击兵团（待核实）",
+    "troopsScope": "经江西、广东/广州、雷州、广西远距离超前包抄，断敌退往海南与境外之路（隶属二野，协同四野两广追击，不另计兵力总和）",
+    "initialSpotted": true,
+    "activeFrom": "1949-10-02",
+    "activeUntil": "1949-12-19",
+    "commandGroup": {
+      "id": "lg_pursuit",
+      "label": "南线追击",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_guangxi",
+    "labelOffset": [
+      16,
+      14
+    ],
+    "commander": "陈赓（司令员兼政委）",
+    "mission": "沿江西—广州—雷州—广西远距离超前包抄，切断白崇禧集团逃往海南与境外退路",
+    "historicalNote": "陈赓第4兵团协同四野发起广东及广西战役，经雷州半岛与桂南封死海上与陆上南逃通道。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "第4兵团两广南线追击与超前包抄"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-10-02",
+        "lonLat": [
+          114.93,
+          25.83
+        ],
+        "spotted": true,
+        "mission": "自江西赣州南下发起广东战役"
+      },
+      {
+        "date": "1949-10-08",
+        "lonLat": [
+          113.6,
+          24.81
+        ],
+        "spotted": true,
+        "mission": "突破韶关，直逼广州"
+      },
+      {
+        "date": "1949-10-14",
+        "lonLat": [
+          113.26,
+          23.13
+        ],
+        "spotted": true,
+        "mission": "协同解放广州，迅速西进追击"
+      },
+      {
+        "date": "1949-10-26",
+        "lonLat": [
+          111.98,
+          21.86
+        ],
+        "spotted": true,
+        "mission": "沿粤西阳江/茂名一线截击南逃敌军"
+      },
+      {
+        "date": "1949-11-24",
+        "lonLat": [
+          110.36,
+          21.27
+        ],
+        "spotted": true,
+        "mission": "控制雷州/湛江，断敌渡海退往海南岛"
+      },
+      {
+        "date": "1949-12-04",
+        "lonLat": [
+          108.37,
+          22.82
+        ],
+        "spotted": true,
+        "mission": "抵近南宁/钦州，封锁桂南出海口"
+      },
+      {
+        "date": "1949-12-11",
+        "lonLat": [
+          106.72,
+          21.97
+        ],
+        "spotted": true,
+        "mission": "进抵桂南边境及滇南方向，截断境外退路，衔接滇南战役"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "sw_2ye",
+        "type": "reorganize",
+        "note": "二野第4兵团奉命南下执行两广追击任务"
+      }
+    ]
+  },
+  {
+    "id": "mlg_6col_cutoff",
+    "shortLabel": "华野6纵(断后路)",
+    "fullName": "华东野战军第6纵队（王必成）",
+    "factionId": "cpc",
+    "initialRegionId": "menglianggu",
+    "initialTroopsWan": null,
+    "troopsDisplay": "断后纵队（待核实）",
+    "troopsScope": "孟良崮战役隐蔽兼程北上抢占垛庄，切断整编第74师退路（含于华野编制内，不计入兵力总和）",
+    "initialSpotted": false,
+    "activeFrom": "1947-05-11",
+    "activeUntil": "1947-05-20",
+    "commandGroup": {
+      "id": "mlg_cutoff",
+      "label": "穿插断后",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1947_menglianggu",
+    "labelOffset": [
+      18,
+      12
+    ],
+    "commander": "王必成（第6纵队司令员）",
+    "mission": "自鲁南隐蔽兼程北上直插垛庄，彻底斩断整编第74师后路",
+    "historicalNote": "华野第1、8纵队两侧迂回割裂，第6纵队日夜急行占领垛庄，完成孟良崮“百万军中取上将首级”的合围闭环。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "孟良崮战役第6纵队穿插垛庄断敌退路"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1947-05-11",
+        "lonLat": [
+          118.22,
+          35.12
+        ],
+        "spotted": false,
+        "mission": "自鲁南白彦/临沂北侧隐蔽兼程北上"
+      },
+      {
+        "date": "1947-05-14",
+        "lonLat": [
+          118.18,
+          35.53
+        ],
+        "spotted": true,
+        "mission": "抢占垛庄，切断整编第74师南撤退路"
+      },
+      {
+        "date": "1947-05-16",
+        "lonLat": [
+          118.28,
+          35.6
+        ],
+        "spotted": true,
+        "mission": "协同1/8纵队完成孟良崮合围全歼74师"
+      }
+    ],
+    "predecessors": [
+      {
+        "unitId": "cpc_huanye_1947",
+        "type": "reorganize",
+        "note": "华东野战军第6纵队穿插断后"
+      }
+    ]
+  },
+  {
+    "id": "km_kmt_8",
+    "shortLabel": "第8军(曹天戈)",
+    "fullName": "国民党军第8军（曹天戈部）",
+    "factionId": "kmt",
+    "initialRegionId": "kunming",
+    "initialTroopsWan": null,
+    "troopsDisplay": "进攻昆明北线（待核实细分）",
+    "initialSpotted": true,
+    "activeFrom": "1949-12-13",
+    "activeUntil": "1949-12-23",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#ffe082"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_kunming_defense",
+    "outcome": "withdrew",
+    "resolvedAt": "1949-12-20",
+    "outcomeLabel": "撤退",
+    "commander": "曹天戈（李弥12-09在昆明被扣押）",
+    "mission": "从昆明北线/西北方向进攻昆明外围，12月20日晚停止进攻撤退",
+    "historicalNote": "1949年12月9日卢汉起义扣押李弥、余程万后，第8军由曹天戈率领反扑昆明北线/西北。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "昆明保卫战"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-12-13",
+        "lonLat": [
+          102.68,
+          25.42
+        ],
+        "mission": "推进至昆明以北外围"
+      },
+      {
+        "date": "1949-12-16",
+        "lonLat": [
+          102.66,
+          25.18
+        ],
+        "mission": "自北线/西北方向进攻昆明"
+      },
+      {
+        "date": "1949-12-20",
+        "lonLat": [
+          102.85,
+          24.48
+        ],
+        "mission": "晚间停止进攻并撤退"
+      }
+    ]
+  },
+  {
+    "id": "km_kmt_26",
+    "shortLabel": "第26军(彭佐熙)",
+    "fullName": "国民党军第26军（彭佐熙部）",
+    "factionId": "kmt",
+    "initialRegionId": "kunming",
+    "initialTroopsWan": null,
+    "troopsDisplay": "进攻昆明东线（待核实细分）",
+    "initialSpotted": true,
+    "activeFrom": "1949-12-13",
+    "activeUntil": "1949-12-23",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#ffe082"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_kunming_defense",
+    "outcome": "withdrew",
+    "resolvedAt": "1949-12-20",
+    "outcomeLabel": "撤退",
+    "commander": "彭佐熙（余程万12-09在昆明被扣押）",
+    "mission": "从昆明东/东南方向进攻昆明外围，12月20日晚被迫撤退",
+    "historicalNote": "1949年12月9日余程万被扣押后，第26军由彭佐熙率领从东/东南方向反扑昆明。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "昆明保卫战"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-12-13",
+        "lonLat": [
+          103.32,
+          24.98
+        ],
+        "mission": "推进至昆明以东外围"
+      },
+      {
+        "date": "1949-12-16",
+        "lonLat": [
+          102.92,
+          24.95
+        ],
+        "mission": "自东/东南方向进攻昆明"
+      },
+      {
+        "date": "1949-12-20",
+        "lonLat": [
+          103.52,
+          24.38
+        ],
+        "mission": "晚间停止进攻并撤退"
+      }
+    ]
+  },
+  {
+    "id": "km_cpc_49div",
+    "shortLabel": "第17军第49师",
+    "fullName": "第二野战军第五兵团第十七军第四十九师",
+    "factionId": "cpc",
+    "initialRegionId": "guiyang",
+    "initialLocationLabel": "贵州方向（二野五兵团）",
+    "initialTroopsWan": null,
+    "troopsDisplay": "驰援部队（待核实细分）",
+    "initialSpotted": true,
+    "activeFrom": "1949-12-18",
+    "activeUntil": "1949-12-26",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "二野",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_kunming_defense",
+    "mission": "自贵州经曲靖急进驰援昆明保卫战",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "二野第5兵团第49师驰援昆明"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-12-18",
+        "lonLat": [
+          104.72,
+          25.77
+        ],
+        "mission": "自贵州方向急进驰援昆明"
+      },
+      {
+        "date": "1949-12-19",
+        "lonLat": [
+          103.8,
+          25.49
+        ],
+        "mission": "经曲靖向昆明推进"
+      },
+      {
+        "date": "1949-12-21",
+        "lonLat": [
+          102.78,
+          25.06
+        ],
+        "mission": "抵达昆明方向接应"
+      }
+    ],
+    "historicalNote": "隶属第二野战军第五兵团（杨勇）、第十七军，奉命由贵州方向经曲靖驰援昆明保卫战。",
+    "confidenceNote": "番号、隶属与驰援任务有战史/档案支持；逐日坐标为估算路线，1949-12-21具体抵达位置待进一步核实。"
+  },
+  {
+    "id": "km_cpc_bianzong",
+    "shortLabel": "滇桂黔边纵队",
+    "fullName": "中国人民解放军滇桂黔边纵队",
+    "factionId": "cpc",
+    "initialRegionId": "kunming",
+    "initialLocationLabel": "昆明外围",
+    "initialTroopsWan": null,
+    "troopsDisplay": "地方武装（待核实细分）",
+    "initialSpotted": true,
+    "activeFrom": "1949-12-13",
+    "activeUntil": "1949-12-23",
+    "commandGroup": {
+      "id": "zhongye",
+      "label": "边纵",
+      "symbol": "diamond",
+      "accentColor": "#f4c95d"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_kunming_defense",
+    "mission": "在昆明外围协同卢汉起义部队保卫昆明",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "滇桂黔边纵队协同昆明保卫战"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-12-13",
+        "lonLat": [
+          102.52,
+          24.85
+        ],
+        "mission": "在昆明外围机动配合"
+      },
+      {
+        "date": "1949-12-20",
+        "lonLat": [
+          102.68,
+          24.98
+        ],
+        "mission": "协同击退进攻，保卫战胜利结束"
+      }
+    ]
+  },
+  {
+    "id": "pj_kmt_tanggu",
+    "shortLabel": "塘沽守军",
+    "fullName": "国民党塘沽守军（侯镜如/海上撤离部）",
+    "factionId": "kmt",
+    "initialRegionId": "tianjin",
+    "initialLocationLabel": "塘沽",
+    "initialLonLat": [
+      117.65,
+      39.02
+    ],
+    "initialTroopsWan": null,
+    "troopsDisplay": "兵力未单列",
+    "initialSpotted": true,
+    "activeFrom": "1948-12-25",
+    "activeUntil": "1949-01-20",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "国军主力",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1948_pingjin",
+    "outcome": "withdrew",
+    "resolvedAt": "1949-01-17",
+    "outcomeLabel": "海上撤离",
+    "mission": "天津解放后自塘沽港登船南撤，放弃华北海上通道",
+    "confidence": "estimated",
+    "confidenceNote": "1949-01-17海撤事件有战史记录；海上航线节点为示意坐标。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "塘沽解放与守军海撤"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1948-12-25",
+        "lonLat": [
+          117.65,
+          39.02
+        ],
+        "mission": "布防塘沽港区"
+      },
+      {
+        "date": "1949-01-16",
+        "lonLat": [
+          117.65,
+          39.02
+        ],
+        "mission": "天津失守，准备登船海撤"
+      },
+      {
+        "date": "1949-01-17",
+        "lonLat": [
+          118.15,
+          38.85
+        ],
+        "mission": "登船撤出塘沽港（渤海湾方向）"
+      },
+      {
+        "date": "1949-01-20",
+        "lonLat": [
+          119.2,
+          38.3
+        ],
+        "mission": "海上南撤退出平津战场"
+      }
+    ]
+  },
+  {
+    "id": "dj_3ye_25_75",
+    "shortLabel": "25军75师",
+    "fullName": "第三野战军第25军第75师",
+    "factionId": "cpc",
+    "initialRegionId": "shanghai",
+    "initialLocationLabel": "崇明岛外围",
+    "initialLonLat": [
+      121.63,
+      31.54
+    ],
+    "initialTroopsWan": null,
+    "troopsDisplay": "兵力未单列",
+    "initialSpotted": true,
+    "activeFrom": "1949-05-30",
+    "activeUntil": "1949-06-05",
+    "commandGroup": {
+      "id": "huanye",
+      "label": "三野",
+      "symbol": "square",
+      "accentColor": "#ff9b71"
+    },
+    "role": "detachment",
+    "campaignId": "evt_1949_crossing",
+    "mission": "执行渡海解放崇明岛任务（6月1日登陆堡镇、6月2日进驻桥镇）",
+    "confidence": "estimated",
+    "confidenceNote": "登陆堡镇与进驻桥镇日期有崇明区政府史料依据；部队具体参战人数未单列。",
+    "sources": [
+      {
+        "title": "崇明区政府：崇明解放的历史",
+        "type": "reference",
+        "url": "https://www.shcm.gov.cn/zjcm/006008/20240529/1976dc3a-2f9d-4c80-9a0c-1c8430457ee2.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-05-30",
+        "lonLat": [
+          121.55,
+          31.42
+        ],
+        "mission": "集结待命准备渡海解放崇明岛"
+      },
+      {
+        "date": "1949-06-01",
+        "lonLat": [
+          121.63,
+          31.54
+        ],
+        "mission": "登陆崇明岛堡镇"
+      },
+      {
+        "date": "1949-06-02",
+        "lonLat": [
+          121.4,
+          31.63
+        ],
+        "mission": "进驻崇明县城桥镇，崇明全境解放"
+      }
+    ]
+  }
+]

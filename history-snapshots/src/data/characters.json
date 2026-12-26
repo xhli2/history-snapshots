@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mao_zedong",
+    "name": "毛泽东",
+    "title": "中共中央主席",
+    "factionId": "cpc",
+    "avatarId": "mao",
+    "description": "1945年8月28日率中共代表团飞抵重庆参加国共谈判。"
+  },
+  {
+    "id": "zhou_enlai",
+    "name": "周恩来",
+    "title": "中共代表团成员",
+    "factionId": "cpc",
+    "avatarId": "zhou",
+    "description": "参与重庆谈判等关键政治交涉。"
+  },
+  {
+    "id": "chiang_kaishek",
+    "name": "蒋介石",
+    "title": "国民政府主席",
+    "factionId": "kmt",
+    "avatarId": "chiang",
+    "description": "1945年在重庆主持战后和平谈判。"
+  },
+  {
+    "id": "liu_deng",
+    "name": "刘伯承·邓小平",
+    "title": "晋冀鲁豫野战军司令员/政委",
+    "factionId": "cpc",
+    "avatarId": "liu_deng",
+    "description": "1947年夏率部实施千里跃进大别山战略突击。"
+  },
+  {
+    "id": "zhang_zhizhong",
+    "name": "张治中",
+    "title": "南京政府和平商谈首席代表",
+    "factionId": "kmt",
+    "avatarId": "scroll",
+    "description": "1949年4月率南京国民政府和平商谈代表团飞赴北平，与中共代表团举行和平谈判。"
+  }
+]

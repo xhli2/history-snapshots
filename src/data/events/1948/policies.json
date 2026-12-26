@@ -1,0 +1,143 @@
+[
+  {
+    "id": "evt_1948_gold_yuan_reform",
+    "date": "1948-08-19",
+    "endDate": "1948-11-30",
+    "type": "policy",
+    "category": "policy",
+    "title": "金圆券改革",
+    "summary": "1948年8月19日，国民政府颁布《财政经济紧急处分令》，发行金圆券强行收兑民间金银外汇并实行限价政策。短期内导致国统区主要工商业城市出现剧烈通胀与经济动荡。",
+    "regionIds": [
+      "shanghai",
+      "nanjing",
+      "tianjin",
+      "guangzhou",
+      "wuhan"
+    ],
+    "milestone": true,
+    "milestoneLabel": "金圆券改革",
+    "factionId": "kmt",
+    "relatedEventIds": [
+      "evt_1948_huaihai_stub"
+    ],
+    "confidence": "disputed",
+    "confidenceNote": "发行时间与法令条文确凿，但各城市实际通胀受损程度口径不一；地图数值为相对经济冲击指数。",
+    "sources": [
+      {
+        "title": "财政经济紧急处分令及金圆券发行办法（1948年8月19日）",
+        "type": "archive",
+        "note": "国民政府总统令与中央银行公告"
+      },
+      {
+        "title": "中国通货膨胀史（1937–1949）",
+        "author": "张嘉璈（相关研究参考）",
+        "type": "monograph",
+        "note": "法币崩溃与金圆券限价政策分析"
+      }
+    ],
+    "patches": {
+      "policy": {
+        "policyId": "pol_gold_yuan_1948",
+        "policyName": "金圆券改革",
+        "factionId": "kmt",
+        "affectedRegionIds": [
+          "shanghai",
+          "nanjing",
+          "tianjin",
+          "guangzhou",
+          "wuhan"
+        ],
+        "badgeText": "限价 / 通胀冲击",
+        "highlightColor": "#ff6b6b",
+        "regionDeltas": [
+          {
+            "regionId": "shanghai",
+            "warModifierDelta": -28,
+            "troopsWanDelta": -0.5,
+            "label": "经济修正 -28"
+          },
+          {
+            "regionId": "nanjing",
+            "warModifierDelta": -24,
+            "troopsWanDelta": -0.5,
+            "label": "经济修正 -24"
+          },
+          {
+            "regionId": "tianjin",
+            "warModifierDelta": -18,
+            "label": "经济修正 -18"
+          },
+          {
+            "regionId": "guangzhou",
+            "warModifierDelta": -16,
+            "label": "经济修正 -16"
+          },
+          {
+            "regionId": "wuhan",
+            "warModifierDelta": -20,
+            "label": "经济修正 -20"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "evt_1948_may_first_call",
+    "date": "1948-04-30",
+    "type": "policy",
+    "category": "policy",
+    "title": "中共中央发布纪念“五一”口号",
+    "summary": "中共中央发出纪念五一国际劳动节口号，号召召开新的政治协商会议、筹建民主联合政府。",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "sources": [
+      {
+        "title": "中国共产党一百年大事记",
+        "type": "chronicle",
+        "url": "https://dangjian.people.com.cn/n1/2021/0628/c117092-32142361.html"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {},
+    "regionIds": [
+      "xibaipo"
+    ],
+    "endDate": "1948-05-04",
+    "milestoneLabel": "五一口号"
+  },
+  {
+    "id": "evt_1948_pla_reorganization",
+    "date": "1948-11-01",
+    "type": "policy",
+    "category": "policy",
+    "title": "人民解放军统一整编",
+    "summary": "中央军委对全军组织编制、番号作出统一规定，明确野战部队、地方部队和游击部队体系及四大野战军。",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      },
+      {
+        "title": "解放战争时期人民军队的统一整编",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+      }
+    ],
+    "patches": {},
+    "milestone": true,
+    "milestoneLabel": "军队整编",
+    "regionIds": [
+      "xibaipo"
+    ],
+    "endDate": "1948-11-05"
+  }
+]

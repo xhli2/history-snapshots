@@ -1,0 +1,121 @@
+[
+  {
+    "id": "evt_1948_xibaipo",
+    "date": "1948-05-26",
+    "endDate": "1948-06-15",
+    "type": "conference",
+    "category": "conference",
+    "title": "党中央进驻西柏坡",
+    "summary": "毛泽东及中共中央、中央军委移驻河北平山县西柏坡，成为解放战争战略决战阶段（辽沈、淮海、平津三大战役）的最高指挥中枢。",
+    "regionIds": [
+      "xibaipo"
+    ],
+    "milestone": true,
+    "milestoneLabel": "西柏坡中枢",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党历史",
+        "type": "monograph",
+        "note": "1948年5月中共中央进驻西柏坡"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "xibaipo",
+          "pointOwner": "cpc",
+          "label": "中央军委驻地"
+        }
+      ]
+    },
+    "parentEventId": "evt_1947_central_shaanbei"
+  },
+  {
+    "id": "evt_1948_sep_politburo",
+    "date": "1948-09-08",
+    "endDate": "1948-09-13",
+    "type": "conference",
+    "category": "conference",
+    "title": "中共中央政治局扩大会议（九月会议）",
+    "summary": "1948年9月8日至13日中共中央在西柏坡召开政治局扩大会议，提出“军队向前进，生产长一寸，加强纪律性”，确立建军500万、用五年左右从根本上打倒国民党反动统治的战略规划，并作出关于执行请示报告制度的决议。",
+    "regionIds": [
+      "xibaipo"
+    ],
+    "milestone": true,
+    "milestoneLabel": "九月会议",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "党史上的今天：1948年9月8日—13日九月会议（中国共产党新闻网）",
+        "type": "chronicle",
+        "url": "http://cpc.people.com.cn/GB/64162/64165/70293/70301/index.html"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "xibaipo",
+          "pointOwner": "cpc",
+          "label": "九月会议决策"
+        }
+      ]
+    },
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  },
+  {
+    "id": "evt_1948_chengnanzhuang_meeting",
+    "date": "1948-04-30",
+    "type": "conference",
+    "category": "conference",
+    "title": "城南庄会议",
+    "summary": "中共中央书记处在河北阜平城南庄举行会议，研究发展战略进攻、集中兵力在中原打大仗及夺取全国胜利的部署。",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {},
+    "endDate": "1948-05-07",
+    "regionIds": [
+      "xibaipo"
+    ],
+    "milestoneLabel": "城南庄会议"
+  },
+  {
+    "id": "evt_1948_yellow_river_crossing",
+    "parentEventId": "evt_1947_central_shaanbei",
+    "date": "1948-03-23",
+    "endDate": "1948-03-23",
+    "type": "character_move",
+    "category": "conference",
+    "title": "中共中央东渡黄河",
+    "summary": "1948年3月23日毛泽东、周恩来、任弼时等率中共中央机关在吴堡川口东渡黄河。",
+    "regionIds": [
+      "yanan"
+    ],
+    "milestone": true,
+    "milestoneLabel": "东渡黄河",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle"
+      }
+    ],
+    "patches": {}
+  }
+]

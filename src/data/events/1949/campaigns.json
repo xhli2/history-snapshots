@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "evt_1949_crossing",
+    "date": "1949-04-20",
+    "endDate": "1949-06-02",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "渡江战役",
+    "summary": "第二野战军（西集团，推进皖南/赣北九江、南昌）与第三野战军（中、东集团）强渡长江；4月23日解放南京，5月16–17日四野解放武汉三镇（汉口05-16、武昌/汉阳05-17），5月27日解放上海，6月1—2日解放崇明岛，渡江战役结束。",
+    "regionIds": [
+      "nanjing",
+      "wuhan",
+      "shanghai"
+    ],
+    "milestone": true,
+    "milestoneLabel": "渡江战役",
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      118.45,
+      31.35
+    ],
+    "theaterZoom": 3.4,
+    "theaterLabel": "长江下游战区（京沪杭·武汉）",
+    "childStages": [
+      {
+        "id": "stage_dj_cross",
+        "date": "1949-04-20",
+        "endDate": "1949-04-24",
+        "title": "第一阶段：百万雄师横渡长江",
+        "summary": "4月20日晚至21日，中、东、西集团在芜湖—安庆、镇江—江阴等渡口突破长江防线；4月23日南京解放。",
+        "regionId": "nanjing",
+        "encirclementStage": 1,
+        "crossingPoints": [
+          {
+            "id": "cp_west",
+            "lonLat": [
+              116.88,
+              30.48
+            ],
+            "label": "西路渡口（安庆段）"
+          },
+          {
+            "id": "cp_mid",
+            "lonLat": [
+              118.18,
+              31.32
+            ],
+            "label": "中路渡口（芜湖段）"
+          },
+          {
+            "id": "cp_east",
+            "lonLat": [
+              119.95,
+              32.02
+            ],
+            "label": "东路渡口（江阴段）"
+          }
+        ],
+        "unitIds": [
+          "dj_2ye",
+          "dj_3ye"
+        ]
+      },
+      {
+        "id": "stage_dj_wuhan",
+        "date": "1949-04-25",
+        "endDate": "1949-05-17",
+        "title": "第二阶段：华中南下·解放武汉三镇",
+        "summary": "第四野战军先遣兵团沿平汉线南下，5月16日解放汉口、5月17日解放武昌与汉阳；同期第二野战军在皖南/赣北推进（5月17日九江、5月22日南昌）。",
+        "regionId": "wuhan",
+        "encirclementStage": 1,
+        "unitIds": [
+          "dj_4ye"
+        ]
+      },
+      {
+        "id": "stage_dj_shanghai",
+        "date": "1949-05-17",
+        "endDate": "1949-05-27",
+        "title": "第三阶段：淞沪战役·解放上海",
+        "summary": "第三野战军主力合围上海外围，注意保护市区设施，5月27日上海全部解放。",
+        "regionId": "shanghai",
+        "encirclementStage": 3,
+        "unitIds": [
+          "dj_3ye",
+          "sh_3ye_pincer"
+        ],
+        "targetUnitIds": [
+          "sh_kmt_retreat",
+          "sh_kmt_eliminated",
+          "sh_kmt_disarmed"
+        ]
+      },
+      {
+        "id": "stage_dj_chongming_baozhen",
+        "date": "1949-06-01",
+        "endDate": "1949-06-01",
+        "title": "第四阶段：崇明岛堡镇解放",
+        "summary": "1949年6月1日解放崇明重镇堡镇。",
+        "regionId": "shanghai",
+        "unitIds": [
+          "dj_3ye_25_75"
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "堡镇解放",
+          "lonLat": [
+            121.63,
+            31.54
+          ],
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_dj_chongming_qiaozhen",
+        "date": "1949-06-02",
+        "endDate": "1949-06-02",
+        "title": "第五阶段：崇明县城（桥镇）全岛解放",
+        "summary": "崇明地方档案记载6月2日县城守军缴械、全岛解放，渡江战役正式结束。",
+        "regionId": "shanghai",
+        "unitIds": [
+          "dj_3ye_25_75"
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "崇明全岛解放",
+          "lonLat": [
+            121.4,
+            31.63
+          ],
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "relatedEventIds": [
+      "evt_1948_huaihai_stub",
+      "evt_1948_pingjin"
+    ],
+    "confidence": "confirmed",
+    "confidenceNote": "4月20日夜发起渡江、4月23日南京解放、5月16日汉口解放、5月27日上海解放日期确凿。",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "渡江战役与解放南京、上海",
+        "url": "https://cpc.people.com.cn/GB/64162/64167/4512613.html"
+      },
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "西集团渡江与浙赣线追击"
+      },
+      {
+        "title": "中国第二历史档案馆：三大战役与渡江战役资料",
+        "type": "archive",
+        "url": "https://www.shac.net.cn/mgcq/"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      },
+      {
+        "title": "崇明区政府：崇明解放的历史",
+        "type": "reference",
+        "url": "https://www.shcm.gov.cn/zjcm/006008/20240529/1976dc3a-2f9d-4c80-9a0c-1c8430457ee2.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "nanjing",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "南京解放"
+        },
+        {
+          "regionId": "wuhan",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "汉口解放"
+        },
+        {
+          "regionId": "shanghai",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "上海解放"
+        },
+        {
+          "regionId": "dabieshan",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "bengbu",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "suiqi",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "xuanhuadian",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "luoyang",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "shanxian",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_northwest",
+    "date": "1949-05-20",
+    "endDate": "1949-09-25",
+    "type": "theater_campaign",
+    "category": "campaign",
+    "title": "西北战场进程（1949）",
+    "summary": "第一野战军推进西北战场的总览节点；具体战役兵力与城市转红均已下沉至各独立子事件（西安、扶眉、兰州、西宁、银川、新疆）。",
+    "regionIds": [
+      "xian",
+      "fumei",
+      "lanzhou",
+      "xining",
+      "yinchuan",
+      "dihua"
+    ],
+    "milestone": true,
+    "milestoneLabel": "西北解放",
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      103.83,
+      36.06
+    ],
+    "theaterZoom": 2.4,
+    "theaterLabel": "西北战场",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "扶眉、兰州战役与新疆和平解放"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1949_xian_lib",
+    "parentEventId": "evt_1949_northwest",
+    "date": "1949-05-20",
+    "endDate": "1949-05-20",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "西安解放",
+    "summary": "1949年5月20日第一野战军解放西北重镇西安。",
+    "regionIds": [
+      "xian"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "西安解放"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "xian",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "西安解放"
+        },
+        {
+          "regionId": "wazijie",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "baoji",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_fumei",
+    "parentEventId": "evt_1949_northwest",
+    "date": "1949-07-10",
+    "endDate": "1949-07-14",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "扶眉战役",
+    "summary": "击破胡宗南部关中主力，打开西进甘青通道。",
+    "regionIds": [
+      "fumei"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国人民解放军第一野战军战史",
+        "type": "monograph",
+        "note": "扶眉战役"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "fumei",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "扶眉大捷"
+        }
+      ]
+    },
+    "childStages": [
+      {
+        "id": "stage_fm_infil",
+        "date": "1949-07-10",
+        "endDate": "1949-07-10",
+        "title": "钳马打胡与罗局镇穿插",
+        "summary": "第19兵团于乾县/泾河一线钳制二马；第2兵团第4军连夜急行70余公里穿插至罗局镇、眉县车站切断西逃退路。",
+        "regionId": "fumei",
+        "battleMarker": {
+          "kind": "ambush",
+          "label": "罗局镇穿插",
+          "factionId": "cpc"
+        },
+        "unitIds": [
+          "nw_2bg_4corps_infil",
+          "nw_19bg_clamp"
+        ]
+      },
+      {
+        "id": "stage_fm_block",
+        "date": "1949-07-11",
+        "endDate": "1949-07-12",
+        "title": "堵口死守切断陇海线",
+        "summary": "第4军死守罗局镇/眉县车站阻断胡宗南部西逃宝鸡通道。",
+        "regionId": "fumei",
+        "battleMarker": {
+          "kind": "siege",
+          "label": "堵口死守",
+          "factionId": "cpc"
+        },
+        "arcSegments": [
+          {
+            "id": "fm_block_west",
+            "startAngle": 140,
+            "endAngle": 220,
+            "task": "blocking",
+            "label": "切断西逃宝鸡",
+            "troopsDisplay": "第4军",
+            "unitId": "nw_2bg_4corps_infil"
+          }
+        ],
+        "unitIds": [
+          "nw_2bg_4corps_infil"
+        ]
+      },
+      {
+        "id": "stage_fm_win",
+        "date": "1949-07-13",
+        "endDate": "1949-07-14",
+        "title": "合围收口扶眉大捷",
+        "summary": "第1、第18兵团协同第2兵团第4军完成合围收口，战役胜利结束。",
+        "regionId": "fumei",
+        "battleMarker": {
+          "kind": "victory",
+          "label": "扶眉大捷",
+          "factionId": "cpc"
+        },
+        "arcSegments": [
+          {
+            "id": "fm_siege_all",
+            "startAngle": -30,
+            "endAngle": 160,
+            "task": "siege",
+            "label": "主力合围收口",
+            "troopsDisplay": "第1/2/18兵团",
+            "unitId": "cpc_1ye_1949"
+          }
+        ],
+        "unitIds": [
+          "cpc_1ye_1949",
+          "nw_2bg_4corps_infil",
+          "nw_19bg_clamp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_1949_lanzhou",
+    "parentEventId": "evt_1949_northwest",
+    "date": "1949-08-12",
+    "endDate": "1949-08-26",
+    "type": "encirclement",
+    "category": "campaign",
+    "title": "兰州战役",
+    "summary": "强攻沈家岭、营盘岭，8月26日解放兰州并歼灭马步芳主力。",
+    "regionIds": [
+      "lanzhou"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "childStages": [
+      {
+        "id": "stage_nw_lanzhou",
+        "date": "1949-08-12",
+        "endDate": "1949-08-26",
+        "title": "兰州战役",
+        "summary": "强攻沈家岭、营盘岭，8月26日解放兰州并歼灭马步芳主力。",
+        "regionId": "lanzhou",
+        "encirclementStage": 2,
+        "arcSegments": [
+          {
+            "id": "lz_siege_1",
+            "startAngle": -20,
+            "endAngle": 110,
+            "task": "siege",
+            "label": "一野南翼强攻",
+            "troopsDisplay": "沈家岭",
+            "unitId": "cpc_1ye_1949"
+          },
+          {
+            "id": "lz_siege_2",
+            "startAngle": 165,
+            "endAngle": 265,
+            "task": "siege",
+            "label": "一野西翼迂回",
+            "troopsDisplay": "营盘岭",
+            "unitId": "cpc_1ye_1949"
+          },
+          {
+            "id": "lz_flank_linxia",
+            "startAngle": 116,
+            "endAngle": 160,
+            "task": "blocking",
+            "label": "迂回临夏·威胁西宁",
+            "troopsDisplay": "第1兵团",
+            "unitId": "nw_1bg_linxia_flank"
+          }
+        ],
+        "battleMarker": {
+          "kind": "siege",
+          "label": "兰州总攻",
+          "factionId": "cpc"
+        },
+        "unitIds": [
+          "cpc_1ye_1949",
+          "nw_1bg_linxia_flank"
+        ],
+        "targetUnitIds": [
+          "kmt_mabufang"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "lanzhou",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "兰州解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_xining_lib",
+    "parentEventId": "evt_1949_northwest",
+    "date": "1949-09-05",
+    "endDate": "1949-09-05",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "西宁解放",
+    "summary": "1949年9月5日人民解放军第1军进驻西宁，青海解放。",
+    "regionIds": [
+      "xining"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "xining",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "西宁解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_yinchuan_lib",
+    "parentEventId": "evt_1949_northwest",
+    "date": "1949-09-23",
+    "endDate": "1949-09-23",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "银川（宁夏）解放",
+    "summary": "1949年9月23日银川解放，宁夏和平解放。",
+    "regionIds": [
+      "yinchuan"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "yinchuan",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "银川解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_xinjiang_peace",
+    "parentEventId": "evt_1949_northwest",
+    "date": "1949-09-25",
+    "endDate": "1949-09-25",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "新疆和平解放",
+    "summary": "1949年9月25日陶峙岳、包尔汉于迪化通电起义，新疆和平解放。",
+    "regionIds": [
+      "dihua"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "dihua",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "新疆和平解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_changsha_peace",
+    "date": "1949-08-04",
+    "endDate": "1949-08-05",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "长沙和平解放",
+    "summary": "1949年8月4日程潜、陈明仁率部通电起义，8月5日长沙和平解放。",
+    "regionIds": [
+      "changsha"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "长沙和平解放"
+      },
+      {
+        "title": "中国军网：衡宝战役相关报道",
+        "type": "reference",
+        "url": "https://www.81.mil.cn/js_208592/16345016.html"
+      }
+    ],
+    "childStages": [
+      {
+        "id": "stage_cg_changsha",
+        "date": "1949-08-04",
+        "endDate": "1949-08-05",
+        "title": "长沙和平解放",
+        "summary": "程潜、陈明仁率部起义，长沙和平解放。",
+        "regionId": "changsha",
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "长沙起义",
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "changsha",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "长沙和平解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_hengbao",
+    "date": "1949-09-13",
+    "endDate": "1949-10-16",
+    "type": "encirclement",
+    "category": "campaign",
+    "title": "衡宝战役",
+    "summary": "1949年9月13日至10月16日，第四野战军发起衡宝战役，大迂回包抄白崇禧集团主力，打开进军两广门户。",
+    "regionIds": [
+      "changsha"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "衡宝战役"
+      },
+      {
+        "title": "湖南省自然资源厅：衡宝战役和湖南全省解放",
+        "type": "reference",
+        "url": "https://zrzyt.hunan.gov.cn/zrzyt/jdbnhnzdsj/202104/t20210409_16463739.html"
+      }
+    ],
+    "childStages": [
+      {
+        "id": "stage_cg_hengbao",
+        "date": "1949-09-13",
+        "endDate": "1949-10-16",
+        "title": "衡宝战役合围",
+        "summary": "第四野战军发起衡宝战役大迂回包抄白崇禧主力，歼其精锐第7军等部。",
+        "regionId": "changsha",
+        "encirclementStage": 2,
+        "arcSegments": [
+          {
+            "id": "hb_siege",
+            "startAngle": 155,
+            "endAngle": 335,
+            "task": "siege",
+            "label": "四野迂回合围",
+            "troopsDisplay": "主攻兵团",
+            "unitId": "dj_4ye"
+          },
+          {
+            "id": "hb_block",
+            "startAngle": 58,
+            "endAngle": 138,
+            "task": "blocking",
+            "label": "135师穿插钢钉·灵官殿死扛",
+            "troopsDisplay": "穿插钢钉",
+            "unitId": "hb_4ye_135"
+          }
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "衡宝大捷",
+          "eliminatedNote": "破白崇禧主力",
+          "factionId": "cpc",
+          "lonLat": [
+            111.72,
+            27.08
+          ]
+        },
+        "unitIds": [
+          "dj_4ye",
+          "hb_4ye_135"
+        ],
+        "targetUnitIds": [
+          "hn_kmt_bai"
+        ]
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1949_guangzhou_lib",
+    "date": "1949-10-14",
+    "endDate": "1949-10-14",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "广州解放",
+    "summary": "1949年10月14日，人民解放军进驻广州，广州宣告解放。",
+    "regionIds": [
+      "guangzhou"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "guangzhou",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "广州解放"
+        }
+      ]
+    },
+    "childStages": [
+      {
+        "id": "stage_gz_lib",
+        "date": "1949-10-14",
+        "endDate": "1949-10-14",
+        "title": "广州解放",
+        "summary": "四野协同陈赓第4兵团突破韶关直下广州，华南门户解放并立即转入粤西追击。",
+        "regionId": "guangzhou",
+        "unitIds": [
+          "dj_4ye",
+          "lg_4bg_chengeng"
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "广州解放",
+          "factionId": "cpc"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_1949_taiyuan",
+    "date": "1949-04-20",
+    "endDate": "1949-04-24",
+    "type": "encirclement",
+    "category": "campaign",
+    "title": "太原总攻与解放",
+    "summary": "经过自1948年10月开始的长期围城，徐向前指挥华北第18/19/20兵团于1949年4月20日发起总攻，4月24日解放太原。",
+    "regionIds": [
+      "taiyuan"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "华北解放战争战史",
+        "type": "monograph",
+        "note": "太原战役总攻"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "taiyuan",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "太原解放"
+        }
+      ]
+    },
+    "childStages": [
+      {
+        "id": "stage_ty_assault",
+        "date": "1949-04-20",
+        "endDate": "1949-04-24",
+        "title": "太原总攻",
+        "summary": "华北第18/19/20兵团多路突破城防，4月24日解放太原。",
+        "regionId": "taiyuan",
+        "encirclementStage": 2,
+        "arcSegments": [
+          {
+            "id": "ty_siege_n",
+            "startAngle": -155,
+            "endAngle": -25,
+            "task": "siege",
+            "label": "北翼突击",
+            "troopsDisplay": "主攻兵团",
+            "unitId": "ty_cpc_18"
+          },
+          {
+            "id": "ty_siege_s",
+            "startAngle": 25,
+            "endAngle": 155,
+            "task": "siege",
+            "label": "南翼突击",
+            "troopsDisplay": "主力兵团",
+            "unitId": "ty_cpc_18"
+          }
+        ],
+        "unitIds": [
+          "ty_cpc_18"
+        ],
+        "targetUnitIds": [
+          "ty_kmt_yan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_1949_fuzhou",
+    "date": "1949-08-17",
+    "endDate": "1949-08-20",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "福州解放",
+    "summary": "第三野战军第10兵团发动福州战役，1949年8月17日解放福建省会福州。",
+    "regionIds": [
+      "fuzhou"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "福州战役"
+      },
+      {
+        "title": "中共福州地方史大事记",
+        "type": "chronicle",
+        "url": "https://fz.fjdsfzw.org.cn/wap/2022-02-23/content_102044.html"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "fuzhou",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "福州解放"
+        }
+      ]
+    },
+    "confidenceNote": "中共福州市委党史和地方志研究室大事记明确记载1949年8月17日福州解放。"
+  },
+  {
+    "id": "evt_1949_southwest",
+    "date": "1949-11-01",
+    "endDate": "1950-04-07",
+    "type": "theater_campaign",
+    "category": "campaign",
+    "title": "解放大西南（1949—1950）",
+    "summary": "二野与四野、一野协同进军大西南的总览节点；各战役与城市转红均已拆分为独立子事件（含1950年滇南与西昌收官战）。",
+    "regionIds": [
+      "guiyang",
+      "chongqing",
+      "nanning",
+      "kunming",
+      "chengdu",
+      "xichang"
+    ],
+    "milestone": true,
+    "milestoneLabel": "西南解放",
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      104.55,
+      29.85
+    ],
+    "theaterZoom": 2.8,
+    "theaterLabel": "大西南战役",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "进军大西南与昆明起义"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1949_chuanqian",
+    "parentEventId": "evt_1949_southwest",
+    "date": "1949-11-01",
+    "endDate": "1949-11-15",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "川黔战役（贵阳解放）",
+    "summary": "二野第5兵团发起川黔作战，11月15日解放贵阳。",
+    "regionIds": [
+      "guiyang"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "川黔作战与贵阳解放"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "guiyang",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "贵阳解放"
+        }
+      ]
+    },
+    "childStages": [
+      {
+        "id": "stage_sw_chuanqian",
+        "date": "1949-11-01",
+        "endDate": "1949-11-15",
+        "title": "南线大迂回·解放贵阳",
+        "summary": "二野主力绕南线经贵阳腰斩西南敌军退往云南通道，为成都盆地大包围奠定基础。",
+        "regionId": "guiyang",
+        "encirclementStage": 2,
+        "blockingLabel": "迂回断路·封死入滇",
+        "unitIds": [
+          "sw_2ye",
+          "sw_2ye_cut_yunnan"
+        ],
+        "targetUnitIds": [
+          "sw_kmt_hu_song"
+        ],
+        "arcSegments": [
+          {
+            "id": "cq_flank_yunnan",
+            "startAngle": 140,
+            "endAngle": 225,
+            "task": "blocking",
+            "label": "迂回断路·封死入滇",
+            "troopsDisplay": "迂回主力",
+            "unitId": "sw_2ye_cut_yunnan"
+          }
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "迂回断路",
+          "eliminatedNote": "封死入滇通道",
+          "factionId": "cpc"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_1949_chongqing_lib",
+    "parentEventId": "evt_1949_southwest",
+    "date": "1949-11-30",
+    "endDate": "1949-11-30",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "重庆解放",
+    "summary": "1949年11月30日二野主力解放西南重镇重庆。",
+    "regionIds": [
+      "chongqing"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "重庆解放"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "chongqing",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "重庆解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_guangxi",
+    "parentEventId": "evt_1949_southwest",
+    "date": "1949-11-01",
+    "endDate": "1949-12-11",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "广西战役",
+    "summary": "第四野战军实施广西战役追歼白崇禧集团，12月4日解放南宁。",
+    "regionIds": [
+      "nanning"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "estimated",
+    "datePrecision": "month",
+    "confidenceNote": "起点按1949年11月月级边界暂标，12月11日战役基本结束。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "广西战役"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "nanning",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "南宁解放"
+        }
+      ]
+    },
+    "childStages": [
+      {
+        "id": "stage_gx_advance",
+        "date": "1949-11-01",
+        "endDate": "1949-11-23",
+        "title": "两广南线追击·合围桂南",
+        "summary": "四野与陈赓第4兵团分路南下进逼桂南及粤西，压缩白崇禧集团机动空间。",
+        "regionId": "nanning",
+        "encirclementStage": 1,
+        "blockingLabel": "迂回包抄",
+        "unitIds": [
+          "dj_4ye",
+          "lg_4bg_chengeng"
+        ],
+        "targetUnitIds": [
+          "hn_kmt_bai"
+        ],
+        "arcSegments": [
+          {
+            "id": "gx_advance_arc",
+            "startAngle": -35,
+            "endAngle": 55,
+            "task": "siege",
+            "label": "四野/4兵团分路压迫桂南",
+            "troopsDisplay": "追击主力",
+            "unitId": "dj_4ye"
+          }
+        ],
+        "battleMarker": {
+          "kind": "siege",
+          "label": "合围桂南",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_gx_pursuit",
+        "date": "1949-11-24",
+        "endDate": "1949-12-11",
+        "title": "雷州断海·封锁边境",
+        "summary": "第4兵团抢占雷州/湛江断敌渡海退往海南岛，并西进封锁桂南边境，白崇禧集团主力覆灭。",
+        "regionId": "nanning",
+        "encirclementStage": 2,
+        "blockingLabel": "断退海南/境外",
+        "unitIds": [
+          "dj_4ye",
+          "lg_4bg_chengeng"
+        ],
+        "targetUnitIds": [
+          "hn_kmt_bai"
+        ],
+        "arcSegments": [
+          {
+            "id": "gx_block_sea",
+            "startAngle": 18,
+            "endAngle": 72,
+            "task": "blocking",
+            "label": "雷州断海（拦退海南岛）",
+            "troopsDisplay": "第4兵团",
+            "unitId": "lg_4bg_chengeng"
+          },
+          {
+            "id": "gx_block_border",
+            "startAngle": 135,
+            "endAngle": 215,
+            "task": "blocking",
+            "label": "远距离包抄（断境外退路）",
+            "troopsDisplay": "追击兵团",
+            "unitId": "lg_4bg_chengeng"
+          }
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "断海封边",
+          "eliminatedNote": "封死南逃海南/境外",
+          "factionId": "cpc"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_1949_kunming_defense",
+    "parentEventId": "evt_1949_southwest",
+    "date": "1949-12-13",
+    "endDate": "1949-12-20",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "昆明保卫战",
+    "summary": "12月9日卢汉通电起义后，12月13日前后国民党第8、26军反扑推进昆明外围。12月16日先头部队交战、17日战斗全面扩大，卢汉求援刘邓（二野），20日晚国军撤退，保卫战胜利结束。",
+    "regionIds": [
+      "kunming"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "昆明保卫战"
+      },
+      {
+        "title": "中共云南党史网：云南解放",
+        "type": "reference",
+        "url": "https://www.ynds.yn.gov.cn/html/zonghexinxi/2020/2/28/5e18054c-d73a-415e-ab9c-aa24f4875575.html"
+      },
+      {
+        "title": "云南网：昆明保卫战档案",
+        "type": "archive",
+        "url": "https://yn.yunnan.cn/system/2019/10/11/030395296.shtml"
+      }
+    ],
+    "patches": {},
+    "childStages": [
+      {
+        "id": "stage_km_def_prelude",
+        "date": "1949-12-13",
+        "endDate": "1949-12-15",
+        "title": "国民党军反扑·外围推进",
+        "summary": "12月9日卢汉起义扣押李弥、余程万后，曹天戈率第8军自北线、彭佐熙率第26军自东线推进昆明外围。",
+        "regionId": "kunming",
+        "unitIds": [
+          "km_kmt_luhan",
+          "km_cpc_bianzong"
+        ],
+        "targetUnitIds": [
+          "km_kmt_8",
+          "km_kmt_26"
+        ]
+      },
+      {
+        "id": "stage_km_def_fight",
+        "date": "1949-12-16",
+        "endDate": "1949-12-17",
+        "title": "昆明外围激战",
+        "summary": "卢汉起义部队与滇桂黔边纵队在昆明外围阻击第8、26军进攻，激战保卫市区。",
+        "regionId": "kunming",
+        "unitIds": [
+          "km_kmt_luhan",
+          "km_cpc_bianzong"
+        ],
+        "targetUnitIds": [
+          "km_kmt_8",
+          "km_kmt_26"
+        ],
+        "battleMarker": {
+          "kind": "siege",
+          "label": "昆明外围激战",
+          "factionId": "cpc"
+        },
+        "parallelGroup": "km_dec_1949",
+        "operationType": "main_phase",
+        "encirclementStage": 2,
+        "arcSegments": [
+          {
+            "id": "km_north_kmt8",
+            "startAngle": -135,
+            "endAngle": -65,
+            "task": "siege",
+            "label": "北线第8军进攻",
+            "troopsDisplay": "兵力未单列",
+            "unitId": "km_kmt_8"
+          },
+          {
+            "id": "km_se_kmt26",
+            "startAngle": 20,
+            "endAngle": 85,
+            "task": "siege",
+            "label": "东南线第26军进攻",
+            "troopsDisplay": "兵力未单列",
+            "unitId": "km_kmt_26"
+          }
+        ]
+      },
+      {
+        "id": "stage_km_def_relief",
+        "date": "1949-12-18",
+        "endDate": "1949-12-19",
+        "title": "卢汉求援刘邓·二野部署驰援",
+        "summary": "卢汉向二野刘邓求援，二野第5兵团第49师自贵州经曲靖方向紧急驰援昆明。",
+        "regionId": "kunming",
+        "unitIds": [
+          "km_kmt_luhan",
+          "km_cpc_49div",
+          "km_cpc_bianzong"
+        ],
+        "targetUnitIds": [
+          "km_kmt_8",
+          "km_kmt_26"
+        ],
+        "parallelGroup": "km_dec_1949",
+        "operationType": "coordinated_operation",
+        "encirclementStage": 2,
+        "arcSegments": [
+          {
+            "id": "km_relief_north_kmt8",
+            "startAngle": -135,
+            "endAngle": -65,
+            "task": "siege",
+            "label": "北线第8军进攻",
+            "troopsDisplay": "兵力未单列",
+            "unitId": "km_kmt_8"
+          },
+          {
+            "id": "km_relief_se_kmt26",
+            "startAngle": 20,
+            "endAngle": 85,
+            "task": "siege",
+            "label": "东南线第26军进攻",
+            "troopsDisplay": "兵力未单列",
+            "unitId": "km_kmt_26"
+          }
+        ]
+      },
+      {
+        "id": "stage_km_def_end",
+        "date": "1949-12-20",
+        "endDate": "1949-12-20",
+        "title": "进犯部队撤退·保卫战胜利",
+        "summary": "12月20日晚国民党第8、26军停止进攻并撤退，昆明保卫战胜利结束。",
+        "regionId": "kunming",
+        "unitIds": [
+          "km_kmt_luhan",
+          "km_cpc_49div",
+          "km_cpc_bianzong"
+        ],
+        "targetUnitIds": [
+          "km_kmt_8",
+          "km_kmt_26"
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "昆明保卫战胜利",
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "confidenceNote": "关于昆明保卫战起始口径存在三种常见史料记载：12-13（反扑推进）、12-16（先头部队交战）、12-17（战斗全面扩大）。"
+  },
+  {
+    "id": "evt_1949_chengdu",
+    "parentEventId": "evt_1949_southwest",
+    "date": "1949-12-20",
+    "endDate": "1949-12-27",
+    "type": "encirclement",
+    "category": "campaign",
+    "title": "成都战役",
+    "summary": "一野、二野会师合围成都平原，12月27日成都解放。",
+    "regionIds": [
+      "chengdu"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "childStages": [
+      {
+        "id": "stage_sw_chengdu",
+        "date": "1949-12-20",
+        "endDate": "1949-12-27",
+        "title": "成都解放",
+        "summary": "一野、二野会师成都，大陆基本全境解放。",
+        "regionId": "chengdu",
+        "encirclementStage": 2,
+        "arcSegments": [
+          {
+            "id": "cd_siege_s",
+            "startAngle": 25,
+            "endAngle": 128,
+            "task": "siege",
+            "label": "二野主力合围",
+            "troopsDisplay": "南翼兵团",
+            "unitId": "sw_2ye"
+          },
+          {
+            "id": "cd_siege_n",
+            "startAngle": -155,
+            "endAngle": -25,
+            "task": "siege",
+            "label": "一野南下合围",
+            "troopsDisplay": "北翼兵团",
+            "unitId": "sw_1ye_south"
+          },
+          {
+            "id": "cd_block_yunnan",
+            "startAngle": 136,
+            "endAngle": 196,
+            "task": "blocking",
+            "label": "川南封锁·断胡南逃",
+            "troopsDisplay": "迂回支队",
+            "unitId": "sw_2ye_cut_yunnan"
+          }
+        ],
+        "unitIds": [
+          "sw_2ye",
+          "sw_1ye_south",
+          "sw_2ye_cut_yunnan"
+        ],
+        "targetUnitIds": [
+          "sw_kmt_hu_song"
+        ],
+        "blockingLabel": "封死入滇"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "成都战役"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "chengdu",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "成都解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_shanghai_campaign",
+    "date": "1949-05-12",
+    "endDate": "1949-05-27",
+    "type": "encirclement",
+    "category": "campaign",
+    "title": "上海战役（战役进程与城市接管）",
+    "summary": "第一阶段（5月12–23日）：第三野战军东西两翼钳击吴淞口与高桥，逼使汤恩伯部沿海路撤退；第二阶段（5月24–27日）：在市区作战中尽量避免使用可能造成大规模城市破坏的重炮火力，采取谨慎的攻坚和接管方式，保护城市设施，5月27日上海全部解放。",
+    "regionIds": [
+      "shanghai",
+      "wusongkou",
+      "gaoqiao"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      121.52,
+      31.32
+    ],
+    "theaterZoom": 4.4,
+    "theaterLabel": "淞沪战区",
+    "childStages": [
+      {
+        "id": "stage_sh_wusongkou",
+        "date": "1949-05-12",
+        "endDate": "1949-05-23",
+        "title": "第一阶段：钳击吴淞口与高桥",
+        "summary": "东西两翼暗红钳形弧线围攻吴淞口/高桥，保留东侧海面撤离通道。",
+        "regionId": "wusongkou",
+        "encirclementStage": 2,
+        "arcSegments": [
+          {
+            "id": "sh_pincer_w",
+            "startAngle": 125,
+            "endAngle": 235,
+            "task": "siege",
+            "label": "三野西翼主攻",
+            "troopsDisplay": "第9兵团等",
+            "unitId": "sh_3ye_pincer"
+          },
+          {
+            "id": "sh_pincer_s",
+            "startAngle": 55,
+            "endAngle": 115,
+            "task": "siege",
+            "label": "三野浦东钳击",
+            "troopsDisplay": "第10兵团",
+            "unitId": "sh_3ye_pincer"
+          }
+        ],
+        "unitIds": [
+          "sh_3ye_pincer"
+        ],
+        "targetUnitIds": [
+          "sh_kmt_retreat"
+        ]
+      },
+      {
+        "id": "stage_sh_takeover",
+        "date": "1949-05-24",
+        "endDate": "1949-05-27",
+        "title": "第二阶段：市区谨慎攻坚与城市接管",
+        "summary": "在市区作战中尽量避免使用可能造成大规模城市破坏的重炮火力，采取谨慎的攻坚和接管方式，保护城市设施，5月27日上海解放。",
+        "regionId": "shanghai",
+        "unitIds": [
+          "sh_3ye_pincer"
+        ],
+        "targetUnitIds": [
+          "sh_kmt_eliminated",
+          "sh_kmt_disarmed"
+        ]
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph",
+        "note": "上海战役禁用重武器与完好接管"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      },
+      {
+        "title": "中国共产党一百年大事记",
+        "type": "chronicle",
+        "url": "https://dangjian.people.com.cn/n1/2021/0628/c117092-32142361.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "shanghai",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "上海完整解放"
+        },
+        {
+          "regionId": "wusongkou",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        },
+        {
+          "regionId": "gaoqiao",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        }
+      ]
+    },
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  },
+  {
+    "id": "evt_1949_datong_peace",
+    "date": "1949-05-01",
+    "endDate": "1949-05-01",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "大同和平解放",
+    "summary": "1949年5月1日大同守军接受和平改编，山西全省宣告解放。",
+    "regionIds": [
+      "datong"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_dt_peace",
+        "date": "1949-05-01",
+        "endDate": "1949-05-01",
+        "title": "大同和平解放",
+        "summary": "山西全省宣告解放。",
+        "regionId": "datong",
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "大同和平解放",
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "datong",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "大同和平解放"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evt_1949_suiyuan_peace",
+    "date": "1949-09-19",
+    "endDate": "1949-09-19",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "绥远（归绥）和平解放",
+    "summary": "1949年9月19日董其武等率部6万余人在归绥通电起义，绥远和平解放。",
+    "regionIds": [
+      "guisui",
+      "jining"
+    ],
+    "milestone": true,
+    "milestoneLabel": "绥远起义",
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_sy_peace",
+        "date": "1949-09-19",
+        "endDate": "1949-09-19",
+        "title": "董其武率部通电起义",
+        "summary": "绥远省军政人员6万余人起义，归绥与集宁和平解放。",
+        "regionId": "guisui",
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "绥远和平解放",
+          "eliminatedNote": "董其武起义",
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "guisui",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "绥远和平解放"
+        },
+        {
+          "regionId": "jining",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc"
+        }
+      ]
+    },
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "evt_1947_central_shaanbei",
+    "date": "1947-03-18",
+    "endDate": "1948-05-26",
+    "type": "theater_campaign",
+    "category": "conference",
+    "title": "中共中央转战陕北与东渡黄河（总览）",
+    "summary": "1947年3月18日中共中央（毛泽东、周恩来、任弼时）主动撤离延安，辗转清涧、靖边、米脂杨家沟指挥全国战局；1948年3月23日自吴堡川口东渡黄河，5月26日抵达河北西柏坡。",
+    "regionIds": [
+      "yanan",
+      "xibaipo"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "childStages": [],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党历史",
+        "type": "monograph",
+        "note": "中共中央转战陕北与东渡黄河日程"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1947_shaanbei_march",
+    "parentEventId": "evt_1947_central_shaanbei",
+    "date": "1947-03-18",
+    "endDate": "1948-03-22",
+    "type": "character_move",
+    "category": "conference",
+    "title": "转战陕北",
+    "summary": "中共中央主动撤离延安后转战陕北一年余，指挥西北与全国战局由防御转向进攻。",
+    "regionIds": [
+      "yanan"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党历史",
+        "type": "monograph",
+        "note": "中共中央转战陕北与东渡黄河日程"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1947_dec_meeting",
+    "date": "1947-12-25",
+    "endDate": "1947-12-28",
+    "type": "conference",
+    "category": "conference",
+    "title": "十二月会议（杨家沟会议）",
+    "summary": "中共中央在陕北米脂杨家沟召开扩大会议，毛泽东作《目前形势和我们的任务》报告，提出“十大军事原则”，标志解放战争从战略防御转入战略进攻后的行动纲领全面确立。",
+    "regionIds": [
+      "yanan"
+    ],
+    "milestone": true,
+    "milestoneLabel": "杨家沟会议",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "十二月会议 / 杨家沟会议（共产党员网）",
+        "type": "reference",
+        "url": "https://www.12371.cn/2021/12/23/ARTI1640246246900132.shtml"
+      },
+      {
+        "title": "中国共产党一百年大事记",
+        "type": "chronicle",
+        "url": "https://dangjian.people.com.cn/n1/2021/0628/c117092-32142361.html"
+      },
+      {
+        "title": "中国共产党大事记·1947年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416005.html"
+      }
+    ],
+    "patches": {},
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  },
+  {
+    "id": "evt_1947_national_land_conference",
+    "date": "1947-07-17",
+    "type": "conference",
+    "category": "conference",
+    "title": "全国土地会议",
+    "summary": "中共中央工作委员会在西柏坡召开全国土地会议，讨论土地改革并通过《中国土地法大纲》，该大纲于同年10月10日公布。",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "confidenceNote": "党史大事记明确记载会议时间为7月17日至9月13日；土地政策执行的地区差异不在此处推定。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1947年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416005.html"
+      }
+    ],
+    "patches": {},
+    "endDate": "1947-09-13",
+    "milestone": true,
+    "regionIds": [
+      "xibaipo"
+    ],
+    "milestoneLabel": "全国土地会议"
+  }
+]

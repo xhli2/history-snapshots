@@ -1,0 +1,520 @@
+[
+  {
+    "id": "rail_pinghan",
+    "name": "平汉铁路",
+    "note": "北平—石家庄—邯郸—郑州—汉口。",
+    "strategicNote": "纵贯华北与华中的核心陆路大动脉，连接北平、晋冀鲁豫解放区与长江中游武汉三镇。",
+    "segments": [
+      {
+        "id": "ph_beiping_handan",
+        "fromRegionId": "beiping",
+        "toRegionId": "handan",
+        "coords": [
+          [
+            116.4,
+            39.9
+          ],
+          [
+            115.48,
+            38.87
+          ],
+          [
+            114.51,
+            38.04
+          ],
+          [
+            114.49,
+            36.61
+          ]
+        ]
+      },
+      {
+        "id": "ph_handan_zhengzhou",
+        "fromRegionId": "handan",
+        "toRegionId": "zhengzhou",
+        "coords": [
+          [
+            114.49,
+            36.61
+          ],
+          [
+            114.35,
+            36.1
+          ],
+          [
+            113.62,
+            34.75
+          ]
+        ]
+      },
+      {
+        "id": "ph_zhengzhou_wuhan",
+        "fromRegionId": "zhengzhou",
+        "toRegionId": "wuhan",
+        "coords": [
+          [
+            113.62,
+            34.75
+          ],
+          [
+            114.07,
+            32.15
+          ],
+          [
+            114.31,
+            30.59
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rail_jinpu",
+    "name": "津浦铁路",
+    "note": "天津—济南—徐州—宿县—南京（浦口）。",
+    "strategicNote": "华北与长江下游之间的南北主干线，淮海战役期间围绕徐州—宿县段展开激烈争夺。",
+    "segments": [
+      {
+        "id": "jp_tianjin_jinan",
+        "fromRegionId": "tianjin",
+        "toRegionId": "jinan",
+        "coords": [
+          [
+            117.2,
+            39.08
+          ],
+          [
+            116.86,
+            38.3
+          ],
+          [
+            116.36,
+            37.44
+          ],
+          [
+            117.12,
+            36.65
+          ]
+        ]
+      },
+      {
+        "id": "jp_jinan_xuzhou",
+        "fromRegionId": "jinan",
+        "toRegionId": "xuzhou",
+        "coords": [
+          [
+            117.12,
+            36.65
+          ],
+          [
+            117.12,
+            36.18
+          ],
+          [
+            117.56,
+            34.86
+          ],
+          [
+            117.28,
+            34.2
+          ]
+        ]
+      },
+      {
+        "id": "jp_xuzhou_suxian",
+        "fromRegionId": "xuzhou",
+        "toRegionId": "suxian",
+        "coords": [
+          [
+            117.28,
+            34.2
+          ],
+          [
+            116.96,
+            33.64
+          ]
+        ]
+      },
+      {
+        "id": "jp_suxian_nanjing",
+        "fromRegionId": "suxian",
+        "toRegionId": "nanjing",
+        "coords": [
+          [
+            116.96,
+            33.64
+          ],
+          [
+            117.39,
+            32.92
+          ],
+          [
+            118.31,
+            32.3
+          ],
+          [
+            118.8,
+            32.06
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rail_longhai",
+    "name": "陇海铁路",
+    "note": "西安—郑州—商丘—徐州。",
+    "strategicNote": "横贯中原的东西走廊，与平汉线在郑州交汇、与津浦线在徐州交汇，决定中原兵团机动效率。",
+    "segments": [
+      {
+        "id": "lh_xian_zhengzhou",
+        "fromRegionId": "xian",
+        "toRegionId": "zhengzhou",
+        "coords": [
+          [
+            108.94,
+            34.34
+          ],
+          [
+            110.29,
+            34.61
+          ],
+          [
+            112.45,
+            34.62
+          ],
+          [
+            113.62,
+            34.75
+          ]
+        ]
+      },
+      {
+        "id": "lh_zhengzhou_xuzhou",
+        "fromRegionId": "zhengzhou",
+        "toRegionId": "xuzhou",
+        "coords": [
+          [
+            113.62,
+            34.75
+          ],
+          [
+            115.65,
+            34.41
+          ],
+          [
+            117.28,
+            34.2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rail_beining_zhongchang",
+    "name": "北宁 / 哈大 / 中长铁路",
+    "note": "北平—天津—锦州—沈阳—长春—哈尔滨。",
+    "strategicNote": "连接华北与东北的唯一陆路走廊，“关门打狗”锦州枢纽直接决定东北战局走向。",
+    "segments": [
+      {
+        "id": "bn_beiping_tianjin",
+        "fromRegionId": "beiping",
+        "toRegionId": "tianjin",
+        "coords": [
+          [
+            116.4,
+            39.9
+          ],
+          [
+            117.2,
+            39.08
+          ]
+        ]
+      },
+      {
+        "id": "bn_tianjin_jinzhou",
+        "fromRegionId": "tianjin",
+        "toRegionId": "jinzhou",
+        "coords": [
+          [
+            117.2,
+            39.08
+          ],
+          [
+            118.18,
+            39.63
+          ],
+          [
+            119.77,
+            40.0
+          ],
+          [
+            121.13,
+            41.1
+          ]
+        ]
+      },
+      {
+        "id": "bn_jinzhou_shenyang",
+        "fromRegionId": "jinzhou",
+        "toRegionId": "shenyang",
+        "coords": [
+          [
+            121.13,
+            41.1
+          ],
+          [
+            122.25,
+            41.52
+          ],
+          [
+            123.43,
+            41.8
+          ]
+        ]
+      },
+      {
+        "id": "zc_shenyang_changchun",
+        "fromRegionId": "shenyang",
+        "toRegionId": "changchun",
+        "coords": [
+          [
+            123.43,
+            41.8
+          ],
+          [
+            124.37,
+            43.17
+          ],
+          [
+            125.32,
+            43.82
+          ]
+        ]
+      },
+      {
+        "id": "zc_changchun_harbin",
+        "fromRegionId": "changchun",
+        "toRegionId": "harbin",
+        "coords": [
+          [
+            125.32,
+            43.82
+          ],
+          [
+            125.95,
+            44.8
+          ],
+          [
+            126.53,
+            45.8
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rail_huning",
+    "name": "沪宁铁路",
+    "note": "南京—镇江—无锡—苏州—上海。",
+    "strategicNote": "长江下游政治与金融中枢之间的黄金通道，维系南京首都与上海财税腹地的联系。",
+    "segments": [
+      {
+        "id": "hn_nanjing_shanghai",
+        "fromRegionId": "nanjing",
+        "toRegionId": "shanghai",
+        "coords": [
+          [
+            118.8,
+            32.06
+          ],
+          [
+            119.45,
+            32.2
+          ],
+          [
+            120.3,
+            31.57
+          ],
+          [
+            120.62,
+            31.3
+          ],
+          [
+            121.47,
+            31.23
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rail_yuehan",
+    "name": "粤汉铁路",
+    "note": "汉口—长沙—衡阳—韶关—广州。",
+    "strategicNote": "贯通华中与华南的主要纵线，是国民政府后期南撤与外援转运的关键通道。",
+    "segments": [
+      {
+        "id": "yh_wuhan_changsha",
+        "fromRegionId": "wuhan",
+        "toRegionId": "changsha",
+        "coords": [
+          [
+            114.31,
+            30.59
+          ],
+          [
+            113.12,
+            29.36
+          ],
+          [
+            112.94,
+            28.23
+          ]
+        ]
+      },
+      {
+        "id": "yh_changsha_guangzhou",
+        "fromRegionId": "changsha",
+        "toRegionId": "guangzhou",
+        "coords": [
+          [
+            112.94,
+            28.23
+          ],
+          [
+            112.61,
+            26.89
+          ],
+          [
+            113.6,
+            24.81
+          ],
+          [
+            113.26,
+            23.13
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rail_zhengtai_tongpu",
+    "name": "正太 / 同蒲铁路",
+    "note": "太原—石家庄/邯郸；太原—临汾—西安。",
+    "strategicNote": "联系山西盆地与华北、关中的山地干线，战略上决定太原是否成为孤岛据点。",
+    "segments": [
+      {
+        "id": "zt_taiyuan_handan",
+        "fromRegionId": "taiyuan",
+        "toRegionId": "handan",
+        "coords": [
+          [
+            112.55,
+            37.87
+          ],
+          [
+            113.58,
+            37.86
+          ],
+          [
+            114.51,
+            38.04
+          ],
+          [
+            114.49,
+            36.61
+          ]
+        ]
+      },
+      {
+        "id": "tp_taiyuan_xian",
+        "fromRegionId": "taiyuan",
+        "toRegionId": "xian",
+        "coords": [
+          [
+            112.55,
+            37.87
+          ],
+          [
+            111.52,
+            36.09
+          ],
+          [
+            110.29,
+            34.61
+          ],
+          [
+            108.94,
+            34.34
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rail_pingsui",
+    "name": "平绥铁路",
+    "note": "北平 — 新保安 — 张家口 — 归绥",
+    "strategicNote": "连接华北与绥远的东西干线，是平津战役中傅作义集团西撤绥远的生命线；切断新保安与张家口即可将其死锁于平津。",
+    "segments": [
+      {
+        "id": "ps_bp_xba",
+        "fromRegionId": "beiping",
+        "toRegionId": "xinbaoan",
+        "coords": [
+          [
+            116.4,
+            39.9
+          ],
+          [
+            115.88,
+            40.18
+          ],
+          [
+            115.27,
+            40.42
+          ]
+        ]
+      },
+      {
+        "id": "ps_xba_zjk",
+        "fromRegionId": "xinbaoan",
+        "toRegionId": "zhangjiakou",
+        "coords": [
+          [
+            115.27,
+            40.42
+          ],
+          [
+            115.08,
+            40.62
+          ],
+          [
+            114.88,
+            40.82
+          ]
+        ]
+      },
+      {
+        "id": "ps_zjk_gs",
+        "fromRegionId": "zhangjiakou",
+        "toRegionId": "guisui",
+        "coords": [
+          [
+            114.88,
+            40.82
+          ],
+          [
+            113.25,
+            40.98
+          ],
+          [
+            111.75,
+            40.84
+          ]
+        ]
+      }
+    ]
+  }
+]

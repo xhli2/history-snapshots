@@ -1,0 +1,61 @@
+[
+  {
+    "id": "evt_1946_may4_directive",
+    "date": "1946-05-04",
+    "endDate": "1946-05-04",
+    "type": "policy",
+    "category": "policy",
+    "title": "《五四指示》发布",
+    "summary": "中共中央在延安发布《关于土地问题的指示》（即“五四指示”），将抗战时期的“减租减息”政策改为“没收地主土地分配给农民”，有力动员了解放区广大农民支援自卫战争。",
+    "regionIds": [
+      "yanan"
+    ],
+    "milestone": true,
+    "milestoneLabel": "五四指示",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "五四指示（维基百科）",
+        "type": "reference",
+        "url": "https://zh.wikipedia.org/wiki/%E4%BA%94%E5%9B%9B%E6%8C%87%E7%A4%BA"
+      },
+      {
+        "title": "中国共产党一百年大事记",
+        "type": "chronicle",
+        "url": "https://dangjian.people.com.cn/n1/2021/0628/c117092-32142361.html"
+      },
+      {
+        "title": "中国共产党大事记·1946年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      }
+    ],
+    "patches": {},
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  },
+  {
+    "id": "evt_1946_central_self_defense_directive",
+    "date": "1946-07-20",
+    "type": "policy",
+    "category": "policy",
+    "title": "中共中央发布《以自卫战争粉碎蒋介石的进攻》指示",
+    "summary": "中共中央分析敌我形势，提出以运动战为主要作战方法，并从军事、政治和经济方面部署粉碎国民党军进攻。",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1946年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      }
+    ],
+    "patches": {},
+    "regionIds": [
+      "yanan"
+    ],
+    "endDate": "1946-07-24",
+    "milestoneLabel": "自卫战争指示"
+  }
+]

@@ -1,0 +1,345 @@
+[
+  {
+    "id": "evt_1950_hainan",
+    "date": "1950-03-05",
+    "endDate": "1950-05-01",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "海南岛战役",
+    "summary": "第四野战军第15兵团以木帆船强渡琼州海峡，配合琼崖纵队于1950年4月23日解放海口、5月1日解放海南全岛。",
+    "regionIds": [
+      "haikou"
+    ],
+    "milestone": true,
+    "milestoneLabel": "海南解放",
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_hn_vanguard",
+        "date": "1950-03-05",
+        "endDate": "1950-04-15",
+        "title": "先遣偷渡琼州海峡",
+        "summary": "先遣部队分两批实施渡海登陆，共约8500人，与琼崖纵队会合，为主力登陆创造条件。",
+        "regionId": "haikou",
+        "unitIds": [
+          "hn_40_vanguard",
+          "hn_43_vanguard",
+          "hn_qiongya_col"
+        ],
+        "battleMarker": {
+          "kind": "ambush",
+          "label": "先遣偷渡",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_hn_main",
+        "date": "1950-04-16",
+        "endDate": "1950-04-17",
+        "title": "主力强渡·突破防线",
+        "summary": "第15兵团主力木帆船强渡琼州海峡，突破薛岳“伯陵防线”。",
+        "regionId": "haikou",
+        "unitIds": [
+          "hn_40_main",
+          "hn_43_main",
+          "hn_qiongya_col"
+        ],
+        "crossingPoints": [
+          {
+            "id": "cp_qiongzhou_1950",
+            "lonLat": [
+              110.22,
+              20.18
+            ],
+            "label": "强渡琼州海峡"
+          }
+        ],
+        "battleMarker": {
+          "kind": "siege",
+          "label": "主力渡海",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_hn_haikou",
+        "date": "1950-04-18",
+        "endDate": "1950-04-23",
+        "title": "解放海口",
+        "summary": "渡海主力迅猛向纵深推进，于1950年4月23日解放海口。",
+        "regionId": "haikou",
+        "unitIds": [
+          "hn_40_main",
+          "hn_43_main",
+          "hn_qiongya_col"
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "海口解放",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_hn_end",
+        "date": "1950-04-24",
+        "endDate": "1950-05-01",
+        "title": "海南全岛解放",
+        "summary": "守军撤往台湾，5月1日海南全岛宣告解放。（注：当前底图以海口节点代表海南全岛态势，实际逐次控制琼北/琼西/琼南。）",
+        "regionId": "haikou",
+        "unitIds": [
+          "hn_40_main",
+          "hn_43_main",
+          "hn_qiongya_col"
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "全岛解放",
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph",
+        "note": "海南岛战役"
+      },
+      {
+        "title": "解放海南岛战役史料",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4839572.html"
+      },
+      {
+        "title": "中国共产党一百年大事记",
+        "type": "chronicle",
+        "url": "https://dangjian.people.com.cn/n1/2021/0628/c117092-32142361.html"
+      },
+      {
+        "title": "中国共产党大事记·1950年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416011.html"
+      },
+      {
+        "title": "走进解放海南岛战役烈士陵园：遍地红旗展琼崖",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4887662.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "haikou",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "海南解放"
+        }
+      ]
+    },
+    "confidenceNote": "国防部专题明确记载先遣登陆阶段及4月16日主力登陆；国防部及海南地方史料支持5月1日全岛解放。战役阶段应区分先遣偷渡、主力强渡与全岛追击。"
+  },
+  {
+    "id": "evt_1950_tibet_prep",
+    "date": "1950-02-15",
+    "endDate": "1950-09-30",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "进军西藏政治动员与准备",
+    "summary": "1950年2月15日西南局与第18军在四川展开进军西藏政治动员、修路备粮及和平谈判筹备。",
+    "regionIds": [
+      "chengdu",
+      "changdu"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_tb_prep",
+        "date": "1950-02-15",
+        "endDate": "1950-09-30",
+        "title": "政治动员与后勤备战",
+        "summary": "第18军集结甘孜、川藏线前哨。",
+        "regionId": "chengdu"
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党历史",
+        "type": "monograph",
+        "note": "进军西藏动员准备"
+      }
+    ],
+    "patches": {}
+  },
+  {
+    "id": "evt_1950_chamdo",
+    "date": "1950-10-06",
+    "endDate": "1950-10-24",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "昌都战役（以打促和）",
+    "summary": "1950年10月6日至19日，解放军第18军三万余人强渡金沙江发起昌都战役，歼灭藏军主力，打开和平解放西藏大门。",
+    "regionIds": [
+      "changdu"
+    ],
+    "milestone": true,
+    "milestoneLabel": "昌都战役",
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_cd_cross",
+        "date": "1950-10-06",
+        "endDate": "1950-10-24",
+        "title": "渡金沙江·解放昌都",
+        "summary": "第18军多路渡过金沙江，10月19日解放昌都，“以打促和”。",
+        "regionId": "changdu",
+        "crossingPoints": [
+          {
+            "id": "cp_jinsha_1950",
+            "lonLat": [
+              98.82,
+              31.62
+            ],
+            "label": "渡金沙江"
+          }
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "昌都战役",
+          "eliminatedNote": "以打促和",
+          "factionId": "cpc"
+        },
+        "unitIds": [
+          "tb_cpc_18jun"
+        ]
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第18军进藏战史",
+        "type": "monograph",
+        "note": "昌都战役"
+      },
+      {
+        "title": "昌都战役：开启西藏和平解放之门",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4885887.html"
+      },
+      {
+        "title": "1950年：昌都战役胜利 解放西藏大门打开",
+        "type": "reference",
+        "url": "https://www.xizang.gov.cn/xwzx_406/ztzl_416/gdzt/66zn/dsj/201901/t20190117_51822.html"
+      },
+      {
+        "title": "中国共产党大事记·1950年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416011.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "changdu",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "昌都解放"
+        }
+      ]
+    },
+    "confidenceNote": "西藏自治区政府党史资料明确记载10月6日至24日；阶段划分可按10月6—16日、10月18—24日进一步展示。"
+  },
+  {
+    "id": "evt_1950_xichang",
+    "date": "1950-03-12",
+    "endDate": "1950-04-07",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "西昌战役",
+    "summary": "人民解放军第184师、第44师等部自南北两路夹击西昌，3月27日解放西昌城，4月初肃清残部，成为解放军在祖国大陆对国民党军的最后一仗。",
+    "regionIds": [
+      "xichang"
+    ],
+    "milestone": true,
+    "milestoneLabel": "西昌战役",
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_xc_win",
+        "date": "1950-03-27",
+        "endDate": "1950-04-07",
+        "title": "解放西昌与肃清残敌",
+        "summary": "3月27日攻克西昌机场并入城，胡宗南乘机逃往海南，4月初大陆最后一仗胜利结束。",
+        "regionId": "xichang",
+        "battleMarker": {
+          "kind": "victory",
+          "label": "西昌战役",
+          "eliminatedNote": "西南收官",
+          "factionId": "cpc"
+        }
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "西昌战役：歼灭大陆国民党军最后一仗（学习时报）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0228/c443712-32632759.html"
+      },
+      {
+        "title": "西昌战役：歼灭大陆国民党军最后一仗",
+        "type": "monograph",
+        "author": "匡小文",
+        "url": "https://cpc.people.com.cn/n1/2023/0228/c443712-32632759.html"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      },
+      {
+        "title": "中国共产党大事记·1950年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416011.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "xichang",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "西昌解放"
+        }
+      ]
+    },
+    "confidenceNote": "1950年3月12日开始、3月27日解放西昌城、4月7日基本结束（依据学习时报/中国军网及1950-04-17《人民日报》公报口径）。",
+    "datePrecision": "day",
+    "parentEventId": "evt_1949_southwest"
+  },
+  {
+    "id": "evt_1950_diannan",
+    "parentEventId": "evt_1949_southwest",
+    "date": "1950-01-17",
+    "endDate": "1950-02-19",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "滇南战役",
+    "summary": "人民解放军远程奔袭追歼云南南部国民党军残部，1950年2月19日战役结束。",
+    "regionIds": [
+      "kunming"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国人民解放军第二野战军战史",
+        "type": "monograph",
+        "note": "滇南战役"
+      }
+    ],
+    "patches": {}
+  }
+]

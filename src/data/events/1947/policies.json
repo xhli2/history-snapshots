@@ -1,0 +1,82 @@
+[
+  {
+    "id": "evt_1947_land_reform_law",
+    "date": "1947-10-10",
+    "endDate": "1947-12-31",
+    "type": "policy",
+    "category": "policy",
+    "title": "《中国土地法大纲》颁布",
+    "summary": "1947年10月10日，中共中央公布《中国土地法大纲》，在解放区全面推行土地改革，显著激发农民参军与生产积极性，相关控制区农业/战争修正与兵力获得正向加成。",
+    "regionIds": [
+      "yanan",
+      "handan",
+      "harbin",
+      "dabieshan"
+    ],
+    "milestone": true,
+    "milestoneLabel": "土地法大纲",
+    "factionId": "cpc",
+    "relatedEventIds": [
+      "evt_1947_dabieshan_leap",
+      "evt_1948_huaihai_stub"
+    ],
+    "confidence": "estimated",
+    "confidenceNote": "颁布日期确凿；各控制区显示的兵力增量（万人）与战争修正值为相对沙盘指数。",
+    "sources": [
+      {
+        "title": "中国土地法大纲（1947年10月10日公布）",
+        "type": "archive",
+        "note": "共十六条核心法令文本"
+      },
+      {
+        "title": "中国共产党历史（第一卷）",
+        "author": "中共中央党史研究室",
+        "type": "monograph",
+        "note": "土改运动与解放区动员机制研究"
+      }
+    ],
+    "patches": {
+      "policy": {
+        "policyId": "pol_land_reform_1947",
+        "policyName": "中国土地法大纲",
+        "factionId": "cpc",
+        "affectedRegionIds": [
+          "yanan",
+          "handan",
+          "harbin",
+          "dabieshan"
+        ],
+        "badgeText": "土改 +动员 / +经济",
+        "highlightColor": "#e6b84c",
+        "regionDeltas": [
+          {
+            "regionId": "yanan",
+            "troopsWanDelta": 1.0,
+            "warModifierDelta": 8,
+            "label": "+1万兵力 · 修正+8"
+          },
+          {
+            "regionId": "handan",
+            "troopsWanDelta": 2.0,
+            "warModifierDelta": 10,
+            "label": "+2万兵力 · 修正+10"
+          },
+          {
+            "regionId": "harbin",
+            "pointOwner": "cpc",
+            "surfaceOwner": "cpc",
+            "troopsWanDelta": 2.0,
+            "warModifierDelta": 10,
+            "label": "+2万兵力 · 修正+10"
+          },
+          {
+            "regionId": "dabieshan",
+            "troopsWanDelta": 1.2,
+            "warModifierDelta": 6,
+            "label": "+1.2万兵力 · 修正+6"
+          }
+        ]
+      }
+    }
+  }
+]

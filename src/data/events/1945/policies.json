@@ -1,0 +1,32 @@
+[
+  {
+    "id": "evt_1945_north_east_strategy",
+    "date": "1945-09-19",
+    "type": "policy",
+    "category": "policy",
+    "title": "中共中央提出“向北发展，向南防御”战略方针",
+    "summary": "中共中央提出向北发展、向南防御的战略方针，部署干部和部队进入东北，争取控制东北并发展力量。",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "sources": [
+      {
+        "title": "中国共产党一百年大事记",
+        "type": "chronicle",
+        "url": "https://dangjian.people.com.cn/n1/2021/0628/c117092-32142361.html"
+      },
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416000.html"
+      }
+    ],
+    "patches": {},
+    "milestone": true,
+    "milestoneLabel": "向北发展",
+    "regionIds": [
+      "yanan"
+    ],
+    "endDate": "1945-09-23"
+  }
+]

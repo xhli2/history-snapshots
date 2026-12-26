@@ -1,0 +1,838 @@
+[
+  {
+    "id": "oob_ls_cpc_dongye",
+    "eventId": "evt_1948_liaoshen",
+    "sideFactionId": "cpc",
+    "formationUnitId": "ls_dongye",
+    "displayName": "东北人民解放军（东北野战军）",
+    "commander": "林彪、罗荣桓、刘亚楼",
+    "role": "主力总攻",
+    "strengthWan": 70.0,
+    "strengthBasis": "参战野战兵力（另配属地方部队约30万）",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "复盘经典战例丨辽沈战役",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4911864.html"
+      }
+    ],
+    "stageId": "stage_ls_jinzhou",
+    "subUnitsNote": "第1/2/3/4/6/7/8/9/10/11/12纵队及炮兵纵队（后入沈阳）"
+  },
+  {
+    "id": "oob_ls_kmt_fan",
+    "eventId": "evt_1948_liaoshen",
+    "sideFactionId": "kmt",
+    "formationUnitId": "ls_kmt_fan",
+    "displayName": "锦州守备集团（范汉杰）",
+    "commander": "范汉杰",
+    "role": "守备防御",
+    "strengthWan": 10.0,
+    "strengthBasis": "战役守城兵力估算",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "复盘经典战例丨辽沈战役",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4911864.html"
+      }
+    ],
+    "stageId": "stage_ls_jinzhou",
+    "subUnitsNote": "第93军、新编第8军等（锦州守备，1948-10-15 被歼）"
+  },
+  {
+    "id": "oob_ls_kmt_liao",
+    "eventId": "evt_1948_liaoshen",
+    "sideFactionId": "kmt",
+    "formationUnitId": "ls_kmt_liao",
+    "displayName": "第9兵团（廖耀湘兵团）",
+    "commander": "廖耀湘",
+    "role": "机动增援/辽西会战",
+    "strengthWan": 10.0,
+    "strengthBasis": "参战兵团估算兵力",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "复盘经典战例丨辽沈战役",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4911864.html"
+      }
+    ],
+    "stageId": "stage_ls_changchun_liaoxi",
+    "subUnitsNote": "新1军、新3军、新6军、第49军、第71军（黑山/辽西被歼）"
+  },
+  {
+    "id": "oob_ls_kmt_hou",
+    "eventId": "evt_1948_liaoshen",
+    "sideFactionId": "kmt",
+    "formationUnitId": "ls_kmt_hou",
+    "displayName": "东进兵团（侯镜如）",
+    "commander": "侯镜如",
+    "role": "东进援锦（塔山阻击方向）",
+    "strengthWan": 11.0,
+    "strengthBasis": "参战兵团估算兵力",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "复盘经典战例丨辽沈战役",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4911864.html"
+      }
+    ],
+    "stageId": "stage_ls_jinzhou",
+    "subUnitsNote": "第54军、第62军、第92军一部等（塔山阻击方向）"
+  },
+  {
+    "id": "oob_ls_kmt_cc",
+    "eventId": "evt_1948_liaoshen",
+    "sideFactionId": "kmt",
+    "formationUnitId": "ls_cc_kmt_60",
+    "displayName": "长春守军（第60军/新7军等）",
+    "commander": "曾泽生、郑洞国",
+    "role": "守备（后起义/投诚）",
+    "strengthWan": 8.0,
+    "strengthBasis": "围城后期实有守军估算",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "复盘经典战例丨辽沈战役",
+        "type": "reference",
+        "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4911864.html"
+      }
+    ],
+    "stageId": "stage_ls_changchun_liaoxi",
+    "subUnitsNote": "第60军（曾泽生，10-17起义，后编第50军）、新编第7军（李鸿，10-19投诚）、第1兵团部及残部（郑洞国，10-21放下武器）；合计约8.0万未拆分杜撰"
+  },
+  {
+    "id": "oob_hh_cpc_front_committee",
+    "eventId": "evt_1948_huaihai_stub",
+    "sideFactionId": "cpc",
+    "formationUnitId": null,
+    "displayName": "淮海战役总前委",
+    "commander": "刘伯承、陈毅、邓小平（书记）、粟裕、谭震林",
+    "role": "总前委统一指挥（统筹华野与中野）",
+    "subUnitsNote": "1948年11月16日成立，负责全战役作战与后勤支前统一指挥",
+    "strengthWan": null,
+    "strengthBasis": "高级指挥机构（兵力不单列，避免与华野/中野重复统计）",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ]
+  },
+  {
+    "id": "oob_hh_cpc_huanye",
+    "eventId": "evt_1948_huaihai_stub",
+    "sideFactionId": "cpc",
+    "formationUnitId": "hu_huaihai_huanye",
+    "displayName": "华东野战军",
+    "commander": "陈毅、粟裕",
+    "role": "主力主攻",
+    "strengthWan": 36.0,
+    "strengthBasis": "参战主力兵力（总前委统一指挥）",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ],
+    "stageId": "stage_hh_nian_zhuang",
+    "subUnitsNote": "第1/2/3/4/6/7/8/9/10/11/12/13纵队、鲁中南纵队、两广纵队、特种兵纵队等"
+  },
+  {
+    "id": "oob_hh_cpc_zhongye",
+    "eventId": "evt_1948_huaihai_stub",
+    "sideFactionId": "cpc",
+    "formationUnitId": "hu_huaihai_zhongye",
+    "displayName": "中原野战军",
+    "commander": "刘伯承、邓小平",
+    "role": "主力协同/围歼黄维",
+    "strengthWan": 12.0,
+    "strengthBasis": "参战主力兵力估算",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ],
+    "stageId": "stage_hh_shuangduiji",
+    "subUnitsNote": "第1/2/3/4/6/9/11纵队（配合华野一部合围双堆集）"
+  },
+  {
+    "id": "oob_hh_cpc_block",
+    "eventId": "evt_1948_huaihai_stub",
+    "sideFactionId": "cpc",
+    "formationUnitId": "hu_huaihai_blocking",
+    "displayName": "南线阻援支队",
+    "commander": "谭震林、宋时轮（方向）",
+    "role": "阻援",
+    "strengthWan": 4.5,
+    "strengthBasis": "方向阻援估算（口径含华野调出纵队，勿与主力简单重复累加）",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ],
+    "stageId": "stage_hh_shuangduiji",
+    "subUnitsNote": "南线阻援纵队方向（阻击蚌埠北援之李延年、刘汝明兵团）"
+  },
+  {
+    "id": "oob_hh_kmt_7",
+    "eventId": "evt_1948_huaihai_stub",
+    "sideFactionId": "kmt",
+    "formationUnitId": "hu_huaihai_kmt_7",
+    "displayName": "第7兵团（黄百韬）",
+    "commander": "黄百韬",
+    "role": "东线主力（碾庄被歼）",
+    "strengthWan": 10.0,
+    "strengthBasis": "战役初期兵团估算兵力",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ],
+    "stageId": "stage_hh_nian_zhuang",
+    "subUnitsNote": "第25/44/63/64/100军（于碾庄圩被围歼）"
+  },
+  {
+    "id": "oob_hh_kmt_12",
+    "eventId": "evt_1948_huaihai_stub",
+    "sideFactionId": "kmt",
+    "formationUnitId": "hu_huaihai_kmt_12",
+    "displayName": "第12兵团（黄维）",
+    "commander": "黄维、胡琏",
+    "role": "机动增援（双堆集被歼）",
+    "strengthWan": 12.0,
+    "strengthBasis": "战役参战兵团估算兵力",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ],
+    "stageId": "stage_hh_shuangduiji",
+    "subUnitsNote": "第10/14/18/85军及快速纵队（于双堆集被围歼）"
+  },
+  {
+    "id": "oob_hh_kmt_du",
+    "eventId": "evt_1948_huaihai_stub",
+    "sideFactionId": "kmt",
+    "formationUnitId": "hu_huaihai_kmt_du",
+    "displayName": "杜聿明集团（第2/13/16兵团）",
+    "commander": "杜聿明、邱清泉、李弥、孙元良",
+    "role": "西撤突围/陈官庄被歼",
+    "strengthWan": 30.0,
+    "strengthBasis": "徐州撤出集团估算兵力",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ],
+    "stageId": "stage_hh_chenguanzhuang",
+    "subUnitsNote": "邱清泉第2兵团、李弥第13兵团、孙元良第16兵团"
+  },
+  {
+    "id": "oob_hh_kmt_li",
+    "eventId": "evt_1948_huaihai_stub",
+    "sideFactionId": "kmt",
+    "formationUnitId": "hu_huaihai_kmt_li",
+    "displayName": "第6兵团（李延年）",
+    "commander": "李延年",
+    "role": "南线北援",
+    "strengthWan": 7.5,
+    "strengthBasis": "参战兵团估算兵力",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ],
+    "stageId": "stage_hh_shuangduiji",
+    "subUnitsNote": "第39/54/96/99军（自蚌埠方向北援受阻）"
+  },
+  {
+    "id": "oob_hh_kmt_def",
+    "eventId": "evt_1948_huaihai_stub",
+    "sideFactionId": "kmt",
+    "formationUnitId": "hu_huaihai_jiawang_defection",
+    "displayName": "贾汪起义部队（第59/77军一部）",
+    "commander": "何基沣、张克侠",
+    "role": "阵前起义",
+    "strengthWan": 2.3,
+    "strengthBasis": "起义官兵人数估算",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "淮海战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534619.html"
+      }
+    ],
+    "stageId": "stage_hh_nian_zhuang",
+    "subUnitsNote": "第59军（全军）、第77军一部（1948-11-08 贾汪起义）"
+  },
+  {
+    "id": "oob_pj_cpc_dongye",
+    "eventId": "evt_1948_pingjin",
+    "sideFactionId": "cpc",
+    "formationUnitId": "ls_dongye",
+    "displayName": "东北野战军（入关参战）",
+    "commander": "林彪、罗荣桓、刘亚楼",
+    "role": "主力攻津/围平",
+    "strengthWan": 80,
+    "strengthBasis": "东北野战军主力入关兵力，采用中国军网平津战役约80万人口径；非天津攻坚方向实际投入兵力",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "stageId": "stage_pj_tianjin",
+    "subUnitsNote": "主力入关担负天津攻坚（1949-01-15解放天津）及合围北平"
+  },
+  {
+    "id": "oob_pj_cpc_huabei",
+    "eventId": "evt_1948_pingjin",
+    "sideFactionId": "cpc",
+    "formationUnitId": "pj_huabei",
+    "displayName": "华北军区野战部队",
+    "commander": "聂荣臻、杨得志、罗瑞卿",
+    "role": "西线分割围歼（新保安/张家口）",
+    "strengthWan": 22.0,
+    "strengthBasis": "参战主力估算兵力",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "stageId": "stage_pj_xinbaoan",
+    "subUnitsNote": "华北第2兵团（杨得志/罗瑞卿）、第3兵团（杨成武）等"
+  },
+  {
+    "id": "oob_pj_kmt_fu",
+    "eventId": "evt_1948_pingjin",
+    "sideFactionId": "kmt",
+    "formationUnitId": "pj_kmt_fu",
+    "displayName": "华北“剿总”北平守军",
+    "commander": "傅作义",
+    "role": "北平守备（1949-01-31和平改编）",
+    "strengthWan": 25.0,
+    "strengthBasis": "北平和平解放前实有估算（不含已歼津/新保安/张家口）",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "stageId": "stage_pj_beiping",
+    "subUnitsNote": "第4兵团（李文）、第9兵团（石觉）等（1949-01-31北平和平改编）"
+  },
+  {
+    "id": "oob_pj_kmt_tj",
+    "eventId": "evt_1948_pingjin",
+    "sideFactionId": "kmt",
+    "formationUnitId": "pj_kmt_tj",
+    "displayName": "天津警备司令部",
+    "commander": "陈长捷",
+    "role": "守备天津（1949-01-15解放）",
+    "strengthWan": 13.0,
+    "strengthBasis": "天津战役守军估算兵力",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "stageId": "stage_pj_tianjin",
+    "subUnitsNote": "第62军、第86军等守备天津（1949-01-15被歼）"
+  },
+  {
+    "id": "oob_pj_kmt_35",
+    "eventId": "evt_1948_pingjin",
+    "sideFactionId": "kmt",
+    "formationUnitId": "pj_kmt_35",
+    "displayName": "第35军",
+    "commander": "郭景云",
+    "role": "西线机动（新保安被歼）",
+    "strengthWan": 1.6,
+    "strengthBasis": "新保安围歼兵力估算",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "stageId": "stage_pj_xinbaoan",
+    "subUnitsNote": "第35军主力（1948-12-22新保安被歼）"
+  },
+  {
+    "id": "oob_pj_kmt_11",
+    "eventId": "evt_1948_pingjin",
+    "sideFactionId": "kmt",
+    "formationUnitId": "pj_kmt_11",
+    "displayName": "第11兵团",
+    "commander": "孙兰峰",
+    "role": "张家口方向守备",
+    "strengthWan": 5.4,
+    "strengthBasis": "张家口突围被歼估算",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "stageId": "stage_pj_xinbaoan",
+    "subUnitsNote": "第105军等（1948-12-24张家口方向被歼）"
+  },
+  {
+    "id": "oob_mlg_cpc_huanye",
+    "eventId": "evt_1947_menglianggu",
+    "sideFactionId": "cpc",
+    "formationUnitId": "cpc_huanye_1947",
+    "displayName": "华东野战军主力",
+    "commander": "陈毅、粟裕",
+    "role": "合围主攻与阻援",
+    "strengthWan": null,
+    "strengthBasis": "参战突击与阻援纵队合计未在此处单列",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "孟良崮战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534598.html"
+      }
+    ],
+    "stageId": "stage_mlg_siege",
+    "subUnitsNote": "第1/4/6/8/9纵队主攻（6纵穿插垛庄断后路：mlg_6col_cutoff），第2/3/7/10纵队阻援"
+  },
+  {
+    "id": "oob_mlg_kmt_74",
+    "eventId": "evt_1947_menglianggu",
+    "sideFactionId": "kmt",
+    "formationUnitId": "mlg_kmt_25",
+    "displayName": "国民党军整编第74师（张灵甫部）",
+    "commander": "张灵甫",
+    "role": "被围主力",
+    "strengthWan": 3.2,
+    "strengthBasis": "含配属及师直共约3.2万人全军覆没",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "孟良崮战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534598.html"
+      }
+    ],
+    "stageId": "stage_mlg_siege",
+    "subUnitsNote": "整编第51/57/58旅"
+  },
+  {
+    "id": "oob_mlg_kmt_reinforce",
+    "eventId": "evt_1947_menglianggu",
+    "sideFactionId": "kmt",
+    "formationUnitId": "mlg_kmt_83",
+    "displayName": "国军山东进攻兵团援军（整编25/83/11师等）",
+    "commander": "汤恩伯、黄百韬、李天霞等",
+    "role": "外围增援",
+    "strengthWan": 45.0,
+    "strengthBasis": "重点进攻山东兵团总兵力约45万人",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "孟良崮战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/GB/33837/2534598.html"
+      }
+    ],
+    "stageId": "stage_mlg_siege",
+    "subUnitsNote": "整编第25师、整编第83师、整编第11师及第5军等"
+  },
+  {
+    "id": "oob_yd_cpc_huanye",
+    "eventId": "evt_1948_yudong",
+    "sideFactionId": "cpc",
+    "formationUnitId": "yd_cpc_huanye",
+    "displayName": "华野豫东兵团（配合中原野战军）",
+    "commander": "粟裕",
+    "role": "攻克开封与睢杞围歼",
+    "strengthWan": null,
+    "strengthBasis": "总兵力细分项待权威汇总核实",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "豫东战役史料综述（珠海特报）",
+        "type": "reference",
+        "url": "https://pub-zhtb.hizh.cn/a/202307/21/AP64ba246ae4b0446cf6aed21d.html"
+      }
+    ],
+    "stageId": "stage_yd_suiqi",
+    "subUnitsNote": "华野第1/3/4/6/8/10纵队及中野配属阻援部队"
+  },
+  {
+    "id": "oob_yd_kmt_qu",
+    "eventId": "evt_1948_yudong",
+    "sideFactionId": "kmt",
+    "formationUnitId": "yd_kmt_qu",
+    "displayName": "区寿年兵团（整编第75师等）",
+    "commander": "区寿年",
+    "role": "被围歼主力",
+    "strengthWan": null,
+    "strengthBasis": "豫东战役全役共歼敌9万余人（含区寿年兵团）",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "豫东战役史料综述（珠海特报）",
+        "type": "reference",
+        "url": "https://pub-zhtb.hizh.cn/a/202307/21/AP64ba246ae4b0446cf6aed21d.html"
+      }
+    ],
+    "stageId": "stage_yd_suiqi",
+    "subUnitsNote": "第7兵团部、整编第75师、新编第21旅等"
+  },
+  {
+    "id": "oob_yd_kmt_help",
+    "eventId": "evt_1948_yudong",
+    "sideFactionId": "kmt",
+    "displayName": "邱清泉/黄百韬增援集团",
+    "commander": "邱清泉、黄百韬",
+    "role": "东西对进增援",
+    "strengthWan": null,
+    "strengthBasis": "细分投入兵力待核实",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "豫东战役史料综述（珠海特报）",
+        "type": "reference",
+        "url": "https://pub-zhtb.hizh.cn/a/202307/21/AP64ba246ae4b0446cf6aed21d.html"
+      }
+    ],
+    "stageId": "stage_yd_suiqi",
+    "subUnitsNote": "第5军（邱清泉）与整编第25师（黄百韬）"
+  },
+  {
+    "id": "oob_jn_cpc_siege",
+    "eventId": "evt_1948_jinan",
+    "sideFactionId": "cpc",
+    "formationUnitId": "cpc_huanye_1947",
+    "displayName": "华野攻城集团",
+    "commander": "许世友、谭震林、王建安",
+    "role": "正面攻坚",
+    "strengthWan": 14.0,
+    "strengthBasis": "参战攻城集团约14万人",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "济南战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0917/c443712-40079365.html"
+      }
+    ],
+    "stageId": "stage_jn_siege",
+    "subUnitsNote": "约占全役攻城兵力"
+  },
+  {
+    "id": "oob_jn_cpc_block",
+    "eventId": "evt_1948_jinan",
+    "sideFactionId": "cpc",
+    "displayName": "华野打援集团",
+    "commander": "粟裕",
+    "role": "南线阻援打援",
+    "strengthWan": 18.0,
+    "strengthBasis": "参战打援集团约18万人",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "济南战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0917/c443712-40079365.html"
+      }
+    ],
+    "stageId": "stage_jn_siege",
+    "subUnitsNote": "严阵阻击徐州北援集团"
+  },
+  {
+    "id": "oob_jn_kmt_wang",
+    "eventId": "evt_1948_jinan",
+    "sideFactionId": "kmt",
+    "formationUnitId": "jn_kmt_wang",
+    "displayName": "王耀武守军（第二绥靖区）",
+    "commander": "王耀武",
+    "role": "城市守备",
+    "strengthWan": 10.4,
+    "strengthBasis": "全役全歼守敌10.4万余人（含起义部队）",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "济南战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0917/c443712-40079365.html"
+      }
+    ],
+    "stageId": "stage_jn_siege",
+    "subUnitsNote": "含西郊与城防各整编旅"
+  },
+  {
+    "id": "oob_jn_kmt_wu",
+    "eventId": "evt_1948_jinan",
+    "sideFactionId": "kmt",
+    "formationUnitId": "jn_wuhuawen_defection",
+    "displayName": "吴化文部（整编第96军）",
+    "commander": "吴化文",
+    "role": "阵前起义",
+    "strengthWan": 2.0,
+    "strengthBasis": "率整编第96军等2万余人起义",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "济南战役（中国共产党新闻网）",
+        "type": "reference",
+        "url": "http://cpc.people.com.cn/n1/2023/0917/c443712-40079365.html"
+      }
+    ],
+    "stageId": "stage_jn_siege",
+    "subUnitsNote": "敞开济南西侧突破口"
+  },
+  {
+    "id": "oob_ty_cpc_18",
+    "eventId": "evt_1949_taiyuan",
+    "sideFactionId": "cpc",
+    "formationUnitId": "ty_cpc_18",
+    "displayName": "华北第18/19/20兵团及四野炮兵",
+    "commander": "徐向前、彭德怀",
+    "role": "太原总攻",
+    "strengthWan": null,
+    "strengthBasis": "各阶段增减频繁，单列总数待核实",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "stageId": "stage_ty_assault",
+    "subUnitsNote": "含华北三个兵团与配属炮兵主力"
+  },
+  {
+    "id": "oob_ty_kmt_yan",
+    "eventId": "evt_1949_taiyuan",
+    "sideFactionId": "kmt",
+    "formationUnitId": "ty_kmt_yan",
+    "displayName": "太原守军（阎锡山集团）",
+    "commander": "阎锡山、王靖国",
+    "role": "固守要塞",
+    "strengthWan": 13.5,
+    "strengthBasis": "历时6个多月共歼13.5万余人（含总攻8.4万）",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "stageId": "stage_ty_assault",
+    "subUnitsNote": "含碉堡群与地方保卫部队"
+  },
+  {
+    "id": "oob_dj_cpc_2ye",
+    "eventId": "evt_1949_crossing",
+    "sideFactionId": "cpc",
+    "formationUnitId": "dj_2ye",
+    "displayName": "第二野战军",
+    "commander": "刘伯承、邓小平",
+    "role": "西路渡江主攻",
+    "strengthWan": null,
+    "strengthBasis": "全役二/三野总兵力百万雄师口径，细分项留空",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "stageId": "stage_dj_cross",
+    "subUnitsNote": "第3/4/5兵团"
+  },
+  {
+    "id": "oob_dj_cpc_3ye",
+    "eventId": "evt_1949_crossing",
+    "sideFactionId": "cpc",
+    "formationUnitId": "dj_3ye",
+    "displayName": "第三野战军",
+    "commander": "陈毅、粟裕",
+    "role": "中东路渡江与淞沪主攻",
+    "strengthWan": null,
+    "strengthBasis": "全役二/三野总兵力百万雄师口径，细分项留空",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "stageId": "stage_dj_cross",
+    "subUnitsNote": "第7/8/9/10兵团"
+  },
+  {
+    "id": "oob_dj_cpc_4ye",
+    "eventId": "evt_1949_crossing",
+    "sideFactionId": "cpc",
+    "formationUnitId": "dj_4ye",
+    "displayName": "第四野战军先遣兵团",
+    "commander": "林彪、肖劲光",
+    "role": "华中策应南下",
+    "strengthWan": null,
+    "strengthBasis": "配合渡江牵制白崇禧集团",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "stageId": "stage_dj_wuhan",
+    "subUnitsNote": "解放汉口方向"
+  },
+  {
+    "id": "oob_sh_cpc_3ye",
+    "eventId": "evt_1949_shanghai_campaign",
+    "sideFactionId": "cpc",
+    "formationUnitId": "sh_3ye_pincer",
+    "displayName": "第三野战军第9/10兵团",
+    "commander": "陈毅、粟裕",
+    "role": "钳击吴淞口与城市接管",
+    "strengthWan": null,
+    "strengthBasis": "严禁市区使用重武器保护城市设施",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "上海战役（中共中央党史和文献研究院）",
+        "type": "reference",
+        "url": "https://www.dswxyjy.org.cn/n/2014/0404/c244516-24826299-2.html"
+      }
+    ],
+    "stageId": "stage_sh_wusongkou",
+    "subUnitsNote": "第20/23/26/27/28/29/30/31/33军"
+  },
+  {
+    "id": "oob_sh_kmt_retreat",
+    "eventId": "evt_1949_shanghai_campaign",
+    "sideFactionId": "kmt",
+    "formationUnitId": "sh_kmt_retreat",
+    "displayName": "汤恩伯海撤部（第54军等）",
+    "commander": "汤恩伯",
+    "role": "海上撤退",
+    "strengthWan": 5.0,
+    "strengthBasis": "约5万人自吴淞口海撤",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "上海战役（中共中央党史和文献研究院）",
+        "type": "reference",
+        "url": "https://www.dswxyjy.org.cn/n/2014/0404/c244516-24826299-2.html"
+      }
+    ],
+    "stageId": "stage_sh_wusongkou",
+    "subUnitsNote": "经吴淞口转运台湾/舟山"
+  },
+  {
+    "id": "oob_sh_kmt_disarmed",
+    "eventId": "evt_1949_shanghai_campaign",
+    "sideFactionId": "kmt",
+    "formationUnitId": "sh_kmt_disarmed",
+    "displayName": "上海留守/杨树浦残部",
+    "commander": "刘昌义等",
+    "role": "投降与收编",
+    "strengthWan": 4.0,
+    "strengthBasis": "含杨树浦残部4万余人投降",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "上海战役（中共中央党史和文献研究院）",
+        "type": "reference",
+        "url": "https://www.dswxyjy.org.cn/n/2014/0404/c244516-24826299-2.html"
+      }
+    ],
+    "stageId": "stage_sh_takeover",
+    "subUnitsNote": "拆分为被歼残部（sh_kmt_eliminated）与放下武器接受改编守军（sh_kmt_disarmed），细分兵力待核实"
+  },
+  {
+    "id": "oob_nw_cpc_1ye",
+    "eventId": "evt_1949_lanzhou",
+    "sideFactionId": "cpc",
+    "formationUnitId": "cpc_1ye_1949",
+    "displayName": "第一野战军主力",
+    "commander": "彭德怀、张宗逊",
+    "role": "西北进军与兰州攻坚",
+    "strengthWan": null,
+    "strengthBasis": "细分兵力未在本次权威来源核实，留空",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "stageId": "stage_nw_lanzhou",
+    "subUnitsNote": "第1兵团迂回临夏/西宁（nw_1bg_linxia_flank）、第2兵团第4军穿插罗局镇（nw_2bg_4corps_infil）、第19兵团钳马与任山河分割（nw_19bg_clamp）"
+  },
+  {
+    "id": "oob_nw_kmt_ma",
+    "eventId": "evt_1949_lanzhou",
+    "sideFactionId": "kmt",
+    "displayName": "马步芳集团（青马主力）",
+    "commander": "马继援",
+    "role": "兰州沈家岭防御",
+    "strengthWan": 9,
+    "strengthBasis": "马步芳集团战前决战部署口径（4个军及骑兵军约9万余人），非兰州城内单一守军",
+    "confidence": "estimated",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "stageId": "stage_nw_lanzhou",
+    "subUnitsNote": "第82军、第129军等"
+  }
+]

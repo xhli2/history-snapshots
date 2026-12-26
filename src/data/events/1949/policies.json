@@ -1,0 +1,126 @@
+[
+  {
+    "id": "evt_1949_common_program",
+    "date": "1949-09-21",
+    "endDate": "1949-09-29",
+    "type": "policy",
+    "category": "policy",
+    "title": "《中国人民政治协商会议共同纲领》通过",
+    "summary": "1949年9月21日至29日会议在北平召开，29日通过起临时宪法作用的《中国人民政治协商会议共同纲领》，为中华人民共和国成立奠定法理与政权基础（与开国大典里程碑节点错峰显示）。",
+    "regionIds": [
+      "beiping"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "《中国人民政治协商会议共同纲领》（全国政协官网）",
+        "type": "reference",
+        "url": "http://www.cppcc.gov.cn/2011/12/16/ARTI1513309181327976.shtml"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {},
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "milestoneLabel": "共同纲领"
+  },
+  {
+    "id": "evt_1949_peace_talks_eight_points",
+    "date": "1949-01-14",
+    "type": "policy",
+    "category": "policy",
+    "title": "毛泽东发表关于时局的声明并提出和谈八项条件",
+    "summary": "毛泽东发表关于时局的声明，提出国共和平谈判的八项条件。",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {},
+    "regionIds": [
+      "xibaipo"
+    ],
+    "endDate": "1949-01-18",
+    "milestoneLabel": "八项和平条件"
+  },
+  {
+    "id": "evt_1949_prc_foundation",
+    "date": "1949-10-01",
+    "type": "policy",
+    "category": "policy",
+    "title": "中华人民共和国成立（开国大典）",
+    "summary": "中华人民共和国中央人民政府成立典礼在北京举行，标志着新中国成立。此条作为解放战争全国胜利后的政权建立衔接节点收录。",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "sources": [
+      {
+        "title": "中国第二历史档案馆：三大战役与渡江战役资料",
+        "type": "archive",
+        "url": "https://www.shac.net.cn/mgcq/"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      },
+      {
+        "title": "中国政协网：从中共“五一”口号到新中国的诞生",
+        "type": "reference",
+        "url": "https://www.cppcc.gov.cn/zxww/2018/08/07/ARTI1533605904331469.shtml"
+      }
+    ],
+    "patches": {},
+    "milestone": true,
+    "milestoneLabel": "开国大典",
+    "regionIds": [
+      "beiping"
+    ],
+    "endDate": "1949-10-05"
+  },
+  {
+    "id": "evt_1949_kunming_uprising",
+    "parentEventId": "evt_1949_southwest",
+    "date": "1949-12-09",
+    "endDate": "1949-12-13",
+    "type": "policy",
+    "category": "policy",
+    "title": "昆明起义",
+    "summary": "1949年12月9日卢汉在昆明通电起义，云南和平解放。",
+    "regionIds": [
+      "kunming"
+    ],
+    "milestone": false,
+    "milestoneLabel": "昆明起义",
+    "factionId": "cpc",
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "kunming",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "昆明起义"
+        }
+      ]
+    }
+  }
+]

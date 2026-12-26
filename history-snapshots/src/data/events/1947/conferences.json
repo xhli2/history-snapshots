@@ -1,0 +1,46 @@
+[
+  {
+    "id": "evt_1947_central_shaanbei",
+    "date": "1947-03-18",
+    "endDate": "1948-05-26",
+    "type": "character_move",
+    "category": "conference",
+    "title": "中共中央转战陕北与东渡黄河",
+    "summary": "1947年3月18日中共中央（毛泽东、周恩来、任弼时）主动撤离延安，辗转清涧、靖边、米脂杨家沟指挥全国战局；1948年3月23日自吴堡川口东渡黄河，5月26日抵达河北西柏坡。",
+    "regionIds": [
+      "yanan",
+      "xibaipo"
+    ],
+    "milestone": false,
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_hq_yellow_river_1948",
+        "date": "1948-03-20",
+        "endDate": "1948-03-30",
+        "title": "东渡黄河移师华北",
+        "summary": "1948年3月23日毛泽东等自吴堡川口东渡黄河，经晋绥赴河北西柏坡。",
+        "regionId": "yanan",
+        "crossingPoints": [
+          {
+            "id": "cp_wubao_1948",
+            "lonLat": [
+              110.74,
+              37.45
+            ],
+            "label": "东渡黄河（川口）"
+          }
+        ]
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党历史",
+        "type": "monograph",
+        "note": "中共中央转战陕北与东渡黄河日程"
+      }
+    ],
+    "patches": {}
+  }
+]

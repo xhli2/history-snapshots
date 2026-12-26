@@ -1,0 +1,115 @@
+[
+  {
+    "id": "evt_1951_tibet_peace",
+    "date": "1951-04-29",
+    "endDate": "1951-10-26",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "《十七条协议》与和平解放西藏",
+    "summary": "1951年4月底西藏代表抵京谈判；5月23日签订《十七条协议》；8月17日达赖返回拉萨；10月24日致电拥护；10月26日解放军举行拉萨入城式，西藏和平解放。",
+    "regionIds": [
+      "beiping",
+      "lasa"
+    ],
+    "milestone": true,
+    "milestoneLabel": "西藏和平解放",
+    "factionId": "cpc",
+    "childStages": [
+      {
+        "id": "stage_tb_talks",
+        "date": "1951-04-29",
+        "endDate": "1951-05-22",
+        "title": "西藏代表抵京谈判",
+        "summary": "4月底阿沛·阿旺晋美等抵北京启动和平谈判。",
+        "regionId": "beiping",
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "在京谈判",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_tb_17",
+        "date": "1951-05-23",
+        "endDate": "1951-08-16",
+        "title": "签订《十七条协议》",
+        "summary": "5月23日《中央人民政府和西藏地方政府关于和平解放西藏办法的协议》在北京签订。",
+        "regionId": "beiping",
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "《十七条协议》",
+          "eliminatedNote": "5月23日签订",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_tb_return",
+        "date": "1951-08-17",
+        "endDate": "1951-10-23",
+        "title": "达赖返拉萨听取汇报",
+        "summary": "8月17日达赖自亚东返回拉萨听取谈判代表汇报。",
+        "regionId": "lasa",
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "达赖返拉萨",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_tb_telegram",
+        "date": "1951-10-24",
+        "endDate": "1951-10-25",
+        "title": "达赖致电拥护协议",
+        "summary": "10月24日致电毛泽东主席，表示拥护《十七条协议》。",
+        "regionId": "lasa",
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "致电拥护",
+          "eliminatedNote": "10月24日",
+          "factionId": "cpc"
+        }
+      },
+      {
+        "id": "stage_tb_entry",
+        "date": "1951-10-26",
+        "endDate": "1951-10-26",
+        "title": "解放军拉萨入城式",
+        "summary": "1951年10月26日解放军举行拉萨入城式，西藏宣告和平解放。",
+        "regionId": "lasa",
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "拉萨入城式",
+          "eliminatedNote": "西藏和平解放",
+          "factionId": "cpc"
+        },
+        "unitIds": [
+          "tb_cpc_18jun"
+        ]
+      }
+    ],
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党历史",
+        "type": "monograph",
+        "note": "十七条协议与拉萨入城式"
+      },
+      {
+        "title": "1950年：昌都战役胜利 解放西藏大门打开",
+        "type": "reference",
+        "url": "https://www.xizang.gov.cn/xwzx_406/ztzl_416/gdzt/66zn/dsj/201901/t20190117_51822.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "lasa",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "西藏和平解放"
+        }
+      ]
+    },
+    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。"
+  }
+]

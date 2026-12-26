@@ -280,7 +280,13 @@
           "label": "西昌战役",
           "eliminatedNote": "西南收官",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "xc_cpc_sw"
+        ],
+        "targetUnitIds": [
+          "xc_kmt_he"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -370,7 +376,7 @@
         "date": "1950-05-13",
         "endDate": "1950-05-15",
         "title": "舟山守军撤运",
-        "summary": "13日起国民党军开始撤运。撤运和各岛进驻时间有交叠。",
+        "summary": "13日起国民党军开始撤运。撤运和各岛进驻时间有交叠。本图尚未单列1950年舟山守军番号，脉冲只标撤运位置。",
         "battleMarker": {
           "kind": "retreat",
           "lonLat": [
@@ -385,7 +391,7 @@
         "date": "1950-05-16",
         "endDate": "1950-05-16",
         "title": "进驻登步岛",
-        "summary": "与上年11月撤回桃花岛的战斗分开记录。",
+        "summary": "与上年11月撤回桃花岛的战斗分开记录。本图尚未单列进驻登步岛的部队番号，脉冲只标接管位置。",
         "battleMarker": {
           "kind": "arrival",
           "lonLat": [
@@ -400,7 +406,7 @@
         "date": "1950-05-17",
         "endDate": "1950-05-17",
         "title": "进驻定海",
-        "summary": "解放军进入定海城和舟山本岛其他地区。",
+        "summary": "解放军进入定海城和舟山本岛其他地区。本图尚未单列进驻定海的部队番号，脉冲只标接管位置。",
         "battleMarker": {
           "kind": "arrival",
           "lonLat": [
@@ -415,7 +421,7 @@
         "date": "1950-05-18",
         "endDate": "1950-05-19",
         "title": "外围岛屿接管",
-        "summary": "至19日，岱山、衢山、普陀山等岛的接管相继完成。",
+        "summary": "至19日，岱山、衢山、普陀山等岛的接管相继完成。本图尚未单列外围岛屿接管部队番号，脉冲只标接管位置。",
         "battleMarker": {
           "kind": "arrival",
           "lonLat": [

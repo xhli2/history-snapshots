@@ -218,9 +218,12 @@ export function computeWorldState(
   targetDate: string,
   data: HistoryDataset,
   timelineStart = '1945-08-01',
-  projection: ProjectionConfig = DEFAULT_CHINA_PROJECTION
+  projection: ProjectionConfig = DEFAULT_CHINA_PROJECTION,
+  dayFraction = 0
 ): WorldState {
+  const frac = Number.isFinite(dayFraction) ? Math.max(0, Math.min(0.999, dayFraction)) : 0;
   const targetMs = parseDateUTC(targetDate);
+  const clockMs = targetMs + frac * MS_PER_DAY;
   const dayIndex = daysBetween(timelineStart, targetDate);
 
   const regions: Record<string, RegionState> = {};
@@ -258,6 +261,7 @@ export function computeWorldState(
     let fromPoint: Point | undefined;
     let toPoint: Point | undefined;
     let trailPoints: Point[] | undefined;
+    let pathPoints: Point[] | undefined;
     let transferMode = undefined as UnitState['transferMode'];
     let curvedSvgPt: Point | undefined;
 
@@ -273,7 +277,7 @@ export function computeWorldState(
         .filter((ll): ll is LonLat => Boolean(ll))
         .map((ll) => projectLonLat(ll, projection));
 
-      if (targetMs <= firstMs) {
+      if (clockMs <= firstMs) {
         if (targetMs === firstMs || !u.initialLonLat) {
           const ll = resolveKeyframeLonLat(sortedKf[0], regions);
           if (ll) curLonLat = ll;
@@ -282,7 +286,7 @@ export function computeWorldState(
         encircled = Boolean(sortedKf[0].encircled);
         if (typeof sortedKf[0].spotted === 'boolean') spotted = sortedKf[0].spotted;
         if (typeof sortedKf[0].troopsWan === 'number') troopsWan = sortedKf[0].troopsWan;
-      } else if (targetMs >= lastMs) {
+      } else if (clockMs >= lastMs) {
         const last = sortedKf[sortedKf.length - 1];
         const ll = resolveKeyframeLonLat(last, regions);
         if (ll) curLonLat = ll;
@@ -296,9 +300,9 @@ export function computeWorldState(
           const b = sortedKf[i + 1];
           const aMs = parseDateUTC(a.date);
           const bMs = parseDateUTC(b.date);
-          if (targetMs >= aMs && targetMs <= bMs) {
+          if (clockMs >= aMs && clockMs <= bMs) {
             const span = Math.max(1, bMs - aMs);
-            const t = (targetMs - aMs) / span;
+            const t = (clockMs - aMs) / span;
             const llA = resolveKeyframeLonLat(a, regions);
             const llB = resolveKeyframeLonLat(b, regions);
             const segMode = a.transferMode ?? b.transferMode;
@@ -316,6 +320,15 @@ export function computeWorldState(
               fromPoint = pA;
               toPoint = pB;
               moving = Math.hypot(llB[0] - llA[0], llB[1] - llA[1]) > 0.04;
+              if (railPath) {
+                pathPoints = railPath.map((ll) => projectLonLat(ll, projection));
+              } else if (segMode === 'sea' || segMode === 'air') {
+                pathPoints = Array.from({ length: 13 }, (_, i) =>
+                  evaluateCurvedArcPoint(pA, pB, segMode, i / 12)
+                );
+              } else if (moving) {
+                pathPoints = [pA, pB];
+              }
             }
             mission = t < 0.7 ? (a.mission ?? mission) : (b.mission ?? a.mission ?? mission);
             encircled = Boolean(t < 1 ? a.encircled : b.encircled);
@@ -402,6 +415,14 @@ export function computeWorldState(
         : locationType === 'nearby'
         ? `${nearestName}附近（约${distKmRounded} km）`
         : `野外机动（距${nearestName}约${distKmRounded} km）`;
+    if (pathPoints && pathPoints.length > 1 && moving) {
+      const travelled: Point[] = [];
+      for (const p of pathPoints) {
+        travelled.push(p);
+        if (Math.hypot(p.x - pt.x, p.y - pt.y) <= 1.5) break;
+      }
+      trailPoints = [...(trailPoints ?? []).slice(0, Math.max(0, (trailPoints?.length ?? 1) - 1)), ...travelled];
+    }
     if (trailPoints && trailPoints.length > 0) {
       const lastTrail = trailPoints[trailPoints.length - 1];
       if (Math.hypot(lastTrail.x - pt.x, lastTrail.y - pt.y) > 0.5) {
@@ -421,6 +442,7 @@ export function computeWorldState(
       fromPoint,
       toPoint,
       trailPoints,
+      pathPoints,
       transferMode,
       progress: 1,
       encircled,
@@ -526,7 +548,7 @@ export function computeWorldState(
       const toReg = regions[move.toRegionId];
 
       if (unitState && fromReg && toReg) {
-        const elapsedDays = daysBetween(evt.date, targetDate);
+        const elapsedDays = daysBetween(evt.date, targetDate) + frac;
         const travelDays = Math.max(1, move.travelDays ?? 14);
         const progress = Math.max(0, Math.min(1, elapsedDays / travelDays));
         const arrived = progress >= 1;
@@ -654,9 +676,9 @@ export function computeWorldState(
       const toReg = regions[cm.toRegionId];
 
       if (charDef && fromReg && toReg) {
-        const elapsedDays = daysBetween(evt.date, targetDate);
-        const travelDays = Math.max(1, cm.travelDays ?? 5);
-        const progress = Math.max(0, Math.min(1, elapsedDays / travelDays));
+        const elapsedDays = daysBetween(evt.date, targetDate) + frac;
+        const travelDays = Math.max(0, cm.travelDays ?? 5);
+        const progress = travelDays === 0 ? 1 : Math.max(0, Math.min(1, elapsedDays / travelDays));
 
         const lonLatPath: LonLat[] = [
           fromReg.region.lonLat,
@@ -722,7 +744,7 @@ export function computeWorldState(
             : undefined;
         if (pt) {
           const spanMs = Math.max(86400000, eMs - sMs);
-          const progress = Math.max(0, Math.min(1, (targetMs - sMs) / spanMs));
+          const progress = Math.max(0, Math.min(1, (clockMs - sMs) / spanMs));
           const resultVisible = targetDate >= (st.resultDate ?? st.endDate ?? evt.endDate ?? st.date);
           activeStageBattles.push({
             id: `${evt.id}__${st.id}`,
@@ -791,6 +813,7 @@ export function computeWorldState(
 
   return {
     date: targetDate,
+    dayFraction: frac,
     dayIndex,
     regions,
     units: Object.values(unitMap),

@@ -952,6 +952,7 @@ select {
 
 /* ===== v5 Additions ===== */
 .map-camera-group {
+  transform-box: view-box;
   transition: transform 0.16s ease-out;
 }
 
@@ -1389,9 +1390,20 @@ select {
 .guide-start, .campaign-guide {
   background:#172633; color:#efd9a4; border:1px solid #b59354; border-radius:4px;
 }
-.guide-start { display:flex; align-items:center; justify-content:space-between; padding:10px 9px; cursor:pointer; font-size:12px; }
+.guide-start { display:flex; align-items:center; justify-content:space-between; padding:10px 9px; cursor:pointer; font-size:12px; width:100%; }
+.guide-start + .guide-start { margin-top:6px; }
 .guide-start:hover { background:#314350; }
 .guide-start span { color:#bbcad5; font-size:11px; }
+.dual-label-note {
+  margin: 6px 0;
+  padding: 7px 8px;
+  border-radius: 4px;
+  background: rgba(244,201,93,0.1);
+  border: 1px solid rgba(244,201,93,0.35);
+  color: #f3e2b0;
+  font-size: 11px;
+  line-height: 1.45;
+}
 .campaign-guide { position:absolute; top:12px; left:12px; width:min(300px,35%); padding:12px; z-index:19; box-shadow:0 4px 14px #07111e40; }
 .guide-heading,.guide-buttons,.guide-steps { display:flex; align-items:center; justify-content:space-between; gap:4px; }
 .guide-heading { font-weight:bold; font-size:12px; }

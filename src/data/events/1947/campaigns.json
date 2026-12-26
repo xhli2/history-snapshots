@@ -182,7 +182,13 @@
           "kind": "retreat",
           "label": "胡占延安空城",
           "factionId": "kmt"
-        }
+        },
+        "unitIds": [
+          "kmt_hu_1947"
+        ],
+        "targetUnitIds": [
+          "cpc_xibei_1947"
+        ]
       },
       {
         "id": "stage_ya_qinghuabian",
@@ -373,10 +379,21 @@
           "mlg_6col_cutoff"
         ],
         "targetUnitIds": [
+          "kmt_74_div",
           "mlg_kmt_25",
           "mlg_kmt_83",
           "mlg_kmt_5"
         ],
+        "encircledUnitIds": [
+          "kmt_74_div"
+        ],
+        "resultDate": "1947-05-16",
+        "battleMarker": {
+          "kind": "siege",
+          "label": "孟良崮合围整编第74师",
+          "eliminatedNote": "全歼张灵甫部",
+          "factionId": "cpc"
+        },
         "actionLabel": "孟良崮合围"
       }
     ],
@@ -815,7 +832,8 @@
         {
           "regionId": "luoyang",
           "pointOwner": "cpc",
-          "label": "洛阳解放",
+          "surfaceOwner": "cpc",
+          "label": "洛阳首次攻克",
           "effectiveDate": "1948-03-14"
         }
       ]
@@ -861,7 +879,13 @@
           "label": "一下江南",
           "eliminatedNote": "牵制九台",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ],
+        "targetUnitIds": [
+          "ne_kmt_early"
+        ]
       },
       {
         "id": "stage_sx_2",
@@ -885,7 +909,13 @@
           "label": "二下江南",
           "eliminatedNote": "围攻德惠",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ],
+        "targetUnitIds": [
+          "ne_kmt_early"
+        ]
       },
       {
         "id": "stage_sx_3",
@@ -898,7 +928,13 @@
           "kind": "ambush",
           "label": "三下江南",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ],
+        "targetUnitIds": [
+          "ne_kmt_early"
+        ]
       },
       {
         "id": "stage_sb_4",
@@ -912,7 +948,13 @@
           "label": "四保临江",
           "eliminatedNote": "南满转攻",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ],
+        "targetUnitIds": [
+          "ne_kmt_early"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -967,7 +1009,13 @@
           "kind": "siege",
           "label": "三战四平攻坚",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ],
+        "targetUnitIds": [
+          "ne_kmt_early"
+        ]
       },
       {
         "id": "stage_sp3_withdraw",
@@ -981,7 +1029,13 @@
           "label": "撤出四平",
           "eliminatedNote": "援军逼近",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ],
+        "targetUnitIds": [
+          "ne_kmt_early"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -1116,7 +1170,13 @@
           "label": "胶东保卫战",
           "eliminatedNote": "牵制东线敌主力",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "jd_cpc_dongxian"
+        ],
+        "targetUnitIds": [
+          "jd_kmt_fan"
+        ]
       }
     ],
     "confidence": "estimated",

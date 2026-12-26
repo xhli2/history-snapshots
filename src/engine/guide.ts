@@ -1,5 +1,3 @@
-export const guideEvent = 'evt_1948_huaihai_stub';
-
 export interface GuideStop {
   date: string;
   region: string;
@@ -9,11 +7,16 @@ export interface GuideStop {
   units: string[];
 }
 
-// Camera targets use the same geographical anchors as the ordinary map.
-// References are listed alongside the campaign in events/1948/campaigns.json.
+export interface CampaignGuideDef {
+  eventId: string;
+  title: string;
+  stops: GuideStop[];
+}
+
 const east = 'hu_huaihai_huanye', central = 'hu_huaihai_zhongye';
 const du = 'hu_huaihai_kmt_du', huang = 'hu_huaihai_kmt_12';
-export const stops: GuideStop[] = [
+
+const huaihaiStops: GuideStop[] = [
   {date:'1948-11-06',region:'xuzhou',zoom:1,title:'先看徐州为什么重要',
    text:'从全国图找到徐州。南北向的津浦铁路与东西向的陇海铁路在这里交会，连接华东和中原。',units:[east,central]},
   {date:'1948-11-16',region:'suxian',zoom:2.3,title:'徐州南面的铁路联系',
@@ -32,11 +35,70 @@ export const stops: GuideStop[] = [
    text:'杜聿明集团被歼，淮海战役结束。从徐州向南看，战场态势的变化使南京面临更直接的军事压力。',units:[east,central]},
 ];
 
-export function stopIndex(date:string) {
-  return stops.reduce((last,stop,i)=>date>=stop.date ? i : last,0);
+const liaoshenStops: GuideStop[] = [
+  {date:'1948-09-12',region:'jinzhou',zoom:3.2,title:'北宁线与锦州',
+   text:'辽沈战役从北宁线开始。东北野战军南下合围锦州，先切断关内外的陆上联系。',units:['ls_dongye','ls_kmt_fan']},
+  {date:'1948-10-10',region:'tashan',zoom:5.2,title:'塔山阻援',
+   text:'锦州西南的塔山一线拦住侯镜如东进兵团。阻援阵地和锦州攻坚是同一阶段里的两处战场。',units:['ls_dongye','ls_kmt_hou']},
+  {date:'1948-10-15',region:'jinzhou',zoom:4.2,title:'锦州解放',
+   text:'10月15日攻克锦州，范汉杰集团被解决。东北国民党军经北宁线撤回关内的通道被封闭。',units:['ls_dongye','ls_kmt_fan']},
+  {date:'1948-10-19',region:'changchun',zoom:3.6,title:'长春守军变化',
+   text:'第60军已于10月17日起义，新7军于10月19日投诚。长春城点易手对照驻军记录，锦州解放另记10月15日。',units:['ls_cc_kmt_60','ls_cc_kmt_new7']},
+  {date:'1948-10-26',region:'heishan',zoom:4.4,title:'辽西围歼',
+   text:'东野主力回师辽西，在黑山、大虎山一线拦住并合围廖耀湘兵团。镜头落在黑山一带的示意战场。',units:['ls_dongye','ls_kmt_liao']},
+  {date:'1948-11-02',region:'shenyang',zoom:3.4,title:'沈阳与东北收束',
+   text:'11月2日解放沈阳，东北全境解放。回看锦州、长春和辽西，三处战果并不发生在同一天。',units:['ls_dongye']},
+];
+
+const pingjinStops: GuideStop[] = [
+  {date:'1948-11-29',region:'xinbaoan',zoom:3.6,title:'入关与分割',
+   text:'东北野战军沿北宁铁路入关，与华北野战军先分割平绥线。新保安成为围住第35军的西线节点。',units:['pj_huabei','ls_dongye','pj_kmt_35']},
+  {date:'1948-12-22',region:'xinbaoan',zoom:5.2,title:'新保安',
+   text:'12月22日新保安战斗结束，第35军被歼。西线先解决，北平方向仍按隔而不围掌握节奏。',units:['pj_huabei','pj_kmt_35']},
+  {date:'1948-12-24',region:'zhangjiakou',zoom:4.2,title:'张家口',
+   text:'12月24日解放张家口，第11兵团主力被解决，平绥线西段被切断。',units:['pj_huabei','pj_kmt_11']},
+  {date:'1949-01-15',region:'tianjin',zoom:4.4,title:'天津攻坚',
+   text:'东野主力合围天津，1月15日解放该城。天津警备司令部是这一阶段的守备目标。',units:['ls_dongye','pj_kmt_tj']},
+  {date:'1949-01-17',region:'tanggu',zoom:5,title:'塘沽海口',
+   text:'天津解放后，塘沽守军从港口海撤，解放军接收塘沽。海上通道被切断后，北平更难从海上出走。',units:['ls_dongye','pj_kmt_tanggu']},
+  {date:'1949-01-21',region:'beiping',zoom:3.8,title:'北平和平协议',
+   text:'1月21日双方签署和平解决北平问题的协议。协议签字和部队入城不是同一天。',units:['ls_dongye','pj_huabei','pj_kmt_fu']},
+  {date:'1949-01-31',region:'beiping',zoom:3.4,title:'进驻北平',
+   text:'1月31日解放军进驻北平，平津战役结束。回看新保安、张家口、天津和塘沽，各节点按各自日期生效。',units:['ls_dongye','pj_huabei']},
+];
+
+const crossingStops: GuideStop[] = [
+  {date:'1949-04-21',region:'nanjing',zoom:2.4,title:'江防与三路渡口',
+   text:'渡江战役在芜湖—安庆、镇江—江阴等渡口展开。地图先看已录入的渡口涟漪、长江两岸城点和二野、三野。',units:['dj_2ye','dj_3ye']},
+  {date:'1949-04-23',region:'nanjing',zoom:3.6,title:'南京解放',
+   text:'4月23日南京解放。城点易手按这一天记录，渡口行动从前夜已经开始。',units:['dj_2ye','dj_3ye']},
+  {date:'1949-05-17',region:'wuhan',zoom:3.4,title:'武汉方向',
+   text:'第四野战军沿平汉线南下，5月16日解放汉口，5月17日解放武昌与汉阳。武汉方向由第四野战军南下。',units:['dj_4ye']},
+  {date:'1949-05-27',region:'shanghai',zoom:3.8,title:'上海解放',
+   text:'第三野战军主力在上海外围作战，5月27日上海全部解放。市区设施被作为作战约束来看待。',units:['dj_3ye','sh_3ye_pincer']},
+  {date:'1949-06-02',region:'shanghai',zoom:4.6,title:'崇明收束',
+   text:'6月1日解放堡镇，6月2日崇明县城守军缴械、全岛解放，渡江战役结束。岛上标记落在上海附近的渡海节点。',units:['dj_3ye_25_75']},
+];
+
+export const GUIDES: CampaignGuideDef[] = [
+  { eventId: 'evt_1948_huaihai_stub', title: '淮海战役', stops: huaihaiStops },
+  { eventId: 'evt_1948_liaoshen', title: '辽沈战役', stops: liaoshenStops },
+  { eventId: 'evt_1948_pingjin', title: '平津战役', stops: pingjinStops },
+  { eventId: 'evt_1949_crossing', title: '渡江战役', stops: crossingStops },
+];
+
+export const guideEvent = 'evt_1948_huaihai_stub';
+export const stops: GuideStop[] = huaihaiStops;
+
+export function getGuide(eventId: string | null | undefined): CampaignGuideDef {
+  return GUIDES.find((item) => item.eventId === eventId) ?? GUIDES[0];
 }
 
-export function guideNext(date:string, proposed:string) {
-  const next = stops.find(s=>s.date>date);
+export function stopIndex(date: string, guideStops: GuideStop[] = stops) {
+  return guideStops.reduce((last, stop, i) => date >= stop.date ? i : last, 0);
+}
+
+export function guideNext(date: string, proposed: string, guideStops: GuideStop[] = stops) {
+  const next = guideStops.find((s) => s.date > date);
   return next && proposed > next.date ? next.date : proposed;
 }

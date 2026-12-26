@@ -298,8 +298,8 @@
   },
   {
     "id": "unit_cpc_ne",
-    "shortLabel": "东北民主联军",
-    "fullName": "东北民主联军（主力集团参考）",
+    "shortLabel": "东北人民解放军",
+    "fullName": "东北人民解放军（主力集团参考）",
     "factionId": "cpc",
     "initialRegionId": "harbin",
     "initialTroopsWan": 45,
@@ -1470,7 +1470,8 @@
         ],
         "mission": "曾泽生率第60军正式阵前起义"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。长春守军拆分后未单列该军起义时人数，保持空值。"
   },
   {
     "id": "ls_cc_kmt_new7",
@@ -1530,7 +1531,8 @@
         "transitionType": "surrender",
         "note": "投诚·解除武装（区别于第60军主动起义）"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。长春守军拆分后未单列新7军投诚时人数，保持空值。"
   },
   {
     "id": "ls_cc_kmt_zheng",
@@ -1590,7 +1592,8 @@
         "transitionType": "surrender",
         "note": "放下武器·长春解放（兵团部及残部退出战斗序列）"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。兵团部残部人数未单列，保持空值。"
   },
   {
     "id": "pj_huabei",
@@ -4260,9 +4263,9 @@
     "campaignId": "evt_1949_northwest",
     "commander": "马鸿逵 / 马敦静",
     "mission": "兰州失守后退守宁夏银川",
-    "outcome": "eliminated",
+    "outcome": "peaceful",
     "resolvedAt": "1949-09-23",
-    "outcomeLabel": "银川瓦解",
+    "outcomeLabel": "宁夏和平解放",
     "confidence": "confirmed",
     "sources": [
       {
@@ -4301,7 +4304,7 @@
     "troopsDisplay": "约 12 万人",
     "initialSpotted": true,
     "activeFrom": "1949-07-20",
-    "activeUntil": "1949-08-25",
+    "activeUntil": "1949-10-27",
     "commandGroup": {
       "id": "huanye",
       "label": "三野",
@@ -4311,7 +4314,7 @@
     "role": "main",
     "campaignId": "evt_1949_fuzhou",
     "commander": "叶飞（司令员）、韦国清（政委）",
-    "mission": "南下浙闽发起福州战役，解放福建",
+    "mission": "南下浙闽发起福州战役，解放福建后转至闽南，10月下旬一部渡海进攻金门",
     "predecessors": [
       {
         "unitId": "dj_3ye",
@@ -4342,8 +4345,35 @@
           26.08
         ],
         "mission": "攻克福建省会福州"
+      },
+      {
+        "date": "1949-08-25",
+        "lonLat": [
+          119.3,
+          26.08
+        ],
+        "mission": "福州战役结束后仍在闽境整补"
+      },
+      {
+        "date": "1949-10-24",
+        "lonLat": [
+          118.55,
+          24.55
+        ],
+        "transferMode": "sea",
+        "mission": "闽南沿海集结，一部准备渡海进攻金门"
+      },
+      {
+        "date": "1949-10-27",
+        "lonLat": [
+          118.55,
+          24.55
+        ],
+        "mission": "金门登陆作战失利，后续增援未能改变战局"
       }
-    ]
+    ],
+    "historicalNote": "福州战役后第10兵团继续在福建作战。1949年10月24日至27日，其一部渡海进攻金门失利。本记录把该兵团日期窗延至金门战斗结束，不另造村庄级分队。",
+    "confidenceNote": "兵团番号与福州、金门作战任务有战史记录；金门参战人数口径不一，沿海集结坐标为示意。"
   },
   {
     "id": "fz_kmt_zhu",
@@ -4829,7 +4859,8 @@
     "initialLonLat": [
       109.95,
       20.42
-    ]
+    ],
+    "confidenceNote": "兵力未量化。先遣偷渡团人数各记载不一，保持空值。"
   },
   {
     "id": "hn_43_vanguard",
@@ -4904,7 +4935,8 @@
     "initialLonLat": [
       110.52,
       20.38
-    ]
+    ],
+    "confidenceNote": "兵力未量化。先遣偷渡团人数各记载不一，保持空值。"
   },
   {
     "id": "hn_40_main",
@@ -4974,7 +5006,8 @@
     "initialLonLat": [
       110.12,
       20.22
-    ]
+    ],
+    "confidenceNote": "兵力未量化。主力渡海人数未按本记录单列，保持空值。"
   },
   {
     "id": "hn_43_main",
@@ -5044,7 +5077,8 @@
     "initialLonLat": [
       110.32,
       20.2
-    ]
+    ],
+    "confidenceNote": "兵力未量化。主力渡海人数未按本记录单列，保持空值。"
   },
   {
     "id": "hn_qiongya_col",
@@ -5105,7 +5139,8 @@
     "initialLonLat": [
       109.85,
       19.35
-    ]
+    ],
+    "confidenceNote": "兵力未量化。琼崖纵队接应兵力未单列，保持空值。"
   },
   {
     "id": "hn_kmt_xueyue",
@@ -5331,7 +5366,8 @@
         ],
         "mission": "核心残部被歼"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。上海被歼残部人数未单列，保持空值。"
   },
   {
     "id": "sh_kmt_disarmed",
@@ -5390,7 +5426,8 @@
         ],
         "mission": "放下武器接受改编，上海解放"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。上海缴械守军人数未单列，保持空值。"
   },
   {
     "id": "zz_kmt_sun",
@@ -5530,7 +5567,7 @@
   {
     "id": "yd_kmt_qu",
     "shortLabel": "区寿年兵团",
-    "fullName": "国民党军第7兵团（区寿年部）",
+    "fullName": "国民党军区寿年兵团（整编第75师等）",
     "factionId": "kmt",
     "initialRegionId": "suiqi",
     "initialTroopsWan": 5,
@@ -5781,7 +5818,7 @@
     "troopsScope": "campaign",
     "initialSpotted": true,
     "activeFrom": "1946-03-10",
-    "activeUntil": "1948-03-20",
+    "activeUntil": "1948-08-14",
     "commandGroup": {
       "id": "dongye",
       "label": "东北",
@@ -5937,6 +5974,22 @@
           43.4
         ],
         "note": "整训待命"
+      },
+      {
+        "date": "1948-08-14",
+        "lonLat": [
+          125.6,
+          44.35
+        ],
+        "note": "夏季整训，准备转入辽沈作战"
+      }
+    ],
+    "nameTransitions": [
+      {
+        "date": "1948-01-01",
+        "name": "东北人民解放军",
+        "fullName": "东北人民解放军（林彪 / 罗荣桓）",
+        "note": "1948年1月东北民主联军改称东北人民解放军"
       }
     ]
   },
@@ -6772,7 +6825,8 @@
         ],
         "note": "全歼整编第69师"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。宿北战役联合部队人数未在本记录量化，保持空值。"
   },
   {
     "id": "sb_kmt_69div",
@@ -6837,7 +6891,8 @@
         ],
         "note": "全军覆没"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。整编第69师参战人数未单列，保持空值。"
   },
   {
     "id": "lxn_cpc_ld",
@@ -6980,7 +7035,8 @@
         ],
         "note": "被全歼于羊山集"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。整编第66师羊山集守备人数未单列，保持空值。"
   },
   {
     "id": "xf_cpc_zy",
@@ -7042,7 +7098,8 @@
         ],
         "note": "攻克襄阳核心城防"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。襄樊作战中野6纵及军区部队人数未单列，保持空值。"
   },
   {
     "id": "xf_kmt_kang",
@@ -7161,7 +7218,8 @@
         ],
         "note": "转入反攻稳守莱阳一带"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。华野东线兵团人数未单列，保持空值。"
   },
   {
     "id": "jd_kmt_fan",
@@ -7226,7 +7284,8 @@
         ],
         "note": "攻势受挫西撤"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。胶东范汉杰集团人数未单列，保持空值。"
   },
   {
     "id": "xc_cpc_sw",
@@ -7288,7 +7347,8 @@
         ],
         "note": "肃清残敌战役结束"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。西昌战役参战师人数未单列，保持空值。"
   },
   {
     "id": "xc_kmt_he",
@@ -7496,7 +7556,8 @@
         ],
         "note": "于沁河东岸被歼，史泽波被俘"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。上党史泽波部人数未单列，保持空值。"
   },
   {
     "id": "nw_19bg_clamp",
@@ -7589,7 +7650,8 @@
         "type": "reorganize",
         "note": "一野战斗编成（第19兵团），负责钳马与分割"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。第19兵团钳马人数未单列，保持空值。"
   },
   {
     "id": "nw_2bg_4corps_infil",
@@ -7670,7 +7732,8 @@
         "type": "reorganize",
         "note": "一野第2兵团第4军穿插分队"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。第4军穿插分队人数未单列，保持空值。"
   },
   {
     "id": "nw_1bg_linxia_flank",
@@ -7792,7 +7855,8 @@
         "type": "reorganize",
         "note": "一野第1兵团迂回临夏/西宁方向"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。第1兵团迂回临夏人数未单列，保持空值。"
   },
   {
     "id": "sw_2ye_cut_yunnan",
@@ -7873,7 +7937,8 @@
         "type": "reorganize",
         "note": "解放贵阳后自二野主力分兵西进川南封死入滇"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。二野迂回支队人数未单列，保持空值。"
   },
   {
     "id": "hb_4ye_135",
@@ -7947,7 +8012,8 @@
         "spotted": true,
         "mission": "配合四野主力完成衡宝大合围"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。第135师钢钉穿插人数未单列，保持空值。"
   },
   {
     "id": "lg_4bg_chengeng",
@@ -8055,7 +8121,8 @@
         "type": "reorganize",
         "note": "二野第4兵团奉命南下执行两广追击任务"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。第4兵团南下人数未单列，保持空值。"
   },
   {
     "id": "mlg_6col_cutoff",
@@ -8127,7 +8194,8 @@
         "type": "reorganize",
         "note": "华东野战军第6纵队穿插断后"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。华野第6纵队断后人数未单列，保持空值。"
   },
   {
     "id": "km_kmt_8",
@@ -8187,7 +8255,8 @@
         ],
         "mission": "晚间停止进攻并撤退"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。昆明保卫战第8军人数未单列，保持空值。"
   },
   {
     "id": "km_kmt_26",
@@ -8247,7 +8316,8 @@
         ],
         "mission": "晚间停止进攻并撤退"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。昆明保卫战第26军人数未单列，保持空值。"
   },
   {
     "id": "km_cpc_49div",
@@ -8305,7 +8375,7 @@
       }
     ],
     "historicalNote": "隶属第二野战军第五兵团（杨勇）、第十七军，奉命由贵州方向经曲靖驰援昆明保卫战。",
-    "confidenceNote": "番号、隶属与驰援任务有战史/档案支持；逐日坐标为估算路线，1949-12-21具体抵达位置待进一步核实。"
+    "confidenceNote": "番号、隶属与驰援任务有战史/档案支持；逐日坐标为估算路线，1949-12-21具体抵达位置待进一步核实。 第49师驰援人数未单列，保持空值。"
   },
   {
     "id": "km_cpc_bianzong",
@@ -8353,7 +8423,8 @@
         ],
         "mission": "协同击退进攻，保卫战胜利结束"
       }
-    ]
+    ],
+    "confidenceNote": "兵力未量化。滇桂黔边纵队人数未单列，保持空值。"
   },
   {
     "id": "pj_kmt_tanggu",
@@ -8384,7 +8455,7 @@
     "outcomeLabel": "海上撤离",
     "mission": "天津解放后自塘沽港登船南撤，放弃华北海上通道",
     "confidence": "estimated",
-    "confidenceNote": "1949-01-17海撤事件有战史记录；海上航线节点为示意坐标。",
+    "confidenceNote": "1949-01-17海撤事件有战史记录；海上航线节点为示意坐标。 塘沽守军海撤人数未单列，保持空值。",
     "sources": [
       {
         "title": "中国人民解放军第四野战军战史",
@@ -8453,7 +8524,7 @@
     "campaignId": "evt_1949_crossing",
     "mission": "执行渡海解放崇明岛任务（6月1日登陆堡镇、6月2日进驻桥镇）",
     "confidence": "estimated",
-    "confidenceNote": "登陆堡镇与进驻桥镇日期有崇明区政府史料依据；部队具体参战人数未单列。",
+    "confidenceNote": "登陆堡镇与进驻桥镇日期有崇明区政府史料依据；部队具体参战人数未单列。 第75师崇明作战人数未单列，保持空值。",
     "sources": [
       {
         "title": "崇明区政府：崇明解放的历史",
@@ -8485,6 +8556,51 @@
           31.63
         ],
         "mission": "进驻崇明县城桥镇，崇明全境解放"
+      }
+    ]
+  },
+  {
+    "id": "sy_kmt_dongqiwu",
+    "shortLabel": "绥远起义部队",
+    "fullName": "绥远省军政人员（董其武部起义）",
+    "factionId": "kmt",
+    "initialRegionId": "guisui",
+    "initialTroopsWan": 6,
+    "troopsDisplay": "约 6 万人",
+    "troopsScope": "1949年9月19日通电起义人员概数，含军政系统",
+    "initialSpotted": true,
+    "activeFrom": "1949-09-19",
+    "activeUntil": "1949-09-26",
+    "commandGroup": {
+      "id": "kmt_main",
+      "label": "起义",
+      "symbol": "circle",
+      "accentColor": "#8cc2ff"
+    },
+    "role": "main",
+    "campaignId": "evt_1949_suiyuan_peace",
+    "commander": "董其武",
+    "mission": "通电起义，绥远和平解放",
+    "outcome": "defected",
+    "resolvedAt": "1949-09-19",
+    "outcomeLabel": "和平起义",
+    "confidence": "estimated",
+    "confidenceNote": "通电日期与起义口径有大事记记录；6万余人为事件概数，不是逐师精确编制。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ],
+    "keyframes": [
+      {
+        "date": "1949-09-19",
+        "lonLat": [
+          111.75,
+          40.84
+        ],
+        "mission": "董其武等在归绥通电起义"
       }
     ]
   }

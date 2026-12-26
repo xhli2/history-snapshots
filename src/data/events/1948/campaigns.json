@@ -1,5 +1,123 @@
 [
   {
+    "id": "evt_1948_luoyang",
+    "date": "1948-03-08",
+    "endDate": "1948-04-05",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "洛阳战役（首克、撤出与再克）",
+    "summary": "1948年3月14日陈唐、陈谢部队攻克洛阳；因援军逼近，解放军于17日前后主动撤出，18日国民党军重占。4月5日陈谢兵团再克洛阳，此后洛阳稳定为人民政权控制。",
+    "regionIds": [
+      "luoyang"
+    ],
+    "milestone": true,
+    "milestoneLabel": "洛阳战役",
+    "factionId": "cpc",
+    "theaterCenterLonLat": [
+      112.45,
+      34.62
+    ],
+    "theaterZoom": 4.4,
+    "theaterLabel": "洛阳战区",
+    "childStages": [
+      {
+        "id": "stage_ly_first",
+        "date": "1948-03-08",
+        "endDate": "1948-03-14",
+        "title": "首次攻克洛阳",
+        "summary": "陈唐兵团与陈谢集团东西阻援、四面攻城，3月14日全歼青年军第206师，洛阳首次解放。",
+        "regionId": "luoyang",
+        "unitIds": [
+          "chenxie_bingtuan"
+        ],
+        "battleMarker": {
+          "kind": "siege",
+          "label": "洛阳首次攻克",
+          "factionId": "cpc"
+        },
+        "resultDate": "1948-03-14",
+        "actionLabel": "洛阳攻坚"
+      },
+      {
+        "id": "stage_ly_withdraw",
+        "date": "1948-03-17",
+        "endDate": "1948-03-18",
+        "title": "主动撤出与国军重占",
+        "summary": "东西援军靠拢后，解放军主动撤出洛阳；3月18日国民党军重占该城。",
+        "regionId": "luoyang",
+        "unitIds": [
+          "chenxie_bingtuan"
+        ],
+        "battleMarker": {
+          "kind": "retreat",
+          "label": "主动撤出洛阳",
+          "factionId": "cpc"
+        },
+        "actionLabel": "撤出洛阳"
+      },
+      {
+        "id": "stage_ly_retake",
+        "date": "1948-04-05",
+        "endDate": "1948-04-05",
+        "title": "再克洛阳",
+        "summary": "陈谢兵团趁守敌主力东返，4月5日再克洛阳，洛阳从此稳定解放。",
+        "regionId": "luoyang",
+        "unitIds": [
+          "chenxie_bingtuan"
+        ],
+        "battleMarker": {
+          "kind": "victory",
+          "label": "再克洛阳",
+          "factionId": "cpc"
+        },
+        "resultDate": "1948-04-05",
+        "actionLabel": "再克洛阳"
+      }
+    ],
+    "relatedEventIds": [
+      "evt_1947_chenxie"
+    ],
+    "confidence": "confirmed",
+    "confidenceNote": "首克、撤出与再克日期依据中国军网战史稿及中共中央党史大事记；撤出日记作17日，重占日记作18日。",
+    "sources": [
+      {
+        "title": "洛阳战役：挺进中原后首次中等城市攻坚战",
+        "type": "reference",
+        "url": "http://www.81.cn/2022zt/2022-07/14/content_10174008.htm"
+      },
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ],
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "luoyang",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "洛阳首次攻克",
+          "effectiveDate": "1948-03-14"
+        },
+        {
+          "regionId": "luoyang",
+          "pointOwner": "kmt",
+          "surfaceOwner": "kmt",
+          "label": "国民党军重占洛阳",
+          "effectiveDate": "1948-03-18"
+        },
+        {
+          "regionId": "luoyang",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "再克洛阳",
+          "effectiveDate": "1948-04-05"
+        }
+      ]
+    }
+  },
+  {
     "id": "evt_1948_liaoshen",
     "date": "1948-09-12",
     "endDate": "1948-11-02",
@@ -79,7 +197,15 @@
         ],
         "targetUnitIds": [
           "ls_kmt_fan"
-        ]
+        ],
+        "resultDate": "1948-10-15",
+        "battleMarker": {
+          "kind": "siege",
+          "label": "锦州攻坚",
+          "eliminatedNote": "锦州解放",
+          "factionId": "cpc"
+        },
+        "actionLabel": "锦州攻坚与塔山阻援"
       },
       {
         "id": "stage_ls_changchun_liaoxi",
@@ -136,6 +262,13 @@
           "ls_cc_kmt_new7",
           "ls_cc_kmt_zheng"
         ],
+        "resultDate": "1948-10-28",
+        "battleMarker": {
+          "kind": "siege",
+          "label": "辽西围歼",
+          "eliminatedNote": "廖耀湘兵团被歼",
+          "factionId": "cpc"
+        },
         "actionLabel": "长春与辽西战场"
       },
       {
@@ -154,6 +287,13 @@
           "ls_dongye"
         ],
         "targetUnitIds": [],
+        "resultDate": "1948-11-02",
+        "battleMarker": {
+          "kind": "victory",
+          "label": "解放沈阳",
+          "eliminatedNote": "东北全境解放",
+          "factionId": "cpc"
+        },
         "actionLabel": "向沈阳推进"
       }
     ],
@@ -287,6 +427,13 @@
           "jn_kmt_wang",
           "jn_wuhuawen_defection"
         ],
+        "resultDate": "1948-09-24",
+        "battleMarker": {
+          "kind": "siege",
+          "label": "济南攻坚",
+          "eliminatedNote": "济南解放",
+          "factionId": "cpc"
+        },
         "actionLabel": "济南攻坚"
       }
     ],
@@ -406,7 +553,14 @@
         "actionLabel": "碾庄合围",
         "encircledUnitIds": [
           "hu_huaihai_kmt_7"
-        ]
+        ],
+        "resultDate": "1948-11-22",
+        "battleMarker": {
+          "kind": "siege",
+          "label": "碾庄围歼",
+          "eliminatedNote": "黄百韬兵团被歼",
+          "factionId": "cpc"
+        }
       },
       {
         "id": "stage_hh_shuangduiji",
@@ -462,7 +616,14 @@
         "actionLabel": "双堆集合围",
         "encircledUnitIds": [
           "hu_huaihai_kmt_12"
-        ]
+        ],
+        "resultDate": "1948-12-15",
+        "battleMarker": {
+          "kind": "siege",
+          "label": "双堆集围歼",
+          "eliminatedNote": "黄维兵团被歼",
+          "factionId": "cpc"
+        }
       },
       {
         "id": "stage_hh_cgz_encircle",
@@ -543,6 +704,13 @@
         "encircledUnitIds": [
           "hu_huaihai_kmt_du"
         ],
+        "resultDate": "1949-01-10",
+        "battleMarker": {
+          "kind": "siege",
+          "label": "陈官庄决战",
+          "eliminatedNote": "杜聿明集团被歼",
+          "factionId": "cpc"
+        },
         "actionLabel": "陈官庄围困与决战"
       }
     ],
@@ -658,7 +826,7 @@
       "tianjin",
       "xinbaoan",
       "zhangjiakou",
-      "guisui"
+      "tanggu"
     ],
     "milestone": true,
     "milestoneLabel": "平津战役",
@@ -814,7 +982,7 @@
         "endDate": "1949-01-17",
         "title": "第四阶段：塘沽解放",
         "summary": "1949年1月17日塘沽守军海撤、解放军接收塘沽，彻底切断海逃通道。",
-        "regionId": "tianjin",
+        "regionId": "tanggu",
         "unitIds": [
           "ls_dongye"
         ],
@@ -932,6 +1100,13 @@
           "surfaceOwner": "cpc",
           "label": "天津解放",
           "effectiveDate": "1949-01-15"
+        },
+        {
+          "regionId": "tanggu",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "塘沽接收",
+          "effectiveDate": "1949-01-17"
         },
         {
           "regionId": "beiping",
@@ -1297,7 +1472,13 @@
           "label": "四战四平",
           "eliminatedNote": "最终收复",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ],
+        "targetUnitIds": [
+          "ne_kmt_early"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -1401,7 +1582,10 @@
           "kind": "victory",
           "label": "吉林解放",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ]
       }
     ],
     "confidence": "confirmed",

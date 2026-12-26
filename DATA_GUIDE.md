@@ -34,6 +34,7 @@ src/data/events/
 
 - `maxInfluenceRadius`（SVG 像素半径）用于限制边疆或孤立节点 Voronoi 控制面的最大延伸范围，避免影响面跨区域溢出。
 - `importance` 支持 `capital` | `major` | `hub` | `base` | `frontier`。
+- 会议与战场可用 `theaterOnly` 微节点，避免借用邻近大城市。当前包括城南庄 `chengnanzhuang`、杨家沟 `yangjiagou`、川口 `chuankou`、衡宝 `hengbao`、塘沽 `tanggu`。
 
 ## 3. 部队生命周期、体系符号与分兵阻击（`units.json`）
 
@@ -89,7 +90,7 @@ src/data/events/
 
 - 图层栏 `unitLabels`（部队名称）默认关闭：地图仅绘制几何战术棋子（`commandGroup.symbol`）。
 - 当模拟日期处于 `activeFrom` 后 7 天或任意 `keyframe.date` 后 5 天内，`timelineEngine.ts` 会自动计算 `introLabelOpacity`（平滑淡入/淡出）短暂提示部队简称。
-- `timelineBar` 始终保留单一全局 `1945-08` 至 `1949-10` 滑块，战区放大按钮仅平滑切换镜头视角。
+- `timelineBar` 始终保留单一全局 `1945-08` 至 `1951-11` 滑块，战区放大按钮仅平滑切换镜头视角。播放时按日内进度插值部队、人物与总部航点；城点易手仍按日历日生效，事件边界不会被跳过。
 
 ## v6.1 新增数据结构说明
 
@@ -137,3 +138,6 @@ src/data/events/
 - 日终口径下，驻军换防日为新记录的 from，上一条 to 截止前一天。地方势力与驻军不同可并存。资料缺失的上级保留 null，注明待考。已知上级的有效期须完整覆盖下属记录，跨期改隶应拆成不同记录。
 - childStages 可用 actionLabel 表示行动中的名称，resultDate 用于提前到已核实的结果日，默认取阶段结束日。battleMarker.eliminatedNote 在结果日及之后显示。阶段摘要仍保留完整背景。
 - 未单独考证的区域变化沿用项目事件或阶段边界作教学近似，周边颜色不代表精确战线。徐州外围取 1948-11-22，城点取 12 月 1 日。开封 6 月只变更城点。拉萨取 1951-10-26 入城式为驻控节点，与协议签署分开。
+- 区域 `sources` / `confidence` 优先补教学路径节点。城点与驻军阵营不同时，详情页和城名旁写明两种口径并存。
+- `battleMarker` 阶段应绑定日期窗覆盖的 `unitIds` 或 `targetUnitIds`。暂无对应部队时，在阶段摘要写明未单列番号。
+- 战役导览定义在 `src/engine/guide.ts`，当前包括淮海、辽沈、平津、渡江。

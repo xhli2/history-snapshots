@@ -81,18 +81,23 @@
     "summary": "中共中央书记处在河北阜平城南庄举行会议，研究发展战略进攻、集中兵力在中原打大仗及夺取全国胜利的部署。",
     "factionId": "cpc",
     "confidence": "confirmed",
-    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "confidenceNote": "会议在阜平城南庄举行；此时中共中央尚未进驻西柏坡。",
     "sources": [
       {
         "title": "中国共产党大事记·1948年",
         "type": "chronicle",
         "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      },
+      {
+        "title": "阜平县人民政府：毛泽东与城南庄决策",
+        "type": "reference",
+        "url": "https://www.bdfuping.gov.cn/news/83.html"
       }
     ],
     "patches": {},
     "endDate": "1948-05-07",
     "regionIds": [
-      "xibaipo"
+      "chengnanzhuang"
     ],
     "milestoneLabel": "城南庄会议"
   },
@@ -106,7 +111,7 @@
     "title": "中共中央东渡黄河",
     "summary": "1948年3月23日毛泽东、周恩来、任弼时等率中共中央机关在吴堡川口东渡黄河。",
     "regionIds": [
-      "yanan"
+      "chuankou"
     ],
     "milestone": true,
     "milestoneLabel": "东渡黄河",

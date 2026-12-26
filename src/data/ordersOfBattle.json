@@ -443,7 +443,7 @@
     "id": "oob_mlg_kmt_74",
     "eventId": "evt_1947_menglianggu",
     "sideFactionId": "kmt",
-    "formationUnitId": "mlg_kmt_25",
+    "formationUnitId": "kmt_74_div",
     "displayName": "国民党军整编第74师（张灵甫部）",
     "commander": "张灵甫",
     "role": "被围主力",
@@ -521,7 +521,7 @@
       }
     ],
     "stageId": "stage_yd_suiqi",
-    "subUnitsNote": "第7兵团部、整编第75师、新编第21旅等"
+    "subUnitsNote": "区寿年兵团部、整编第75师、新编第21旅等"
   },
   {
     "id": "oob_yd_kmt_help",

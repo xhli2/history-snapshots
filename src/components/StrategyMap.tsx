@@ -1,6 +1,5 @@
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
-import { stops } from '../engine/guide';
 import type { Destination } from '../engine/navigation';
 import { anchoredPan, labelSpace } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -248,7 +247,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     setPan(point ? {x:(cxView-point.x)*scale,y:(cyView-point.y)*scale} : {x:0,y:0});
   }, [destination]);
 
-  const stop = guide ? stops[guide.index] : null;
+  const stop = guide ? guide.stops[guide.index] : null;
   useEffect(() => {
     if (!stop || !guide?.follow) return;
     const point = worldState.regions[stop.region];
@@ -340,6 +339,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return { dividers, hints, rivers };
   }, [geoJson1947]);
 
+  const voronoiSiteKey = Object.values(worldState.regions)
+    .filter((rs) => !rs.region.theaterOnly)
+    .map((rs) => `${rs.region.id}:${rs.x.toFixed(2)}:${rs.y.toFixed(2)}:${rs.region.maxInfluenceRadius ?? ''}`)
+    .join('|');
   const voronoiCells = useMemo(() => {
     const sites = Object.values(worldState.regions)
       .filter((rs) => !rs.region.theaterOnly)
@@ -350,7 +353,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         maxRadius: rs.region.maxInfluenceRadius,
       }));
     return computeVoronoiCells(sites, DEFAULT_CHINA_PROJECTION.width, DEFAULT_CHINA_PROJECTION.height);
-  }, [worldState.regions]);
+    // Region coordinates stay fixed; ownership changes should not rebuild Voronoi geometry.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [voronoiSiteKey]);
 
   const projectedRailLines = useMemo(() => {
     return railways.map((line) => ({
@@ -503,7 +508,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (rs.region.campaignId === 'evt_1947_lunan' && worldState.date >= '1947-01-01' && worldState.date <= '1947-01-24') return true;
       if (rs.region.campaignId === 'evt_1947_laiwu' && worldState.date >= '1947-02-15' && worldState.date <= '1947-03-01') return true;
       if (rs.region.campaignId === 'evt_1947_shijiazhuang' && worldState.date >= '1947-10-18' && worldState.date <= '1947-11-16') return true;
-      if (rs.region.campaignId === 'evt_1947_chenxie' && worldState.date >= '1947-08-18' && worldState.date <= '1948-03-20') return true;
+      if (rs.region.campaignId === 'evt_1947_chenxie' && worldState.date >= '1947-08-18' && worldState.date <= '1948-04-12') return true;
+      if (rs.region.id === 'luoyang' && worldState.date >= '1948-03-08' && worldState.date <= '1948-04-12') return true;
+      if (rs.region.campaignId === 'evt_1948_luoyang' && worldState.date >= '1948-03-08' && worldState.date <= '1948-04-12') return true;
+      if (rs.region.campaignId === 'evt_1948_chengnanzhuang_meeting' && worldState.date >= '1948-04-13' && worldState.date <= '1948-05-27') return true;
+      if (rs.region.campaignId === 'evt_1947_dec_meeting' && worldState.date >= '1947-11-20' && worldState.date <= '1948-03-23') return true;
+      if (rs.region.campaignId === 'evt_1948_yellow_river_crossing' && worldState.date >= '1948-03-20' && worldState.date <= '1948-03-28') return true;
+      if (rs.region.campaignId === 'evt_1949_hengbao' && worldState.date >= '1949-09-10' && worldState.date <= '1949-10-20') return true;
       if (rs.region.campaignId === 'evt_1947_yanan_withdraw' && worldState.date >= '1947-03-19' && worldState.date <= '1947-08-30') return true;
       if (rs.region.campaignId === 'evt_1948_xifu_longdong' && worldState.date >= '1948-04-20' && worldState.date <= '1948-05-15') return true;
       if (rs.region.campaignId === 'evt_1948_yudong' && worldState.date >= '1948-06-15' && worldState.date <= '1948-10-28') return true;
@@ -635,7 +646,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const local = guide && focusedCampaign?.regionIds?.includes(r.region.id);
       if (minor && !local && zoom < (r.isHighlighted ? 2.5 : 4)) continue;
       if (minor && local && zoom < 1.45) continue;
-      const w = Math.max(r.region.historicalShortName.length, r.region.modernShortName.length) * (minor ? 5 : 6.5) + 1;
+      const dual = r.activeGarrisons.some((g) => g.factionId !== r.pointOwner);
+      const w = (Math.max(r.region.historicalShortName.length, r.region.modernShortName.length) + (dual ? 2 : 0)) * (minor ? 5 : 6.5) + 1;
       const offset = place(r,w,7,[r.region.labelOffset ?? [0,-15],[0,-15],[0,15],[w+8,0],[-w-8,0],
         [17,-16],[-17,-16],[17,16],[-17,16],[0,-24],[0,24],[-31,-13],[31,-13],[-31,13],[31,13]]);
       if (offset) cityOffsets.set(r.region.id, offset);
@@ -709,7 +721,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
         <g
           className={guide?.follow ? "map-camera-group camera-follow" : "map-camera-group"}
-          transform={`translate(${pan.x}, ${pan.y}) translate(${cxView}, ${cyView}) scale(${zoom}) translate(${-cxView}, ${-cyView})`}
+          style={{
+            transform: `translate(${pan.x}px, ${pan.y}px) translate(${cxView}px, ${cyView}px) scale(${zoom}) translate(${-cxView}px, ${-cyView}px)`,
+            transformOrigin: '0px 0px',
+          }}
         >
           {/* Base Land Layer: ALWAYS high-res silhouette from chinaProvinces.geojson */}
           <g className="layer-geography-base">
@@ -1265,6 +1280,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   : isHovered || layers.cityStats;
                 const showLabel = cityOffsets.has(region.id) || isHovered || isSelected || showDetailPill;
                 const isSplit = rs.pointOwner !== rs.surfaceOwner;
+                const garrisonMismatch = rs.activeGarrisons.find((g) => g.factionId !== rs.pointOwner);
                 const dotR = (isMinorNode ? 2.6 : isMajor ? 5.2 : isFrontier ? 3.5 : 4.1) * labelScale;
                 const [ox, oy] = cityOffsets.get(region.id) ?? region.labelOffset ?? [0, -10];
                 const clusterCount = eventCountByRegion.get(region.id) ?? 0;
@@ -1360,6 +1376,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                           style={{ paintOrder: 'stroke', stroke: '#f8f2e4', strokeWidth: isMinorNode ? 2.6 : 3.1 }}
                         >
                           {getCityShortLabel(rs)}
+                          {garrisonMismatch ? ' ·驻' : ''}
                         </text>
 
                         {showDetailPill && (
@@ -1567,24 +1584,22 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                         );
                       }
 
+                      const pathPts = us.pathPoints && us.pathPoints.length > 1 ? us.pathPoints : [{ x: fx, y: fy }, { x: tx, y: ty }];
+                      const pathD = pathPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
                       return (
                         <g>
                           {us.transferMode === 'rail' && (
-                            <line
-                              x1={fx}
-                              y1={fy}
-                              x2={tx}
-                              y2={ty}
+                            <path
+                              d={pathD}
+                              fill="none"
                               stroke="#11161c"
                               strokeWidth={3.1 / Math.sqrt(zoom)}
                               opacity={0.62}
                             />
                           )}
-                          <line
-                            x1={fx}
-                            y1={fy}
-                            x2={tx}
-                            y2={ty}
+                          <path
+                            d={pathD}
+                            fill="none"
                             stroke={
                               us.transferMode === 'rail'
                                 ? '#f4c95d'
@@ -1752,7 +1767,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             let starY: number;
             let wpLabel = st.locationLabel;
             if (st.waypoints && st.waypoints.length >= 2) {
-              const curMs = Date.parse(worldState.date + 'T00:00:00Z');
+              const curMs = Date.parse(worldState.date + 'T00:00:00Z') + (worldState.dayFraction ?? 0) * 86400000;
               let ll: [number, number] = st.waypoints[st.waypoints.length - 1].lonLat;
               wpLabel = st.waypoints[st.waypoints.length - 1].label || st.locationLabel;
               if (curMs <= Date.parse(st.waypoints[0].date + 'T00:00:00Z')) {
@@ -2040,22 +2055,22 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     <circle
                       cx={0}
                       cy={0}
-                      r={13}
+                      r={11 + sb.progress * 4}
                       fill="none"
                       stroke={ringColor}
                       strokeWidth={1.6}
                       strokeDasharray={isRetreat ? '3 2' : isPeace ? '2 2' : undefined}
-                      opacity={0.85}
+                      opacity={0.55 + sb.progress * 0.35}
                       className="crossing-ripple"
                     />
                     <circle
                       cx={0}
                       cy={0}
-                      r={7.5}
+                      r={6.5 + sb.progress * 2}
                       fill="none"
                       stroke={ringColor}
                       strokeWidth={1.1}
-                      opacity={0.62}
+                      opacity={0.45 + sb.progress * 0.25}
                     />
                     <circle cx={0} cy={0} r={3.6} fill={coreFill} stroke="#fff" strokeWidth={0.9} />
                     {pill && (

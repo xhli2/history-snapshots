@@ -5,15 +5,24 @@
     "title": "中共中央主席",
     "factionId": "cpc",
     "avatarId": "mao",
-    "description": "1945年8月28日率中共代表团飞抵重庆参加国共谈判。"
+    "description": "1945年8月28日率中共代表团飞抵重庆参加国共谈判。",
+    "roles": [
+      { "from": "1945-08-01", "to": "1949-09-30", "title": "中共中央主席" },
+      { "from": "1949-10-01", "to": "1951-11-01", "title": "中央人民政府主席" }
+    ]
   },
   {
     "id": "zhou_enlai",
     "name": "周恩来",
-    "title": "中共代表团成员",
+    "title": "中共中央副主席",
     "factionId": "cpc",
     "avatarId": "zhou",
-    "description": "参与重庆谈判等关键政治交涉。"
+    "description": "参与重庆谈判等关键政治交涉，1949年后任政务院总理。",
+    "roles": [
+      { "from": "1945-08-28", "to": "1946-11-19", "title": "中共代表团成员" },
+      { "from": "1946-11-20", "to": "1949-09-30", "title": "中共中央军委副主席" },
+      { "from": "1949-10-01", "to": "1951-11-01", "title": "政务院总理兼外交部长" }
+    ]
   },
   {
     "id": "chiang_kaishek",
@@ -206,6 +215,10 @@
     "commandUnitIds": [
       "cpc_1ye_1949",
       "sw_1ye_south"
+    ],
+    "roles": [
+      { "from": "1945-08-01", "to": "1949-10-31", "title": "西北军区司令员" },
+      { "from": "1949-11-01", "to": "1951-11-01", "title": "西南军区司令员" }
     ]
   },
   {
@@ -257,7 +270,7 @@
     "name": "傅作义",
     "title": "华北“剿总”总司令",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "率北平守军接受和平改编，促成北平和平解放。",
     "commandUnitIds": [
       "pj_kmt_fu"
@@ -268,7 +281,7 @@
     "name": "白崇禧",
     "title": "华中军政长官",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "指挥桂系集团参与衡宝与广西战役。",
     "commandUnitIds": [
       "hn_kmt_bai"
@@ -279,7 +292,7 @@
     "name": "胡宗南",
     "title": "西安绥靖公署主任",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "进攻延安并在关中、西南方向作战。",
     "commandUnitIds": [
       "kmt_hu_1947",
@@ -291,7 +304,7 @@
     "name": "杜聿明",
     "title": "徐州“剿总”副总司令",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "淮海战役第三阶段在陈官庄被合围被俘。",
     "commandUnitIds": [
       "hu_huaihai_kmt_du"
@@ -302,7 +315,7 @@
     "name": "黄百韬",
     "title": "第7兵团司令官",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "孟良崮援军及淮海战役碾庄被歼。",
     "commandUnitIds": [
       "mlg_kmt_25",
@@ -314,7 +327,7 @@
     "name": "黄维",
     "title": "第12兵团司令官",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "淮海战役双堆集围歼战中被俘。",
     "commandUnitIds": [
       "hu_huaihai_kmt_12"
@@ -325,7 +338,7 @@
     "name": "廖耀湘",
     "title": "第9兵团司令官",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "辽沈战役黑山/辽西围歼战中被俘。",
     "commandUnitIds": [
       "ls_kmt_liao"
@@ -336,7 +349,7 @@
     "name": "马步芳",
     "title": "西北军政长官公署长官（青马）",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "青海地方实力派，兰州战役主力被歼。",
     "commandUnitIds": [
       "kmt_mabufang"
@@ -347,7 +360,7 @@
     "name": "马鸿逵",
     "title": "宁夏省主席（宁马）",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "宁夏地方实力派，银川和平解放前夕瓦解。",
     "commandUnitIds": [
       "kmt_mahongkui"
@@ -358,7 +371,7 @@
     "name": "卢汉",
     "title": "云南省主席兼绥靖主任",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "1949年12月9日率部在昆明通电起义，随后组织昆明保卫战。",
     "commandUnitIds": [
       "km_kmt_luhan"
@@ -444,7 +457,7 @@
     "name": "曹天戈",
     "title": "国民党第8军军长（12-09后）",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "李弥被扣押后率第8军从北线反扑昆明。",
     "commandUnitIds": [
       "km_kmt_8"
@@ -462,7 +475,7 @@
     "name": "彭佐熙",
     "title": "国民党第26军军长（12-09后）",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "余程万被扣押后率第26军从东/东南方向反扑昆明。",
     "commandUnitIds": [
       "km_kmt_26"
@@ -480,7 +493,7 @@
     "name": "汤尧",
     "title": "国民党军副总参谋长（西南方向）",
     "factionId": "kmt",
-    "avatarId": "shield",
+    "avatarId": "star",
     "description": "昆明外围撤退后在滇南战役指挥第8、26军残部。",
     "commandUnitIds": [
       "km_kmt_8",
@@ -491,6 +504,26 @@
         "from": "1949-11-01",
         "to": "1950-01-31",
         "title": "国民党军副总参谋长（西南方向指挥）"
+      }
+    ]
+  },
+  {
+    "id": "zhang_lingfu",
+    "name": "张灵甫",
+    "title": "整编第74师师长",
+    "factionId": "kmt",
+    "avatarId": "star",
+    "description": "孟良崮战役中率整编第74师被华东野战军合围全歼。",
+    "activeFrom": "1947-05-08",
+    "activeUntil": "1947-05-16",
+    "commandUnitIds": [
+      "kmt_74_div"
+    ],
+    "roles": [
+      {
+        "from": "1947-05-08",
+        "to": "1947-05-16",
+        "title": "整编第74师师长"
       }
     ]
   }

@@ -24,7 +24,7 @@
     ],
     "initialPointOwner": "neutral",
     "initialSurfaceOwner": "neutral",
-    "initialTroopsWan": 3.0,
+    "initialTroopsWan": 3,
     "troopsDisplay": "约 3 万人",
     "troopsScope": "地方治安及接收部队（1945-08基准估算）",
     "economyBreakdown": {
@@ -36,7 +36,18 @@
     "importance": "major",
     "note": "东北北部铁路枢纽与战略后方。",
     "confidence": "estimated",
-    "confidenceNote": "1945年8月受降过渡期兵力与经济均为估算值。"
+    "confidenceNote": "1945年8月受降过渡期兵力与经济均为估算值。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      },
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "changchun",
@@ -64,7 +75,7 @@
     ],
     "initialPointOwner": "neutral",
     "initialSurfaceOwner": "neutral",
-    "initialTroopsWan": 4.0,
+    "initialTroopsWan": 4,
     "troopsDisplay": "约 4 万人",
     "troopsScope": "过渡期驻防估算",
     "economyBreakdown": {
@@ -74,7 +85,20 @@
       "warModifier": -4
     },
     "importance": "hub",
-    "note": "东北中枢城市，中长铁路交汇点。"
+    "note": "东北中枢城市，中长铁路交汇点。",
+    "confidence": "estimated",
+    "confidenceNote": "1945年8月东北接收过渡期兵力为教学估算。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      },
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "shenyang",
@@ -112,7 +136,15 @@
       "warModifier": 0
     },
     "importance": "major",
-    "note": "东北重工业中心与核心补给基地。"
+    "note": "东北重工业中心与核心补给基地。",
+    "confidence": "estimated",
+    "confidenceNote": "东北核心据点驻军人数为教学估算。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "jinzhou",
@@ -151,7 +183,15 @@
       "warModifier": -2
     },
     "importance": "hub",
-    "note": "关内外咽喉，“关门打狗”战略枢纽，北宁铁路必经之地。"
+    "note": "关内外咽喉，“关门打狗”战略枢纽，北宁铁路必经之地。",
+    "confidence": "estimated",
+    "confidenceNote": "辽西走廊防务人数为教学估算。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "beiping",
@@ -182,7 +222,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 11.0,
+    "initialTroopsWan": 11,
     "troopsDisplay": "约 11 万人",
     "troopsScope": "华北剿总/行辕系驻军概数",
     "economyBreakdown": {
@@ -192,7 +232,20 @@
       "warModifier": 2
     },
     "importance": "capital",
-    "note": "华北政治文化中心，连接平绥、平汉、北宁线。1949年9月改名北京。"
+    "note": "华北政治文化中心，连接平绥、平汉、北宁线。1949年9月改名北京。",
+    "confidence": "estimated",
+    "confidenceNote": "华北驻军人数为教学估算；1949年9月改名北京，本图沿用北平历史地名。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ]
   },
   {
     "id": "tianjin",
@@ -221,7 +274,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 6.0,
+    "initialTroopsWan": 6,
     "troopsDisplay": "约 6 万人",
     "troopsScope": "港口卫戍估算",
     "economyBreakdown": {
@@ -231,7 +284,15 @@
       "warModifier": 0
     },
     "importance": "hub",
-    "note": "华北最大海港与工商业门户。"
+    "note": "华北最大海港与工商业门户。",
+    "confidence": "estimated",
+    "confidenceNote": "港口卫戍人数为教学估算。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "guisui",
@@ -311,7 +372,20 @@
       "warModifier": 0
     },
     "importance": "major",
-    "note": "山西盆地军政中心，兵工基础较强。"
+    "note": "山西盆地军政中心，兵工基础较强。",
+    "confidence": "estimated",
+    "confidenceNote": "1945年8月山西接收过渡期兵力为教学估算。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      },
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "yanan",
@@ -354,7 +428,18 @@
     "importance": "capital",
     "note": "陕甘宁边区首府，中共中央所在地（1945）。已设置最大影响半径以防红色误溢至内蒙古西部与新疆。",
     "confidence": "estimated",
-    "confidenceNote": "西北野战兵团组建前后兵力波动较大，取约2.5万人作示范参考。"
+    "confidenceNote": "西北野战兵团组建前后兵力波动较大，取约2.5万人作示范参考。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1947年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416005.html"
+      },
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "yinchuan",
@@ -383,7 +468,7 @@
     ],
     "initialPointOwner": "local",
     "initialSurfaceOwner": "local",
-    "initialTroopsWan": 3.0,
+    "initialTroopsWan": 3,
     "troopsDisplay": "约 3 万人",
     "troopsScope": "宁马地方武装概数",
     "economyBreakdown": {
@@ -393,7 +478,20 @@
       "warModifier": 0
     },
     "importance": "frontier",
-    "note": "黄河河套西北门户，1945–1949年间长期由宁夏地方实力派控制。"
+    "note": "黄河河套西北门户，1945–1949年间长期由宁夏地方实力派控制。",
+    "confidence": "estimated",
+    "confidenceNote": "城点按宁夏地方势力驻控口径标为地方势力，驻军按马鸿逵集团记录，二者并存。",
+    "sources": [
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ]
   },
   {
     "id": "lanzhou",
@@ -423,7 +521,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 4.0,
+    "initialTroopsWan": 4,
     "troopsDisplay": "约 4 万人",
     "troopsScope": "西北行辕驻防概数",
     "economyBreakdown": {
@@ -471,7 +569,20 @@
       "warModifier": 0
     },
     "importance": "frontier",
-    "note": "青藏高原东缘重镇，西北地方势力派重要据点。"
+    "note": "青藏高原东缘重镇，西北地方势力派重要据点。",
+    "confidence": "estimated",
+    "confidenceNote": "城点按青海地方势力驻控口径标为地方势力，驻军按当时国民政府系统番号记录，二者并存。",
+    "sources": [
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ]
   },
   {
     "id": "dihua",
@@ -499,7 +610,7 @@
     ],
     "initialPointOwner": "local",
     "initialSurfaceOwner": "local",
-    "initialTroopsWan": 4.0,
+    "initialTroopsWan": 4,
     "troopsDisplay": "约 4 万人",
     "troopsScope": "新疆警备及地方部队估算",
     "economyBreakdown": {
@@ -509,7 +620,20 @@
       "warModifier": -2
     },
     "importance": "frontier",
-    "note": "西北边疆锚点城市，有效防止内地红蓝 Voronoi 面无限西溢。1954年改名乌鲁木齐。"
+    "note": "西北边疆锚点城市，有效防止内地红蓝 Voronoi 面无限西溢。1954年改名乌鲁木齐。",
+    "confidence": "estimated",
+    "confidenceNote": "城点按新疆地方局势标为地方势力，驻军按新疆警备总司令部记录，二者并存。",
+    "sources": [
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ]
   },
   {
     "id": "handan",
@@ -542,7 +666,7 @@
     ],
     "initialPointOwner": "cpc",
     "initialSurfaceOwner": "cpc",
-    "initialTroopsWan": 9.0,
+    "initialTroopsWan": 9,
     "troopsDisplay": "约 9 万人",
     "troopsScope": "含地方武装",
     "economyBreakdown": {
@@ -622,7 +746,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "cpc",
-    "initialTroopsWan": 8.0,
+    "initialTroopsWan": 8,
     "troopsDisplay": "约 8 万人",
     "troopsScope": "孤立核心城市守备概数",
     "economyBreakdown": {
@@ -676,7 +800,20 @@
       "warModifier": 0
     },
     "importance": "major",
-    "note": "西北战略门户，陇海铁路西段重镇。"
+    "note": "西北战略门户，陇海铁路西段重镇。",
+    "confidence": "estimated",
+    "confidenceNote": "1945年8月西北枢纽兵力为教学估算。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      },
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "xuzhou",
@@ -708,7 +845,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 15.0,
+    "initialTroopsWan": 15,
     "troopsDisplay": "约 15 万人",
     "troopsScope": "徐州绥署机动兵团概数",
     "economyBreakdown": {
@@ -718,7 +855,19 @@
       "warModifier": -2
     },
     "importance": "hub",
-    "note": "津浦与陇海铁路十字路口，淮海战役核心战区。"
+    "note": "津浦与陇海铁路十字路口，淮海战役核心战区。",
+    "confidence": "estimated",
+    "confidenceNote": "徐州绥署机动兵团人数为教学估算，影响半径只表示示意范围。",
+    "sources": [
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      },
+      {
+        "title": "中国人民解放军第三野战军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "suxian",
@@ -747,7 +896,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 2.0,
+    "initialTroopsWan": 2,
     "troopsDisplay": "约 2 万人",
     "troopsScope": "津浦铁路沿线守备概数",
     "economyBreakdown": {
@@ -789,7 +938,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 12.0,
+    "initialTroopsWan": 12,
     "troopsDisplay": "约 12 万人",
     "troopsScope": "首都卫戍及长江下游机动部概数",
     "economyBreakdown": {
@@ -799,7 +948,20 @@
       "warModifier": 2
     },
     "importance": "capital",
-    "note": "国民政府首都，长江下游政治中枢。"
+    "note": "国民政府首都，长江下游政治中枢。",
+    "confidence": "estimated",
+    "confidenceNote": "首都卫戍人数为教学估算，城点易手按渡江战役节点记录。",
+    "sources": [
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ]
   },
   {
     "id": "shanghai",
@@ -828,7 +990,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 8.0,
+    "initialTroopsWan": 8,
     "troopsDisplay": "约 8 万人",
     "troopsScope": "淞沪警备估算",
     "economyBreakdown": {
@@ -838,7 +1000,20 @@
       "warModifier": 4
     },
     "importance": "major",
-    "note": "全国金融、贸易与轻工业中心。"
+    "note": "全国金融、贸易与轻工业中心。",
+    "confidence": "estimated",
+    "confidenceNote": "1945年8月接收过渡期兵力为教学估算。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      },
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "dabieshan",
@@ -912,7 +1087,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 9.0,
+    "initialTroopsWan": 9,
     "troopsDisplay": "约 9 万人",
     "troopsScope": "华中重镇防务概数",
     "economyBreakdown": {
@@ -922,7 +1097,20 @@
       "warModifier": 0
     },
     "importance": "hub",
-    "note": "九省通衢，长江中游核心水陆枢纽。1949年5月三镇合并为武汉市。"
+    "note": "九省通衢，长江中游核心水陆枢纽。1949年5月三镇合并为武汉市。",
+    "confidence": "estimated",
+    "confidenceNote": "1945年8月接收过渡期兵力为教学估算。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      },
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "changsha",
@@ -952,7 +1140,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 5.0,
+    "initialTroopsWan": 5,
     "troopsDisplay": "约 5 万人",
     "troopsScope": "湘中守备估算",
     "economyBreakdown": {
@@ -992,7 +1180,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 7.0,
+    "initialTroopsWan": 7,
     "troopsDisplay": "约 7 万人",
     "troopsScope": "陪都卫戍估算",
     "economyBreakdown": {
@@ -1002,7 +1190,20 @@
       "warModifier": 0
     },
     "importance": "capital",
-    "note": "战时陪都，1945年国共重庆谈判举办地。"
+    "note": "战时陪都，1945年国共重庆谈判举办地。",
+    "confidence": "estimated",
+    "confidenceNote": "1945年8月陪都接收过渡期兵力为教学估算。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      },
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "chengdu",
@@ -1041,7 +1242,20 @@
       "warModifier": 0
     },
     "importance": "major",
-    "note": "川西平原核心城市，西南大后方。"
+    "note": "川西平原核心城市，西南大后方。",
+    "confidence": "estimated",
+    "confidenceNote": "1945年8月后方枢纽兵力为教学估算。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      },
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "guiyang",
@@ -1110,7 +1324,7 @@
     ],
     "initialPointOwner": "local",
     "initialSurfaceOwner": "local",
-    "initialTroopsWan": 4.0,
+    "initialTroopsWan": 4,
     "troopsDisplay": "约 4 万人",
     "troopsScope": "滇军及西南地方部队估算",
     "economyBreakdown": {
@@ -1120,7 +1334,20 @@
       "warModifier": 0
     },
     "importance": "frontier",
-    "note": "西南边陲重镇，地方实力派长期保持较高自主性。"
+    "note": "西南边陲重镇，地方实力派长期保持较高自主性。",
+    "confidence": "estimated",
+    "confidenceNote": "城点按云南地方实力派驻控口径标为地方势力，驻军按云南省政府/保安部队记录，二者并存。",
+    "sources": [
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      },
+      {
+        "title": "中国共产党大事记·1949年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      }
+    ]
   },
   {
     "id": "nanning",
@@ -1200,7 +1427,20 @@
       "warModifier": 0
     },
     "importance": "major",
-    "note": "华南中心城市与重要对外港口。"
+    "note": "华南中心城市与重要对外港口。",
+    "confidence": "estimated",
+    "confidenceNote": "1945年8月接收过渡期兵力为教学估算。",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1945年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416003.html"
+      },
+      {
+        "title": "中国人民解放军战史",
+        "type": "monograph"
+      }
+    ]
   },
   {
     "id": "fuzhou",
@@ -1229,7 +1469,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 3.0,
+    "initialTroopsWan": 3,
     "troopsDisplay": "约 3 万人",
     "troopsScope": "闽海守备概数",
     "economyBreakdown": {
@@ -1267,7 +1507,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 3.0,
+    "initialTroopsWan": 3,
     "troopsDisplay": "约 3 万人",
     "troopsScope": "台湾光复后警备及驻军概数",
     "economyBreakdown": {
@@ -1305,7 +1545,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 10.0,
+    "initialTroopsWan": 10,
     "troopsDisplay": "约 10 万人",
     "troopsScope": "第7兵团（黄百韬）集结概数",
     "economyBreakdown": {
@@ -1346,7 +1586,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 12.0,
+    "initialTroopsWan": 12,
     "troopsDisplay": "约 12 万人",
     "troopsScope": "第12兵团（黄维）合围区概数",
     "economyBreakdown": {
@@ -1387,7 +1627,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 30.0,
+    "initialTroopsWan": 30,
     "troopsDisplay": "约 30 万人",
     "troopsScope": "杜聿明集团（邱/李/孙兵团）西撤被围区域",
     "economyBreakdown": {
@@ -1429,7 +1669,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 8.0,
+    "initialTroopsWan": 8,
     "troopsDisplay": "约 8 万人",
     "troopsScope": "李延年/刘汝明南线援军出发地概数",
     "economyBreakdown": {
@@ -1518,7 +1758,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "cpc",
-    "initialTroopsWan": 3.0,
+    "initialTroopsWan": 3,
     "troopsDisplay": "辽西会战",
     "troopsScope": "辽沈黑山阻击战微节点",
     "economyBreakdown": {
@@ -1709,7 +1949,7 @@
     ],
     "initialPointOwner": "cpc",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 5.0,
+    "initialTroopsWan": 5,
     "troopsDisplay": "中原军区",
     "troopsScope": "中原突围起始微节点",
     "economyBreakdown": {
@@ -1757,7 +1997,7 @@
     ],
     "initialPointOwner": "cpc",
     "initialSurfaceOwner": "cpc",
-    "initialTroopsWan": 3.0,
+    "initialTroopsWan": 3,
     "troopsDisplay": "华中野战军",
     "troopsScope": "苏中七战七捷微节点",
     "economyBreakdown": {
@@ -1901,7 +2141,7 @@
     ],
     "initialPointOwner": "cpc",
     "initialSurfaceOwner": "cpc",
-    "initialTroopsWan": 3.0,
+    "initialTroopsWan": 3,
     "troopsDisplay": "苏中战场",
     "troopsScope": "苏中七战七捷微节点",
     "economyBreakdown": {
@@ -1949,7 +2189,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "cpc",
-    "initialTroopsWan": 5.0,
+    "initialTroopsWan": 5,
     "troopsDisplay": "鲁南战役",
     "troopsScope": "枣庄/峄县微节点",
     "economyBreakdown": {
@@ -2611,7 +2851,7 @@
     ],
     "initialPointOwner": "neutral",
     "initialSurfaceOwner": "neutral",
-    "initialTroopsWan": 2.0,
+    "initialTroopsWan": 2,
     "economyBreakdown": {
       "industrial": 9,
       "commerceRail": 10,
@@ -2780,7 +3020,7 @@
     ],
     "initialPointOwner": "kmt",
     "initialSurfaceOwner": "kmt",
-    "initialTroopsWan": 3.0,
+    "initialTroopsWan": 3,
     "economyBreakdown": {
       "industrial": 10,
       "commerceRail": 12,
@@ -2882,7 +3122,7 @@
     ],
     "initialPointOwner": "local",
     "initialSurfaceOwner": "local",
-    "initialTroopsWan": 1.0,
+    "initialTroopsWan": 1,
     "economyBreakdown": {
       "industrial": 1,
       "commerceRail": 2,
@@ -3127,5 +3367,227 @@
     "importance": "battlefield",
     "note": "1950年3—4月西昌战役，西南大陆最后一座国民党军核心据点解放。",
     "confidence": "confirmed"
+  },
+  {
+    "id": "chengnanzhuang",
+    "name": "城南庄",
+    "historicalName": "阜平城南庄",
+    "modernName": "河北省保定市阜平县城南庄镇",
+    "historicalShortName": "城南庄",
+    "modernShortName": "城南庄",
+    "province": "河北",
+    "historicalProvince": "河北省",
+    "modernProvince": "河北省",
+    "lonLat": [
+      114.18,
+      38.8
+    ],
+    "radius": 5,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_chengnanzhuang_meeting",
+    "neighbors": [
+      "xibaipo",
+      "shijiazhuang"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 1,
+      "agriculture": 3,
+      "warModifier": 0
+    },
+    "importance": "base",
+    "note": "1948年4月中旬至5月下旬毛泽东驻地；4月30日至5月7日举行城南庄会议。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      },
+      {
+        "title": "阜平县人民政府：毛泽东与城南庄决策",
+        "type": "reference",
+        "url": "https://www.bdfuping.gov.cn/news/83.html"
+      }
+    ]
+  },
+  {
+    "id": "yangjiagou",
+    "name": "杨家沟",
+    "historicalName": "米脂杨家沟",
+    "modernName": "陕西省榆林市米脂县杨家沟镇",
+    "historicalShortName": "杨家沟",
+    "modernShortName": "杨家沟",
+    "province": "陕西",
+    "historicalProvince": "陕西省",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      110.19,
+      37.76
+    ],
+    "radius": 5,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1947_dec_meeting",
+    "neighbors": [
+      "yanan"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 1,
+      "agriculture": 3,
+      "warModifier": 0
+    },
+    "importance": "base",
+    "note": "1947年11月下旬至1948年3月中共中央驻地，十二月会议会址。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "十二月会议 / 杨家沟会议（共产党员网）",
+        "type": "reference",
+        "url": "https://www.12371.cn/2021/12/23/ARTI1640246246900132.shtml"
+      },
+      {
+        "title": "中国共产党大事记·1947年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416005.html"
+      }
+    ]
+  },
+  {
+    "id": "chuankou",
+    "name": "川口",
+    "historicalName": "吴堡川口",
+    "modernName": "陕西省榆林市吴堡县",
+    "historicalShortName": "川口",
+    "modernShortName": "川口",
+    "province": "陕西",
+    "historicalProvince": "陕西省",
+    "modernProvince": "陕西省",
+    "lonLat": [
+      110.74,
+      37.45
+    ],
+    "radius": 5,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_yellow_river_crossing",
+    "neighbors": [
+      "yanan",
+      "yangjiagou"
+    ],
+    "initialPointOwner": "cpc",
+    "initialSurfaceOwner": "cpc",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 1,
+      "commerceRail": 1,
+      "agriculture": 3,
+      "warModifier": 0
+    },
+    "importance": "battlefield",
+    "note": "1948年3月23日中共中央机关由此东渡黄河。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国共产党大事记·1948年",
+        "type": "chronicle",
+        "url": "https://cpc.people.com.cn/GB/64162/64164/4416006.html"
+      }
+    ]
+  },
+  {
+    "id": "hengbao",
+    "name": "衡宝",
+    "historicalName": "衡阳·宝庆方向",
+    "modernName": "湖南省衡阳至邵阳一带",
+    "historicalShortName": "衡宝",
+    "modernShortName": "衡宝",
+    "province": "湖南",
+    "historicalProvince": "湖南省",
+    "modernProvince": "湖南省",
+    "lonLat": [
+      111.72,
+      27.08
+    ],
+    "radius": 6,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1949_hengbao",
+    "neighbors": [
+      "changsha"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 3,
+      "commerceRail": 4,
+      "agriculture": 8,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "1949年9—10月衡宝战役主战场，位于长沙以南的衡阳至宝庆方向，不是已和平解放的长沙城。",
+    "confidence": "estimated",
+    "confidenceNote": "坐标取衡宝作战地域示意中心，不代表单一县城。",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      },
+      {
+        "title": "湖南省自然资源厅：衡宝战役和湖南全省解放",
+        "type": "reference",
+        "url": "https://zrzyt.hunan.gov.cn/zrzyt/jdbnhnzdsj/202104/t20210409_16463739.html"
+      }
+    ]
+  },
+  {
+    "id": "tanggu",
+    "name": "塘沽",
+    "historicalName": "塘沽",
+    "modernName": "天津市滨海新区塘沽",
+    "historicalShortName": "塘沽",
+    "modernShortName": "塘沽",
+    "province": "天津",
+    "historicalProvince": "河北省",
+    "modernProvince": "天津市",
+    "lonLat": [
+      117.65,
+      39.02
+    ],
+    "radius": 5,
+    "theaterOnly": true,
+    "isMinor": true,
+    "campaignId": "evt_1948_pingjin",
+    "neighbors": [
+      "tianjin",
+      "beiping"
+    ],
+    "initialPointOwner": "kmt",
+    "initialSurfaceOwner": "kmt",
+    "initialTroopsWan": 0,
+    "economyBreakdown": {
+      "industrial": 4,
+      "commerceRail": 8,
+      "agriculture": 2,
+      "warModifier": -1
+    },
+    "importance": "battlefield",
+    "note": "平津战役后期国民党军海运撤退港口，1949年1月17日被接收。",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "title": "中国人民解放军第四野战军战史",
+        "type": "monograph"
+      }
+    ]
   }
 ]

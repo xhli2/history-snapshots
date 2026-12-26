@@ -302,11 +302,10 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
 
         <div className="scrubber-ticks">
           <span>1945-08</span>
-          <span>1946-06</span>
-          <span>1947-04</span>
-          <span>1948-02</span>
-          <span>1948-12</span>
-          <span>1949-10</span>
+          <span>1947-01</span>
+          <span>1948-06</span>
+          <span>1949-11</span>
+          <span>1951-11</span>
         </div>
       </div>
     </footer>

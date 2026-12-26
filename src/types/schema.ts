@@ -526,6 +526,7 @@ export interface UnitState {
   fromPoint?: Point;
   toPoint?: Point;
   trailPoints?: Point[];
+  pathPoints?: Point[];
   progress: number;
   routeLabel?: string;
   transferMode?: TransferMode;
@@ -568,6 +569,7 @@ export interface CharacterState {
 
 export interface WorldState {
   date: string;
+  dayFraction?: number;
   dayIndex: number;
   regions: Record<string, RegionState>;
   units: UnitState[];

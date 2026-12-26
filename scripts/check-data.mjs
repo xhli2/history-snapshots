@@ -242,6 +242,8 @@ async function main() {
     if (charIds.has(c.id)) fail(`[重复ID] character: ${c.id}`);
     charIds.add(c.id);
     if (!factionIds.has(c.factionId)) fail(`[引用错误] character:${c.id} factionId=${c.factionId}`);
+    const VALID_AVATARS = new Set(['mao', 'zhou', 'chiang', 'liu_deng', 'star', 'scroll']);
+    if (!VALID_AVATARS.has(c.avatarId)) fail(`[人物头像] character:${c.id} avatarId=${c.avatarId}`);
   }
 
   for (const hp of histProvinces) {
@@ -437,6 +439,17 @@ async function main() {
     if (!eventIds.has(o.eventId)) fail(`[OOB引用] oob:${o.id} eventId=${o.eventId}`);
     if (!factionIds.has(o.sideFactionId)) fail(`[OOB引用] oob:${o.id} sideFactionId=${o.sideFactionId}`);
     if (o.formationUnitId && !unitIds.has(o.formationUnitId)) fail(`[OOB引用] oob:${o.id} formationUnitId=${o.formationUnitId}`);
+    if (o.formationUnitId) {
+      const unit = (units || []).find(u => u.id === o.formationUnitId);
+      const hay = `${unit?.fullName ?? ''} ${unit?.shortLabel ?? ''}`;
+      const designations = [...String(o.displayName || '').matchAll(/整编第(\d+)师|第(\d+)兵团/g)];
+      for (const m of designations) {
+        const token = m[1] ? `整编第${m[1]}师` : `第${m[2]}兵团`;
+        if (unit && !hay.includes(token) && !hay.includes(m[1] || m[2])) {
+          fail(`[OOB番号] oob:${o.id} 显示名含 ${token}，但 formationUnitId=${o.formationUnitId} 名称未对应`);
+        }
+      }
+    }
     if (!o.strengthBasis || !String(o.strengthBasis).trim()) fail(`[OOB口径] oob:${o.id} 缺少 strengthBasis`);
     if (o.strengthWan !== null && o.strengthWan !== undefined && typeof o.strengthWan !== 'number') {
       fail(`[OOB兵力] oob:${o.id} strengthWan 应为数字或 null`);

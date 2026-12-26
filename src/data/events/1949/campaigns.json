@@ -245,8 +245,8 @@
         },
         {
           "regionId": "luoyang",
-          "pointOwner": "cpc",
           "surfaceOwner": "cpc",
+          "label": "豫西周边巩固",
           "effectiveDate": "1949-06-02"
         },
         {
@@ -682,7 +682,11 @@
           "kind": "peaceful",
           "label": "长沙起义",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "cs_kmt_defection",
+          "dj_4ye"
+        ]
       }
     ],
     "patches": {
@@ -706,8 +710,14 @@
     "title": "衡宝战役",
     "summary": "1949年9月13日至10月16日，第四野战军发起衡宝战役，大迂回包抄白崇禧集团主力，打开进军两广门户。",
     "regionIds": [
-      "changsha"
+      "hengbao"
     ],
+    "theaterCenterLonLat": [
+      111.72,
+      27.08
+    ],
+    "theaterZoom": 4,
+    "theaterLabel": "衡宝战区（衡阳·宝庆）",
     "milestone": false,
     "factionId": "cpc",
     "confidence": "confirmed",
@@ -730,7 +740,7 @@
         "endDate": "1949-10-16",
         "title": "衡宝战役合围",
         "summary": "第四野战军发起衡宝战役大迂回包抄白崇禧主力，歼其精锐第7军等部。",
-        "regionId": "changsha",
+        "regionId": "hengbao",
         "encirclementStage": 2,
         "arcSegments": [
           {
@@ -772,7 +782,17 @@
         "actionLabel": "衡宝战役"
       }
     ],
-    "patches": {}
+    "patches": {
+      "regionUpdates": [
+        {
+          "regionId": "hengbao",
+          "pointOwner": "cpc",
+          "surfaceOwner": "cpc",
+          "label": "衡宝战役结束",
+          "effectiveDate": "1949-10-16"
+        }
+      ]
+    }
   },
   {
     "id": "evt_1949_guangzhou_lib",
@@ -1576,7 +1596,7 @@
         "date": "1949-05-01",
         "endDate": "1949-05-01",
         "title": "大同和平解放",
-        "summary": "山西全省宣告解放。",
+        "summary": "山西全省宣告解放。本图尚未单列大同和平接收部队番号，脉冲只标地点与日期。",
         "regionId": "datong",
         "battleMarker": {
           "kind": "peaceful",
@@ -1633,7 +1653,10 @@
           "label": "绥远和平解放",
           "eliminatedNote": "董其武起义",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "sy_kmt_dongqiwu"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -1694,7 +1717,10 @@
             24.49
           ],
           "label": "金门渡海行动"
-        }
+        },
+        "unitIds": [
+          "fz_3ye_10"
+        ]
       },
       {
         "id": "stage_km_beach",
@@ -1710,7 +1736,10 @@
           ],
           "label": "古宁头一带战斗",
           "eliminatedNote": "解放军登陆失利"
-        }
+        },
+        "unitIds": [
+          "fz_3ye_10"
+        ]
       }
     ],
     "sources": [
@@ -1762,7 +1791,7 @@
         "date": "1949-11-03",
         "endDate": "1949-11-05",
         "title": "登步岛争夺",
-        "summary": "登陆后双方持续争夺阵地，后续兵力能否及时抵达成为关键。",
+        "summary": "登陆后双方持续争夺阵地，后续兵力能否及时抵达成为关键。本图尚未单列登步岛作战的第21军分队番号，脉冲只标渡海位置。",
         "battleMarker": {
           "kind": "landing",
           "lonLat": [
@@ -1777,7 +1806,7 @@
         "date": "1949-11-06",
         "endDate": "1949-11-06",
         "title": "撤回桃花岛",
-        "summary": "至6日，解放军撤出战斗。",
+        "summary": "至6日，解放军撤出战斗。本图尚未单列登步岛撤回部队番号，脉冲只标撤回方向。",
         "battleMarker": {
           "kind": "retreat",
           "lonLat": [

@@ -230,7 +230,10 @@
           "label": "一战四平",
           "eliminatedNote": "首克",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -279,7 +282,10 @@
           "kind": "victory",
           "label": "首克长春",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -329,7 +335,13 @@
           "label": "二战四平",
           "eliminatedNote": "保卫战",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "ne_cpc_early"
+        ],
+        "targetUnitIds": [
+          "ne_kmt_early"
+        ]
       },
       {
         "id": "stage_sp2_fall",
@@ -342,7 +354,13 @@
           "kind": "retreat",
           "label": "撤出四平",
           "factionId": "kmt"
-        }
+        },
+        "unitIds": [
+          "ne_kmt_early"
+        ],
+        "targetUnitIds": [
+          "ne_cpc_early"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -391,7 +409,13 @@
           "kind": "retreat",
           "label": "国军占长春",
           "factionId": "kmt"
-        }
+        },
+        "unitIds": [
+          "ne_kmt_early"
+        ],
+        "targetUnitIds": [
+          "ne_cpc_early"
+        ]
       },
       {
         "id": "stage_jl_fall",
@@ -404,7 +428,10 @@
           "kind": "retreat",
           "label": "国军占吉林",
           "factionId": "kmt"
-        }
+        },
+        "unitIds": [
+          "ne_kmt_early"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -461,7 +488,13 @@
           "kind": "siege",
           "label": "围攻大同",
           "factionId": "cpc"
-        }
+        },
+        "unitIds": [
+          "nc_cpc_1946"
+        ],
+        "targetUnitIds": [
+          "nc_kmt_fu_1946"
+        ]
       },
       {
         "id": "stage_jn_battle",
@@ -474,7 +507,13 @@
           "kind": "retreat",
           "label": "集宁撤围",
           "factionId": "kmt"
-        }
+        },
+        "unitIds": [
+          "nc_kmt_fu_1946"
+        ],
+        "targetUnitIds": [
+          "nc_cpc_1946"
+        ]
       }
     ],
     "confidence": "confirmed",
@@ -524,7 +563,13 @@
           "kind": "retreat",
           "label": "撤离张家口",
           "factionId": "kmt"
-        }
+        },
+        "unitIds": [
+          "nc_cpc_1946"
+        ],
+        "targetUnitIds": [
+          "nc_kmt_fu_1946"
+        ]
       }
     ],
     "confidence": "confirmed",

@@ -1,4 +1,4 @@
-import { guideEvent, guideNext, stopIndex, stops } from './engine/guide';
+import { getGuide, guideNext, stopIndex } from './engine/guide';
 import { Explore } from './components/Explore';
 import { initialDestination, progressKey, shareURL, type Destination } from './engine/navigation';
 import { buildPlaybackIndex, stagePacing } from './engine/playback';
@@ -29,15 +29,21 @@ export const App: React.FC = () => {
   const [destination, setDestination] = useState(initial);
   const syncAddress = useRef(['date','event','person','region','unit'].some(k=>new URLSearchParams(location.search).has(k)));
   const [currentDate, setCurrentDate] = useState(initial.date);
+  const [dayFraction, setDayFraction] = useState(0);
+  const dayFractionRef = useRef(0);
+  const pacingLabelRef = useRef('正常节奏');
   const [selectedRegionId, setSelectedRegionId] = useState<string | null>(initial.kind === 'region' ? initial.id : 'chongqing');
-  const [selectedUnitId, setSelectedUnitId] = useState<string | null>(initial.kind === 'unit' ? initial.id : 'unit_liu_deng');
+  const [selectedUnitId, setSelectedUnitId] = useState<string | null>(initial.kind === 'unit' ? initial.id : null);
   const [selectedRailwayId, setSelectedRailwayId] = useState<string | null>(null);
   const [focusedCampaignId, setFocusedCampaignId] = useState<string | null>(
     initial.kind === 'event' && dataset.events.find(e=>e.id===initial.id)?.theaterCenterLonLat ? initial.id : null);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>(initial.kind === 'unit' || initial.kind === 'region' ? initial.kind : 'event');
   const [guided, setGuided] = useState(false);
+  const [guideCampaignId, setGuideCampaignId] = useState<string | null>(null);
+  const activeGuide = getGuide(guideCampaignId);
+  const stops = activeGuide.stops;
   const [follow, setFollow] = useState(true);
-  const guideIndex = guided ? stopIndex(currentDate) : 0;
+  const guideIndex = guided ? stopIndex(currentDate, stops) : 0;
   const holdUntil = useRef(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [speed, setSpeed] = useState<number>(2);
@@ -69,9 +75,15 @@ export const App: React.FC = () => {
   });
 
   const worldState = useMemo(
-    () => computeWorldState(currentDate, dataset, TIMELINE_START),
-    [currentDate]
+    () => computeWorldState(currentDate, dataset, TIMELINE_START, undefined, dayFraction),
+    [currentDate, dayFraction]
   );
+
+  const resetDayFraction = () => {
+    dayFractionRef.current = 0;
+    dayAccumRef.current = 0;
+    setDayFraction(0);
+  };
 
   useEffect(() => {
     const save = () => {
@@ -116,53 +128,90 @@ export const App: React.FC = () => {
     if (guided && stops[guideIndex].date === currentDateRef.current) {
       holdUntil.current = performance.now() + 6500;
     } else holdUntil.current = 0;
-    const intervalMs = 120;
-    const timer = window.setInterval(() => {
-      if (guided && performance.now() < holdUntil.current) return;
-      let stepSpeed = speed;
-      if (smartPacing) {
-        const d = currentDateRef.current;
-        const pacing = stagePacing(dataset.events, d);
-        let inBattle = pacing !== null;
-        let nearEvent = false;
-        for (const evt of dataset.events) {
-          const s = evt.date;
-          const e = evt.endDate || evt.date;
-          if (d >= s && d <= e) {
-            nearEvent = true;
-            if (KEY_CAMPAIGN_IDS.has(evt.id)) inBattle = true;
-          } else {
-            const distS = Math.abs(daysBetween(d, s));
-            const distE = Math.abs(daysBetween(d, e));
-            if (Math.min(distS, distE) <= 4) nearEvent = true;
+    let raf = 0;
+    let last = performance.now();
+    const frame = (now: number) => {
+      const dt = Math.min(0.25, (now - last) / 1000);
+      last = now;
+      if (!(guided && now < holdUntil.current)) {
+        let stepSpeed = speed;
+        if (smartPacing) {
+          const d = currentDateRef.current;
+          const pacing = stagePacing(dataset.events, d);
+          let inBattle = pacing !== null;
+          let nearEvent = false;
+          for (const evt of dataset.events) {
+            const s = evt.date;
+            const e = evt.endDate || evt.date;
+            if (d >= s && d <= e) {
+              nearEvent = true;
+              if (KEY_CAMPAIGN_IDS.has(evt.id)) inBattle = true;
+            } else {
+              const distS = Math.abs(daysBetween(d, s));
+              const distE = Math.abs(daysBetween(d, e));
+              if (Math.min(distS, distE) <= 4) nearEvent = true;
+            }
+            if (inBattle) break;
           }
-          if (inBattle) break;
+          const target = inBattle ? 0.45 : nearEvent ? 1.0 : 2.75;
+          smoothedSpeedRef.current = smoothedSpeedRef.current * 0.72 + target * 0.28;
+          stepSpeed = smoothedSpeedRef.current;
+          const label = inBattle ? '智能慢放·' + (pacing ?? '战役') : nearEvent ? '正常节奏' : '智能快进';
+          if (pacingLabelRef.current !== label) {
+            pacingLabelRef.current = label;
+            setSmartPacingLabel(label);
+          }
+        } else {
+          const label = `固定 ${speed}x`;
+          if (pacingLabelRef.current !== label) {
+            pacingLabelRef.current = label;
+            setSmartPacingLabel(label);
+          }
         }
-        const target = inBattle ? 0.45 : nearEvent ? 1.0 : 2.75;
-        smoothedSpeedRef.current = smoothedSpeedRef.current * 0.72 + target * 0.28;
-        stepSpeed = smoothedSpeedRef.current;
-        setSmartPacingLabel(inBattle ? '智能慢放·' + (pacing ?? '战役') : nearEvent ? '正常节奏' : '智能快进');
-      } else {
-        setSmartPacingLabel(`固定 ${speed}x`);
+
+        // Keep the previous 120ms cadence, but advance a continuous intra-day clock.
+        dayAccumRef.current += stepSpeed * (dt / 0.12);
+        let date = currentDateRef.current;
+        let frac = dayFractionRef.current + dayAccumRef.current;
+        dayAccumRef.current = 0;
+        let crossed = false;
+        while (frac >= 1 && date < TIMELINE_END) {
+          const prev = date;
+          const proposed = addDays(prev, 1);
+          const capped = proposed > TIMELINE_END ? TIMELINE_END : proposed;
+          const boundary = playback.next(prev, capped);
+          const next = guided ? guideNext(prev, boundary, stops) : boundary;
+          date = next;
+          frac = next === capped ? frac - 1 : 0;
+          if (guided && stops.some((stop) => stop.date === next)) frac = 0;
+          crossed = true;
+          if (guided && next === stops[stops.length - 1].date) {
+            setIsPlaying(false);
+            frac = 0;
+            break;
+          }
+          if (next >= TIMELINE_END) {
+            setIsPlaying(false);
+            frac = 0;
+            break;
+          }
+        }
+        if (date !== currentDateRef.current) {
+          currentDateRef.current = date;
+          setCurrentDate(date);
+        }
+        if (crossed || Math.abs(frac - dayFractionRef.current) >= 0.004) {
+          dayFractionRef.current = frac;
+          setDayFraction(frac);
+        } else {
+          dayFractionRef.current = frac;
+        }
       }
-
-      dayAccumRef.current += stepSpeed;
-      const wholeDays = Math.floor(dayAccumRef.current);
-      if (wholeDays <= 0) return;
-      dayAccumRef.current -= wholeDays;
-
-      const prev = currentDateRef.current;
-      const proposed = addDays(prev, wholeDays);
-      const boundary = playback.next(prev, proposed > TIMELINE_END ? TIMELINE_END : proposed);
-      const next = guided ? guideNext(prev,boundary) : boundary;
-      if (guided && next === stops[stops.length-1].date) setIsPlaying(false);
-      currentDateRef.current = next;
-      setCurrentDate(next);
-      if (next >= TIMELINE_END) setIsPlaying(false);
-    }, intervalMs);
-
-    return () => window.clearInterval(timer);
-  }, [isPlaying, speed, smartPacing, KEY_CAMPAIGN_IDS, guided, guideIndex]);
+      raf = window.requestAnimationFrame(frame);
+    };
+    raf = window.requestAnimationFrame(frame);
+    return () => window.cancelAnimationFrame(raf);
+  }, [isPlaying, speed, smartPacing, KEY_CAMPAIGN_IDS, guided, guideIndex, stops]);
 
   const handlePlaceNameModeChange = (mode: PlaceNameMode) => {
     setPlaceNameMode(mode);
@@ -181,6 +230,7 @@ export const App: React.FC = () => {
     setGuided(false);
     const event = next.kind === 'event' ? dataset.events.find(e=>e.id===next.id) : undefined;
     setIsPlaying(false);
+    resetDayFraction();
     syncAddress.current = true;
     setDestination(next);
     setCurrentDate(next.date);
@@ -262,6 +312,7 @@ export const App: React.FC = () => {
   const handleExitCampaign = () => {
     if (guided) setIsPlaying(false);
     setGuided(false);
+    setGuideCampaignId(null);
     setFocusedCampaignId(null);
     setHighlightedUnitIds(null);
   };
@@ -273,6 +324,7 @@ export const App: React.FC = () => {
     tab?: InspectorTab
   ) => {
     setIsPlaying(false);
+    resetDayFraction();
     if (guided && (date < stops[0].date || date > stops[stops.length-1].date)) handleExitCampaign();
     setCurrentDate(date);
     if (focusRegionId) setSelectedRegionId(focusRegionId);
@@ -281,15 +333,17 @@ export const App: React.FC = () => {
     setInspectorOpen(true);
   };
 
-  function startGuide() {
-    navigate({kind:'event',id:guideEvent,date:stops[0].date});
+  function startGuide(campaignId = activeGuide.eventId) {
+    const nextGuide = getGuide(campaignId);
+    navigate({kind:'event',id:nextGuide.eventId,date:nextGuide.stops[0].date});
     setHighlightedUnitIds(null);
+    setGuideCampaignId(nextGuide.eventId);
     setGuided(true);
     setFollow(true);
     setIsPlaying(true);
   }
   function togglePlay() {
-    if (guided && guideIndex===stops.length-1) startGuide();
+    if (guided && guideIndex===stops.length-1) startGuide(activeGuide.eventId);
     else setIsPlaying(p=>!p);
   }
 
@@ -314,8 +368,8 @@ export const App: React.FC = () => {
 
       <main className="app-main">
         <StrategyMap
-          guide={guided ? {index:guideIndex, playing:isPlaying, follow, onFollow:setFollow, onPlay:togglePlay,
-            onExit:handleExitCampaign, onStep:i=>{setIsPlaying(false); setFollow(true); setCurrentDate(stops[i].date);}
+          guide={guided ? {index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,
+            onExit:handleExitCampaign, onStep:i=>{setIsPlaying(false); resetDayFraction(); setFollow(true); setCurrentDate(stops[i].date);}
           } : null}
           destination={destination}
           isPlaying={isPlaying}
@@ -347,6 +401,7 @@ export const App: React.FC = () => {
           <InspectorPanel
             onStartGuide={startGuide}
             guiding={guided}
+            guideCampaignId={guideCampaignId}
             person={person}
             destination={destination}
             navigate={navigate}
@@ -383,6 +438,7 @@ export const App: React.FC = () => {
         onChangeDate={(date) => {
           if (guided && (date < stops[0].date || date > stops[stops.length-1].date)) handleExitCampaign();
           setIsPlaying(false);
+          resetDayFraction();
           setCurrentDate(date);
         }}
         isPlaying={isPlaying}

@@ -1,20 +1,22 @@
-import { stops } from '../engine/guide';
+import type { GuideStop } from '../engine/guide';
 
 export interface GuideControls {
   index:number;
   playing:boolean;
   follow:boolean;
+  title:string;
+  stops: GuideStop[];
   onFollow:(value:boolean)=>void;
   onStep:(index:number)=>void;
   onPlay:()=>void;
   onExit:()=>void;
 }
 
-export function CampaignGuide({index,playing,follow,onStep,onFollow,onPlay,onExit}: GuideControls) {
+export function CampaignGuide({index,playing,follow,title,stops,onStep,onFollow,onPlay,onExit}: GuideControls) {
   const stop = stops[index];
-  return <aside className="campaign-guide" aria-label="淮海战役导览">
+  return <aside className="campaign-guide" aria-label={title + '导览'}>
     <div className="guide-heading">
-      <span>淮海战役　{index+1} / {stops.length}</span>
+      <span>{title}　{index+1} / {stops.length}</span>
       <button onClick={onExit}>退出导览</button>
     </div>
     <div className="guide-steps">

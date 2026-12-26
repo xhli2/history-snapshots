@@ -78,6 +78,11 @@ try {
     ['xichang','1950-03-27','kmt','cpc'],
     ['changdu','1950-10-19','local','cpc'],
     ['lasa','1951-10-26','local','cpc'],
+    ['luoyang','1948-03-14','kmt','cpc'],
+    ['luoyang','1948-03-18','cpc','kmt'],
+    ['luoyang','1948-04-05','kmt','cpc'],
+    ['tanggu','1949-01-17','kmt','cpc'],
+    ['hengbao','1949-10-16','kmt','cpc'],
   ]
   for (const [id,date,before,after] of flips) {
     for (const offset of [-1,0,1,-1]) {
@@ -153,6 +158,47 @@ try {
     }
   }
   assert.match(index.message('1948-11-22'), /徐州外围/)
+  const menglianggu = dataset.events.find(e => e.id === 'evt_1947_menglianggu')
+  const mlgStage = menglianggu.childStages.find(s => s.id === 'stage_mlg_siege')
+  assert.ok(mlgStage.targetUnitIds.includes('kmt_74_div'))
+  assert.ok(mlgStage.encircledUnitIds.includes('kmt_74_div'))
+  assert.equal(dataset.ordersOfBattle.find(o => o.id === 'oob_mlg_kmt_74').formationUnitId, 'kmt_74_div')
+  assert.equal(dataset.events.find(e => e.id === 'evt_1948_chengnanzhuang_meeting').regionIds[0], 'chengnanzhuang')
+  assert.equal(dataset.events.find(e => e.id === 'evt_1947_dec_meeting').regionIds[0], 'yangjiagou')
+  assert.equal(dataset.events.find(e => e.id === 'evt_1948_yellow_river_crossing').regionIds[0], 'chuankou')
+  assert.equal(dataset.events.find(e => e.id === 'evt_1949_hengbao').regionIds[0], 'hengbao')
+  assert.ok(!dataset.events.find(e => e.id === 'evt_1948_pingjin').regionIds.includes('guisui'))
+  assert.equal(state('1948-04-30').activeHqs.find(h => h.timeline.id === 'hq_cpc').currentStage.regionId, 'chengnanzhuang')
+  assert.equal(dataset.units.find(u => u.id === 'kmt_mahongkui').outcome, 'peaceful')
+  assert.equal(dataset.units.find(u => u.id === 'yd_kmt_qu').fullName.includes('第7兵团'), false)
+  const flying = state('1945-08-28').characters.find(c => c.character.id === 'mao_zedong')
+  assert.equal(flying.moving, false)
+  assert.ok(Math.hypot(flying.x - state('1945-08-28').regions.chongqing.x, flying.y - state('1945-08-28').regions.chongqing.y) < 1)
+  const railUnit = dataset.units.find(u => (u.keyframes ?? []).some(k => k.railRouteId) && u.activeFrom <= '1948-08-29' && u.activeUntil >= '1948-08-29')
+  if (railUnit) {
+    const movingRail = state('1948-08-29').units.find(u => u.unit.id === railUnit.id)
+    if (movingRail?.moving) assert.ok((movingRail.pathPoints?.length ?? 0) >= 2)
+  }
+  const railNoon = computeWorldState('1949-04-28', dataset, start, undefined, 0.5).units.find(u => u.unit.id === 'dj_4ye')
+  const railDawn = computeWorldState('1949-04-28', dataset, start, undefined, 0).units.find(u => u.unit.id === 'dj_4ye')
+  assert.ok(railDawn?.moving && railNoon?.moving)
+  assert.ok(Math.hypot((railNoon.x - railDawn.x), (railNoon.y - railDawn.y)) > 0.05)
+  assert.equal(computeWorldState('1948-03-14', dataset, start, undefined, 0.8).regions.luoyang.pointOwner, 'cpc')
+  assert.ok(state('1948-11-16').activeStageBattles.some(b => b.stageId === 'stage_hh_nian_zhuang'))
+  assert.equal(state('1948-11-16').activeStageBattles.find(b => b.stageId === 'stage_hh_nian_zhuang').eliminatedNote, undefined)
+  assert.match(state('1948-11-22').activeStageBattles.find(b => b.stageId === 'stage_hh_nian_zhuang').eliminatedNote, /黄百韬/)
+  const stageOf = (eventId, stageId) => dataset.events.find(e => e.id === eventId).childStages.find(s => s.id === stageId)
+  assert.ok(stageOf('evt_1946_siping_1', 'stage_sp1').unitIds.includes('ne_cpc_early'))
+  assert.ok(stageOf('evt_1949_changsha_peace', 'stage_cg_changsha').unitIds.includes('cs_kmt_defection'))
+  assert.ok(stageOf('evt_1949_suiyuan_peace', 'stage_sy_peace').unitIds.includes('sy_kmt_dongqiwu'))
+  assert.ok(stageOf('evt_1949_kinmen', 'stage_km_sail').unitIds.includes('fz_3ye_10'))
+  assert.equal(state('1949-09-04').regions.xining.pointOwner, 'local')
+  assert.equal(state('1949-09-04').regions.xining.activeGarrisons[0].factionId, 'kmt')
+  assert.ok(dataset.regions.find(r => r.id === 'chengnanzhuang').sources.length > 0)
+  assert.ok(dataset.units.filter(u => u.initialTroopsWan == null).every(u => /未量化|保持空值/.test(u.confidenceNote || '')))
+  const { GUIDES } = await load('engine/guide')
+  assert.equal(GUIDES.length, 4)
+  assert.ok(GUIDES.every(g => g.stops.length >= 5 && g.stops.length <= 8))
   console.log('已验证城点、驻军、大事记、倒拖、战果时序、和平慢放与八天步长播放。')
 } finally {
   await server.close()

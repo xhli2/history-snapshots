@@ -1,4 +1,4 @@
-import { guideEvent, stops, stopIndex } from '../engine/guide';
+import { GUIDES, getGuide, stopIndex } from '../engine/guide';
 import { displayDate, records } from '../engine/unitHistory';
 import { UnitHistory, PersonUnits } from './UnitHistory';
 import type { Destination } from '../engine/navigation';
@@ -26,7 +26,8 @@ import { buildCityChronicle } from '../engine/cityChronicle';
 import { PixelAvatar } from './PixelAvatar';
 
 interface InspectorPanelProps {
-  onStartGuide: () => void;
+  onStartGuide: (campaignId: string) => void;
+  guideCampaignId?: string | null;
   guiding: boolean;
   destination: Destination;
   person?: CharacterDef;
@@ -158,7 +159,7 @@ const EconomyBar: React.FC<{ label: string; value: number; max?: number; color: 
 };
 
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
-  destination, person, navigate, onStartGuide, guiding,
+  destination, person, navigate, onStartGuide, guiding, guideCampaignId,
   activeTab,
   onChangeTab,
   worldState,
@@ -217,8 +218,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const surfaceFaction = selectedRegion ? factionMap.get(selectedRegion.surfaceOwner) : undefined;
 
   const selectedUnit = selectedUnitId
-    ? worldState.units.find((u) => u.unit.id === selectedUnitId) ?? worldState.units[0] ?? null
-    : worldState.units[0] ?? null;
+    ? worldState.units.find((u) => u.unit.id === selectedUnitId) ?? null
+    : worldState.units.find((u) => u.active) ?? null;
   const selectedUnitFaction = selectedUnit ? factionMap.get(selectedUnit.currentFactionId ?? selectedUnit.unit.factionId) : undefined;
   const unitRegionName = selectedUnit
     ? selectedUnit.currentLocationLabel ??
@@ -339,6 +340,19 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     </div>
                   )}
 
+                  {(() => {
+                    const mismatch = selectedRegion.activeGarrisons?.find((g) => g.factionId !== selectedRegion.pointOwner);
+                    if (!mismatch) return null;
+                    const garrisonFaction = factions.find((f) => f.id === mismatch.factionId);
+                    return (
+                      <div className="dual-label-note">
+                        城点表示驻控口径（{pointFaction?.shortName ?? selectedRegion.pointOwner}），
+                        驻军表示当时番号（{garrisonFaction?.shortName ?? mismatch.factionId} · {mismatch.unitName}）。
+                        两种颜色并存，分别表示驻控口径和当时番号。
+                      </div>
+                    );
+                  })()}
+
                   <div className="stat-grid">
                     <div className="stat-box">
                       <div className="stat-label">守备兵力（估）</div>
@@ -432,7 +446,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                           cursor: 'pointer',
                         }}
                       >
-                        <span>该城大事记 (1945–1950) · {cityChronicle.length} 条</span>
+                        <span>该城大事记 (1945–1951) · {cityChronicle.length} 条</span>
                         <span style={{ color: '#9aa8b8', fontSize: 10 }}>
                           {chronicleOpen ? '▾ 收起' : '▸ 展开'}
                         </span>
@@ -583,9 +597,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* TAB 2: 事件 */}
         {activeTab === 'event' && (
           <>
-            {!guiding && !person && <button type="button" className="guide-start" onClick={onStartGuide}>
-              <strong>▶ 淮海战役导览</strong><span>8 个节点 · 自动镜头</span>
-            </button>}
+            {!guiding && !person && GUIDES.map((item) => (
+              <button key={item.eventId} type="button" className="guide-start" onClick={() => onStartGuide(item.eventId)}>
+                <strong>▶ {item.title}导览</strong><span>{item.stops.length} 个节点 · 自动镜头</span>
+              </button>
+            ))}
             {person && <section className="panel-card person-result">
               <strong>{person.name}</strong>
               <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>
@@ -721,7 +737,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 </div>
               ) : (
                 filteredActiveEvents.map((evt) => {
-                  const inTour = guiding && evt.id === guideEvent && worldState.date < (evt.endDate ?? evt.date);
+                  const tour = getGuide(guideCampaignId);
+                  const inTour = guiding && evt.id === tour.eventId && worldState.date < (evt.endDate ?? evt.date);
                   const stages = evt.childStages?.filter(st=>!inTour || st.date<=worldState.date);
                   const isTheaterCapable = Boolean(evt.theaterCenterLonLat && evt.childStages?.length);
                   const isFocused = focusedCampaignId === evt.id;
@@ -738,7 +755,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
                       <div className="event-title">{evt.title}</div>
-                      <div className="event-summary">{inTour ? stops[stopIndex(worldState.date)].text : evt.summary}</div>
+                      <div className="event-summary">{inTour ? tour.stops[stopIndex(worldState.date, tour.stops)].text : evt.summary}</div>
                       {evt.patches.characterMove && worldState.characters
                         .filter(c => c.character.id === evt.patches.characterMove?.characterId)
                         .map(c => (
@@ -1312,6 +1329,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   confidenceNote={selectedUnit.unit.confidenceNote}
                   sources={selectedUnit.unit.sources}
                 />
+              </section>
+            )}
+            {!selectedUnit && (
+              <section className="panel-card">
+                <div style={{ color: '#a9b4c2', fontSize: 11, lineHeight: 1.45 }}>
+                  当日没有仍在展示期内的部队。可展开上方列表，跳到某支部队的首次展示日。
+                </div>
               </section>
             )}
           </>

@@ -57,14 +57,8 @@
         "characterId": "mao_zedong",
         "fromRegionId": "yanan",
         "toRegionId": "chongqing",
-        "travelDays": 5,
-        "badgeText": "重庆谈判 · 毛泽东",
-        "waypointsLonLat": [
-          [
-            108.94,
-            34.34
-          ]
-        ]
+        "travelDays": 0,
+        "badgeText": "重庆谈判 · 毛泽东"
       }
     }
   },

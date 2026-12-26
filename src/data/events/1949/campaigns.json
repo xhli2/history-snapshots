@@ -1737,6 +1737,7 @@
       },
       {
         "id": "stage_km_beach",
+        "actionLabel": "古宁头一带作战",
         "date": "1949-10-25",
         "endDate": "1949-10-27",
         "title": "古宁头一带战斗",
@@ -1762,7 +1763,14 @@
         "type": "reference"
       },
       {
+        "title": "人民网转载《环球时报》 · 金门战役纪念文章",
+        "type": "reference",
+        "url": "https://opinion.people.com.cn/n/2014/0404/c1003-24823710.html",
+        "note": "仅用来对照10月24日至27日的战役起止范围。"
+      },
+      {
         "title": "档案管理局 · 金門古寧頭戰役",
+        "note": "核对25日凌晨登陆、26日作战与27日结束。不能据此推算各支船队的航线。",
         "url": "https://art.archives.gov.tw/tw/art/2062.html",
         "type": "reference"
       },

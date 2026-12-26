@@ -501,6 +501,18 @@
         ],
         "label": "孟良崮合围",
         "from": "1947-05-15"
+      },
+      {
+        "template": "assault",
+        "units": [
+          "cpc_huanye_1947",
+          "mlg_6col_cutoff"
+        ],
+        "targets": [
+          "kmt_74_div"
+        ],
+        "from": "1947-05-16",
+        "label": "孟良崮总攻"
       }
     ]
   },
@@ -571,6 +583,41 @@
       {
         "template": "point",
         "units": []
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_kinmen",
+    "stageId": "stage_km_sail",
+    "actions": [
+      {
+        "template": "sail",
+        "units": [
+          "fz_3ye_10"
+        ],
+        "label": "金门渡海行动"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_kinmen",
+    "stageId": "stage_km_beach",
+    "actions": [
+      {
+        "template": "landing",
+        "units": [
+          "fz_3ye_10"
+        ],
+        "to": "1949-10-25",
+        "label": "古宁头一带登陆"
+      },
+      {
+        "template": "engage",
+        "units": [
+          "fz_3ye_10"
+        ],
+        "from": "1949-10-26",
+        "label": "古宁头一带交战"
       }
     ]
   }

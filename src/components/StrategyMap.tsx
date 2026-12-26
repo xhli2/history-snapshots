@@ -2207,7 +2207,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const isRetreat = sb.kind === 'retreat';
                 const isSupply = sb.kind === 'supply';
                 const isSiege = sb.kind === 'siege' || sb.kind === 'assault';
-                const ringColor = sb.kind === 'blocking' ? '#ffd269' : sb.kind === 'landing' ? '#66e2ee' : isPeace
+                const ringColor = sb.kind === 'blocking' ? '#ffd269' : (sb.kind === 'landing' || sb.kind==='sail') ? '#66e2ee' : isPeace
                   ? '#f4c95d'
                   : isRetreat
                     ? '#8ea8c3'
@@ -2229,7 +2229,19 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 return (
                   <g key={sb.id} data-stage={sb.stageId} data-action-kind={sb.kind} transform={`translate(${sb.x.toFixed(1)}, ${sb.y.toFixed(1)}) scale(${labelScale})`}>
                     <title>{`${sb.label}${sb.eliminatedNote ? `（${sb.eliminatedNote}）` : ''} · ${sb.date}–${sb.endDate}`}</title>
-                    {compactSiege || hideBar.has(sb.id) ? null : sb.kind === 'engage' ? (
+                    {compactSiege || hideBar.has(sb.id) ? null : sb.kind==='sail' ? (
+                      <g fill="#163e52" stroke="#a6f2ff" strokeWidth="1.6">
+                        <circle className="crossing-ripple" r="12" fill="none" />
+                        <path d="M-10 -2H10L5 4H-6Z M-4 -2V-7H3V-2"/>
+                        <path d="M-10 7Q-7 4 -4 7T2 7T8 7" fill="none"/>
+                      </g>
+                    ) : sb.kind==='landing' && sb.actors ? (
+                      <g stroke="#07536b" fill="none" strokeWidth="2">
+                        <circle r="10" stroke="#bcf6ff" strokeWidth="4"/>
+                        <circle r="10" strokeDasharray="11 5"/>
+                        <circle r="4" fill="#67e5f4"/>
+                      </g>
+                    ) : sb.kind === 'engage' ? (
                       <g fill="none" strokeLinecap="round">
                         <path d="M-8 -6L-4 0 -8 6 M8 -6L4 0 8 6" stroke="#fff3dc" strokeWidth="4"/>
                         <path d="M-8 -6L-4 0 -8 6 M8 -6L4 0 8 6" stroke="#ae3b2a" strokeWidth="2.4"/>
@@ -2466,6 +2478,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && visibleRegions.some(r=>r.breakoutAngle!==undefined && r.encircledLabel) && <span>缺口外箭头 · 突围方向</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='pursuit') && <span>点划线 · 追击或追堵</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='withdraw') && <span>短虚线 · 撤出</span>}
+        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='sail') && <span>船形 · 渡海行动，位置示意</span>}
+        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='landing' && b.actors) && <span>蓝色环 · 登陆区域示意</span>}
+        {layers.military && zoom >= 2.5 && worldState.activeStageBattles.some(b=>b.actors?.includes('fz_3ye_10') && b.eventId==='evt_1949_kinmen') && <span>金门 · 第十兵团一部参战，图示不标精确航路</span>}
+        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='engage') && <span>相向折线 · 交战</span>}
         {layers.military && hideBar.size>0 && <span>黄色弧段 · 阻援方向</span>}
         {layers.military && worldState.activeStageBattles.some(b=>b.kind==='blocking' && !hideBar.has(b.id)) && <span>黄色双平行线 · 阻援（垂直来援方向）</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}

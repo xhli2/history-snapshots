@@ -197,7 +197,7 @@ try {
   assert.deepEqual(kindsOn('1948-03-12','stage_sp4_win'),['assault'])
   for(const d of ['1947-05-16','1947-05-14','1947-05-15','1947-05-13']) {
     const before = d < '1947-05-15'
-    assert.deepEqual(kindsOn(d,'stage_mlg_siege'),[before?'engage':'siege'])
+    assert.deepEqual(kindsOn(d,'stage_mlg_siege'),[before?'engage':d==='1947-05-16'?'assault':'siege'])
     assert.equal(!!state(d).regions.menglianggu.encircledLabel,!before)
     assert.equal(unit(d,'kmt_74_div').encircled,!before)
     assert.equal(!!actionsOn(d,'stage_mlg_siege')[0].eliminatedNote,d==='1947-05-16')
@@ -388,6 +388,15 @@ try {
   assert.ok(stageOf('evt_1946_siping_1', 'stage_sp1').unitIds.includes('ne_cpc_early'))
   assert.ok(stageOf('evt_1949_changsha_peace', 'stage_cg_changsha').unitIds.includes('cs_kmt_defection'))
   assert.ok(stageOf('evt_1949_suiyuan_peace', 'stage_sy_peace').unitIds.includes('sy_kmt_dongqiwu'))
+  for (const [date,kind] of [['1949-10-23',null],['1949-10-24','sail'],['1949-10-25','landing'],
+    ['1949-10-26','engage'],['1949-10-27','engage'],['1949-10-28',null],['1949-10-25','landing']]) {
+    const markers=state(date).activeStageBattles.filter(b=>b.eventId==='evt_1949_kinmen')
+    assert.deepEqual(markers.map(m=>m.kind),kind?[kind]:[],date)
+    if (kind) {
+      assert.deepEqual(markers[0].actors,['fz_3ye_10'])
+      assert.equal(Boolean(markers[0].eliminatedNote),date==='1949-10-27')
+    }
+  }
   assert.ok(stageOf('evt_1949_kinmen', 'stage_km_sail').unitIds.includes('fz_3ye_10'))
   assert.equal(state('1949-09-04').regions.xining.pointOwner, 'local')
   assert.equal(state('1949-09-04').regions.xining.activeGarrisons[0].factionId, 'kmt')

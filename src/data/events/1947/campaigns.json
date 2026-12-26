@@ -398,7 +398,7 @@
         "resultDate": "1947-05-16",
         "battleMarker": {
           "kind": "siege",
-          "label": "孟良崮合围整编第74师",
+          "label": "孟良崮总攻",
           "eliminatedNote": "全歼张灵甫部",
           "factionId": "cpc"
         },
@@ -417,6 +417,12 @@
         "type": "monograph",
         "note": "孟良崮战役三昼夜合围全歼整编第74师",
         "url": "https://cpc.people.com.cn/GB/33837/2534598.html"
+      },
+      {
+        "title": "中国军网 · 陈仁洪与孟良崮攻山作战",
+        "type": "reference",
+        "url": "https://www.81.cn/js_208592/16258924.html",
+        "note": "用于核对5月16日总攻及山地作战，不据此推算具体阵位。"
       },
       {
         "title": "中国军网：力歼强敌的孟良崮战役",

@@ -1,6 +1,6 @@
 # 地图行动覆盖核查
 
-共 101 个事件、113 个阶段。15 个事件接入至少一组模板，30 个阶段直接配置模板，其中 7 个阶段仅标地点。
+共 101 个事件、113 个阶段。16 个事件接入至少一组模板，32 个阶段直接配置模板，其中 7 个阶段仅标地点。
 
 运行 npm run audit:actions 更新。事件行统计直接配置的子阶段，0/0 表示没有子阶段。事件级行军可与原有阶段并行。覆盖只表示已配置，不能证明历史准确性。相交行程指绑定部队的两个不同坐标之间有时间段与阶段重合，不保证这条路线属于本场战斗。来源数按事件条目计。
 
@@ -8,7 +8,7 @@
 
 地点已知，暂无参战部队绑定，保留原标记类型：stage_dt_peace、stage_db_land、stage_db_return、stage_zs_retreat、stage_zs_dengbu、stage_zs_dinghai、stage_zs_outer。
 
-已有战斗标记、尚未直接配置行动模板的阶段（60）：stage_sd_siege、stage_sd_win、stage_hd_uprising、stage_hd_win、stage_cc1、stage_cc_fall、stage_jl_fall、stage_dt_siege、stage_jn_battle、stage_dt_dayanghu、stage_zjk、stage_sb_fengshan、stage_sx_1、stage_sx_2、stage_sx_3、stage_sb_4、stage_lw_encircle、stage_ya_evacuate、stage_lxn_yangshan、stage_jd_laiyang、stage_ly_first、stage_ly_withdraw、stage_ly_retake、stage_jl_lib_1948、stage_wx_win、stage_yd_suiqi、stage_xf_win、stage_ls_changchun_liaoxi、stage_ls_shenyang、stage_jn_siege、stage_pj_xinbaoan、stage_pj_zhangjiakou、stage_dj_chongming_baozhen、stage_dj_chongming_qiaozhen、stage_fm_infil、stage_fm_block、stage_fm_win、stage_cg_changsha、stage_nw_lanzhou、stage_cg_hengbao、stage_sy_peace、stage_gz_lib、stage_km_sail、stage_km_beach、stage_sw_chuanqian、stage_gx_advance、stage_gx_pursuit、stage_km_def_fight、stage_km_def_end、stage_hn_vanguard、stage_hn_main、stage_hn_haikou、stage_hn_end、stage_xc_win、stage_cd_cross、stage_tb_talks、stage_tb_17、stage_tb_return、stage_tb_telegram、stage_tb_entry。
+已有战斗标记、尚未直接配置行动模板的阶段（58）：stage_sd_siege、stage_sd_win、stage_hd_uprising、stage_hd_win、stage_cc1、stage_cc_fall、stage_jl_fall、stage_dt_siege、stage_jn_battle、stage_dt_dayanghu、stage_zjk、stage_sb_fengshan、stage_sx_1、stage_sx_2、stage_sx_3、stage_sb_4、stage_lw_encircle、stage_ya_evacuate、stage_lxn_yangshan、stage_jd_laiyang、stage_ly_first、stage_ly_withdraw、stage_ly_retake、stage_jl_lib_1948、stage_wx_win、stage_yd_suiqi、stage_xf_win、stage_ls_changchun_liaoxi、stage_ls_shenyang、stage_jn_siege、stage_pj_xinbaoan、stage_pj_zhangjiakou、stage_dj_chongming_baozhen、stage_dj_chongming_qiaozhen、stage_fm_infil、stage_fm_block、stage_fm_win、stage_cg_changsha、stage_nw_lanzhou、stage_cg_hengbao、stage_sy_peace、stage_gz_lib、stage_sw_chuanqian、stage_gx_advance、stage_gx_pursuit、stage_km_def_fight、stage_km_def_end、stage_hn_vanguard、stage_hn_main、stage_hn_haikou、stage_hn_end、stage_xc_win、stage_cd_cross、stage_tb_talks、stage_tb_17、stage_tb_return、stage_tb_telegram、stage_tb_entry。
 
 ## 事件
 
@@ -42,7 +42,7 @@
 | 1947-03-18 | 中共中央转战陕北与东渡黄河（总览） | evt_1947_central_shaanbei | 事件资料 | 0/0 | 1 |
 | 1947-03-18 | 转战陕北 | evt_1947_shaanbei_march | 事件资料 | 0/0 | 1 |
 | 1947-03-19 | 主动撤离延安与陕北转战 | evt_1947_yanan_withdraw | 机动、交战、攻坚 | 4/5 | 3 |
-| 1947-05-13 | 孟良崮战役 | evt_1947_menglianggu | 交战、机动、合围 | 1/1 | 4 |
+| 1947-05-13 | 孟良崮战役 | evt_1947_menglianggu | 交战、机动、合围、攻坚 | 1/1 | 5 |
 | 1947-06-11 | 三战四平（四平攻坚战） | evt_1947_siping_3 | 攻坚、撤退 | 2/2 | 1 |
 | 1947-06-30 | 千里跃进大别山 | evt_1947_dabieshan_leap | 机动、追击、渡河或登陆 | 1/2 | 5 |
 | 1947-06-30 | 鲁西南战役 | evt_1947_luxinan | 机动、渡河或登陆 | 1/2 | 2 |
@@ -99,7 +99,7 @@
 | 1949-09-29 | 《中国人民政治协商会议共同纲领》通过 | evt_1949_common_program | 事件资料 | 0/0 | 2 |
 | 1949-10-01 | 中华人民共和国成立（开国大典） | evt_1949_prc_foundation | 事件资料 | 0/0 | 3 |
 | 1949-10-14 | 广州解放 | evt_1949_guangzhou_lib | 原阶段显示 | 0/1 | 1 |
-| 1949-10-24 | 金门战役（古宁头战役） | evt_1949_kinmen | 原阶段显示 | 0/2 | 3 |
+| 1949-10-24 | 金门战役（古宁头战役） | evt_1949_kinmen | 渡海、登陆、交战 | 2/2 | 4 |
 | 1949-11-01 | 川黔战役（贵阳解放） | evt_1949_chuanqian | 原阶段显示 | 0/1 | 1 |
 | 1949-11-01 | 广西战役 | evt_1949_guangxi | 原阶段显示 | 0/2 | 1 |
 | 1949-11-01 | 解放大西南（1949—1950） | evt_1949_southwest | 事件资料 | 0/0 | 1 |
@@ -149,7 +149,7 @@
 | 1947-04-14 | 羊马河伏击 | stage_ya_yangmahe | 交战 | 区域锚点 | 有相交行程 |
 | 1947-05-02 | 蟠龙大捷 | stage_ya_panlong | 攻坚 | 区域锚点 | 有相交行程 |
 | 1947-08-18 | 沙家店大捷·陕北转守为攻 | stage_ya_shajiadian | 交战 | 区域锚点 | 有相交行程 |
-| 1947-05-13 | 孟良崮合围全歼整编第74师 | stage_mlg_siege | 交战、机动、合围 | 区域锚点 | 有相交行程 |
+| 1947-05-13 | 孟良崮合围全歼整编第74师 | stage_mlg_siege | 交战、机动、合围、攻坚 | 区域锚点 | 有相交行程 |
 | 1947-06-11 | 四平攻坚激战 | stage_sp3_siege | 攻坚 | 区域锚点 | 有相交行程 |
 | 1947-06-28 | 援军逼近·主动撤出 | stage_sp3_withdraw | 撤退 | 区域锚点 | 有相交行程 |
 | 1947-06-30 | 阶段一：强渡黄河与鲁西南战役 | stage_1947_yellow_river | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
@@ -205,8 +205,8 @@
 | 1949-09-13 | 衡宝战役合围 | stage_cg_hengbao | 沿用原逻辑 | 独立坐标 | 有相交行程 |
 | 1949-09-19 | 董其武率部通电起义 | stage_sy_peace | 沿用原逻辑 | 区域锚点 | 有部队，未见位移 |
 | 1949-10-14 | 广州解放 | stage_gz_lib | 沿用原逻辑 | 区域锚点 | 有部队，未见位移 |
-| 1949-10-24 | 金门渡海行动 | stage_km_sail | 沿用原逻辑 | 独立坐标 | 有部队，未见位移 |
-| 1949-10-25 | 古宁头一带战斗 | stage_km_beach | 沿用原逻辑 | 独立坐标 | 有部队，未见位移 |
+| 1949-10-24 | 金门渡海行动 | stage_km_sail | 渡海 | 独立坐标 | 有部队，未见位移 |
+| 1949-10-25 | 古宁头一带战斗 | stage_km_beach | 登陆、交战 | 独立坐标 | 有部队，未见位移 |
 | 1949-11-01 | 南线大迂回·解放贵阳 | stage_sw_chuanqian | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1949-11-01 | 两广南线追击·合围桂南 | stage_gx_advance | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1949-11-24 | 雷州断海·封锁边境 | stage_gx_pursuit | 沿用原逻辑 | 区域锚点 | 有相交行程 |

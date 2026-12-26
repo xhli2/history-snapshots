@@ -1,4 +1,16 @@
 {
+  "sail": {
+    "name": "渡海",
+    "requires": "site",
+    "overview": "渡海行动标记",
+    "detail": "发起行动，不表示已经登陆"
+  },
+  "landing": {
+    "name": "登陆",
+    "requires": "site",
+    "overview": "登陆地点示意",
+    "detail": "显示有记载的登陆阶段，不推定整支部队的位置"
+  },
   "march": {
     "name": "机动",
     "requires": "route",

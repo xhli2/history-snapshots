@@ -4,7 +4,7 @@ import plans from '../data/actionTemplates.json';
 import type { HistoricalEvent, UnitState, Point } from '../types/schema';
 
 interface Action {
-  template: 'march'|'pursuit'|'withdraw'|'engage'|'point'|'cross'|'blocking'|'assault'|'siege'|'handover';
+  template: 'march'|'pursuit'|'withdraw'|'engage'|'sail'|'landing'|'point'|'cross'|'blocking'|'assault'|'siege'|'handover';
   from?: string;
   to?: string;
   previousUnit?: string;

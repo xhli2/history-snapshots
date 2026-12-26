@@ -24,7 +24,6 @@ import type {
 } from '../types/schema';
 import { formatTroopsWan } from '../engine/timelineEngine';
 import { buildCityChronicle } from '../engine/cityChronicle';
-import { PixelAvatar } from './PixelAvatar';
 
 interface InspectorPanelProps {
   onLifeEntry: (item: LifeEntry) => void;
@@ -627,7 +626,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               <strong>{person.name}</strong>
               <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>
               <p>{person.description}</p>
-              {!worldState.characters.some(c=>c.character.id===person.id) && <p>当日无地图行程记录</p>}
+              {!worldState.characters.some(c=>c.character.id===person.id) && <p>当日无行程记录</p>}
               {allEvents.filter(e=>e.patches.characterMove?.characterId===person.id || e.summary.includes(person.name)).map(e=>
                 <button className="pixel-btn" key={e.id} onClick={()=>navigate({kind:'event',id:e.id,date:e.date})}>{e.date} · {e.title}</button>)}
               <PersonUnits id={person.id} date={worldState.date} navigate={navigate} />
@@ -1102,13 +1101,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   </div>
                   {worldState.characters.map((cs) => (
                     <div key={cs.character.id} className="char-row">
-                      <PixelAvatar
-                        avatarId={cs.character.avatarId}
-                        size={26}
-                        factionColor={factionMap.get(cs.character.factionId)?.color}
-                      />
                       <div>
-                        <div style={{ fontSize: 11.5, fontWeight: 700 }}>{cs.character.name}</div>
+                        <button className="related-btn" type="button" onClick={()=>navigate({kind:'person',id:cs.character.id,date:worldState.date})}>{cs.character.name}</button>
                         {cs.character.roles && cs.character.roles.length > 0 && (() => {
                           const curRole = cs.character.roles!.find((r) => worldState.date >= r.from && worldState.date <= r.to);
                           return (

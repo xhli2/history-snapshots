@@ -70,7 +70,6 @@ export const App: React.FC = () => {
     allUnits: false,
     unitLabels: false,
     policy: true,
-    characters: true,
     historicalProvinces: true,
   });
 

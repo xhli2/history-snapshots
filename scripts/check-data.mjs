@@ -243,7 +243,7 @@ async function main() {
     charIds.add(c.id);
     if (!factionIds.has(c.factionId)) fail(`[引用错误] character:${c.id} factionId=${c.factionId}`);
     const VALID_AVATARS = new Set(['mao', 'zhou', 'chiang', 'liu_deng', 'star', 'scroll']);
-    if (!VALID_AVATARS.has(c.avatarId)) fail(`[人物头像] character:${c.id} avatarId=${c.avatarId}`);
+    if (c.avatarId != null && !VALID_AVATARS.has(c.avatarId)) fail(`[人物头像] character:${c.id} avatarId=${c.avatarId}`);
   }
 
   for (const hp of histProvinces) {

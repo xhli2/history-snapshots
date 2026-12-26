@@ -28,7 +28,6 @@ import {
 } from '../engine/geoProjection';
 import { computeVoronoiCells, contactPath } from '../engine/voronoi';
 import { formatTroopsWan } from '../engine/timelineEngine';
-import { PixelAvatar } from './PixelAvatar';
 
 interface StrategyMapProps {
   guide: GuideControls | null;
@@ -72,7 +71,6 @@ const LAYER_BUTTONS: { key: keyof LayerVisibility; label: string }[] = [
   { key: 'unitLabels', label: '部队名称' },
   { key: 'allUnits', label: '常驻部队' },
   { key: 'policy', label: '政令经济' },
-  { key: 'characters', label: '人物行程' },
   { key: 'historicalProvinces', label: '历史省名' },
 ];
 
@@ -724,7 +722,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           <marker id="arrowDashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(200, 62, 55, 0.85)" />
           </marker>
-          <marker id="arrowChar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <marker id="arrowTransfer" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#f7e3a1" stroke="#11161c" strokeWidth="0.8" />
           </marker>
         </defs>
@@ -1596,7 +1594,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                               stroke={isSea ? 'rgba(114, 213, 255, 0.88)' : 'rgba(247, 227, 161, 0.86)'}
                               strokeWidth={(isSea ? 2.0 : 1.7) / Math.sqrt(zoom)}
                               strokeDasharray={isSea ? '5 3.5' : '2.5 3.5'}
-                              markerEnd={isSea ? 'url(#arrowSolid)' : 'url(#arrowChar)'}
+                              markerEnd={isSea ? 'url(#arrowSolid)' : 'url(#arrowTransfer)'}
                             />
                           </g>
                         );
@@ -2215,60 +2213,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             );
           })}
 
-          {/* Character Movement Lifecycle Layer */}
-          {layers.characters && (
-            <g className="layer-characters">
-              {worldState.characters.map((cs) => {
-                const faction = factionMap.get(cs.character.factionId);
-                const pathStr =
-                  cs.fromPoint && cs.toPoint
-                    ? [
-                        `${cs.fromPoint.x},${cs.fromPoint.y}`,
-                        ...(cs.waypoints?.map((w) => `${w.x},${w.y}`) ?? []),
-                        `${cs.toPoint.x},${cs.toPoint.y}`,
-                      ].join(' ')
-                    : '';
-
-                return (
-                  <g
-                    key={`${cs.eventId}-${cs.character.id}`}
-                    opacity={cs.opacity}
-                    style={{ cursor: 'pointer' }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onOpenEventsForRegion(cs.character.id === 'zhang_zhizhong' ? 'beiping' : 'chongqing');
-                    }}
-                  >
-                    <title>{`${cs.eventTitle}${cs.badgeText ? ` · ${cs.badgeText}` : ''}`}</title>
-                    {pathStr && (
-                      <polyline
-                        points={pathStr}
-                        fill="none"
-                        stroke="#f7e3a1"
-                        strokeWidth={2.0 / Math.sqrt(zoom)}
-                        strokeDasharray="5 3"
-                        markerEnd="url(#arrowChar)"
-                      />
-                    )}
-                    <g transform={`translate(${cs.x}, ${cs.y - 26 * labelScale}) scale(${labelScale})`}>
-                      <rect x={-18} y={-18} width={36} height={36} fill="#11161c" stroke="#e6b84c" strokeWidth={2} />
-                      <foreignObject x={-15} y={-15} width={30} height={30}>
-                        <PixelAvatar avatarId={cs.character.avatarId} size={30} factionColor={faction?.color} />
-                      </foreignObject>
-                      {cs.badgeText && (
-                        <g transform="translate(0, -26)">
-                          <rect x={-Math.max(46, cs.badgeText.length * 4.5 + 10)} y={-8} width={Math.max(92, cs.badgeText.length * 9 + 20)} height={14} fill="#171d24" stroke="#e6b84c" strokeWidth={1.4} />
-                          <text x={0} y={2} textAnchor="middle" fill="#e6b84c" fontSize="7.8" fontWeight="700">
-                            {cs.badgeText}
-                          </text>
-                        </g>
-                      )}
-                    </g>
-                  </g>
-                );
-              })}
-            </g>
-          )}
           {railPoint && railNote && railOffset && (
             <g transform={`translate(${railPoint.x} ${railPoint.y}) scale(${labelScale})`} pointerEvents="none" data-rail-record={railNote.date}>
               <line x2={railOffset[0]} y2={railOffset[1]} stroke="#533d22" strokeWidth={1.2}/>
@@ -2280,14 +2224,25 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               </g>
             </g>
           )}
-          {layers.military && (overview || tactical) && sectors.map(p => (
+          {layers.military && overview && detail === '区域' && sectors.map(p => (
+            <g key={p.region.id} data-pocket={p.region.id} cursor="pointer"
+              transform={`translate(${p.x} ${p.y})`}
+              onMouseDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();inspectSector(p)}}>
+              <title>查看{sectorInfo(p.region.id)?.[0]}参战关系</title>
+              <circle r={9/zoom} fill="transparent"/>
+              {p.arcSegments?.length && (p.encirclementStage ?? 2) >= 2 ? p.arcSegments.map(seg => (
+                <path key={seg.id} d={describeArcPath(0,0,seg.task === 'siege' ? 3 : 4,seg.startAngle,seg.endAngle)}
+                  stroke={seg.task === 'siege' ? '#a32f29' : '#91651a'} strokeWidth={1.6/zoom} fill="none"/>
+              )) : <circle r={3} stroke="#8a432d" strokeDasharray="2 1" strokeWidth={1.5/zoom} fill="none"/>}
+            </g>
+          ))}
+          {tactical && sectors.map(p => (
             <g key={p.region.id} data-pocket={p.region.id} cursor="pointer"
               transform={`translate(${p.x} ${p.y}) scale(${1/zoom})`}
               onMouseDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();inspectSector(p)}}>
               <title>查看{sectorInfo(p.region.id)?.[0]}参战关系</title>
-              <circle r={overview?10:21} fill="#24384b" pointerEvents={overview ? "all" : "stroke"} fillOpacity={overview?1:0} stroke="#382a23" strokeWidth="6"/>
-              <circle r={overview?10:21} fill="none" stroke="#ffcd5a" strokeWidth="3" strokeDasharray={overview?undefined:'15 4'}/>
-              {overview && <text x="0" y="4" fill="white" textAnchor="middle" fontSize="13">+</text>}
+              <circle r={21} fill="#24384b" pointerEvents="stroke" fillOpacity={0} stroke="#382a23" strokeWidth="6"/>
+              <circle r={21} fill="none" stroke="#ffcd5a" strokeWidth="3" strokeDasharray="15 4"/>
             </g>
           ))}
         </g>
@@ -2296,7 +2251,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       </svg>
       <div className="map-key">
         <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
-        {overview && layers.military && <span>淮海战役 · 点击金圈展开参战关系</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}

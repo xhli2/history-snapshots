@@ -49,7 +49,6 @@ export interface LayerVisibility {
   allUnits: boolean;
   unitLabels: boolean;
   policy: boolean;
-  characters: boolean;
   historicalProvinces: boolean;
 }
 
@@ -294,7 +293,7 @@ export interface CharacterDef {
   name: string;
   title: string;
   factionId: FactionId;
-  avatarId: PixelAvatarKey;
+  avatarId?: PixelAvatarKey;
   description: string;
   activeFrom?: string;
   activeUntil?: string;

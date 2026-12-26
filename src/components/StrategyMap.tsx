@@ -1,4 +1,4 @@
-import { lastRecord, railwayProgress } from '../engine/life';
+import { civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
@@ -70,7 +70,7 @@ const LAYER_BUTTONS: { key: keyof LayerVisibility; label: string }[] = [
   { key: 'military', label: '军事行动' },
   { key: 'unitLabels', label: '部队名称' },
   { key: 'allUnits', label: '常驻部队' },
-  { key: 'policy', label: '政令经济' },
+  { key: 'policy', label: '政经民生' },
   { key: 'historicalProvinces', label: '历史省名' },
 ];
 
@@ -616,9 +616,17 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     dragRef.current.active = false;
   };
 
+  const [openSnapshot, setOpenSnapshot] = useState('');
+  const snapshot = layers.policy && !focusedCampaign ? civicSnapshot(worldState.date) : undefined;
+  useEffect(()=>setOpenSnapshot(''), [worldState.date, layers.policy]);
+  function toggleSnapshot() {
+    onSelectRailway(null);
+    setOpenSnapshot(current=>current === worldState.date ? '' : worldState.date);
+  }
+  const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset } = useMemo(() => {
+  const { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins } = useMemo(() => {
     const { reserve, place } = labelSpace(labelScale);
     const cityOffsets = new Map<string, number[]>();
     const battleOffsets = new Map<string, number[]>();
@@ -634,12 +642,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const [dx,dy] = pocketLabelOffset(r);
       reserve(r, r.encircledLabel.length * 4 + 3, 6, dx, dy);
     }
+    // Reserve every symbol before placing the first label, including nearby relief forces.
+    if (layers.military) for (const b of worldState.activeStageBattles) {
+      if (b.kind === 'blocking') reserve(b, 11, 7);
+    }
     if (layers.military) for (const b of worldState.activeStageBattles) {
       if (b.actors && b.kind==='siege' && !b.eliminatedNote && detail !== '区域') continue;
       reserve(b, 11, 11);
       if (detail === '全国' && !b.eliminatedNote && b.kind !== 'peaceful') continue;
       const w = Math.max(27, (b.label.length + (b.eliminatedNote ? b.eliminatedNote.length + 3 : 0))*4.6 + 7);
-      const offset = place(b,w,8,[[0,-22],[0,22],[w+15,0],[-w-15,0],[0,-34],[0,34]]);
+      const offset = place(b,w,8,[[0,-22],[0,22],[w+15,0],[-w-15,0],[0,-34],[0,34],[w+24,-24],[-w-24,-24],[w+24,24],[-w-24,24]]);
       if (offset) battleOffsets.set(b.id,offset);
     }
     const blockadeOffsets = new Map<string,number[]>();
@@ -650,6 +662,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const offset = place(mid,w,7,[[0,-16],[0,17],[w+22,-14],[-w-22,14],[0,33]]);
       if (offset) blockadeOffsets.set(line.id,offset);
     }
+    const snapshotOffset = snapshotPoint && place(snapshotPoint, 53, 10,
+      [[74,-30],[-74,-30],[74,30],[-74,30],[0,-46],[0,46],[86,-58],[-86,-58]]);
+    const civicPins = layers.policy ? civicMarkers(worldState.activeEvents,worldState.date).flatMap(pin=>{
+      const pt = worldState.regions[pin.region];
+      if (!pt || (snapshotOffset && snapshot?.eventId === pin.event.id)) return [];
+      const w = pin.label.length * 4 + 7;
+      const offset = place(pt,w,8,[[w+12,-17],[-w-12,-17],[w+12,17],[-w-12,17],[0,-35],[0,35],[w+25,0],[-w-25,0]]);
+      return offset ? [{...pin,pt,dx:offset[0]-w+5,dy:offset[1]}] : [];
+    }) : [];
     const railOffset = railPoint && place(railPoint, 60, 14,
       [[-82,-22],[82,-22],[-82,22],[82,22],[0,-50],[0,50]]);
     // Reserve short names for moving forces before secondary place names.
@@ -697,8 +718,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const offset = place(u,w,8,[[x*0.6,y],[0,-21],[0,21],[w+13,0],[-w-13,0],[0,-31],[0,31]]);
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
-    return { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop, overview, sectors, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns]);
+    return { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -2001,62 +2022,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           })()}
 
           {/* Civic / Conference / Policy Markers (v15.1, moved outside battle conditional in v15.2) */}
-          <g className="layer-civic-markers">
-              {(() => {
-                const DAY_MS = 86400000;
-                const nowMs = Date.parse(`${worldState.date}T00:00:00Z`);
-                const civicLabelMap: Record<string, string> = {
-                  evt_1945_double_tenth_agreement: '双十协定',
-                  evt_1945_north_east_strategy: '向北发展',
-                  evt_1946_central_self_defense_directive: '自卫战争指示',
-                  evt_1947_national_land_conference: '全国土地会议',
-                  evt_1948_chengnanzhuang_meeting: '城南庄会议',
-                  evt_1948_may_first_call: '五一口号',
-                  evt_1948_pla_reorganization: '军队整编',
-                  evt_1949_peace_talks_eight_points: '八项和平条件',
-                  evt_1949_cppcc_prep: '新政协筹备',
-                  evt_1949_cppcc_founding: '第一届政协',
-                  evt_1949_prc_foundation: '开国大典',
-                  evt_1949_common_program: '共同纲领',
-                };
-                const formatCivicLabel = (evt: typeof worldState.activeEvents[number]) => {
-                  if (civicLabelMap[evt.id]) return civicLabelMap[evt.id];
-                  if (evt.milestoneLabel) return evt.milestoneLabel;
-                  const cleaned = evt.title
-                    .replace(/^(中共中央发布|中共中央发出|中共中央提出|中共中央|人民解放军总部|国民党)/, '')
-                    .replace(/[《》]/g, '')
-                    .trim();
-                  return cleaned.slice(0, 6);
-                };
-                const civicEvents = worldState.activeEvents.filter((e) => {
-                  if (e.category !== 'conference' && e.category !== 'policy') return false;
-                  if (e.id === 'evt_1947_central_shaanbei') return false;
-                  if (!e.regionIds || e.regionIds.length === 0) return false;
-                  const startMs = Date.parse(`${e.date}T00:00:00Z`);
-                  if (!Number.isFinite(startMs) || !Number.isFinite(nowMs)) return false;
-                  const endMs =
-                    e.endDate && e.endDate > e.date
-                      ? Math.min(Date.parse(`${e.endDate}T00:00:00Z`), startMs + 14 * DAY_MS)
-                      : startMs + 4 * DAY_MS;
-                  return nowMs >= startMs && nowMs <= endMs;
-                });
-                const perRegion = new Map<string, number>();
-                return civicEvents.map((evt) => {
-                  const rid = evt.regionIds?.[0];
-                  if (!rid) return null;
-                  const reg = worldState.regions[rid];
-                  if (!reg) return null;
-                  const stackIdx = perRegion.get(rid) ?? 0;
-                  perRegion.set(rid, stackIdx + 1);
+          {layers.policy && <g className="layer-civic-markers">
+              {civicPins.map(({event:evt,region:rid,label:shortTag,pt,dx,dy})=>{
                   const stroke =
                     evt.factionId === 'kmt'
                       ? '#8cc2ff'
                       : evt.factionId === 'neutral' || evt.id === 'evt_1946_armistice' || evt.id === 'evt_1949_beiping_talks'
                       ? '#e6edf3'
                       : '#f4c95d';
-                  const cx = reg.x + 13;
-                  const cy = reg.y - 13 - stackIdx * 14;
-                  const shortTag = formatCivicLabel(evt);
+                  const cx = pt.x + dx * labelScale;
+                  const cy = pt.y + dy * labelScale;
                   return (
                     <g
                       key={evt.id}
@@ -2068,6 +2043,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       }}
                     >
                       <title>{`${evt.date}${evt.endDate && evt.endDate !== evt.date ? `—${evt.endDate}` : ''} · ${evt.title}`}</title>
+                      <line x1={-dx} y1={-dy} stroke="#263443" strokeWidth={0.9} pointerEvents="none"/>
                       <circle cx={0} cy={0} r={5} fill="none" stroke={stroke} strokeWidth={1.1} strokeOpacity={0.55}>
                         <animate attributeName="r" values="5;14;5" dur="3.4s" repeatCount="indefinite" />
                         <animate attributeName="stroke-opacity" values="0.6;0;0.6" dur="3.4s" repeatCount="indefinite" />
@@ -2096,9 +2072,22 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       </text>
                     </g>
                   );
-                });
-              })()}
+              })}
+            </g>}
+          {snapshot && snapshotPoint && snapshotOffset && (
+            <g transform={`translate(${snapshotPoint.x} ${snapshotPoint.y}) scale(${labelScale})`} data-topic={snapshot.topic}>
+              <line x2={snapshotOffset[0]} y2={snapshotOffset[1]} stroke="#154950" strokeWidth={1.3} pointerEvents="none"/>
+              <g transform={`translate(${snapshotOffset.join(' ')})`} cursor="pointer" role="button" tabIndex={0}
+                aria-label={snapshot.title} aria-expanded={openSnapshot === snapshot.date}
+                onMouseDown={e=>e.stopPropagation()}
+                onClick={e=>{e.stopPropagation(); toggleSnapshot()}}
+                onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggleSnapshot()}}}>
+                <title>{snapshot.title} · 点击查阅史料</title>
+                <rect x="-52" y="-9" width="104" height="18" rx="3" fill="#153137" stroke="#82ebdb"/>
+                <text textAnchor="middle" y="3" fontSize="9" fill="#abfff1">{snapshot.topic==='economy'?'经济':'支前'} · {snapshot.title.split(' · ').pop()}</text>
+              </g>
             </g>
+          )}
 
           {/* Stage-Synchronized Battle Ripples, Ambush/Siege Pulses & Outcome Badges (v9) */}
           {layers.military && worldState.activeStageBattles && worldState.activeStageBattles.length > 0 && (
@@ -2170,6 +2159,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     />
                     <circle cx={0} cy={0} r={3.6} fill={coreFill} stroke="#fff" strokeWidth={0.9} />
                     </>}
+                    {pill && sb.kind === 'blocking' && <line x2={pill[0]} y2={pill[1]} stroke="#6e4611" strokeWidth={1.1}/>}
                     {pill && (
                       <g transform={`translate(${pill[0]}, ${pill[1]})`}>
                         <rect
@@ -2337,6 +2327,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 行程示意，途中位置估算{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.5 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
+        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='blocking') && <span>黄色双横线 · 阻援，拦截援军</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}
         {layers.transport && railways.some(r=>r.segments.some(s=>s.disruption?.date===worldState.date)) && <span>红色路段 · 当日军事联系中断</span>}
         {layers.military && visibleRegions.some(r=>r.supplyFromPoint && r.encircledLabel && !(overview && sectors.includes(r))) && <span>虚线 × · 补给受阻示意</span>}
@@ -2352,6 +2343,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         </div>
       )}
 
+      {snapshot && openSnapshot === snapshot.date && !activeRailwayInfo && (
+        <div className="map-floating-card">
+          <button className="related-btn" style={{float:'right'}} onClick={()=>setOpenSnapshot('')}>关闭</button>
+          <strong>{snapshot.date} · {snapshot.title}</strong>
+          <div className="rail-history"><div>{snapshot.text}</div>
+            <a href={snapshot.source} target="_blank" rel="noreferrer">查阅史料 ↗</a>
+          </div>
+        </div>
+      )}
       {activeRailwayInfo && (
         <div className="map-floating-card railway-card">
           <div className="floating-card-head">

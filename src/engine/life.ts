@@ -1,3 +1,4 @@
+import type { HistoricalEvent } from '../types/schema';
 const repairs = 'https://www.zgjtqx.org.cn/detail/27224.html';
 const support = 'https://dangshi.people.com.cn/n1/2022/0131/c436975-32344212.html';
 
@@ -7,21 +8,23 @@ export interface LifeEntry {
   title: string;
   text: string;
   source: string;
+  eventId?: string;
+  topic?: 'economy'|'logistics';
   railway?: string;
   repair?: { segments: string[]; bridge: 'pending'|'open' };
 }
 
 export const lifeEntries: LifeEntry[] = [
-  {date:'1948-08-19', region:'shanghai', title:'上海 · 换币与限价',
+  {date:'1948-08-19', region:'shanghai', topic:'economy', eventId:'evt_1948_gold_yuan_reform', title:'上海 · 换币与限价',
    text:'金圆券取代法币。居民被要求限期交兑金银和外汇，商店要按限价出售商品。地图标出政策涉及的部分城市，经济指数仅作示意。',
    source:'https://paper.people.com.cn/hqrw/html/2012-07/26/content_1095406.htm?div=-1'},
-  {date:'1948-11-06', region:'xuzhou', title:'淮海 · 双向运输',
+  {date:'1948-11-06', region:'xuzhou', topic:'logistics', title:'淮海 · 双向运输',
    text:'从徐州周边看战场。支前队伍用小车、担架和船只往返，向前线送粮食、弹药，回程把伤病员送往后方。徐州是读图参照点。',
    source:support},
   {date:'1948-11-16', region:'suxian', railway:'rail_jinpu', title:'宿县 · 军事联系中断',
    text:'宿县易手，国民党军在徐州和蚌埠之间的联系被切断。仅凭这一记录，不能判断津浦线各段是否仍有列车运行。',
    source:'https://cpc.people.com.cn/GB/64162/64164/4416006.html'},
-  {date:'1949-01-10', region:'xuzhou', title:'淮海 · 支前总量',
+  {date:'1949-01-10', region:'xuzhou', topic:'logistics', title:'淮海 · 支前总量',
    text:'淮海战役结束。全战役累计动员约 543 万支前民工，使用约 20.6 万副担架。这是整个战役的统计，不能当作徐州当天的人数。',
    source:support},
   {date:'1949-03-24', region:'jinan', railway:'rail_jinpu', title:'津浦北段 · 修通',
@@ -50,4 +53,45 @@ export function railwayProgress(date: string, railway: string) {
     bridge = entry.repair.bridge;
   }
   return {segments, bridge};
+}
+
+// A dated account is a snapshot, not evidence of a continuing flow.
+export function civicSnapshot(date: string) {
+  return lifeEntries.find(item => item.date === date && item.topic);
+}
+
+const civicLabelMap: Record<string, string> = {
+  evt_1945_double_tenth_agreement: '双十协定',
+  evt_1945_north_east_strategy: '向北发展',
+  evt_1946_central_self_defense_directive: '自卫战争指示',
+  evt_1947_national_land_conference: '全国土地会议',
+  evt_1948_chengnanzhuang_meeting: '城南庄会议',
+  evt_1948_may_first_call: '五一口号',
+  evt_1948_pla_reorganization: '军队整编',
+  evt_1949_peace_talks_eight_points: '八项和平条件',
+  evt_1949_cppcc_prep: '新政协筹备',
+  evt_1949_cppcc_founding: '第一届政协',
+  evt_1949_prc_foundation: '开国大典',
+  evt_1949_common_program: '共同纲领',
+};
+const formatCivicLabel = (evt: HistoricalEvent) => {
+  if (civicLabelMap[evt.id]) return civicLabelMap[evt.id];
+  if (evt.milestoneLabel) return evt.milestoneLabel;
+  const cleaned = evt.title
+    .replace(/^(中共中央发布|中共中央发出|中共中央提出|中共中央|人民解放军总部|国民党)/, '')
+    .replace(/[《》]/g, '')
+    .trim();
+  return cleaned.slice(0, 6);
+};
+
+export function civicMarkers(events: HistoricalEvent[], date: string) {
+  const now = Date.parse(date);
+  return events.flatMap(e => {
+    if (!['conference','policy'].includes(e.category ?? '') ||
+        e.id === 'evt_1947_central_shaanbei' || !e.regionIds?.length) return [];
+    const days = (now - Date.parse(e.date)) / 86400000;
+    const duration = e.endDate && e.endDate > e.date ? 14 : 4;
+    if (!(days >= 0 && days <= duration) || (e.endDate && date > e.endDate)) return [];
+    return [{event:e, region:e.regionIds[0], label:formatCivicLabel(e)}];
+  });
 }

@@ -8,6 +8,7 @@ export interface LifeEntry {
   text: string;
   source: string;
   railway?: string;
+  repair?: { segments: string[]; bridge: 'pending'|'open' };
 }
 
 export const lifeEntries: LifeEntry[] = [
@@ -24,14 +25,29 @@ export const lifeEntries: LifeEntry[] = [
    text:'淮海战役结束。全战役累计动员约 543 万支前民工，使用约 20.6 万副担架。这是整个战役的统计，不能当作徐州当天的人数。',
    source:support},
   {date:'1949-03-24', region:'jinan', railway:'rail_jinpu', title:'津浦北段 · 修通',
+   repair:{segments:['jp_tianjin_jinan','jp_jinan_xuzhou','jp_xuzhou_suxian','jp_suxian_bengbu'],bridge:'pending'},
    text:'天津经济南、徐州，列车能到达蚌埠的淮河北岸。要继续南下，还需解决过河问题。',source:repairs},
   {date:'1949-05-17', region:'bengbu', railway:'rail_jinpu', title:'津浦南段 · 通车',
+   repair:{segments:['jp_bengbu_nanjing'],bridge:'pending'},
    text:'蚌埠至浦口段通车，煤炭可以运往南京方向。南北两段分别通车，列车仍需等待淮河大桥接通。',source:repairs},
   {date:'1949-07-01', region:'bengbu', railway:'rail_jinpu', title:'蚌埠 · 淮河大桥通车',
+   repair:{segments:[],bridge:'open'},
    text:'淮河铁路大桥正式通车，津浦线恢复贯通。首列载运煤炭和粮食的列车过桥，开往上海。',source:repairs},
 ];
 
 export function lastRecord(date: string, railway?: string) {
   const records = lifeEntries.filter(item => item.date <= date && (!railway || item.railway === railway));
   return records[records.length - 1];
+}
+
+// Cumulative documented repairs, independent of garrison changes and current traffic.
+export function railwayProgress(date: string, railway: string) {
+  const segments = new Set<string>();
+  let bridge: 'pending'|'open'|undefined;
+  for (const entry of lifeEntries) {
+    if (entry.railway !== railway || entry.date > date || !entry.repair) continue;
+    for (const id of entry.repair.segments) segments.add(id);
+    bridge = entry.repair.bridge;
+  }
+  return {segments, bridge};
 }

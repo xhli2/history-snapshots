@@ -141,14 +141,25 @@
         }
       },
       {
-        "id": "jp_suxian_nanjing",
+        "id": "jp_suxian_bengbu",
         "fromRegionId": "suxian",
-        "toRegionId": "nanjing",
+        "toRegionId": "bengbu",
         "coords": [
           [
             116.96,
             33.64
           ],
+          [
+            117.39,
+            32.92
+          ]
+        ]
+      },
+      {
+        "id": "jp_bengbu_nanjing",
+        "fromRegionId": "bengbu",
+        "toRegionId": "nanjing",
+        "coords": [
           [
             117.39,
             32.92

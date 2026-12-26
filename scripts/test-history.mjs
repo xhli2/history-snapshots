@@ -198,7 +198,17 @@ try {
   assert.deepEqual(kindsOn('1947-04-15','stage_ya_yangmahe'),[])
   assert.equal(unit('1947-05-05','cpc_xibei_1947').actionTrail,undefined)
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
-  const {lifeEntries,lastRecord} = await load('engine/life')
+  const {lifeEntries,lastRecord,railwayProgress} = await load('engine/life')
+  const jp = dataset.railways.find(r=>r.id==='rail_jinpu')
+  for (const [date,count,bridge] of [
+    ['1948-11-16',0,undefined],['1949-03-24',4,'pending'],['1949-05-17',5,'pending'],
+    ['1949-07-01',5,'open'],['1949-06-30',5,'pending'],['1949-05-16',4,'pending'],['1949-03-23',0,undefined]
+  ]) {
+    const progress = railwayProgress(date,jp.id)
+    assert.deepEqual([...progress.segments],jp.segments.slice(0,count).map(s=>s.id))
+    assert.equal(progress.bridge,bridge)
+    assert.equal(railwayProgress(date,'rail_longhai').segments.size,0)
+  }
   for (const [i,item] of lifeEntries.entries()) {
     assert.ok(state(item.date).regions[item.region], item.region)
     assert.ok(item.source.startsWith('https://'))

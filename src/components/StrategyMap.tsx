@@ -1,4 +1,4 @@
-import { lastRecord } from '../engine/life';
+import { lastRecord, railwayProgress } from '../engine/life';
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
@@ -422,6 +422,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return {
       line: found.line,
       mixedCount,
+      progress: railwayProgress(worldState.date,found.line.id),
       record: lastRecord(worldState.date, found.line.id),
       endpoints: firstCity && lastCity ? `${firstCity} — ${lastCity}` : found.line.note || '',
     };
@@ -1020,6 +1021,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     {segments.map((seg) => {
                       const fromOwner = worldState.regions[seg.fromRegionId]?.pointOwner;
                       const toOwner = worldState.regions[seg.toRegionId]?.pointOwner;
+                      const repaired = isLineHighlighted && activeRailwayInfo?.progress.segments.has(seg.id);
                       const marked = seg.disruption?.date === worldState.date;
                       const mixed = fromOwner && toOwner && fromOwner !== toOwner;
                       return (
@@ -1034,9 +1036,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                             d={seg.d}
                             fill="none"
                             stroke={
-                              isLineHighlighted
+                              marked ? '#b02d24' : repaired ? '#007664' : isLineHighlighted
                                 ? '#e6b84c'
-                                : marked ? '#b02d24' : mixed
+                                : mixed
                                 ? '#995c26'
                                 : '#2a241d'
                             }
@@ -1047,7 +1049,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                           <path
                             d={seg.d}
                             fill="none"
-                            stroke={isLineHighlighted ? '#11161c' : mixed ? '#fde68a' : '#f1e8d2'}
+                            stroke={marked ? '#fff0ca' : repaired ? '#97ffe0' : isLineHighlighted ? '#11161c' : mixed ? '#fde68a' : '#f1e8d2'}
                             strokeWidth={0.95 / Math.sqrt(zoom)}
                             strokeDasharray={mixed ? '4 4' : '2.5 3.5'}
                             opacity={isLineHighlighted ? 1 : 0.68}
@@ -1080,12 +1082,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     {/* Faint dashed supply-cut line from Nanjing toward encircled pocket */}
                     {rs.supplyFromPoint && (
                       <g style={{ pointerEvents: 'none' }}>
+                        <g transform={`translate(${rs.x+(rs.supplyFromPoint.x-rs.x)*0.48} ${rs.y+(rs.supplyFromPoint.y-rs.y)*0.48}) scale(${labelScale})`}>
+                          <path d="M-4 -4 L4 4 M-4 4 L4 -4" stroke="#172838" strokeWidth={4}/>
+                          <path d="M-4 -4 L4 4 M-4 4 L4 -4" stroke="#ffcd73" strokeWidth={2}/>
+                        </g>
                         <line
                           x1={rs.supplyFromPoint.x}
                           y1={rs.supplyFromPoint.y}
                           x2={rs.x + (rs.supplyFromPoint.x - rs.x) * 0.22}
                           y2={rs.y + (rs.supplyFromPoint.y - rs.y) * 0.22}
-                          stroke="rgba(169, 198, 232, 0.42)"
+                          stroke="rgba(65, 95, 130, 0.8)"
                           strokeWidth={1.25 / Math.sqrt(zoom)}
                           strokeDasharray="4 4"
                         />
@@ -2296,7 +2302,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               <circle r="8" fill="none" stroke="#ffdf81" strokeWidth={2}/>
               <g transform={`translate(${railOffset[0]} ${railOffset[1]})`} textAnchor="middle">
                 <rect x="-57" y="-13" width="114" height="26" rx="3" fill="#172630" stroke="#ffce70"/>
-                <text y="-3" fill="#bbd9ed" fontSize="8">{railNote.date}</text>
+                <text y="-3" fill="#bbd9ed" fontSize="8">{railNote.date}{railNote.repair?.bridge === 'pending' && ' · 蚌埠桥未通'}</text>
                 <text y="8" fill="#ffda84" fontWeight="bold" fontSize="9">{railNote.title}</text>
               </g>
             </g>
@@ -2332,6 +2338,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}
+        {layers.transport && railways.some(r=>r.segments.some(s=>s.disruption?.date===worldState.date)) && <span>红色路段 · 当日军事联系中断</span>}
+        {layers.military && visibleRegions.some(r=>r.supplyFromPoint && r.encircledLabel && !(overview && sectors.includes(r))) && <span>虚线 × · 补给受阻示意</span>}
       </div>
 
       {guide && <CampaignGuide {...guide} />}
@@ -2359,6 +2367,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           </div>
           <div className="floating-card-sub">{activeRailwayInfo.endpoints}</div>
           <div className="floating-card-body">{activeRailwayInfo.line.strategicNote}</div>
+          {activeRailwayInfo.progress.bridge && <div className="rail-history">
+            <strong style={{color:'#97ffe0'}}>青绿色 · 截至当日已有修通记录</strong>
+            <div>蚌埠淮河大桥 · {activeRailwayInfo.progress.bridge === 'open' ? '已通车' : '尚未接通，列车无法直通南北'}</div>
+          </div>}
           {activeRailwayInfo.record && <div className="rail-history">
             <strong>{activeRailwayInfo.record.date} · {activeRailwayInfo.record.title}</strong>
             <div>{activeRailwayInfo.record.text}</div>

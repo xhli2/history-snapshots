@@ -200,6 +200,9 @@ try {
   assert.equal(unit('1947-05-05','cpc_xibei_1947').actionTrail,undefined)
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
   const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,supportFor,economyRecord,seatTrail,politicalStep} = await load('engine/life')
+  const {mapDetail} = await load('engine/mapLayout')
+  assert.deepEqual([1,1.449,1.45,2.499,2.5,3.999,4,7.5].map(mapDetail),
+    ['全国','全国','区域','区域','战区','战区','战术','战术'])
   const {eventReading} = await load('engine/reading')
   const pjRead = dataset.events.find(e=>e.id==='evt_1948_pingjin')
   assert.equal(eventReading(pjRead,'1949-01-31').text,pjRead.summary)
@@ -211,6 +214,10 @@ try {
   assert.equal(economyRecord('1948-08-18'),undefined)
   for (const [date,shown] of [['1948-11-05',false],['1948-11-06',true],['1949-01-10',true],['1949-01-11',false],['1948-12-01',true]]) {
     assert.equal(Boolean(supportFor(state(date).activeEvents,date)),shown)
+  }
+  for(const [date,region] of [['1945-08-28','chongqing'],['1949-04-01','beiping']]) {
+    const pins = civicMarkers(state(date).activeEvents,date)
+    assert.ok(pins.some(p=>p.region===region),date)
   }
   const centralHq = dataset.hqTimelines.find(h=>h.id==='hq_cpc')
   for (const [date,length] of [['1949-03-22',0],['1949-03-23',1],['1949-03-24',2],['1949-03-25',3],['1949-03-26',0]]) {

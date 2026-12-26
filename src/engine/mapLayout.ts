@@ -24,3 +24,7 @@ export function labelSpace(scale: number) {
   }
   return { reserve, place };
 }
+
+export function mapDetail(zoom:number) {
+  return zoom < 1.45 ? '全国' : zoom < 2.5 ? '区域' : zoom < 4 ? '战区' : '战术';
+}

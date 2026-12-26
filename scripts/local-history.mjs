@@ -22,7 +22,7 @@ if (terms[0] === '--save') {
     for (const entry of readdirSync(path, {withFileTypes:true})) {
       const file = path+'/'+entry.name
       if (entry.isDirectory()) search(file)
-      if (file === dir+'/README.md' || !entry.isFile() || !/\.(md|txt)$/i.test(file)) continue
+      if (file === root+'/INDEX.md' || file === dir+'/README.md' || !entry.isFile() || !/\.(md|txt)$/i.test(file)) continue
       const data = readFileSync(file,'utf8')
       if (terms.every(t=>data.toLowerCase().includes(t.toLowerCase()))) {
         const lines = data.split('\n')
@@ -49,7 +49,7 @@ if (terms[0] === '--save') {
       index.push('- ['+title+']('+file+')')
     }
     for (const e of [...dataset.events].sort((a,b)=>a.date.localeCompare(b.date))) {
-      const sources = (e.sources??[]).map(s=>'- '+[s.title,s.note,s.url].filter(Boolean).join(' · '))
+      const sources = (e.sources??[]).map(s=>'- '+[s.title,s.author,s.note,s.url].filter(Boolean).join(' · '))
       add('事件/'+e.date.slice(0,4),e.id,e.date+' '+e.title,[
         [e.category,e.id,e.endDate && '截至 '+e.endDate,e.confidence].filter(Boolean).join(' · '),
         (e.regionIds??[]).map(id=>names.get(id)??id).join('、'),'',e.summary,'','## 阶段',
@@ -61,6 +61,13 @@ if (terms[0] === '--save') {
     for (const m of JSON.parse(readFileSync('src/data/routeEvidence.json','utf8')))
       add('行军',m.date+'-'+m.unitId,m.date+' '+m.label,[dataset.units.find(u=>u.id===m.unitId)?.shortLabel,m.unitId,m.source,m.url])
     writeFileSync(dir+'/README.md',index.join('\n')+'\n')
+    const nav = ['# 本地史料库','','[项目事件和出处](generated/README.md) · [个人笔记](notes/)','','## 联网查证笔记','']
+    mkdirSync(root+'/research',{recursive:true})
+    for (const file of readdirSync(root+'/research').filter(f=>f.endsWith('.md')).sort()) {
+      const title = readFileSync(root+'/research/'+file,'utf8').split('\n')[0].replace(/^# /,'')
+      nav.push('- ['+title+'](research/'+encodeURIComponent(file)+')')
+    }
+    writeFileSync(root+'/INDEX.md',nav.join('\n')+'\n')
     console.log(dir, index.length-3, '份资料')
   } finally { await server.close() }
 }

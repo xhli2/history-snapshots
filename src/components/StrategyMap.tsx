@@ -3,7 +3,7 @@ import { supportFor, economyRecord, seatTrail, politicalStep, civicMarkers, civi
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
-import { anchoredPan, labelSpace } from '../engine/mapLayout';
+import { anchoredPan, labelSpace, mapDetail } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -343,7 +343,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     observer.observe(svg);
     return () => observer.disconnect();
   }, []);
-  const detail = zoom < 1.45 ? '全国' : zoom < 2.5 ? '区域' : zoom < 4 ? '战区' : '战术';
+  const detail = mapDetail(zoom);
   const labelScale = Math.min(1.45, Math.max(0.82, 1 / viewportScale)) / Math.pow(zoom, 0.79);
 
   const factionMap = useMemo(() => {
@@ -511,8 +511,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     p.siegeTargets?.includes(sectorInfo(p.region.id)?.defenderId ?? "") &&
     (!guide || p.region.campaignId === focusedCampaign?.id)
   ),[worldState.regions,guide,focusedCampaign]);
-  const overview = zoom < 2.5 && sectors.length > 0 && !layers.allUnits && !layers.unitLabels;
-  const tactical = zoom >= 4 && layers.military ? sectors.map(p => ({
+  const overview = (detail==='全国' || detail==='区域') && sectors.length > 0 && !layers.allUnits && !layers.unitLabels;
+  const tactical = detail==='战术' && layers.military ? sectors.map(p => ({
     id:p.region.id, x:cxView+pan.x+(p.x-cxView)*zoom, y:cyView+pan.y+(p.y-cyView)*zoom,
   })).filter(p=>p.x>0 && p.y>0 && p.x<2*cxView && p.y<2*cyView)
     .sort((a,b)=>Math.hypot(a.x-cxView,a.y-cyView)-Math.hypot(b.x-cxView,b.y-cyView))[0] : undefined;
@@ -553,7 +553,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     );
   }, [worldState.activeEvents, focusedCampaign]);
 
-  const activePolicyEvents = worldState.activeEvents.filter((e) => e.type === 'policy');
+  const activePolicyEvents = worldState.activeEvents.filter(e=>e.type==='policy' && e.patches.policy);
 
   const hoveredUnit = hoveredUnitId ? unitById.get(hoveredUnitId) ?? null : null;
 
@@ -679,6 +679,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     dragRef.current.active = false;
   };
 
+  const militaryFocus = detail==='战术' || detail==='战区';
   const assaults = useMemo(()=>worldState.activeStageBattles.filter(b=>b.kind==='assault'),
     [worldState.activeStageBattles]);
   const [openSnapshot, setOpenSnapshot] = useState('');
@@ -2404,6 +2405,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       {supportPlan && !tactical && <SupportFlow key={supportPlan.eventId} plan={supportPlan} playing={isPlaying}/>}
       <div className="map-key">
         <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        {layers.military && militaryFocus && <span>{detail==='战区' ? '查看合围与阻援 · 400% 进入战术视角' :
+          tactical ? '参战关系示意 · 点击部队查看详情' : '未显示局部关系图 · 部队定位为示意'}</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 行程示意，途中位置估算{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.5 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}

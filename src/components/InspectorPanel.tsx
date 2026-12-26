@@ -622,7 +622,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <strong>▶ {item.title}导览</strong><span>{item.stops.length} 个节点 · 自动镜头</span>
               </button>
             ))}
-            {<details className="life-notes">
+            <details className="life-notes">
               <summary>谈判、和平接管与中共中央进京</summary>
               {political && <div aria-live="polite">
                 <strong>{political.title}</strong>
@@ -635,8 +635,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   <time>{item.date}</time>{item.title}
                 </button>)}
               </div>
-            </details>}
-            {<details className="life-notes">
+            </details>
+            <details className="life-notes">
               <summary>交通与民生 · 换币、支前与铁路抢修</summary>
               <div className="life-dates">
                 {lifeEntries.map(item=><button key={item.date} type="button"
@@ -649,7 +649,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <p>{record.text}</p>
                 <a href={record.source} target="_blank" rel="noreferrer">查阅史料 ↗</a>
               </div> : <p>点击日期，在地图上查看当时的地点和史料。</p>}
-            </details>}
+            </details>
             <FormationTree formations={formations} date={worldState.date} />
             <section className="panel-card">
               <div className="panel-card-header">
@@ -806,7 +806,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       </div>
                       <div className="event-title">{evt.title}</div>
                       <div className="event-summary">{inTour ? tour.stops[stopIndex(worldState.date, tour.stops)].text : text}</div>
-                      {unfolding && !inTour && <details className="life-notes" key={evt.id+worldState.date}>
+                      {unfolding && !inTour && <details className="life-notes" key={evt.id}>
                         <summary>完整历史回顾（含后续结果）</summary>
                         <p>{evt.summary}</p>
                       </details>}

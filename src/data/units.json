@@ -81,11 +81,20 @@
       {
         "date": "1947-08-07",
         "lonLat": [
+          116.29,
+          35.12
+        ],
+        "spotted": false,
+        "mission": "从鲁西南出发，分路南进"
+      },
+      {
+        "date": "1947-08-11",
+        "lonLat": [
           115.25,
           34.48
         ],
         "spotted": false,
-        "mission": "隐蔽南下，跨越陇海封锁线（对齐 bl_longhai_1947）"
+        "mission": "越过陇海铁路，向黄泛区推进"
       },
       {
         "date": "1947-08-14",
@@ -103,7 +112,7 @@
           32.85
         ],
         "spotted": true,
-        "mission": "强渡汝河突破堵截线（对齐 cp_ruhe_1947 与整编第85师）"
+        "mission": "各纵队分路渡汝河"
       },
       {
         "date": "1947-08-27",
@@ -112,7 +121,7 @@
           31.25
         ],
         "spotted": true,
-        "encircled": true,
+        "encircled": false,
         "mission": "进抵大别山展开，站稳战略支点"
       },
       {

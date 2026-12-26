@@ -1,0 +1,98 @@
+[
+  {
+    "eventId": "evt_1947_luxinan",
+    "actions": [
+      {
+        "template": "march",
+        "units": [
+          "lxn_cpc_ld"
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_dabieshan_leap",
+    "actions": [
+      {
+        "template": "march",
+        "units": [
+          "unit_liu_deng"
+        ],
+        "previousUnit": "lxn_cpc_ld",
+        "from": "1947-07-29",
+        "to": "1947-08-27"
+      },
+      {
+        "template": "pursuit",
+        "units": [
+          "unit_kmt_central"
+        ],
+        "targets": [
+          "unit_liu_deng"
+        ],
+        "from": "1947-08-07",
+        "to": "1947-08-27",
+        "label": "追堵"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_dabieshan_leap",
+    "stageId": "stage_1947_ru_huai",
+    "actions": [
+      {
+        "template": "cross",
+        "units": [
+          "unit_liu_deng"
+        ],
+        "points": [
+          "cp_ruhe_1947"
+        ],
+        "from": "1947-08-23",
+        "to": "1947-08-23"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_luxinan",
+    "stageId": "stage_lxn_cross",
+    "actions": [
+      {
+        "template": "cross",
+        "units": [
+          "lxn_cpc_ld"
+        ],
+        "points": [
+          "cp_yellow_river_lxn_1947"
+        ],
+        "from": "1947-06-30",
+        "to": "1947-06-30"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_crossing",
+    "stageId": "stage_dj_cross",
+    "actions": [
+      {
+        "template": "cross",
+        "units": [
+          "dj_3ye"
+        ],
+        "points": [
+          "cp_mid",
+          "cp_east"
+        ]
+      },
+      {
+        "template": "cross",
+        "units": [
+          "dj_2ye"
+        ],
+        "points": [
+          "cp_west"
+        ]
+      }
+    ]
+  }
+]

@@ -2,6 +2,8 @@
 
 所有历史与地理数据均位于 `src/data/`，编辑后运行 `npm run check-data` 即可完成离线结构与引用校验。
 
+行动模板的录入步骤见[模板指南](docs/templates/README.md)。运行配置与史实事件分开维护。
+
 ## 1. 事件目录规范（强制嵌套）
 
 `src/data/index.ts` 通过 `import.meta.glob('./events/**/*.json')` 自动加载全部嵌套文件：

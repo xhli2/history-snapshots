@@ -1,0 +1,80 @@
+{
+  "march": {
+    "name": "机动",
+    "requires": "route",
+    "overview": "军标与来路",
+    "detail": "展开分路和停留点"
+  },
+  "pursuit": {
+    "name": "追击",
+    "requires": "opposedRoute",
+    "overview": "追击方向与被追部队",
+    "detail": "双方各用自己的位置记录"
+  },
+  "withdraw": {
+    "name": "撤退",
+    "requires": "route",
+    "overview": "撤出方向",
+    "detail": "显示撤出阶段和接应点"
+  },
+  "blocking": {
+    "name": "阻援",
+    "requires": "site",
+    "overview": "阻援地点",
+    "detail": "有记录才画阻击线"
+  },
+  "engage": {
+    "name": "交战",
+    "requires": "site",
+    "overview": "双方接触",
+    "detail": "按资料展开遭遇、伏击或反击"
+  },
+  "assault": {
+    "name": "攻坚",
+    "requires": "site",
+    "overview": "目标及进攻方",
+    "detail": "攻守关系和有据的进攻轴线"
+  },
+  "siege": {
+    "name": "合围",
+    "requires": "opposedSite",
+    "overview": "被围目标与包围状态",
+    "detail": "按证据展开缺口、阻援和解除"
+  },
+  "cross": {
+    "name": "渡河或登陆",
+    "requires": "crossings",
+    "overview": "分批行动的渡点",
+    "detail": "各渡点独立计时，保留部队行迹"
+  },
+  "handover": {
+    "name": "协议与接管",
+    "requires": "site",
+    "overview": "和平事件标注",
+    "detail": "协议、撤出、进驻分开记录"
+  },
+  "supply": {
+    "name": "支前与运输",
+    "requires": "site",
+    "overview": "支前节点",
+    "detail": "已有运输资料才展开路线和数量"
+  },
+  "rail": {
+    "name": "交通变化",
+    "requires": "railway",
+    "overview": "线路记录",
+    "detail": "注明路段、抢修和通车范围"
+  },
+  "policy": {
+    "name": "政策与民生",
+    "requires": "site",
+    "overview": "受影响地点",
+    "detail": "展示口径与来源"
+  },
+  "point": {
+    "name": "仅知地点",
+    "requires": "site",
+    "overview": "地点与日期",
+    "detail": "明确路线待考"
+  }
+}

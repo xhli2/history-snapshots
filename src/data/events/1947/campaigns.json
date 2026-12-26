@@ -450,7 +450,7 @@
     "type": "military_move",
     "category": "campaign",
     "title": "千里跃进大别山",
-    "summary": "1947年6月30日，晋冀鲁豫野战军主力（刘邓大军约12万人）突破黄河天险，以隐蔽行军状态（浅色半透明+虚线箭头）向南穿插直插大别山；抵达后转入明示接触状态（实色+高亮合围环），并将大别山点面归属转为解放区。",
+    "summary": "6月30日，晋冀鲁豫野战军主力渡过黄河，展开鲁西南战役。8月7日，刘邓大军从鲁西南分路南进，越过陇海铁路、黄泛区和汝河、淮河等屏障，8月底进入大别山。地图用一条概略路线表示主力方向。",
     "regionIds": [
       "handan",
       "dabieshan"
@@ -485,25 +485,6 @@
               ]
             ],
             "breakDate": "1947-06-30"
-          },
-          {
-            "id": "bl_longhai_1947",
-            "label": "陇海封锁线",
-            "coords": [
-              [
-                114.35,
-                34.55
-              ],
-              [
-                115.25,
-                34.48
-              ],
-              [
-                116.1,
-                34.4
-              ]
-            ],
-            "breakDate": "1947-07-10"
           }
         ]
       },
@@ -525,6 +506,25 @@
           }
         ],
         "blockadeLines": [
+          {
+            "id": "bl_longhai_1947",
+            "label": "陇海封锁线",
+            "coords": [
+              [
+                114.35,
+                34.55
+              ],
+              [
+                115.25,
+                34.48
+              ],
+              [
+                116.1,
+                34.4
+              ]
+            ],
+            "breakDate": "1947-08-11"
+          },
           {
             "id": "bl_ruhe_1947",
             "label": "汝河堵截线",
@@ -556,6 +556,21 @@
     "confidenceNote": "强渡黄河（6月30日）与进抵大别山（8月27日）日期确凿；减员（-1.2万人）与直线穿插路径为教学示意估算。",
     "sources": [
       {
+        "title": "中国军网：解放战争中的4个“八一”",
+        "type": "reference",
+        "url": "https://www.81.cn/js_208592/jdt_208593/16242129.html"
+      },
+      {
+        "title": "邓小平纪念网：千里跃进大别山（2）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2016/0126/c69113-28085809.html"
+      },
+      {
+        "title": "邓小平纪念网：千里跃进大别山（3）",
+        "type": "reference",
+        "url": "https://cpc.people.com.cn/n1/2016/0127/c69113-28087824.html"
+      },
+      {
         "title": "中国人民解放军第二野战军战史",
         "author": "二野战史编写组",
         "type": "monograph",
@@ -575,7 +590,7 @@
         "travelDays": 58,
         "spottedDuringMove": false,
         "spottedOnArrival": true,
-        "encirclement": true,
+        "encirclement": false,
         "capturePointOnArrival": true,
         "captureSurfaceOnArrival": true,
         "troopsWanDelta": -1.2,
@@ -595,14 +610,6 @@
             "note": "先期抢渡淮河，率先抵达大别山北麓"
           }
         ]
-      },
-      "encirclement": {
-        "regionId": "dabieshan",
-        "unitIds": [
-          "unit_liu_deng"
-        ],
-        "label": "已暴露 · 战略展开",
-        "ringColor": "#f4c95d"
       }
     }
   },

@@ -1,0 +1,55 @@
+import plans from '../data/actionTemplates.json';
+import type { HistoricalEvent, UnitState, Point } from '../types/schema';
+
+interface Action {
+  template: string;
+  from?: string;
+  to?: string;
+  previousUnit?: string;
+  units: string[];
+  targets?: string[];
+  points?: string[];
+  label?: string;
+}
+
+interface Plan { eventId: string; stageId?: string; actions: Action[] }
+
+// Each frame is reconstructed from the date. Scrubbing doesn't depend on previous frames.
+export function applyActions(events: HistoricalEvent[], units: Record<string,UnitState>, date: string) {
+  const crossingWindows = new Map<string,boolean>();
+  for (const plan of plans as Plan[]) {
+    const event = events.find(e => e.id === plan.eventId);
+    if (!event) continue;
+    const stage = event.childStages?.find(s=>s.id===plan.stageId);
+    if (plan.stageId && !stage) continue;
+    for (const action of plan.actions) {
+      const from = action.from ?? stage?.date ?? event.date;
+      const to = action.to ?? stage?.endDate ?? event.endDate ?? from;
+      const active = date >= from && date <= to;
+      if (action.template === 'cross') {
+        for (const id of action.points ?? []) {
+          const key = [event.id,stage?.id,id].join('/');
+          crossingWindows.set(key,active || !!crossingWindows.get(key));
+        }
+        continue;
+      }
+      if (!active || (action.template !== 'march' && action.template !== 'pursuit')) continue;
+      for (const id of action.units) {
+        const u = units[id];
+        if (!u?.active) continue;
+        // An upcoming keyframe can name a result that has not happened yet.
+        const reached = u.unit.keyframes?.filter(frame=>frame.date<=date).pop();
+        if (reached?.mission) u.mission = reached.mission;
+        const previous = action.previousUnit ? units[action.previousUnit] : undefined;
+        const points: Point[] = [];
+        for (const p of [...(previous?.trailPoints ?? []),...(u.trailPoints ?? []),{x:u.x,y:u.y}]) {
+          const last = points[points.length-1];
+          if (!last || Math.hypot(last.x-p.x,last.y-p.y)>0.001) points.push(p);
+        }
+        u.actionTrail = {kind:action.template,points, label:action.label,
+          targets: (action.targets ?? []).filter(target=>units[target]?.active)};
+      }
+    }
+  }
+  return crossingWindows;
+}

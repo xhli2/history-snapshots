@@ -1308,6 +1308,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <UnitHistory state={selectedUnit} date={worldState.date} navigate={navigate} />
 
                 <div className="unit-meta-block">
+                  {selectedUnit.actionTrail && <p className="event-period">
+                    {selectedUnit.actionTrail.label ?? '行军'}{selectedUnit.actionTrail.targets.map(id=>worldState.units.find(u=>u.unit.id===id)?.unit.shortLabel).join('、')}
+                    · 路线概括主力方向，途中位置按日期估算。
+                  </p>}
                   {selectedUnit.mission && (
                     <div>
                       <strong>任务：</strong>

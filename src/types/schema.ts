@@ -526,6 +526,7 @@ export interface UnitState {
   fromPoint?: Point;
   toPoint?: Point;
   trailPoints?: Point[];
+  actionTrail?: {kind:'march'|'pursuit'; points:Point[]; label?:string; targets:string[]};
   pathPoints?: Point[];
   progress: number;
   routeLabel?: string;

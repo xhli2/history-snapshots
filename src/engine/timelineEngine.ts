@@ -1,3 +1,4 @@
+import { applyActions } from './actions';
 import type {
   ActiveBlockadeLine,
   ActiveCrossingPoint,
@@ -415,7 +416,8 @@ export function computeWorldState(
         : locationType === 'nearby'
         ? `${nearestName}附近（约${distKmRounded} km）`
         : `野外机动（距${nearestName}约${distKmRounded} km）`;
-    if (pathPoints && pathPoints.length > 1 && moving) {
+    // Straight legs already have their reached keyframes. Never append an unreached endpoint.
+    if (pathPoints && pathPoints.length > 1 && moving && (transferMode === 'rail' || transferMode === 'air' || transferMode === 'sea')) {
       const travelled: Point[] = [];
       for (const p of pathPoints) {
         travelled.push(p);
@@ -728,6 +730,7 @@ export function computeWorldState(
     }
   }
 
+  const crossingWindows = applyActions(activeEvents, unitMap, targetDate);
   for (const evt of activeEvents) {
     if (!evt.childStages) continue;
     for (const st of evt.childStages) {
@@ -764,6 +767,7 @@ export function computeWorldState(
       }
       if (st.crossingPoints && st.crossingPoints.length > 0) {
         for (const cp of st.crossingPoints) {
+          if (crossingWindows.get([evt.id,st.id,cp.id].join('/')) === false) continue;
           if (cp.startDate && targetDate < cp.startDate) continue;
           const p = projectLonLat(cp.lonLat, projection);
           activeCrossings.push({ id: cp.id, x: p.x, y: p.y, label: cp.label });
@@ -775,8 +779,8 @@ export function computeWorldState(
           const broken = Boolean(bl.breakDate && targetDate >= bl.breakDate);
           let flashIntensity = 0;
           if (bl.breakDate) {
-            const diffDays = Math.abs(targetMs - parseDateUTC(bl.breakDate)) / MS_PER_DAY;
-            if (diffDays <= 4) {
+            const diffDays = (targetMs - parseDateUTC(bl.breakDate)) / MS_PER_DAY;
+            if (diffDays >= 0 && diffDays <= 4) {
               flashIntensity = Math.max(0, 1 - diffDays / 4);
             }
           }

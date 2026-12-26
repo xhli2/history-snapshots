@@ -1,0 +1,90 @@
+[
+  {
+    "eventId": "evt_1947_dabieshan_leap",
+    "stageId": "stage_1947_ru_huai",
+    "actions": [
+      {
+        "template": "march",
+        "units": [
+          "unit_liu_deng"
+        ]
+      },
+      {
+        "template": "cross",
+        "units": [
+          "unit_liu_deng"
+        ],
+        "points": [
+          "cp_ruhe_1947"
+        ],
+        "from": "1947-08-23",
+        "to": "1947-08-23",
+        "review": "示例只提示当日渡河，不代表各纵队同时完成"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_huaihai_stub",
+    "stageId": "stage_hh_shuangduiji",
+    "actions": [
+      {
+        "template": "siege"
+      },
+      {
+        "template": "blocking",
+        "units": [
+          "hu_huaihai_blocking"
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_pingjin",
+    "stageId": "stage_pj_bp_agreement",
+    "actions": [
+      {
+        "template": "handover",
+        "from": "1949-01-21",
+        "to": "1949-01-21",
+        "label": "协议签署"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_pingjin",
+    "stageId": "stage_pj_beiping",
+    "actions": [
+      {
+        "template": "handover",
+        "from": "1949-01-31",
+        "to": "1949-01-31",
+        "label": "进驻北平"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_crossing",
+    "stageId": "stage_dj_cross",
+    "actions": [
+      {
+        "template": "cross",
+        "units": [
+          "dj_3ye"
+        ],
+        "points": [
+          "cp_mid",
+          "cp_east"
+        ]
+      },
+      {
+        "template": "cross",
+        "units": [
+          "dj_2ye"
+        ],
+        "points": [
+          "cp_west"
+        ]
+      }
+    ]
+  }
+]

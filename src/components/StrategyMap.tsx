@@ -167,6 +167,11 @@ function lerpHexColor(a: string, b: string, t: number): string {
   return `rgb(${r}, ${g}, ${bl})`;
 }
 
+function mapUnitName(u: UnitState) {
+  const name = u.currentName ?? u.unit.shortLabel;
+  return u.actionTrail?.label ? name + ' · ' + u.actionTrail.label : name;
+}
+
 function pocketLabelOffset(r: RegionState) {
   const radius = ((r.encirclementStage ?? 2) === 2 ? 20 : 17) + 5 * (1 - (r.siegeProgress ?? 1));
   return r.encircledLabelOffset ?? [0, radius + 14];
@@ -628,7 +633,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { cityOffsets, battleOffsets, unitOffsets, railOffset } = useMemo(() => {
+  const { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset } = useMemo(() => {
     const { reserve, place } = labelSpace(labelScale);
     const cityOffsets = new Map<string, number[]>();
     const battleOffsets = new Map<string, number[]>();
@@ -651,8 +656,38 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const offset = place(b,w,8,[[0,-22],[0,22],[w+15,0],[-w-15,0],[0,-34],[0,34]]);
       if (offset) battleOffsets.set(b.id,offset);
     }
+    const blockadeOffsets = new Map<string,number[]>();
+    if (layers.military && zoom >= 1.45) for (const line of worldState.activeBlockadeLines) {
+      const mid = line.points[Math.floor(line.points.length / 2)];
+      if (!mid) continue;
+      const w = (line.label.length + (line.broken ? 5 : 0))*4.2;
+      const offset = place(mid,w,7,[[0,-16],[0,17],[w+22,-14],[-w-22,14],[0,33]]);
+      if (offset) blockadeOffsets.set(line.id,offset);
+    }
     const railOffset = railPoint && place(railPoint, 60, 14,
       [[-82,-22],[82,-22],[-82,22],[82,22],[0,-50],[0,50]]);
+    // Reserve short names for moving forces before secondary place names.
+    for (const u of counters) {
+      if (!u.actionTrail) continue;
+      const side = u.actionTrail.kind === 'march' ? -1 : 1;
+      const w = Math.max(26, mapUnitName(u).length * 4.5 + 5);
+      const dx = side*(w+16);
+      const offset = place(u,w,8,[[dx,0],[dx,-19],[dx,19],[-dx,0],[0,-24],[0,24],[dx,-36],[dx,36]]);
+      if (offset) unitOffsets.set(u.unit.id,offset);
+    }
+    const shortcutOffsets = new Map<string,number[]>();
+    if (zoom < 2.2 && counters.some(u=>u.actionTrail)) {
+      for (const u of counters) {
+        for (const point of u.actionTrail?.points ?? []) reserve(point,5,5);
+      }
+      for (const camp of activeTheaterCampaigns) {
+        if (!camp.theaterCenterLonLat) continue;
+        const center = projectLonLat(camp.theaterCenterLonLat, DEFAULT_CHINA_PROJECTION);
+        const w = Math.max(30,(camp.milestoneLabel || camp.title).length*4.6+12);
+        const offset = place(center,w,12,[[92,-6],[92,-42],[-92,-42],[92,42],[-92,42],[124,-64],[-124,-64]]);
+        if (offset) shortcutOffsets.set(camp.id,offset);
+      }
+    }
     const priority = (r: RegionState) => r.region.id === selectedRegionId ? 5 :
       r.region.importance === 'capital' ? 4 : r.isHighlighted ? 3 : r.region.importance === 'major' ? 2 : 1;
     if (layers.zones) for (const r of [...visibleRegions].sort((a,b) => priority(b)-priority(a))) {
@@ -669,14 +704,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (offset) cityOffsets.set(r.region.id, offset);
     }
     for (const u of counters) {
+      if (unitOffsets.has(u.unit.id)) continue;
       if (!(stop?.units.includes(u.unit.id) && zoom>=4) && !layers.unitLabels && u.unit.id !== selectedUnitId && (detail === '全国' || !u.introLabelOpacity)) continue;
-      const w = Math.max(26, (u.currentName ?? u.unit.shortLabel).length * 4.5 + 5);
+      const w = Math.max(26, mapUnitName(u).length * 4.5 + 5);
       const [x,y] = u.unit.labelOffset ?? [0,-20];
       const offset = place(u,w,8,[[x*0.6,y],[0,-21],[0,21],[w+13,0],[-w-13,0],[0,-31],[0,31]]);
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
-    return { cityOffsets, battleOffsets, unitOffsets, railOffset };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop, overview, sectors, railPoint]);
+    return { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop, overview, sectors, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -1468,6 +1504,31 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             </g>
           )}
 
+          {layers.military && <g className="layer-action-trails">
+            {visibleUnits.map(u => {
+              const trail = u.actionTrail;
+              if (!trail || trail.points.length < 2) return null;
+              const color = factionMap.get(u.currentFactionId ?? u.unit.factionId)?.color ?? '#614632';
+              const points = trail.points.map(p => p.x+','+p.y).join(' ');
+              const prev = trail.points[trail.points.length-2];
+              const angle = Math.atan2(u.y-prev.y,u.x-prev.x)*180/Math.PI;
+              const selected = selectedUnitId === u.unit.id || hoveredUnitId === u.unit.id;
+              return <g key={u.unit.id} data-action={trail.kind} data-unit={u.unit.id}
+                onClick={e=>{e.stopPropagation();onSelectUnit(u.unit.id)}} cursor="pointer">
+                <title>{u.unit.shortLabel} · {trail.label ?? '已行路线'}（示意）</title>
+                <polyline points={points} fill="none" stroke="transparent" strokeWidth={9/zoom}/>
+                <polyline points={points} fill="none" stroke="#fff4ce" opacity=".85" strokeWidth={4*labelScale}/>
+                <polyline points={points} fill="none" stroke={color} strokeWidth={(selected?3:2.3)*labelScale}
+                  strokeDasharray={`${5*labelScale} ${2*labelScale}`} opacity={selected?1:0.85}/>
+                {zoom>=2.5 && trail.points.slice(0,-1).map((p,i)=>
+                  <circle key={i} cx={p.x} cy={p.y} r={2*labelScale} fill={color} stroke="#fff4ce" strokeWidth={labelScale}/>)}
+                {u.moving && Math.hypot(u.x-prev.x,u.y-prev.y)>14*labelScale &&
+                  <path d="M-17 -4 L-11 0 L-17 4" transform={`translate(${u.x} ${u.y}) rotate(${angle}) scale(${labelScale})`}
+                    fill="none" stroke={color} strokeWidth="2.6" strokeLinejoin="round"/>}
+              </g>;
+            })}
+          </g>}
+
           {/* Compact Tactical Geometric Counters + Intro Flash Labels (v6!) */}
           {layers.military && (
             <g className="layer-units">
@@ -1541,16 +1602,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
                 // Show compact name tag on: toggle ON, hover, selected, resolution badge, OR brief intro flash!
                 const introOpacity = us.introLabelOpacity ?? 0;
-                const forceLabel = layers.unitLabels || isHovered || isUnitSelected || (zoom >= 4 && stop?.units.includes(us.unit.id));
+                const forceLabel = !!us.actionTrail || layers.unitLabels || isHovered || isUnitSelected || (zoom >= 4 && stop?.units.includes(us.unit.id));
                 const labelOpacity = forceLabel ? 1 : detail === '全国' ? 0 : introOpacity;
                 const offset = unitOffsets.get(us.unit.id);
                 const [ulx, uly] = offset ?? [0, outcome ? 21 : -21];
-                const nameWidth = Math.max(52, (us.currentName ?? us.unit.shortLabel).length * 9 + 10);
+                const nameWidth = Math.max(52, mapUnitName(us).length * 9 + 10);
 
                 return (
                   <g key={us.unit.id}>
                     {/* Subtle movement trail */}
-                    {us.trailPoints && us.trailPoints.length > 1 && (zoom >= 1.4 || isHovered || isUnitSelected) && (
+                    {!us.actionTrail && us.trailPoints && us.trailPoints.length > 1 && (zoom >= 1.4 || isHovered || isUnitSelected) && (
                       <polyline
                         points={us.trailPoints.map((p) => `${p.x},${p.y}`).join(' ')}
                         fill="none"
@@ -1576,7 +1637,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     )}
 
                     {/* Live maneuver / rail / curved sea & air transfer arrow */}
-                    {us.moving && us.fromPoint && us.toPoint && (() => {
+                    {!us.actionTrail && us.moving && us.fromPoint && us.toPoint && (() => {
                       const fx = us.fromPoint.x;
                       const fy = us.fromPoint.y;
                       const tx = us.toPoint.x;
@@ -1740,6 +1801,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       )}
 
                       {/* Tiny crisp name tag (brief intro flash, hover, selected, or toggle ON) */}
+                      {us.actionTrail && offset && <line x2={ulx} y2={uly} stroke={accentBorder} strokeWidth={1.2} pointerEvents="none"/>}
                       {(offset || isHovered || isUnitSelected) && labelOpacity > 0.04 && (
                         <g
                           transform={`translate(${ulx}, ${uly})`}
@@ -1763,7 +1825,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                             fontSize="8.8"
                             fontWeight="700"
                           >
-                            {us.currentName ?? us.unit.shortLabel}
+                            {mapUnitName(us)}
                           </text>
                         </g>
                       )}
@@ -1877,6 +1939,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   .map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
                   .join(' ');
                 const mid = bl.points[Math.floor(bl.points.length / 2)];
+                const offset = blockadeOffsets.get(bl.id);
                 return (
                   <g key={bl.id} opacity={bl.broken ? 0.52 : 0.9}>
                     {bl.flashIntensity > 0 && (
@@ -1896,9 +1959,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       strokeDasharray={bl.broken ? `${3 * labelScale},${6 * labelScale}` : `${6 * labelScale},${4 * labelScale}`}
                       strokeLinecap="round"
                     />
-                    <text
-                      x={mid.x}
-                      y={mid.y - 5 * labelScale}
+                    {offset && <text
+                      x={mid.x + offset[0]*labelScale}
+                      y={mid.y + offset[1]*labelScale}
                       textAnchor="middle"
                       fontSize={8.2 * labelScale}
                       fontWeight={600}
@@ -1908,7 +1971,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       paintOrder="stroke"
                     >
                       {bl.broken ? `${bl.label} · 已突破` : bl.label}
-                    </text>
+                    </text>}
                   </g>
                 );
               })}
@@ -2169,6 +2232,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               dx = 96;
               dy = -10;
             }
+            const offset = shortcutOffsets.get(camp.id);
+            if (offset) [dx,dy] = offset;
             const badgeX = pt.x + dx * labelScale;
             const badgeY = pt.y + dy * labelScale;
             const lineEndX = dx < 0 ? badgeX + halfW * labelScale : badgeX - halfW * labelScale;
@@ -2251,6 +2316,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       </svg>
       <div className="map-key">
         <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 已行路线示意，途中位置为估算</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}

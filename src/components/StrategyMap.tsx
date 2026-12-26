@@ -332,11 +332,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     });
   }, [stop, guide?.follow, destination, guideMarker?.x, guideMarker?.y]);
 
+  const [compactMap, setCompactMap] = useState(false);
   const [viewportScale, setViewportScale] = useState(1);
   useEffect(() => {
     const svg = mapSvg.current;
     if (!svg) return;
     const observer = new ResizeObserver(() => {
+      setCompactMap(svg.clientWidth < 590);
       const scale = svg.getScreenCTM()?.a;
       if (scale) setViewportScale(scale);
     });
@@ -682,6 +684,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const militaryFocus = detail==='战术' || detail==='战区';
   const assaults = useMemo(()=>worldState.activeStageBattles.filter(b=>b.kind==='assault'),
     [worldState.activeStageBattles]);
+  const [moreLayers,setMoreLayers] = useState(false);
   const [openSnapshot, setOpenSnapshot] = useState('');
   const supportPlan = layers.policy && supportFor(worldState.activeEvents,worldState.date);
   const economy = economyRecord(worldState.date);
@@ -698,7 +701,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins } = useMemo(() => {
+  const { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel } = useMemo(() => {
     const { reserve, place } = labelSpace(labelScale);
     const cityOffsets = new Map<string, number[]>();
     const battleOffsets = new Map<string, number[]>();
@@ -707,6 +710,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     if (layers.zones) for (const r of visibleRegions) reserve(r, 5, 5);
     const hqStar = cpcHqStarPose(worldState, labelScale);
     if (hqStar) reserve(hqStar, 10, 10);
+    const hqLabel = hqStar && !focusedCampaign && detail==='全国'
+      ? place(hqStar,25,8,[[-42,-15],[-42,15],[42,-15],[42,15],[-42,0],[0,-25],[0,25]]) : undefined;
     if (layers.military) for (const u of visibleUnits) {
       const pts = u.actionTrail?.points;
       if (!pts || pts.length < 2) continue;
@@ -806,7 +811,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const offset = place(u,w,8,[[x*0.6,y],[0,-21],[0,21],[w+13,0],[-w-13,0],[0,-31],[0,31]]);
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
-    return { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins };
+    return { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel };
   }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns]);
 
   const getCityShortLabel = (rs: RegionState) =>
@@ -1959,6 +1964,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 onClick={()=>onSelectRegion(diplomatic?.kind==='seat' ? diplomatic.region : hqStar.regionId)}
               >
                 <title>{`中共中央 · ${hqStar.label}（${hqStar.from}–${hqStar.to}）`}</title>
+                {hqLabel && <g transform={`scale(${labelScale/s})`}>
+                  <line x2={hqLabel[0]} y2={hqLabel[1]} stroke="#85372d"/>
+                  <g transform={`translate(${hqLabel.join(' ')})`}>
+                    <rect x="-24" y="-7" width="48" height="14" rx="2" fill="#56231f" stroke="#f9d387"/>
+                    <text textAnchor="middle" y="3" fontSize="9" fontWeight="bold" fill="#ffedc9">中共中央</text>
+                  </g>
+                </g>}
                 {trail.length>1 && <polyline data-seat-trail="cpc" pointerEvents="none"
                   points={trail.map((p,i)=>i===trail.length-1 ? '0,0' :
                     [(p.x-hqStar.x+1.5)/s,(p.y-hqStar.y)/s-9].join(',')).join(' ')}
@@ -2399,14 +2411,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             </g>
           ))}
         </g>
-        {tactical && tactical.id !== collapsedSector &&
+        {!compactMap && tactical && tactical.id !== collapsedSector &&
           <SectorDiagram {...tactical} width={2*cxView} height={2*cyView} select={onSelectUnit} close={()=>setCollapsedSector(tactical.id)}/>}
       </svg>
       {supportPlan && !tactical && <SupportFlow key={supportPlan.eventId} plan={supportPlan} playing={isPlaying}/>}
       <div className="map-key">
         <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
         {layers.military && militaryFocus && <span>{detail==='战区' ? '查看合围与阻援 · 400% 进入战术视角' :
-          tactical ? '参战关系示意 · 点击部队查看详情' : '未显示局部关系图 · 部队定位为示意'}</span>}
+          tactical && !compactMap ? '参战关系示意 · 点击部队查看详情' : '未显示局部关系图 · 部队定位为示意'}</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 行程示意，途中位置估算{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.5 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
@@ -2508,7 +2520,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       )}
 
       <div className="map-layer-bar" role="toolbar" aria-label="图层显隐控制">
-        {LAYER_BUTTONS.map((btn) => (
+        <button type="button" className="layer-chip" aria-expanded={moreLayers} onClick={()=>setMoreLayers(!moreLayers)}>
+          {moreLayers?'收起图层':'更多图层'}
+        </button>
+        {LAYER_BUTTONS.filter(btn=>moreLayers || ['voronoi','transport','military','policy'].includes(btn.key)).map((btn) => (
           <button
             key={btn.key}
             type="button"

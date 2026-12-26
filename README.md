@@ -87,7 +87,7 @@
 
 ## 本地运行
 
-在仓库根目录使用 Node.js 22 和 npm。当前应用位于根目录的 src，内层同名目录是早期副本。
+在仓库根目录使用 Node.js 22 和 npm。应用源码位于根目录的 `src/`。
 
 ~~~sh
 npm ci
@@ -152,3 +152,9 @@ git tag --sort=-version:refname
 - 145% 起观察 1948-12-01 双堆集合围与阻援。
 - 250% 起查看 1949-01-14 天津攻坚。
 - 400% 起对照 1949-03-23 至 25 日总部星标与已行轨迹。战术视角只在有数据时提供局部关系图。
+
+## 导览入口与许可
+
+[淮海](https://xhli2.github.io/history-snapshots/?event=huaihai) · [辽沈](https://xhli2.github.io/history-snapshots/?event=liaoshen) · [平津](https://xhli2.github.io/history-snapshots/?event=pingjin) · [渡江](https://xhli2.github.io/history-snapshots/?event=dujiang)
+
+项目作者有权授权的原创程序代码采用 [MIT](LICENSE)。该授权不覆盖地图数据、史料、引文、图片和第三方依赖。引用或再分发这些资料前请核对原始出处和许可，来源未明的资料请先联系维护者。地图显示为历史教学示意。

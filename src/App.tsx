@@ -1,3 +1,4 @@
+import { FirstVisit } from './components/FirstVisit';
 import { getGuide, guideNext, stopIndex } from './engine/guide';
 import { Explore } from './components/Explore';
 import { initialDestination, progressKey, shareURL, type Destination } from './engine/navigation';
@@ -365,6 +366,8 @@ export const App: React.FC = () => {
         }}
       />
 
+      <div className="landscape-note">建议横屏查看地图，可收起右栏扩大视野。</div>
+      {!guided && !isPlaying && !focusedCampaignId && <FirstVisit start={()=>startGuide('evt_1948_huaihai_stub')} />}
       <main className="app-main">
         <StrategyMap
           guide={guided ? {index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,

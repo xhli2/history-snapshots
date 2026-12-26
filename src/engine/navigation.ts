@@ -37,13 +37,19 @@ export function lookup(input: string, date: string) {
   }));
 }
 
+const eventAliases = new Map([
+  ['huaihai','evt_1948_huaihai_stub'], ['liaoshen','evt_1948_liaoshen'],
+  ['pingjin','evt_1948_pingjin'], ['dujiang','evt_1949_crossing'],
+]);
+const publicIds = new Map([...eventAliases].map(([slug,id])=>[id,slug]));
+
 export function initialDestination(query: string, saved: string | null): Destination {
   const params = new URLSearchParams(query);
   const requested = params.get('date');
   const date = validDate(requested) ? requested : validDate(saved) ? saved : '1945-09-05';
   const entry = entries.find(e => {
     const id = params.get(e.kind);
-    return id === e.id || (e.kind==='event' && id==='huaihai' && e.id==='evt_1948_huaihai_stub');
+    return id === e.id || (e.kind==='event' && id && eventAliases.get(id)===e.id);
   });
   return entry ? target(entry, !validDate(requested) && entry.from ? entry.from : date) : {kind:'date',id:'',date};
 }
@@ -52,6 +58,6 @@ export function shareURL(location: string, dest: Destination) {
   url.search = '';
   url.hash = '';
   url.searchParams.set('date', dest.date);
-  if (dest.kind !== 'date' && dest.id) url.searchParams.set(dest.kind,dest.id);
+  if (dest.kind !== 'date' && dest.id) url.searchParams.set(dest.kind,dest.kind==='event' ? publicIds.get(dest.id) ?? dest.id : dest.id);
   return url.href;
 }

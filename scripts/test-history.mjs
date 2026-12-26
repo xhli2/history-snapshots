@@ -19,6 +19,14 @@ try {
   assert.equal(lookup('粟裕',start)[0].kind,'person')
   assert.equal(lookup('北京',start)[0].id,'beiping')
   assert.equal(lookup('刘邓大军',start)[0].date,'1947-07-29')
+  for (const slug of ['huaihai','liaoshen','pingjin','dujiang']) {
+    const dest = initialDestination('?event='+slug,null)
+    assert.equal(dest.kind,'event')
+    assert.deepEqual(initialDestination('?event='+dest.id,null),dest)
+    const url = new URL(shareURL('https://example.org/map/',dest))
+    assert.equal(url.searchParams.get('event'),slug)
+    assert.deepEqual(initialDestination(url.search,null),dest)
+  }
   const campaign = initialDestination('?event=huaihai&date=1948-11-16',start)
   assert.equal(campaign.id,'evt_1948_huaihai_stub')
   assert.equal(campaign.date,'1948-11-16')

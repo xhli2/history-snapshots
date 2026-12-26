@@ -127,6 +127,22 @@ try {
   assert.equal(stagePacing(dataset.events,'1950-05-17'),'进驻')
   assert.equal(island('1950-05-20','evt_1950_zhoushan'),undefined)
   assert.equal(lookup('古宁头',start)[0].date,'1949-10-24')
+  const {lifeEntries,lastRecord} = await load('engine/life')
+  for (const [i,item] of lifeEntries.entries()) {
+    assert.ok(state(item.date).regions[item.region], item.region)
+    assert.ok(item.source.startsWith('https://'))
+    if (item.railway) assert.ok(dataset.railways.some(r=>r.id===item.railway))
+    assert.equal(lastRecord(item.date),item)
+    assert.equal(lastRecord(addDays(item.date,-1)),lifeEntries[i-1])
+  }
+  for (const [date,record] of [['1949-07-01','1949-07-01'],['1949-06-30','1949-05-17'],
+    ['1949-05-16','1949-03-24'],['1949-03-23','1948-11-16'],['1948-11-15',undefined]]) {
+    assert.equal(lastRecord(date,'rail_jinpu')?.date,record)
+    assert.equal(lastRecord(date,'rail_longhai'),undefined)
+  }
+  for (const city of ['shanghai','nanjing']) {
+    assert.equal(state('1948-08-19').regions[city].troopsWan,state('1948-08-18').regions[city].troopsWan)
+  }
   const {guideNext, stopIndex, GUIDES} = await load('engine/guide')
   for (const {eventId, stops} of GUIDES) {
     const event = dataset.events.find(e=>e.id===eventId)

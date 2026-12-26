@@ -1,3 +1,4 @@
+import { lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
 import { GUIDES, getGuide, stopIndex } from '../engine/guide';
 import { displayDate, records } from '../engine/unitHistory';
 import { UnitHistory, PersonUnits } from './UnitHistory';
@@ -26,6 +27,7 @@ import { buildCityChronicle } from '../engine/cityChronicle';
 import { PixelAvatar } from './PixelAvatar';
 
 interface InspectorPanelProps {
+  onLifeEntry: (item: LifeEntry) => void;
   onStartGuide: (campaignId: string) => void;
   guideCampaignId?: string | null;
   guiding: boolean;
@@ -159,7 +161,7 @@ const EconomyBar: React.FC<{ label: string; value: number; max?: number; color: 
 };
 
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
-  destination, person, navigate, onStartGuide, guiding, guideCampaignId,
+  destination, person, navigate, onLifeEntry, onStartGuide, guiding, guideCampaignId,
   activeTab,
   onChangeTab,
   worldState,
@@ -232,6 +234,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     ? worldState.units.find((u) => u.active && selectedUnit.active && u.unit.id === selectedUnit.unit.parentUnitId && u.currentFactionId === selectedUnit.currentFactionId)
     : undefined;
 
+  const record = lastRecord(worldState.date);
   const matchingEvents =
     categoryFilter === 'all'
       ? worldState.activeEvents
@@ -606,6 +609,20 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <strong>▶ {item.title}导览</strong><span>{item.stops.length} 个节点 · 自动镜头</span>
               </button>
             ))}
+            {!guiding && !person && <details className="life-notes">
+              <summary>交通与民生 · 换币、支前与铁路抢修</summary>
+              <div className="life-dates">
+                {lifeEntries.map(item=><button key={item.date} type="button"
+                  aria-pressed={record === item} onClick={()=>onLifeEntry(item)}>
+                  <time>{item.date}</time>{item.title}
+                </button>)}
+              </div>
+              {record ? <div aria-live="polite">
+                <strong>{record.date} · {record.title}</strong>
+                <p>{record.text}</p>
+                <a href={record.source} target="_blank" rel="noreferrer">查阅史料 ↗</a>
+              </div> : <p>点击日期，在地图上查看当时的地点和史料。</p>}
+            </details>}
             {person && <section className="panel-card person-result">
               <strong>{person.name}</strong>
               <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>

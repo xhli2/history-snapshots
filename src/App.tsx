@@ -399,6 +399,12 @@ export const App: React.FC = () => {
 
         {inspectorOpen && (
           <InspectorPanel
+            onLifeEntry={item=>{
+              navigate({kind:'region',id:item.region,date:item.date});
+              setInspectorTab('event');
+              setSelectedRailwayId(item.railway ?? null);
+              setLayers(prev=>({...prev,transport:!!item.railway || prev.transport,policy:item.region === 'shanghai' || prev.policy}));
+            }}
             onStartGuide={startGuide}
             guiding={guided}
             guideCampaignId={guideCampaignId}

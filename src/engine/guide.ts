@@ -34,7 +34,7 @@ const huaihaiStops: GuideStop[] = [
   {date:'1949-01-06',region:'chenguanzhuang',zoom:6,title:'陈官庄 · 从围困到总攻',
    text:'华东野战军对青龙集、陈官庄一带发起总攻。从形成包围到总攻已过一个多月，地图上的合围圈不代表每天都在强攻。',units:[east,du]},
   {date:'1949-01-10',region:'xuzhou',zoom:1,title:'回看长江以北',
-   text:'杜聿明集团被歼，淮海战役结束。从徐州向南看，战场态势的变化使南京面临更直接的军事压力。',units:[east,central]},
+   text:'杜聿明集团被歼，淮海战役结束。回看徐州，铁路之外还有小车和担架往返前后方。全战役共动员约 543 万支前民工。',units:[east,central]},
 ];
 
 const liaoshenStops: GuideStop[] = [

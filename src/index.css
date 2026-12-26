@@ -1419,3 +1419,13 @@ select {
 @media (prefers-reduced-motion: no-preference) {
   .map-camera-group.camera-follow { transition:transform 0.85s cubic-bezier(.32,.05,.15,1); }
 }
+
+.life-notes { margin: 6px 0; padding: 9px; background:#172630; border:1px solid #526979; color:#e1ebf2; font-size:12px; line-height:1.55; }
+.life-notes summary { cursor:pointer; color:#ffda84; font-weight:700; }
+.life-dates { display:grid; gap:3px; margin:8px 0; }
+.life-dates button { display:flex; gap:9px; padding:5px; border:1px solid transparent; background:#263946; color:inherit; text-align:left; cursor:pointer; font-size:11px; }
+.life-dates time { color:#a9cfe9; font-variant-numeric:tabular-nums; }
+.life-dates button:hover,.life-dates button[aria-pressed=true] { border-color:#e6b84c; color:#ffdb89; }
+.life-notes p { margin:5px 0; }
+.life-notes a,.rail-history a { color:#99d9ff; }
+.rail-history div { margin:4px 0; color:#dfe8ef; line-height:1.45; }

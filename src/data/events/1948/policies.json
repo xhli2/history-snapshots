@@ -6,7 +6,7 @@
     "type": "policy",
     "category": "policy",
     "title": "金圆券改革",
-    "summary": "1948年8月19日，国民政府颁布《财政经济紧急处分令》，发行金圆券强行收兑民间金银外汇并实行限价政策。短期内导致国统区主要工商业城市出现剧烈通胀与经济动荡。",
+    "summary": "1948年8月19日，国民政府颁布《财政经济紧急处分令》，发行金圆券强行收兑民间金银外汇并实行限价政策。这场改革试图抑制已有的通货膨胀，限价未能长期稳定物价。",
     "regionIds": [
       "shanghai",
       "nanjing",
@@ -21,7 +21,7 @@
       "evt_1948_huaihai_stub"
     ],
     "confidence": "disputed",
-    "confidenceNote": "发行时间与法令条文确凿，但各城市实际通胀受损程度口径不一；地图数值为相对经济冲击指数。",
+    "confidenceNote": "发行时间与法令条文确凿，但各城市实际通胀受损程度口径不一；经济指数仅作示意，不能换算为实际物价或驻军损失。11 月 30 日为本项目展示截止日。",
     "sources": [
       {
         "title": "财政经济紧急处分令及金圆券发行办法（1948年8月19日）",
@@ -53,29 +53,27 @@
           {
             "regionId": "shanghai",
             "warModifierDelta": -28,
-            "troopsWanDelta": -0.5,
-            "label": "经济修正 -28"
+            "label": "经济指数示意 -28"
           },
           {
             "regionId": "nanjing",
             "warModifierDelta": -24,
-            "troopsWanDelta": -0.5,
-            "label": "经济修正 -24"
+            "label": "经济指数示意 -24"
           },
           {
             "regionId": "tianjin",
             "warModifierDelta": -18,
-            "label": "经济修正 -18"
+            "label": "经济指数示意 -18"
           },
           {
             "regionId": "guangzhou",
             "warModifierDelta": -16,
-            "label": "经济修正 -16"
+            "label": "经济指数示意 -16"
           },
           {
             "regionId": "wuhan",
             "warModifierDelta": -20,
-            "label": "经济修正 -20"
+            "label": "经济指数示意 -20"
           }
         ]
       }

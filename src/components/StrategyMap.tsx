@@ -1,3 +1,4 @@
+import { lastRecord } from '../engine/life';
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
@@ -418,7 +419,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return {
       line: found.line,
       mixedCount,
-      disruption: found.segments.find(seg => seg.disruption && seg.disruption.date <= worldState.date)?.disruption,
+      record: lastRecord(worldState.date, found.line.id),
       endpoints: firstCity && lastCity ? `${firstCity} — ${lastCity}` : found.line.note || '',
     };
   }, [activeRailwayId, projectedRailLines, worldState.regions, worldState.date]);
@@ -627,7 +628,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     dragRef.current.active = false;
   };
 
-  const { cityOffsets, battleOffsets, unitOffsets } = useMemo(() => {
+  const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
+  const railPoint = railNote && worldState.regions[railNote.region];
+  const { cityOffsets, battleOffsets, unitOffsets, railOffset } = useMemo(() => {
     const { reserve, place } = labelSpace(labelScale);
     const cityOffsets = new Map<string, number[]>();
     const battleOffsets = new Map<string, number[]>();
@@ -650,6 +653,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const offset = place(b,w,8,[[0,-22],[0,22],[w+15,0],[-w-15,0],[0,-34],[0,34]]);
       if (offset) battleOffsets.set(b.id,offset);
     }
+    const railOffset = railPoint && place(railPoint, 60, 14,
+      [[-82,-22],[82,-22],[-82,22],[82,22],[0,-50],[0,50]]);
     const priority = (r: RegionState) => r.region.id === selectedRegionId ? 5 :
       r.region.importance === 'capital' ? 4 : r.isHighlighted ? 3 : r.region.importance === 'major' ? 2 : 1;
     if (layers.zones) for (const r of [...visibleRegions].sort((a,b) => priority(b)-priority(a))) {
@@ -672,8 +677,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const offset = place(u,w,8,[[x*0.6,y],[0,-21],[0,21],[w+13,0],[-w-13,0],[0,-31],[0,31]]);
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
-    return { cityOffsets, battleOffsets, unitOffsets };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop, overview, sectors]);
+    return { cityOffsets, battleOffsets, unitOffsets, railOffset };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, detail, zoom, focusedCampaign, stop, overview, sectors, railPoint]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -2264,6 +2269,17 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               })}
             </g>
           )}
+          {railPoint && railNote && railOffset && (
+            <g transform={`translate(${railPoint.x} ${railPoint.y}) scale(${labelScale})`} pointerEvents="none" data-rail-record={railNote.date}>
+              <line x2={railOffset[0]} y2={railOffset[1]} stroke="#533d22" strokeWidth={1.2}/>
+              <circle r="8" fill="none" stroke="#ffdf81" strokeWidth={2}/>
+              <g transform={`translate(${railOffset[0]} ${railOffset[1]})`} textAnchor="middle">
+                <rect x="-57" y="-13" width="114" height="26" rx="3" fill="#172630" stroke="#ffce70"/>
+                <text y="-3" fill="#bbd9ed" fontSize="8">{railNote.date}</text>
+                <text y="8" fill="#ffda84" fontWeight="bold" fontSize="9">{railNote.title}</text>
+              </g>
+            </g>
+          )}
           {layers.military && (overview || tactical) && sectors.map(p => (
             <g key={p.region.id} data-pocket={p.region.id} cursor="pointer"
               transform={`translate(${p.x} ${p.y}) scale(${1/zoom})`}
@@ -2311,10 +2327,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           </div>
           <div className="floating-card-sub">{activeRailwayInfo.endpoints}</div>
           <div className="floating-card-body">{activeRailwayInfo.line.strategicNote}</div>
-          {activeRailwayInfo.disruption && <div className="rail-history">
-            {activeRailwayInfo.disruption.date} · {activeRailwayInfo.disruption.label}
+          {activeRailwayInfo.record && <div className="rail-history">
+            <strong>{activeRailwayInfo.record.date} · {activeRailwayInfo.record.title}</strong>
+            <div>{activeRailwayInfo.record.text}</div>
+            {selectedRailwayId && <a href={activeRailwayInfo.record.source} target="_blank" rel="noreferrer">查阅记录 ↗</a>}
           </div>}
-          <div className="floating-card-sub">颜色按两端城点标示，实际通车情况需另查。</div>
+          <div className="floating-card-sub">线色仅表示两端城点阵营。记录反映所列日期的情况。</div>
+          {selectedRailwayId && <button className="related-btn" onClick={()=>onSelectRailway(null)}>关闭铁路详情</button>}
         </div>
       )}
 

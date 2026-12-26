@@ -1,0 +1,25 @@
+name: 史料勘误
+description: 反馈历史日期、归属、部队、地点或地图表达问题
+title: "[勘误] "
+body:
+  - type: input
+    id: when
+    attributes:
+      label: 日期、地点与事件
+      placeholder: 1948-12-01 双堆集 南线阻援
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 当前说法或画面
+      description: 可附分享链接、缩放比例和截图
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 建议修改及依据
+      description: 注明书名、版本、页码或原文地址。暂时无出处时请注明待核。
+    validations:
+      required: true

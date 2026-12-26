@@ -1,6 +1,6 @@
 # 历史切片 · 1945—1951 中国历史动态地图
 
-[打开在线地图](https://xhli2.github.io/history-snapshots/) · [查看数据说明](DATA_GUIDE.md) · [反馈史实或显示问题](https://github.com/xhli2/history-snapshots/issues)
+[打开在线地图](https://xhli2.github.io/history-snapshots/) · [查看数据说明](DATA_GUIDE.md) · [参与维护](CONTRIBUTING.md) · [反馈史实或显示问题](https://github.com/xhli2/history-snapshots/issues)
 
 拖动时间轴，观察一座城市何时易手、一支部队如何转移，或一次铁路交通中断怎样影响战场。地图覆盖 1945 年 8 月 1 日至 1951 年 11 月 1 日，收录战役、会议和政策事件。建议使用桌面浏览器查看。
 
@@ -143,6 +143,12 @@ git tag --sort=-version:refname
 运行 `npm run history`，阅读 `history-local/generated/README.md`，用 `npm run history -- 北平 1949` 组合搜索。个人 Markdown 和文本笔记放入 `history-local/notes/`。修改项目数据后重新生成。整个目录由 Git 忽略，网页不依赖它。生成文件只整理项目已有文字、出处和链接，不下载原文。
 
 查证前先用 `npm run history -- 检索词` 搜本地。联网补查后可运行 `npm run history -- --save "标题" "https://example.org/source" "关键词" "查证摘要"`，写入 `history-local/research/`。只保存明确录入的资料，不读取浏览器历史。重新生成项目索引不会改动 research、notes。
+
+## v0.48 预览
+
+首次打开可跳过三步提示，也可以从「专题导览」进入四场战役。分享地址保留日期，兼容旧事件 ID。首次打开带时间或地点的链接直接进入地图。普通入口会尝试恢复上次阅读日期。
+
+黄色弧段标示合围外围的阻援方向。若同一任务另有独立阻援点，250% 以下保留方向弧，放大后用垂直来援方向的黄色双线标出位置。只记录独立阻援点时保留双线。打援中的机动、交战按实际行动单独展示，图形不表示兵力或精确阵地。
 
 ## v0.47.0 回放检查
 

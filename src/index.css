@@ -1471,3 +1471,28 @@ select {
   .timeline-controls > span {max-width:12vw !important; overflow:hidden; text-overflow:ellipsis}
   .scrubber-wrap {min-width:0}
 }
+
+@media(max-width:1320px) {
+  .timeline-bar { gap:6px; padding-inline:7px }
+  .timeline-controls {gap:4px}
+  .timeline-controls .pixel-btn {padding-inline:5px}
+  .timeline-controls .stage-toast {max-width:120px !important}
+  .timeline-zoomed-hint .timeline-controls {flex-wrap:wrap; max-width:325px}
+  .scrubber-wrap {min-width:0}
+}
+
+.focus-start { color:#ffdd8b; border-color:#b79755 }
+@media(max-width: 720px) {
+  .timeline-controls .stage-toast {display:none}
+  .timeline-zoomed-hint .timeline-controls {flex-wrap:nowrap;max-width:100%}
+  .campaign-guide {font-size:11px; width:calc(100% - 65px); overflow:auto;max-height:65%;padding:8px}
+  .campaign-guide p {font-size:12px;line-height:1.45}
+  .header-actions {gap:3px}
+}
+
+.milestone-pin {max-width:70px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:720px) {
+  .campaign-focus-banner {left:6px;transform:none;max-width:calc(100% - 52px);font-size:11px; padding:5px;gap:5px}
+  .campaign-focus-banner span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .campaign-focus-banner button {flex:none}
+}

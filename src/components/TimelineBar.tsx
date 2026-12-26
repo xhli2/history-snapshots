@@ -130,7 +130,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
   }, []);
 
   const layoutMilestones = useMemo(() => {
-    const minGapPx = 68;
+    const minGapPx = trackWidth < 520 ? 105 : trackWidth < 900 ? 86 : 72;
     const items = milestones
       .map((m) => {
         const d = Math.max(0, Math.min(totalDays, daysBetween(startDate, m.date)));
@@ -203,7 +203,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
           </span>
         )}
         {stageToast && (
-          <span title={stageToast} style={{ maxWidth: "38vw", overflow: "hidden", textOverflow: "ellipsis", fontSize: 10, color: '#f4c95d', background: 'rgba(17,22,28,0.9)', border: '1px solid #e6b84c', borderRadius: 3, padding: '1px 6px', whiteSpace: 'nowrap' }}>
+          <span className="stage-toast" title={stageToast} style={{ maxWidth: "38vw", overflow: "hidden", textOverflow: "ellipsis", fontSize: 10, color: '#f4c95d', background: 'rgba(17,22,28,0.9)', border: '1px solid #e6b84c', borderRadius: 3, padding: '1px 6px', whiteSpace: 'nowrap' }}>
             {stageToast}
           </span>
         )}
@@ -256,7 +256,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
                 key={m.id}
                 type="button"
                 className={`milestone-pin ${matchesFilter ? 'pin-match' : 'pin-dim'}`}
-                style={{ left: `${pct}%`, zIndex: CORE_MILESTONE_IDS.has(m.id) ? 3 : 2 }}
+                style={{ left: `clamp(32px, ${pct}%, calc(100% - 32px))`, zIndex: CORE_MILESTONE_IDS.has(m.id) ? 3 : 2 }}
                 onClick={() => onChangeDate(m.date)}
                 title={`${m.date} · ${m.title}`}
               >

@@ -208,9 +208,26 @@ try {
   assert.equal(unit('1947-05-05','cpc_xibei_1947').actionTrail,undefined)
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
   const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,supportFor,economyRecord,seatTrail,politicalStep} = await load('engine/life')
-  const {mapDetail} = await load('engine/mapLayout')
+  const {mapDetail,blockingSymbols} = await load('engine/mapLayout')
   assert.deepEqual([1,1.449,1.45,2.499,2.5,3.999,4,7.5].map(mapDetail),
     ['全国','全国','区域','区域','战区','战区','战术','战术'])
+  for (const [date,arc] of [['1948-12-01','sdj_south_block'],['1948-10-12','ls_tashan_block']]) {
+    const w = state(date)
+    const symbols = zoom=>blockingSymbols(w.activeEvents,w.activeStageBattles,Object.values(w.regions),zoom)
+    if (arc==='ls_tashan_block') {
+      // This stage currently has only a standalone blocking action. If its arcs
+      // are enabled later, the second axis served by the same unit must survive.
+      assert.equal(symbols(1.64).hideBar.size,0)
+      const stage = w.activeEvents.flatMap(e=>e.childStages??[]).find(st=>st.id==='stage_ls_jinzhou')
+      const pocket = {...w.regions.jinzhou,encircledLabel:'锦州',arcSegments:stage.arcSegments}
+      assert.deepEqual([...blockingSymbols(w.activeEvents,w.activeStageBattles,[pocket],3).hideArc],[arc])
+      continue
+    }
+    assert.equal(symbols(1.64).hideBar.size,1,date)
+    assert.deepEqual([...symbols(2.5).hideArc],[arc])
+    assert.equal(symbols(4).hideBar.size,0)
+    assert.equal(symbols(1).hideArc.size,0)
+  }
   const {eventReading} = await load('engine/reading')
   const pjRead = dataset.events.find(e=>e.id==='evt_1948_pingjin')
   assert.equal(eventReading(pjRead,'1949-01-31').text,pjRead.summary)

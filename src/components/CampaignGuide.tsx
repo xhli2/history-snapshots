@@ -20,11 +20,11 @@ export function CampaignGuide({index,playing,follow,title,stops,onStep,onFollow,
       <button onClick={onExit}>退出导览</button>
     </div>
     <div className="guide-steps">
-      {stops.map((s,i)=><button key={s.date} title={s.date+' · '+s.title} aria-label={s.title}
+      {stops.map((s,i)=><button key={s.date} title={s.date+' · '+s.title} aria-label={s.date+' · '+s.title}
         aria-current={index===i?'step':undefined} onClick={()=>onStep(i)} />)}
     </div>
     <div aria-live="polite">
-      <small>{stop.date}</small>
+      <small>{stop.date} · {follow ? '跟随镜头' : '自由浏览'}</small>
       <h3>{stop.title}</h3>
       <p>{stop.text}</p>
     </div>

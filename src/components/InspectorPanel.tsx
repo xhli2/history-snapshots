@@ -4,9 +4,9 @@ import { GUIDES, getGuide, stopIndex } from '../engine/guide';
 import { displayDate, records } from '../engine/unitHistory';
 import { UnitHistory, PersonUnits } from './UnitHistory';
 import type { Destination } from '../engine/navigation';
-import type { CharacterDef } from '../types/schema';
 import React, { useMemo, useState } from 'react';
 import type {
+  CharacterDef,
   CommandSymbol,
   ConfidenceLevel,
   EventCategory,
@@ -614,6 +614,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <button className="pixel-btn" key={e.id} onClick={()=>navigate({kind:'event',id:e.id,date:e.date})}>{e.date} · {e.title}</button>)}
               <PersonUnits id={person.id} date={worldState.date} navigate={navigate} />
             </section>}
+            {!guiding && !person && GUIDES.filter(item=>item.eventId===focusedCampaignId).map(item=>
+              <button key={item.eventId} type="button" className="guide-start focus-start" onClick={()=>onStartGuide(item.eventId)}>
+                <strong>▶ 从头导览 · {item.title}</strong><span>{item.stops.length} 站</span>
+              </button>)}
             {!guiding && !person && <details className="life-notes topic-library">
               <summary>专题导览 · 战役、政治与民生</summary>
               <div className="topic-section">战役回放</div>

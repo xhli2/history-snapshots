@@ -1,0 +1,37 @@
+name: Publish map preview
+on:
+  push:
+    tags:
+      - 'v*-preview.*'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund --replace-registry-host=always --registry=https://registry.npmjs.org
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+  preview:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish prerelease for verified tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "历史切片 · $GITHUB_REF_NAME" \
+            --notes "1945–1951 年历史地图预览。可从辽沈、淮海、平津、渡江四场导览进入，按日期查看事件与部队变化。地图为教学示意，欢迎提交带出处的勘误。
+
+          [打开地图](https://xhli2.github.io/history-snapshots/) · [淮海战役](https://xhli2.github.io/history-snapshots/?event=huaihai) · [反馈问题](https://github.com/xhli2/history-snapshots/issues)"

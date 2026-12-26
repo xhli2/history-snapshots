@@ -12,6 +12,22 @@ try {
   const { computeWorldState, addDays } = await load('engine/timelineEngine')
   const { buildCityChronicle } = await load('engine/cityChronicle')
   const { buildPlaybackIndex, stagePacing } = await load('engine/playback')
+  const {lookup, initialDestination, shareURL} = await load('engine/navigation')
+  assert.equal(lookup('1948年2月29日',start)[0].date,'1948-02-29')
+  assert.equal(lookup('1949-02-29',start).length,0)
+  assert.equal(lookup('粟裕',start)[0].kind,'person')
+  assert.equal(lookup('北京',start)[0].id,'beiping')
+  assert.equal(lookup('刘邓大军',start)[0].date,'1947-07-29')
+  const campaign = initialDestination('?event=huaihai&date=1948-11-16',start)
+  assert.equal(campaign.id,'evt_1948_huaihai_stub')
+  assert.equal(campaign.date,'1948-11-16')
+  assert.equal(initialDestination('?date=invalid&unit=bad',end).date,end)
+  for (const q of ['粟裕','徐州','淮海战役','刘邓大军','1949-10-01']) {
+    const {kind,id,date} = lookup(q,start)[0]
+    const url = new URL(shareURL('https://example.org/history-snapshots/?other=1',{kind,id,date}))
+    assert.equal(url.pathname,'/history-snapshots/')
+    assert.deepEqual(initialDestination(url.search,end),{kind,id,date})
+  }
   const { anchoredPan, labelSpace } = await load('engine/mapLayout')
   const anchor = {x:120,y:-50}
   const pan = {x:-20,y:30}

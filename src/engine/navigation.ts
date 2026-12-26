@@ -1,0 +1,57 @@
+import { dataset, TIMELINE_START, TIMELINE_END } from '../data';
+
+export type Kind = 'event' | 'region' | 'unit' | 'person' | 'date';
+export type Destination = { kind: Kind; id: string; date: string };
+type Entry = { kind: Kind; id: string; title: string; terms: string; from?: string; until?: string };
+export const kinds = { event:'事件', region:'地点', unit:'部队', person:'人物', date:'日期' };
+export const progressKey = 'history-snapshots:last-date';
+const entries: Entry[] = [
+  ...dataset.events.map(e => ({kind:'event' as const,id:e.id,title:e.title,terms:e.milestoneLabel ?? '',from:e.date,until:e.endDate ?? e.date})),
+  ...dataset.regions.map(r => ({kind:'region' as const,id:r.id,title:r.name,terms:[r.historicalName,r.modernName,r.modernShortName,r.historicalShortName].join(' ')})),
+  ...dataset.characters.map(c => ({kind:'person' as const,id:c.id,title:c.name,terms:c.title})),
+  ...dataset.units.map(u => ({kind:'unit' as const,id:u.id,title:u.fullName,terms:[u.shortLabel,u.commander,...(u.nameTransitions ?? []).map(t=>t.name)].join(' '),from:u.activeFrom,until:u.activeUntil})),
+];
+
+export function validDate(value: string | null): value is string {
+  return !!value && /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= TIMELINE_START && value <= TIMELINE_END &&
+    Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
+}
+function target(entry: Entry, date: string): Destination {
+  if (entry.from && (date < entry.from || (entry.until && date > entry.until))) date = entry.from;
+  return { kind: entry.kind, id:entry.id, date };
+}
+export function lookup(input: string, date: string) {
+  const query = input.trim().replace(/\s/g,'').toLowerCase();
+  const day = query.replace(/[年/.]/g,'-').replace('月','-').replace('日','')
+    .replace(/^(\d{4})-?(\d{1,2})-?(\d{1,2})$/,(_,y,m,d)=>y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0'));
+  if (validDate(day)) return [{ kind:'date' as const, id:'', date:day, title:day, hint:'跳转日期' }];
+  if (!query) return [];
+  return entries.map(e => {
+    const title = e.title.toLowerCase().replace(/\s/g,'');
+    const score = title === query ? 0 : title.startsWith(query) ? 1 : title.includes(query) ? 2 :
+      e.terms.toLowerCase().replace(/\s/g,'').includes(query) ? 3 : -1;
+    return {e,score};
+  }).filter(x=>x.score>=0).sort((a,b)=>a.score-b.score).map(({e})=>({
+    ...target(e,e.kind==='event' ? e.from! : date), title:e.title,
+    hint:e.kind==='region' ? e.terms.split(' ')[1] : e.kind==='person' ? e.terms : e.from ?? '',
+  }));
+}
+
+export function initialDestination(query: string, saved: string | null): Destination {
+  const params = new URLSearchParams(query);
+  const requested = params.get('date');
+  const date = validDate(requested) ? requested : validDate(saved) ? saved : '1945-09-05';
+  const entry = entries.find(e => {
+    const id = params.get(e.kind);
+    return id === e.id || (e.kind==='event' && id==='huaihai' && e.id==='evt_1948_huaihai_stub');
+  });
+  return entry ? target(entry, !validDate(requested) && entry.from ? entry.from : date) : {kind:'date',id:'',date};
+}
+export function shareURL(location: string, dest: Destination) {
+  const url = new URL(location);
+  url.search = '';
+  url.hash = '';
+  url.searchParams.set('date', dest.date);
+  if (dest.kind !== 'date' && dest.id) url.searchParams.set(dest.kind,dest.id);
+  return url.href;
+}

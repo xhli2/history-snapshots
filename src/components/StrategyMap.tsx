@@ -1,3 +1,4 @@
+import type { Destination } from '../engine/navigation';
 import { anchoredPan, labelSpace } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
@@ -27,6 +28,7 @@ import { formatTroopsWan } from '../engine/timelineEngine';
 import { PixelAvatar } from './PixelAvatar';
 
 interface StrategyMapProps {
+  destination: Destination;
   isPlaying: boolean;
   worldState: WorldState;
   factions: Faction[];
@@ -164,6 +166,7 @@ function lerpHexColor(a: string, b: string, t: number): string {
 }
 
 export const StrategyMap: React.FC<StrategyMapProps> = ({
+  destination,
   isPlaying,
   worldState,
   factions,
@@ -225,7 +228,21 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       setZoom(1);
       setPan({ x: 0, y: 0 });
     }
-  }, [focusedCampaign?.id, cxView, cyView]);
+  }, [focusedCampaign?.id, cxView, cyView, destination]);
+
+  // Recenter once per search, preserving manual pan during subsequent playback.
+  useEffect(() => {
+    if (focusedCampaign) return;
+    const {kind,id} = destination;
+    const point = kind === 'unit' ? worldState.units.find(u=>u.unit.id===id)
+      : kind === 'region' ? worldState.regions[id]
+      : kind === 'person' ? worldState.characters.find(c=>c.character.id===id)
+      : kind === 'event' ? worldState.regions[worldState.activeEvents.find(e=>e.id===id)?.regionIds?.[0] ?? '']
+      : undefined;
+    const scale = point ? 2.6 : 1;
+    setZoom(scale);
+    setPan(point ? {x:(cxView-point.x)*scale,y:(cyView-point.y)*scale} : {x:0,y:0});
+  }, [destination]);
 
   const [viewportScale, setViewportScale] = useState(1);
   useEffect(() => {

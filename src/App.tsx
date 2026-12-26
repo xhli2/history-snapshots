@@ -1,3 +1,5 @@
+import { Explore } from './components/Explore';
+import { initialDestination, progressKey, shareURL, type Destination } from './engine/navigation';
 import { buildPlaybackIndex, stagePacing } from './engine/playback';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -18,12 +20,20 @@ import { InspectorPanel } from './components/InspectorPanel';
 const playback = buildPlaybackIndex(dataset.events, dataset.units);
 
 export const App: React.FC = () => {
-  const [currentDate, setCurrentDate] = useState<string>('1945-09-05');
-  const [selectedRegionId, setSelectedRegionId] = useState<string | null>('chongqing');
-  const [selectedUnitId, setSelectedUnitId] = useState<string | null>('unit_liu_deng');
+  const [initial] = useState(() => {
+    let saved = null;
+    try { saved = localStorage.getItem(progressKey); } catch { /* Storage may be disabled. */ }
+    return initialDestination(window.location.search, saved);
+  });
+  const [destination, setDestination] = useState(initial);
+  const syncAddress = useRef(['date','event','person','region','unit'].some(k=>new URLSearchParams(location.search).has(k)));
+  const [currentDate, setCurrentDate] = useState(initial.date);
+  const [selectedRegionId, setSelectedRegionId] = useState<string | null>(initial.kind === 'region' ? initial.id : 'chongqing');
+  const [selectedUnitId, setSelectedUnitId] = useState<string | null>(initial.kind === 'unit' ? initial.id : 'unit_liu_deng');
   const [selectedRailwayId, setSelectedRailwayId] = useState<string | null>(null);
-  const [focusedCampaignId, setFocusedCampaignId] = useState<string | null>(null);
-  const [inspectorTab, setInspectorTab] = useState<InspectorTab>('event');
+  const [focusedCampaignId, setFocusedCampaignId] = useState<string | null>(
+    initial.kind === 'event' && dataset.events.find(e=>e.id===initial.id)?.theaterCenterLonLat ? initial.id : null);
+  const [inspectorTab, setInspectorTab] = useState<InspectorTab>(initial.kind === 'unit' || initial.kind === 'region' ? initial.kind : 'event');
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [speed, setSpeed] = useState<number>(2);
   const [smartPacing, setSmartPacing] = useState<boolean>(true);
@@ -57,6 +67,15 @@ export const App: React.FC = () => {
     () => computeWorldState(currentDate, dataset, TIMELINE_START),
     [currentDate]
   );
+
+  useEffect(() => {
+    const save = () => {
+      try { localStorage.setItem(progressKey, currentDateRef.current); } catch { /* Local storage is optional. */ }
+    };
+    if (!isPlaying) save();
+    window.addEventListener('pagehide', save);
+    return () => window.removeEventListener('pagehide', save);
+  }, [currentDate, isPlaying]);
 
   const milestones = useMemo(() => dataset.events.filter((e) => e.milestone), []);
   const focusedCampaign = useMemo(
@@ -146,6 +165,45 @@ export const App: React.FC = () => {
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
+  function navigate(next: Destination) {
+    const event = next.kind === 'event' ? dataset.events.find(e=>e.id===next.id) : undefined;
+    setIsPlaying(false);
+    syncAddress.current = true;
+    setDestination(next);
+    setCurrentDate(next.date);
+    setFocusedCampaignId(event?.theaterCenterLonLat ? event.id : null);
+    setSelectedRegionId(next.kind === 'region' ? next.id : event?.regionIds?.[0] ?? null);
+    setSelectedUnitId(next.kind === 'unit' ? next.id : null);
+    setSelectedRailwayId(null);
+    setHighlightedUnitIds(null);
+    setCategoryFilter('all');
+    setInspectorTab(next.kind === 'region' || next.kind === 'unit' ? next.kind : 'event');
+    setInspectorOpen(true);
+    if (next.kind === 'unit' || next.kind === 'region') {
+      setLayers(prev=>({...prev, [next.kind==='unit' ? 'military' : 'zones']:true}));
+    }
+  }
+
+  const activeEvent = worldState.activeEvents.find(e => e.id === (focusedCampaignId ??
+    (destination.kind === 'event' ? destination.id : null)));
+  const person = destination.kind === 'person' ? dataset.characters.find(c=>c.id===destination.id) : undefined;
+  function currentSelection(): Destination {
+    const date = currentDate;
+    if (inspectorTab === 'region' && selectedRegionId) return { kind:'region', id:selectedRegionId, date };
+    if (inspectorTab === 'unit' && selectedUnitId && worldState.units.some(u=>u.active && u.unit.id===selectedUnitId))
+      return { kind:'unit', id:selectedUnitId, date };
+    if (inspectorTab === 'event' && person) return { kind:'person', id:person.id, date };
+    if (activeEvent) return { kind:'event', id:activeEvent.id, date };
+    return { kind:'date', id:'', date };
+  }
+  const current = currentSelection();
+  const address = shareURL(location.href, current);
+  useEffect(() => {
+    if (syncAddress.current && !isPlaying && address !== location.href) {
+      history.replaceState(history.state, '', address);
+    }
+  }, [address, isPlaying]);
+
   const handleSelectRegion = (regionId: string) => {
     setSelectedRegionId(regionId);
     setSelectedRailwayId(null);
@@ -172,6 +230,7 @@ export const App: React.FC = () => {
     const camp = dataset.events.find((e) => e.id === campaignId);
     if (!camp) return;
     setIsPlaying(false);
+    setDestination({ kind:'event',id:campaignId,date:camp.date });
     setFocusedCampaignId(campaignId);
     setSelectedRailwayId(null);
     // Jump inside campaign window if currently outside
@@ -207,6 +266,7 @@ export const App: React.FC = () => {
   return (
     <div className="app-shell">
       <Header
+        tools={<Explore current={current} navigate={navigate} pause={()=>setIsPlaying(false)} />}
         currentDate={currentDate}
         placeNameMode={placeNameMode}
         onChangePlaceNameMode={handlePlaceNameModeChange}
@@ -224,6 +284,7 @@ export const App: React.FC = () => {
 
       <main className="app-main">
         <StrategyMap
+          destination={destination}
           isPlaying={isPlaying}
           worldState={worldState}
           factions={dataset.factions}
@@ -251,6 +312,9 @@ export const App: React.FC = () => {
 
         {inspectorOpen && (
           <InspectorPanel
+            person={person}
+            destination={destination}
+            navigate={navigate}
             activeTab={inspectorTab}
             onChangeTab={setInspectorTab}
             worldState={worldState}

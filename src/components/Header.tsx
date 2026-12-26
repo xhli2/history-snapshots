@@ -3,6 +3,7 @@ import { formatChineseDate } from '../engine/timelineEngine';
 import type { ActiveHqState, PlaceNameMode } from '../types/schema';
 
 interface HeaderProps {
+  tools: React.ReactNode;
   currentDate: string;
   placeNameMode: PlaceNameMode;
   onChangePlaceNameMode: (mode: PlaceNameMode) => void;
@@ -15,6 +16,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({
+  tools,
   currentDate,
   placeNameMode,
   onChangePlaceNameMode,
@@ -68,6 +70,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div className="header-actions">
+        {tools}
         <div className="segmented-toggle" role="group" aria-label="政区与地名口径切换">
           <button
             type="button"

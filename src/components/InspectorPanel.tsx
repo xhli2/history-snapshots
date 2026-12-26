@@ -1,3 +1,5 @@
+import type { Destination } from '../engine/navigation';
+import type { CharacterDef } from '../types/schema';
 import React, { useMemo, useState } from 'react';
 import type {
   CommandSymbol,
@@ -21,6 +23,9 @@ import { buildCityChronicle } from '../engine/cityChronicle';
 import { PixelAvatar } from './PixelAvatar';
 
 interface InspectorPanelProps {
+  destination: Destination;
+  person?: CharacterDef;
+  navigate: (next: Destination) => void;
   activeTab: InspectorTab;
   onChangeTab: (tab: InspectorTab) => void;
   worldState: WorldState;
@@ -149,6 +154,7 @@ const EconomyBar: React.FC<{ label: string; value: number; max?: number; color: 
 };
 
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
+  destination, person, navigate,
   activeTab,
   onChangeTab,
   worldState,
@@ -180,6 +186,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const [chronicleOpen, setChronicleOpen] = useState<boolean>(true);
   const [demoJumpOpen, setDemoJumpOpen] = useState<boolean>(false);
   const [activeEventsOpen, setActiveEventsOpen] = useState<boolean>(false);
+  React.useEffect(() => {
+    if (destination.kind === 'event' || (destination.kind === 'date' && location.search.includes('date='))) setActiveEventsOpen(true);
+    const frame = requestAnimationFrame(() => {
+      const panel = document.querySelector('.inspector-scroll');
+      if (panel) panel.scrollTop = 0;
+      if (destination.kind === 'event') document.getElementById('event-' + destination.id)?.scrollIntoView({block:'nearest'});
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [destination]);
   const [unitListOpen, setUnitListOpen] = useState<boolean>(false);
   const cityChronicle = useMemo(
     () =>
@@ -557,6 +572,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* TAB 2: 事件 */}
         {activeTab === 'event' && (
           <>
+            {person && <section className="panel-card person-result">
+              <strong>{person.name}</strong>
+              <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>
+              <p>{person.description}</p>
+              {!worldState.characters.some(c=>c.character.id===person.id) && <p>当日无地图行程记录</p>}
+              {allEvents.filter(e=>e.patches.characterMove?.characterId===person.id || e.summary.includes(person.name)).map(e=>
+                <button className="pixel-btn" key={e.id} onClick={()=>navigate({kind:'event',id:e.id,date:e.date})}>{e.date} · {e.title}</button>)}
+              {worldState.units.filter(u=>person.commandUnitIds?.includes(u.unit.id)).map(u=>
+                <button className="pixel-btn" key={u.unit.id} onClick={()=>navigate({kind:'unit',id:u.unit.id,date:u.active?worldState.date:u.unit.activeFrom})}>{u.unit.shortLabel}</button>)}
+            </section>}
             <FormationTree formations={formations} date={worldState.date} />
             <section className="panel-card">
               <div className="panel-card-header">
@@ -687,7 +712,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   const isFocused = focusedCampaignId === evt.id;
 
                   return (
-                    <article className="event-item" key={evt.id}>
+                    <article id={'event-'+evt.id} className={'event-item' + (destination.kind==='event' && destination.id===evt.id ? ' located' : '')} key={evt.id}>
                       <div className="event-meta">
                         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                           <span className="event-type-tag">{EVENT_TYPE_LABELS[evt.type]}</span>

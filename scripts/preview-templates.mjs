@@ -13,6 +13,13 @@ const units = byId(read('src/data/units.json'))
 const regions = byId(read('src/data/regions.json'))
 const lines = byId(read('src/data/railways.json'))
 if (live) {
+  const seen = new Set()
+  for (const m of read('src/data/routeEvidence.json')) {
+    const key = m.unitId+'/'+m.date
+    assert.ok(!seen.has(key) && units.get(m.unitId)?.keyframes.some(k=>k.date===m.date && k.lonLat),'重复或缺少路线坐标 '+key)
+    assert.ok(m.label?.trim() && m.source?.trim() && new URL(m.url).protocol==='https:','缺少路线出处 '+key)
+    seen.add(key)
+  }
   for (const [id,d] of Object.entries(read('src/data/sectorDiagrams.json'))) {
     assert.ok(regions.has(id) && units.has(d.attackerId) && units.has(d.defenderId) && d.groups.length,'无效编成示意 '+id)
   }

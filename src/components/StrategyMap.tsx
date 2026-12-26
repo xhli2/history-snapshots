@@ -1509,6 +1509,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   strokeDasharray={`${5*labelScale} ${2*labelScale}`} opacity={selected?1:0.85}/>
                 {zoom>=2.5 && trail.points.slice(0,-1).map((p,i)=>
                   <circle key={i} cx={p.x} cy={p.y} r={2*labelScale} fill={color} stroke="#fff4ce" strokeWidth={labelScale}/>)}
+                {(zoom >= 1.5 || selected) && trail.milestones.map(m =>
+                  <path key={m.date} transform={`translate(${m.x} ${m.y}) scale(${labelScale})`}
+                    d="M0 -5 L5 0 0 5 -5 0Z" fill="#ffcf58" stroke="#34271c" strokeWidth={1.4}>
+                    <title>{m.date} · {m.label}（地点示意）</title>
+                  </path>)}
                 {u.moving && Math.hypot(u.x-prev.x,u.y-prev.y)>14*labelScale &&
                   <path d="M-17 -4 L-11 0 L-17 4" transform={`translate(${u.x} ${u.y}) rotate(${angle}) scale(${labelScale})`}
                     fill="none" stroke={color} strokeWidth="2.6" strokeLinejoin="round"/>}
@@ -2323,7 +2328,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       </svg>
       <div className="map-key">
         <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
-        {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 已行路线示意，途中位置为估算</span>}
+        {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 行程示意，途中位置估算{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.5 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}

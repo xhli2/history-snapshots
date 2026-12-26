@@ -1310,8 +1310,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <div className="unit-meta-block">
                   {selectedUnit.actionTrail && <p className="event-period">
                     {selectedUnit.actionTrail.label ?? '行军'}{selectedUnit.actionTrail.targets.map(id=>worldState.units.find(u=>u.unit.id===id)?.unit.shortLabel).join('、')}
-                    · 路线概括主力方向，途中位置按日期估算。
+                    · 主力方向示意，途中位置按日期估算。
+                    {selectedUnit.actionTrail.milestones.length ? "节点日期与行动有出处，坐标为示意。" : "本段暂未标注逐点出处。"}
                   </p>}
+                  {selectedUnit.actionTrail?.milestones.map(m =>
+                    <div className="event-period" key={m.date}>
+                      <button className="related-btn" onClick={()=>onJumpToDate(m.date, undefined, m.unitId)}>
+                        ◆ {m.date} · {m.label}
+                      </button>
+                      <div>出处 · <a style={{color:'#9bcaff'}} href={m.url} target="_blank" rel="noopener noreferrer">{m.source} ↗</a></div>
+                    </div>)}
                   {worldState.activeStageBattles.filter(b=>b.actors?.includes(selectedUnit.unit.id) ||
                     b.targets?.includes(selectedUnit.unit.id)).map(b=>
                     <div key={b.id} className="event-period">当日关联 · {b.label}

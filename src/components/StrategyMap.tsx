@@ -1,4 +1,4 @@
-import { civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
+import { seatTrail, politicalStep, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
@@ -74,7 +74,7 @@ function cpcHqStarPose(worldState: WorldState, labelScale: number) {
           const span = Math.max(1, bMs - aMs);
           const t = Math.max(0, Math.min(1, (curMs - aMs) / span));
           ll = [a.lonLat[0] + (b.lonLat[0] - a.lonLat[0]) * t, a.lonLat[1] + (b.lonLat[1] - a.lonLat[1]) * t];
-          wpLabel = t < 0.5 ? (a.label || st.locationLabel) : (b.label || st.locationLabel);
+          wpLabel = t < 1 ? (a.label || st.locationLabel) : (b.label || st.locationLabel);
           break;
         }
       }
@@ -679,7 +679,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   };
 
   const [openSnapshot, setOpenSnapshot] = useState('');
-  const snapshot = layers.policy && !focusedCampaign ? civicSnapshot(worldState.date) : undefined;
+  const diplomatic = politicalStep(worldState.date);
+  const snapshot = layers.policy && !focusedCampaign ? civicSnapshot(worldState.date) ??
+    (diplomatic?.kind === 'talks' && diplomatic.date >= '1949-04-15' ? diplomatic : undefined) : undefined;
   useEffect(()=>setOpenSnapshot(''), [worldState.date, layers.policy]);
   function toggleSnapshot() {
     onSelectRailway(null);
@@ -1935,15 +1937,23 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {(() => {
             const hqStar = cpcHqStarPose(worldState, labelScale);
             if (!hqStar) return null;
+            const hq = worldState.activeHqs.find(h=>h.timeline.id==='hq_cpc');
+            const s = hqStar.scale;
+            const trail = layers.policy && hq ? seatTrail(hq.timeline,worldState.date,worldState.dayFraction ?? 0)
+              .map(ll=>projectLonLat(ll)) : [];
             const starPts = '0,-7.5 2.0,-2.3 7.5,-2.3 3.0,1.2 4.6,6.6 0,3.3 -4.6,6.6 -3.0,1.2 -7.5,-2.3 -2.0,-2.3';
             return (
               <g
                 className="layer-cpc-hq-star"
                 transform={`translate(${hqStar.x.toFixed(1)}, ${hqStar.y.toFixed(1)}) scale(${hqStar.scale.toFixed(3)})`}
                 style={{ cursor: 'pointer' }}
-                onClick={() => onSelectRegion(hqStar.regionId)}
+                onClick={()=>onSelectRegion(diplomatic?.kind==='seat' ? diplomatic.region : hqStar.regionId)}
               >
                 <title>{`中共中央 · ${hqStar.label}（${hqStar.from}–${hqStar.to}）`}</title>
+                {trail.length>1 && <polyline data-seat-trail="cpc" pointerEvents="none"
+                  points={trail.map((p,i)=>i===trail.length-1 ? '0,0' :
+                    [(p.x-hqStar.x+1.5)/s,(p.y-hqStar.y)/s-9].join(',')).join(' ')}
+                  fill="none" stroke="#962c27" strokeWidth="2.2" strokeDasharray="4 3"/>}
                 <polygon
                   points={starPts}
                   fill="#d93829"
@@ -2112,7 +2122,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               })}
             </g>}
           {snapshot && snapshotPoint && snapshotOffset && (
-            <g transform={`translate(${snapshotPoint.x} ${snapshotPoint.y}) scale(${labelScale})`} data-topic={snapshot.topic}>
+            <g transform={`translate(${snapshotPoint.x} ${snapshotPoint.y}) scale(${labelScale})`} data-topic={snapshot.topic ?? 'talks'}>
               <line x2={snapshotOffset[0]} y2={snapshotOffset[1]} stroke="#154950" strokeWidth={1.3} pointerEvents="none"/>
               <g transform={`translate(${snapshotOffset.join(' ')})`} cursor="pointer" role="button" tabIndex={0}
                 aria-label={snapshot.title} aria-expanded={openSnapshot === snapshot.date}
@@ -2121,7 +2131,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggleSnapshot()}}}>
                 <title>{snapshot.title} · 点击查阅史料</title>
                 <rect x="-52" y="-9" width="104" height="18" rx="3" fill="#153137" stroke="#82ebdb"/>
-                <text textAnchor="middle" y="3" fontSize="9" fill="#abfff1">{snapshot.topic==='economy'?'经济':'支前'} · {snapshot.title.split(' · ').pop()}</text>
+                <text textAnchor="middle" y="3" fontSize="9" fill="#abfff1">{snapshot.topic==='economy'?'经济':snapshot.topic==='logistics'?'支前':'和谈'} · {snapshot.title.split(' · ').pop()}</text>
               </g>
             </g>
           )}

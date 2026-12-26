@@ -199,7 +199,15 @@ try {
   assert.deepEqual(kindsOn('1947-04-15','stage_ya_yangmahe'),[])
   assert.equal(unit('1947-05-05','cpc_xibei_1947').actionTrail,undefined)
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
-  const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers} = await load('engine/life')
+  const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,seatTrail,politicalStep} = await load('engine/life')
+  const centralHq = dataset.hqTimelines.find(h=>h.id==='hq_cpc')
+  for (const [date,length] of [['1949-03-22',0],['1949-03-23',1],['1949-03-24',2],['1949-03-25',3],['1949-03-26',0]]) {
+    assert.equal(seatTrail(centralHq,date,0).length,length)
+  }
+  assert.equal(seatTrail(centralHq,'1949-03-24',0.5).length,3)
+  assert.equal(politicalStep('1949-04-19').region,'beiping')
+  assert.equal(politicalStep('1949-04-20').region,'nanjing')
+  assert.equal(politicalStep('1949-04-21'),undefined)
   const agreement = dataset.events.filter(e=>e.id==='evt_1945_double_tenth_agreement')
   assert.equal(civicMarkers(agreement,'1945-10-10')[0].label,'双十协定')
   assert.deepEqual(civicMarkers(agreement,'1945-10-09'),[])

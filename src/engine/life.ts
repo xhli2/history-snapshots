@@ -140,6 +140,7 @@ export function civicMarkers(events: HistoricalEvent[], date: string) {
     if (!['conference','policy'].includes(e.category ?? '') ||
         e.id === 'evt_1947_central_shaanbei' || !e.regionIds?.length) return [];
     const step = politicalStep(date);
+    if (e.id === 'evt_1949_beiping_talks' && date >= '1949-04-15') return [];
     if (e.id === 'evt_1949_7th_plenum' && date > '1949-03-13') return [];
     if (e.id === 'evt_1945_chongqing_talks' && date >= '1945-10-10') return [];
     const days = (now - Date.parse(e.date)) / 86400000;

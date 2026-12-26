@@ -1429,3 +1429,8 @@ select {
 .life-notes p { margin:5px 0; }
 .life-notes a,.rail-history a { color:#99d9ff; }
 .rail-history div { margin:4px 0; color:#dfe8ef; line-height:1.45; }
+
+.topic-library > summary { padding: 2px 0; }
+.topic-section { margin: 12px 0 5px; color:#bdd4e5; font-weight:700; }
+.topic-library .life-notes { padding:7px; }
+.topic-library .life-dates { max-height:220px; overflow-y:auto; }

@@ -605,12 +605,24 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* TAB 2: 事件 */}
         {activeTab === 'event' && (
           <>
-            {!guiding && !person && GUIDES.map((item) => (
+            {person && <section className="panel-card person-result">
+              <strong>{person.name}</strong>
+              <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>
+              <p>{person.description}</p>
+              {!worldState.characters.some(c=>c.character.id===person.id) && <p>当日无行程记录</p>}
+              {allEvents.filter(e=>e.patches.characterMove?.characterId===person.id || e.summary.includes(person.name)).map(e=>
+                <button className="pixel-btn" key={e.id} onClick={()=>navigate({kind:'event',id:e.id,date:e.date})}>{e.date} · {e.title}</button>)}
+              <PersonUnits id={person.id} date={worldState.date} navigate={navigate} />
+            </section>}
+            {!guiding && !person && <details className="life-notes topic-library">
+              <summary>专题导览 · 战役、政治与民生</summary>
+              <div className="topic-section">战役回放</div>
+            {GUIDES.map((item) => (
               <button key={item.eventId} type="button" className="guide-start" onClick={() => onStartGuide(item.eventId)}>
                 <strong>▶ {item.title}导览</strong><span>{item.stops.length} 个节点 · 自动镜头</span>
               </button>
             ))}
-            {!guiding && !person && <details className="life-notes">
+            {<details className="life-notes">
               <summary>谈判、和平接管与中共中央进京</summary>
               {political && <div aria-live="polite">
                 <strong>{political.title}</strong>
@@ -624,7 +636,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 </button>)}
               </div>
             </details>}
-            {!guiding && !person && <details className="life-notes">
+            {<details className="life-notes">
               <summary>交通与民生 · 换币、支前与铁路抢修</summary>
               <div className="life-dates">
                 {lifeEntries.map(item=><button key={item.date} type="button"
@@ -638,15 +650,6 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <a href={record.source} target="_blank" rel="noreferrer">查阅史料 ↗</a>
               </div> : <p>点击日期，在地图上查看当时的地点和史料。</p>}
             </details>}
-            {person && <section className="panel-card person-result">
-              <strong>{person.name}</strong>
-              <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>
-              <p>{person.description}</p>
-              {!worldState.characters.some(c=>c.character.id===person.id) && <p>当日无行程记录</p>}
-              {allEvents.filter(e=>e.patches.characterMove?.characterId===person.id || e.summary.includes(person.name)).map(e=>
-                <button className="pixel-btn" key={e.id} onClick={()=>navigate({kind:'event',id:e.id,date:e.date})}>{e.date} · {e.title}</button>)}
-              <PersonUnits id={person.id} date={worldState.date} navigate={navigate} />
-            </section>}
             <FormationTree formations={formations} date={worldState.date} />
             <section className="panel-card">
               <div className="panel-card-header">
@@ -736,6 +739,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               )}
             </section>
 
+            </details>}
             <section className="panel-card">
               <div className="panel-card-header">
                 <button

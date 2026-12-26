@@ -1,4 +1,5 @@
-import { economyRecord, seatTrail, politicalStep, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
+import { SupportFlow } from './SupportFlow';
+import { supportFor, economyRecord, seatTrail, politicalStep, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
@@ -681,6 +682,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const assaults = useMemo(()=>worldState.activeStageBattles.filter(b=>b.kind==='assault'),
     [worldState.activeStageBattles]);
   const [openSnapshot, setOpenSnapshot] = useState('');
+  const supportPlan = layers.policy && supportFor(worldState.activeEvents,worldState.date);
   const economy = economyRecord(worldState.date);
   const [showEconomy, setShowEconomy] = useState(false);
   useEffect(()=>setShowEconomy(false),[layers.policy,worldState.date]);
@@ -2399,6 +2401,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {tactical && tactical.id !== collapsedSector &&
           <SectorDiagram {...tactical} width={2*cxView} height={2*cyView} select={onSelectUnit} close={()=>setCollapsedSector(tactical.id)}/>}
       </svg>
+      {supportPlan && !tactical && <SupportFlow key={supportPlan.eventId} plan={supportPlan} playing={isPlaying}/>}
       <div className="map-key">
         <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
         {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 行程示意，途中位置估算{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.5 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}

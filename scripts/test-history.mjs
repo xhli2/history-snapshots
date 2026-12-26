@@ -199,7 +199,7 @@ try {
   assert.deepEqual(kindsOn('1947-04-15','stage_ya_yangmahe'),[])
   assert.equal(unit('1947-05-05','cpc_xibei_1947').actionTrail,undefined)
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
-  const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,economyRecord,seatTrail,politicalStep} = await load('engine/life')
+  const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,supportFor,economyRecord,seatTrail,politicalStep} = await load('engine/life')
   const {eventReading} = await load('engine/reading')
   const pjRead = dataset.events.find(e=>e.id==='evt_1948_pingjin')
   assert.equal(eventReading(pjRead,'1949-01-31').text,pjRead.summary)
@@ -209,6 +209,9 @@ try {
   assert.equal(economyRecord('1948-09-30').date,'1948-09-30')
   assert.equal(economyRecord('1948-09-29').date,'1948-08-19')
   assert.equal(economyRecord('1948-08-18'),undefined)
+  for (const [date,shown] of [['1948-11-05',false],['1948-11-06',true],['1949-01-10',true],['1949-01-11',false],['1948-12-01',true]]) {
+    assert.equal(Boolean(supportFor(state(date).activeEvents,date)),shown)
+  }
   const centralHq = dataset.hqTimelines.find(h=>h.id==='hq_cpc')
   for (const [date,length] of [['1949-03-22',0],['1949-03-23',1],['1949-03-24',2],['1949-03-25',3],['1949-03-26',0]]) {
     assert.equal(seatTrail(centralHq,date,0).length,length)

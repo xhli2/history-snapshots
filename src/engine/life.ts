@@ -1,6 +1,6 @@
 import type { HistoricalEvent, HqTimeline } from '../types/schema';
 const repairs = 'https://www.zgjtqx.org.cn/detail/27224.html';
-const support = 'https://dangshi.people.com.cn/n1/2022/0131/c436975-32344212.html';
+const support = 'https://military.people.com.cn/n1/2023/1119/c1011-40121378.html';
 
 export interface LifeEntry {
   date: string;
@@ -28,8 +28,8 @@ export const lifeEntries: LifeEntry[] = [
    text:'宿县易手，国民党军在徐州和蚌埠之间的联系被切断。仅凭这一记录，不能判断津浦线各段是否仍有列车运行。',
    source:'https://cpc.people.com.cn/GB/64162/64164/4416006.html'},
   {date:'1949-01-10', region:'xuzhou', topic:'logistics', title:'淮海 · 支前总量',
-   text:'淮海战役结束。全战役累计动员约 543 万支前民工，使用约 20.6 万副担架。这是整个战役的统计，不能当作徐州当天的人数。',
-   source:support},
+   text:'淮海战役结束。全战役累计动员约 543 万支前民工，使用20 万余副担架。这是整个战役的统计，不能当作徐州当天的人数。',
+   source:'https://www.81.cn/js_208592/jdt_208593/10181246.html'},
   {date:'1949-03-24', region:'jinan', railway:'rail_jinpu', title:'津浦北段 · 修通',
    repair:{segments:['jp_tianjin_jinan','jp_jinan_xuzhou','jp_xuzhou_suxian','jp_suxian_bengbu'],bridge:'pending'},
    text:'天津经济南、徐州，列车能到达蚌埠的淮河北岸。要继续南下，还需解决过河问题。',source:repairs},
@@ -156,4 +156,20 @@ export function civicMarkers(events: HistoricalEvent[], date: string) {
     if (!(days >= 0 && days <= duration) || (e.endDate && date > e.endDate)) return [];
     return [{event:e, region:e.regionIds[0], label:formatCivicLabel(e)}];
   });
+}
+
+export interface SupportPlan {
+  eventId:string;
+  title:string;
+  outbound:string;
+  inbound:string;
+  source:string;
+}
+const supportPlans:SupportPlan[] = [
+  {eventId:'evt_1948_huaihai_stub',title:'淮海支前',outbound:'粮食与弹药',inbound:'伤员后送',source:support},
+];
+
+export function supportFor(active:HistoricalEvent[], date:string) {
+  return supportPlans.find(plan=>active.some(e=>e.id===plan.eventId &&
+    date>=e.date && date<=(e.endDate ?? e.date)));
 }

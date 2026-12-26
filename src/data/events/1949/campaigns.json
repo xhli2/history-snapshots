@@ -58,6 +58,7 @@
     "childStages": [
       {
         "id": "stage_dj_cross",
+        "actionLabel": "渡江部队突破江防",
         "date": "1949-04-20",
         "endDate": "1949-04-24",
         "title": "第一阶段：百万雄师横渡长江",

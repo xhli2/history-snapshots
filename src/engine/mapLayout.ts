@@ -45,3 +45,17 @@ export function blockingSymbols(events:HistoricalEvent[], battles:ActiveStageBat
   }
   return {hideBar,hideArc};
 }
+
+// Center a comparison on its two subjects instead of an unrelated nearby city.
+export function guideFrame(points:Point[], fallback:Point, center:Point, zoom:number) {
+  const point = points.length===2
+    ? {x:(points[0].x+points[1].x)/2,y:(points[0].y+points[1].y)/2}
+    : fallback;
+  return zoom===1 ? {x:0,y:0} : {x:(center.x-point.x)*zoom,y:(center.y-point.y)*zoom};
+}
+
+export const movementStyles = {
+  march: {label:'行军',dash:[5,2],arrow:'M-17 -4 L-11 0 L-17 4'},
+  pursuit: {label:'追击或追堵',dash:[8,2,2,2],arrow:'M-23 -4 L-17 0 L-23 4 M-17 -4 L-11 0 L-17 4'},
+  withdraw: {label:'撤出',dash:[2,3],arrow:'M-18 -5 L-11 0 L-18 5 Z'},
+};

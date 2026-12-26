@@ -3,7 +3,7 @@ import { supportFor, economyRecord, seatTrail, politicalStep, civicMarkers, civi
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
-import { anchoredPan, labelSpace, mapDetail, blockingSymbols } from '../engine/mapLayout';
+import { anchoredPan, labelSpace, mapDetail, blockingSymbols, guideFrame, movementStyles } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -328,9 +328,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     if (!stop || !guide?.follow) return;
     const point = guideMarker ?? worldState.regions[stop.region];
     setZoom(stop.zoom);
-    setPan(stop.zoom === 1 ? {x:0,y:0} : {
-      x:(cxView-point.x)*stop.zoom, y:(cyView-point.y)*stop.zoom,
-    });
+    const pair = (stop.compareRegions ?? []).map(id=>worldState.regions[id]).filter(Boolean);
+    setPan(guideFrame(pair,point,{x:cxView,y:cyView},stop.zoom));
   }, [stop, guide?.follow, destination, guideMarker?.x, guideMarker?.y]);
 
   const [compactMap, setCompactMap] = useState(true);
@@ -1377,10 +1376,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     {stage >= 2 && !hasArcs && (
                       <g style={{ pointerEvents: 'none' }}>
                         {gap !== undefined ? (
+                          <g data-action="breakout">
                           <path d={describeArcPath(rs.x, rs.y, pocketR, gap + opening, gap + 360 - opening)}
                             stroke={color} strokeWidth={2 * labelScale} strokeDasharray="5 3" fill="none">
-                            <title>西向突围通道（示意）</title>
+                            <title>突围方向示意</title>
                           </path>
+                          <g transform={`translate(${rs.x} ${rs.y}) rotate(${gap}) scale(${labelScale})`}>
+                            <path d="M13 0H34 M27 -5L34 0 27 5" stroke="#fff5d2" fill="none" strokeWidth="5"/>
+                            <path d="M13 0H34 M27 -5L34 0 27 5" stroke="#703322" fill="none" strokeWidth="2.6"/>
+                          </g>
+                          </g>
                         ) : <circle
                           cx={rs.x}
                           cy={rs.y}
@@ -1469,7 +1474,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     onMouseLeave={() => setHoveredRegionId((h) => (h === region.id ? null : h))}
                     style={{ cursor: 'pointer' }}
                   >
-                    {!guideMarker && stop?.region === region.id && (
+                    {!guideMarker && (stop?.compareRegions?.includes(region.id) ?? (stop?.region === region.id)) && (
                       <circle cx={rs.x} cy={rs.y} r={11*labelScale} fill="none" stroke="#fff2b8"
                         strokeWidth={2.1*labelScale} strokeDasharray={3*labelScale} pointerEvents="none" />
                     )}
@@ -1630,17 +1635,18 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               const trail = u.actionTrail;
               if (!trail || trail.points.length < 2) return null;
               const color = factionMap.get(u.currentFactionId ?? u.unit.factionId)?.color ?? '#614632';
+              const movement = movementStyles[trail.kind];
               const points = trail.points.map(p => p.x+','+p.y).join(' ');
               const prev = trail.points[trail.points.length-2];
               const angle = Math.atan2(u.y-prev.y,u.x-prev.x)*180/Math.PI;
               const selected = selectedUnitId === u.unit.id || hoveredUnitId === u.unit.id;
               return <g key={u.unit.id} data-action={trail.kind} data-unit={u.unit.id}
                 onClick={e=>{e.stopPropagation();onSelectUnit(u.unit.id)}} cursor="pointer">
-                <title>{u.unit.shortLabel} · {trail.label ?? '已行路线'}（示意）</title>
+                <title>{u.unit.shortLabel} · {trail.label ?? movement.label}（示意）</title>
                 <polyline points={points} fill="none" stroke="transparent" strokeWidth={9/zoom}/>
                 <polyline points={points} fill="none" stroke="#fff4ce" opacity=".85" strokeWidth={4*labelScale}/>
                 <polyline points={points} fill="none" stroke={color} strokeWidth={(selected?3:2.3)*labelScale}
-                  strokeDasharray={`${5*labelScale} ${2*labelScale}`} opacity={selected?1:0.85}/>
+                  strokeDasharray={movement.dash.map(n=>n*labelScale).join(' ')} opacity={selected?1:0.85}/>
                 {zoom>=2.5 && trail.points.slice(0,-1).map((p,i)=>
                   <circle key={i} cx={p.x} cy={p.y} r={2*labelScale} fill={color} stroke="#fff4ce" strokeWidth={labelScale}/>)}
                 {(zoom >= 1.5 || selected) && trail.milestones.map(m =>
@@ -1649,7 +1655,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     <title>{m.date} · {m.label}（地点示意）</title>
                   </path>)}
                 {u.moving && Math.hypot(u.x-prev.x,u.y-prev.y)>14*labelScale &&
-                  <path d="M-17 -4 L-11 0 L-17 4" transform={`translate(${u.x} ${u.y}) rotate(${angle}) scale(${labelScale})`}
+                  <path d={movement.arrow} transform={`translate(${u.x} ${u.y}) rotate(${angle}) scale(${labelScale})`}
                     fill="none" stroke={color} strokeWidth="2.6" strokeLinejoin="round"/>}
               </g>;
             })}
@@ -2440,6 +2446,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
         {layers.military && assaults.length>0 && <span>红色围弧 · 城市攻坚</span>}
+        {layers.military && visibleRegions.some(r=>r.breakoutAngle!==undefined && r.encircledLabel) && <span>缺口外箭头 · 突围方向</span>}
+        {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='pursuit') && <span>点划线 · 追击或追堵</span>}
+        {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='withdraw') && <span>短虚线 · 撤出</span>}
         {layers.military && hideBar.size>0 && <span>黄色弧段 · 阻援方向</span>}
         {layers.military && worldState.activeStageBattles.some(b=>b.kind==='blocking' && !hideBar.has(b.id)) && <span>黄色双平行线 · 阻援（垂直来援方向）</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}

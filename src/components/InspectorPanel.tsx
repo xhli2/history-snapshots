@@ -1,6 +1,6 @@
 import { eventReading } from '../engine/reading';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
-import { GUIDES, getGuide, stopIndex } from '../engine/guide';
+import { GUIDES, getGuide } from '../engine/guide';
 import { displayDate, records } from '../engine/unitHistory';
 import { UnitHistory, PersonUnits } from './UnitHistory';
 import type { Destination } from '../engine/navigation';
@@ -793,7 +793,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   }
                   const tour = getGuide(guideCampaignId);
                   const inTour = guiding && evt.id === tour.eventId && worldState.date < (evt.endDate ?? evt.date);
-                  const {unfolding, stages, text} = eventReading(evt,worldState.date);
+                  const {unfolding, stages, text} = eventReading(evt,worldState.date,worldState.activeStageBattles);
                   const isTheaterCapable = Boolean(evt.theaterCenterLonLat && evt.childStages?.length);
                   const isFocused = focusedCampaignId === evt.id;
 
@@ -809,7 +809,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
                       <div className="event-title">{evt.title}</div>
-                      <div className="event-summary">{inTour ? tour.stops[stopIndex(worldState.date, tour.stops)].text : text}</div>
+                      <div className="event-summary">{text}</div>
                       {unfolding && !inTour && <details className="life-notes" key={evt.id}>
                         <summary>完整历史回顾（含后续结果）</summary>
                         <p>{evt.summary}</p>

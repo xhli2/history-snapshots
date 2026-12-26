@@ -1,3 +1,4 @@
+import { dayActions } from './engine/reading';
 import { FirstVisit } from './components/FirstVisit';
 import { getGuide, guideNext, stopIndex } from './engine/guide';
 import { Explore } from './components/Explore';
@@ -370,7 +371,7 @@ export const App: React.FC = () => {
       {!guided && !isPlaying && !focusedCampaignId && <FirstVisit start={()=>startGuide('evt_1948_huaihai_stub')} />}
       <main className="app-main">
         <StrategyMap
-          guide={guided ? {index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,
+          guide={guided ? {date:currentDate,activity:focusedCampaign ? dayActions(focusedCampaign,currentDate,worldState.activeStageBattles) : [],index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,
             onExit:handleExitCampaign, onStep:i=>{setIsPlaying(false); resetDayFraction(); setFollow(true); setCurrentDate(stops[i].date);}
           } : null}
           destination={destination}

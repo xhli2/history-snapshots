@@ -208,7 +208,7 @@ try {
   assert.equal(unit('1947-05-05','cpc_xibei_1947').actionTrail,undefined)
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
   const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,supportFor,economyRecord,seatTrail,politicalStep} = await load('engine/life')
-  const {mapDetail,blockingSymbols} = await load('engine/mapLayout')
+  const {mapDetail,blockingSymbols,guideFrame,movementStyles} = await load('engine/mapLayout')
   assert.deepEqual([1,1.449,1.45,2.499,2.5,3.999,4,7.5].map(mapDetail),
     ['全国','全国','区域','区域','战区','战区','战术','战术'])
   for (const [date,arc] of [['1948-12-01','sdj_south_block'],['1948-10-12','ls_tashan_block']]) {
@@ -228,9 +228,18 @@ try {
     assert.equal(symbols(4).hideBar.size,0)
     assert.equal(symbols(1).hideArc.size,0)
   }
-  const {eventReading} = await load('engine/reading')
+  assert.deepEqual(guideFrame([{x:20,y:70},{x:40,y:30}],{x:1,y:1},{x:50,y:50},3),{x:60,y:0})
+  assert.deepEqual(guideFrame([],{x:1,y:1},{x:50,y:50},1),{x:0,y:0})
+  assert.equal(new Set(Object.values(movementStyles).map(m=>m.dash.join())).size,3)
+  const {eventReading,dayActions} = await load('engine/reading')
   const pjRead = dataset.events.find(e=>e.id==='evt_1948_pingjin')
   assert.equal(eventReading(pjRead,'1949-01-31').text,pjRead.summary)
+  for (const [date,expected] of [['1949-01-14','天津总攻'],['1949-01-20','北平和平谈判'],
+    ['1949-01-27','守军出城改编'],['1949-01-20','北平和平谈判']]) {
+    const onDay=state(date)
+    assert.ok(dayActions(pjRead,date,onDay.activeStageBattles).includes(expected),date)
+    assert.ok(eventReading(pjRead,date,onDay.activeStageBattles).text.includes(expected),date)
+  }
   const beforeTianjin = eventReading(pjRead,'1949-01-14')
   assert.ok(beforeTianjin.stages.every(s=>s.date<='1949-01-14'))
   assert.doesNotMatch(beforeTianjin.text,/北平和平解放|解放天津/)
@@ -294,6 +303,7 @@ try {
       assert.equal(stopIndex(stop.date,stops),i)
       const snapshot = state(stop.date)
       assert.ok(snapshot.regions[stop.region])
+      for (const region of stop.compareRegions??[]) assert.ok(snapshot.regions[region])
       if (stop.crossingId) assert.ok(snapshot.activeCrossings.some(p=>p.id===stop.crossingId))
       if (stop.battleStageId) assert.ok(snapshot.activeStageBattles.some(b=>b.stageId===stop.battleStageId))
       for (const id of stop.units) assert.ok(snapshot.units.find(u=>u.unit.id===id)?.active,id+' '+stop.date)

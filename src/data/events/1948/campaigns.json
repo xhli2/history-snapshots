@@ -987,6 +987,7 @@
       },
       {
         "id": "stage_pj_tanggu",
+        "actionLabel": "塘沽守军海撤",
         "date": "1949-01-16",
         "endDate": "1949-01-17",
         "title": "第四阶段：塘沽解放",
@@ -1010,6 +1011,7 @@
       },
       {
         "id": "stage_pj_bp_agreement",
+        "actionLabel": "北平和平谈判",
         "date": "1949-01-18",
         "endDate": "1949-01-21",
         "title": "第五阶段：北平和平协议签字",
@@ -1186,7 +1188,7 @@
             "unitId": "cpc_xibei_1948"
           }
         ],
-        "actionLabel": "瓦子街伏击"
+        "actionLabel": "瓦子街打援 · 伏击援军"
       },
       {
         "id": "stage_yc_yanan",

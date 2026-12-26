@@ -1496,3 +1496,8 @@ select {
   .campaign-focus-banner span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .campaign-focus-banner button {flex:none}
 }
+
+.guide-today {border-top:1px solid #526776;padding:6px 0 9px;font-size:12px;line-height:1.5;color:#e5eef4}
+.guide-today strong {color:#ffdb8b}
+.campaign-guide {max-height:calc(100% - 75px);overflow-y:auto}
+@media(max-width:720px) {.campaign-guide {max-height:58%}}

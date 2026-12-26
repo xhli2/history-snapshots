@@ -1,6 +1,7 @@
 export interface GuideStop {
   date: string;
   region: string;
+  compareRegions?: string[];
   crossingId?: string;
   battleStageId?: string;
   zoom: number;
@@ -27,7 +28,7 @@ const huaihaiStops: GuideStop[] = [
    text:'华东野战军在碾庄地区歼灭黄百韬兵团。留意徐州城点与外围的不同颜色，外围被围和部队入城相隔数日。',units:[east,'hu_huaihai_kmt_7']},
   {date:'1948-12-01',region:'xuzhou',zoom:3.4,title:'徐州易手',
    text:'国民党军主力撤离徐州，解放军先头部队进入城区。把视线转向西南，双堆集的战斗仍在进行。',units:[east,du]},
-  {date:'1948-12-04',region:'suxian',zoom:3.8,title:'两处包围同时存在',
+  {date:'1948-12-04',region:'suxian',compareRegions:['chenguanzhuang','shuangduiji'],zoom:3.8,title:'两处包围同时存在',
    text:'陈官庄在西北，双堆集在西南。杜聿明集团已被围，黄维兵团仍在双堆集。两处战场的行动相互配合。',units:[du,huang]},
   {date:'1948-12-15',region:'shuangduiji',zoom:6,title:'双堆集 · 黄维兵团',
    text:'中原野战军与华东野战军一部在双堆集歼灭黄维兵团。此时陈官庄方向仍以围困为主。',units:[central,huang]},
@@ -40,8 +41,10 @@ const huaihaiStops: GuideStop[] = [
 const liaoshenStops: GuideStop[] = [
   {date:'1948-09-12',region:'jinzhou',zoom:3.2,title:'北宁线与锦州',
    text:'沿北宁铁路从沈阳向西南看，锦州位于东北通往关内的铁路线上。东北野战军正向这一线展开，锦州仍由国民党军控制。',units:['ls_dongye','ls_kmt_fan']},
-  {date:'1948-10-10',region:'tashan',zoom:5.2,title:'塔山阻援',
+  {date:'1948-10-10',region:'tashan',zoom:6.8,title:'塔山阻援',
    text:'锦州西南的塔山一线拦住侯镜如东进兵团。阻援阵地和锦州攻坚是同一阶段里的两处战场。',units:['ls_dongye','ls_kmt_hou']},
+  {date:'1948-10-14',region:'jinzhou',compareRegions:['jinzhou','tashan'],zoom:6.8,title:'锦州总攻与塔山阻援',
+   text:'锦州方向开始总攻。向西南看，塔山的黄色双线标出阻援位置。两处行动同时进行，目标分别是攻城和拦截。',units:['ls_dongye','ls_kmt_hou','ls_kmt_fan']},
   {date:'1948-10-15',region:'jinzhou',zoom:4.2,title:'锦州解放',
    text:'10月15日攻克锦州，范汉杰集团被解决。东北国民党军经北宁线撤回关内的通道被封闭。',units:['ls_dongye','ls_kmt_fan']},
   {date:'1948-10-19',region:'changchun',zoom:3.6,title:'长春守军变化',
@@ -65,6 +68,8 @@ const pingjinStops: GuideStop[] = [
    text:'天津解放后，塘沽守军从港口海撤，解放军接收塘沽。海上通道被切断后，北平更难从海上出走。',units:['ls_dongye','pj_kmt_tanggu']},
   {date:'1949-01-21',region:'beiping',zoom:3.8,title:'北平和平协议',
    text:'1月21日双方签署和平解决北平问题的协议。协议签字和部队入城不是同一天。',units:['ls_dongye','pj_huabei','pj_kmt_fu']},
+  {date:'1949-01-22',region:'beiping',zoom:3.8,title:'守军陆续出城',
+   text:'北平守军开始分批出城，等候改编。对比城市控制点与部队状态，签署协议后，城点仍保持原来的颜色。',units:['pj_kmt_fu','pj_huabei']},
   {date:'1949-01-31',region:'beiping',zoom:3.4,title:'进驻北平',
    text:'1月31日解放军进驻北平，平津战役结束。回看新保安、张家口、天津和塘沽，各节点按各自日期生效。',units:['ls_dongye','pj_huabei']},
 ];

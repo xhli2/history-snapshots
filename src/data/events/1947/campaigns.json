@@ -476,6 +476,9 @@
     ],
     "milestone": true,
     "milestoneLabel": "跃进大别山",
+    "theaterCenterLonLat": [115.65, 31.25],
+    "theaterLabel": "鲁西南至大别山",
+    "theaterZoom": 2,
     "factionId": "cpc",
     "childStages": [
       {

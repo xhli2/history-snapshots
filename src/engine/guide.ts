@@ -91,11 +91,37 @@ const crossingStops: GuideStop[] = [
    text:'从昨天的堡镇向西看，今天的标记落在县城桥镇。6月2日，县城守军缴械，崇明全岛解放，渡江战役结束。',units:['dj_3ye_25_75']},
 ];
 
+const leapStops: GuideStop[] = [
+  {date:'1947-06-30',region:'handan',crossingId:'cp_yellow_river_lxn_1947',zoom:1,title:'从黄河找南进起点',
+   text:'晋冀鲁豫野战军主力渡过黄河，鲁西南战役展开。先看黄河与鲁西南的相对位置，渡口标记表示渡河区域。',units:['lxn_cpc_ld']},
+  {date:'1947-08-07',region:'dabieshan',compareRegions:['handan','dabieshan'],zoom:2,title:'邯郸至大别山的南北跨度',
+   text:'刘邓大军从鲁西南分路南进。图中把多路行动合成一条主力行程，不能由虚线推断各路部队的每日位置。',units:['unit_liu_deng']},
+  {date:'1947-08-23',region:'dabieshan',crossingId:'cp_ruhe_1947',zoom:4.6,title:'汝河与追堵方向',
+   text:'南进部队面临追堵，前方又有河流阻隔。沿主力行程看渡口，就能理解为什么能否及时渡河会影响后续机动。渡口符号只标示行动区域。',units:['unit_liu_deng','unit_kmt_central']},
+  {date:'1947-08-27',region:'dabieshan',zoom:3,title:'沿轨迹回看淮河',
+   text:'主力渡过淮河，进入大别山区。从南端回看已经走过的路线，留意黄河、汝河、淮河几处行动节点。',units:['unit_liu_deng']},
+  {date:'1947-09-25',region:'dabieshan',zoom:1,title:'回看战略位置的变化',
+   text:'从黄河渡口到大别山区，主力的活动范围从鲁西南向南延伸到鄂豫皖交界。进入山区与控制沿途全部城镇是两件事，地图分别记录行军和城点归属。',units:[]},
+];
+
+const mountainStops: GuideStop[] = [
+  {date:'1947-05-13',region:'menglianggu',zoom:1,title:'在鲁中找到孟良崮',
+   text:'先看济南和徐州之间的鲁中山区。华东野战军与国民党军在这里交战，接下来关注整编第74师与周边部队的相对位置。',units:['cpc_huanye_1947']},
+  {date:'1947-05-14',region:'menglianggu',zoom:2.8,title:'辨认双方主力',
+   text:'缩小观察范围，区分整编第74师和外围部队。图中部队标记用于识别参战关系，不能据此判断山头的实际控制范围。',units:['kmt_74_div']},
+  {date:'1947-05-15',region:'menglianggu',zoom:5.4,title:'看合围圈内外',
+   text:'整编第74师被围在孟良崮。圈内外的分隔说明它与外围部队的联系受到阻断，弧线没有标出各团的具体阵地。',units:['kmt_74_div','mlg_6col_cutoff']},
+  {date:'1947-05-16',region:'menglianggu',zoom:4.2,title:'对照合围和总攻',
+   text:'华东野战军发起总攻，整编第74师被歼。回看前一站，包围先限制了被围部队与外围的联系，攻山作战才决定了战果。',units:['cpc_huanye_1947']},
+];
+
 export const GUIDES: CampaignGuideDef[] = [
   { eventId: 'evt_1948_huaihai_stub', title: '淮海战役', stops: huaihaiStops },
   { eventId: 'evt_1948_liaoshen', title: '辽沈战役', stops: liaoshenStops },
   { eventId: 'evt_1948_pingjin', title: '平津战役', stops: pingjinStops },
   { eventId: 'evt_1949_crossing', title: '渡江战役', stops: crossingStops },
+  { eventId: 'evt_1947_dabieshan_leap', title: '千里跃进大别山', stops: leapStops },
+  { eventId: 'evt_1947_menglianggu', title: '孟良崮战役', stops: mountainStops },
 ];
 
 export const guideEvent = 'evt_1948_huaihai_stub';

@@ -444,8 +444,11 @@ try {
   assert.equal(state('1949-09-04').regions.xining.activeGarrisons[0].factionId, 'kmt')
   assert.ok(dataset.regions.find(r => r.id === 'chengnanzhuang').sources.length > 0)
   assert.ok(dataset.units.filter(u => u.initialTroopsWan == null).every(u => /未量化|保持空值/.test(u.confidenceNote || '')))
-  assert.equal(GUIDES.length, 4)
-  assert.ok(GUIDES.every(g => g.stops.length >= 5 && g.stops.length <= 8))
+  assert.deepEqual(GUIDES.map(g=>g.stops.length),[8,7,8,7,5,4])
+  for (const guide of GUIDES) {
+    assert.equal(new Set(guide.stops.map(s=>s.date)).size,guide.stops.length)
+    for (const stop of guide.stops) assert.notEqual(stop.title,stop.text)
+  }
   const mapAngle = (from, to) => {
     const a = projectLonLat(from), b = projectLonLat(to)
     let deg = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI

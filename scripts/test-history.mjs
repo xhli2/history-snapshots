@@ -290,6 +290,18 @@ try {
   for (const day of ['05','04','03']) assert.deepEqual(kindsOn('1949-11-'+day,'stage_db_land'),[day==='03'?'landing':'engage'])
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
   const {civicLink,lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,supportFor,economyRecord,seatTrail,politicalStep} = await load('engine/life')
+  const {supportDirections,railwayEntry,totals}=await load('engine/support')
+  assert.equal(railwayEntry.date,'1948-11-16')
+  assert.equal(totals.date,'1949-01-10')
+  const theatre=state('1948-11-16').regions
+  for (const z of [1,1.44,1.45,1.56,2.6,2.8,4,4.2,4.21,6]) {
+    const routes=supportDirections(theatre,z)
+    assert.equal(routes.length,z>=1.45 && z<=4.2 ? 2 : 0)
+    for(const {point,end,angle} of routes) {
+      assert.ok(Number.isFinite(angle) && point.x>end.x && end.x>theatre.xuzhou.x)
+      assert.ok(Math.hypot(point.x-end.x,point.y-end.y)>10)
+    }
+  }
   const {hotspotLabels,campaignBattles}=await load('engine/mapLayout')
   for (const scale of [.2,.5,1,1.45]) {
     const allow=hotspotLabels(scale)

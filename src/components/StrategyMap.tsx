@@ -1,6 +1,7 @@
 import { activeParent } from '../engine/command';
+import { railwayEntry, supportDirections } from '../engine/support';
 import { SupportFlow } from './SupportFlow';
-import { supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
+import { type LifeEntry, supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
 import { sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
@@ -118,6 +119,7 @@ interface StrategyMapProps {
   onSelectRegion: (regionId: string) => void;
   onSelectUnit: (unitId: string) => void;
   onSelectRailway: (railwayId: string | null) => void;
+  onLifeEntry: (item:LifeEntry)=>void;
   onCivicEvent: (id:string)=>void;
   onPauseReading: ()=>void;
   onOpenEventsForRegion: (regionId: string) => void;
@@ -267,15 +269,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   onSelectRegion,
   onSelectUnit,
   onSelectRailway,
-  onCivicEvent, onPauseReading, onOpenEventsForRegion,
+  onLifeEntry, onCivicEvent, onPauseReading, onOpenEventsForRegion,
   focusedCampaign,
   onEnterCampaign,
   onExitCampaign,
   showPatchPreview,
   highlightedUnitIds,
 }) => {
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(restoredCamera?.zoom ?? 1);
+  const [pan, setPan] = useState(restoredCamera?.pan ?? { x: 0, y: 0 });
   const [hoveredRegionId, setHoveredRegionId] = useState<string | null>(null);
   const [hoveredRailwayId, setHoveredRailwayId] = useState<string | null>(null);
   const [hoveredUnitId, setHoveredUnitId] = useState<string | null>(null);
@@ -745,6 +747,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const [moreLayers,setMoreLayers] = useState(false);
   const [openSnapshot, setOpenSnapshot] = useState('');
   const supportPlan = layers.policy && supportFor(worldState.activeEvents,worldState.date);
+  const [supportOpen,setSupportOpen]=useState(false);
+  const supportVisible=!!supportPlan && (!focusedCampaign || focusedCampaign.id===supportPlan.eventId);
+  const routes=useMemo(()=>supportVisible ? supportDirections(worldState.regions,zoom) : [],
+    [supportVisible,worldState.regions,zoom]);
+  useEffect(()=>{if(!supportVisible) setSupportOpen(false)},[supportVisible]);
   const economy = economyRecord(worldState.date);
   const [showEconomy, setShowEconomy] = useState(false);
   useEffect(()=>setShowEconomy(false),[layers.policy,worldState.date]);
@@ -761,7 +768,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
+  const { rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
     const { reserve, place } = labelSpace(labelScale);
     if (bannerBox) reserve({x:cxView+(bannerBox.x-cxView-pan.x)/zoom,y:cyView+(bannerBox.y-cyView-pan.y)/zoom},
       bannerBox.w/(zoom*labelScale),bannerBox.h/(zoom*labelScale));
@@ -839,6 +846,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const offset = place(mid,w,7,[[0,-16],[0,17],[w+22,-14],[-w-22,14],[0,33]]);
       if (offset) blockadeOffsets.set(line.id,offset);
     }
+    const supportOffset=routes.length && snapshot?.topic!=='logistics'
+      ? place(worldState.regions.xuzhou,49,10,[[-77,-25],[-84,22],[76,32],[75,-32],[-30,-65],[35,-66],[-106,0],[105,0],
+        ...[75,92,110,128].flatMap(d=>[[d,-52],[-d,52],[-d,-52],[d,52],[d,0],[-d,0]])]) : undefined;
     const snapshotOffset = snapshotPoint && place(snapshotPoint, 53, 10,
       [[74,-30],[-74,-30],[74,30],[-74,30],[0,-46],[0,46],[86,-58],[-86,-58]]);
     const civicPins = showCivic ? civicMarkers(worldState.activeEvents,worldState.date).flatMap(pin=>{
@@ -949,8 +959,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     for (const u of counters) {
       if (unitOffsets.has(u.unit.id) && !allow(u,mapUnitName(u))) unitOffsets.delete(u.unit.id);
     }
-    return { pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,bannerBox]);
+    const rearLabels=routes.map(({point})=>place(point,22,9,[[0,-18],[0,18],[32,0],[-32,0],[24,-18],[-24,18]]));
+    return { rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,bannerBox,routes]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -1261,6 +1272,27 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               {contact.added && <path data-contact="added" d={contact.added} stroke="#ad4611" strokeWidth={2.6} strokeDasharray="6 4" vectorEffect="non-scaling-stroke"/>}
             </g>
           )}
+          {routes.length>0 && <g data-support="directions" pointerEvents="none">
+            {routes.map(({point,end,angle,name},i)=>{
+              const line='M'+point.x+' '+point.y+'L'+end.x+' '+end.y;
+              const off=rearLabels[i];
+              return <g key={name} data-rear={name}>
+                <path d={line} stroke="#1c5659" strokeOpacity=".55" strokeWidth={3.6*labelScale}/>
+                <path d={line} stroke="#98f1e9" strokeOpacity=".88" strokeWidth={2*labelScale}
+                  strokeDasharray={6*labelScale+' '+4*labelScale} className="support-map-line"
+                  style={{'--flow-distance':-20*labelScale} as React.CSSProperties}/>
+                <path transform={`translate(${end.x} ${end.y}) rotate(${angle}) scale(${labelScale})`}
+                  d="M2 0L-8 -4L-6 0L-8 4Z" stroke="#285453" strokeWidth="1.2" fill="#a1f7ed"/>
+                <g transform={`translate(${point.x} ${point.y}) scale(${labelScale})`}>
+                  <circle r="4" fill="#a1f7ed" stroke="#23494b" strokeWidth="1.6"/>
+                  {off && <g transform={`translate(${off.join(' ')})`}>
+                    <rect x="-21" y="-8" width="42" height="16" rx="3" fill="#164449" opacity=".92"/>
+                    <text fill="#bcfff9" textAnchor="middle" y="3.4" fontSize="10">{name}</text>
+                  </g>}
+                </g>
+              </g>;
+            })}
+          </g>}
           {/* Clickable & Hoverable Trunk Railways */}
           {layers.transport && (
             <g className="layer-railways">
@@ -2323,6 +2355,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   );
               })}
             </g>}
+          {supportOffset && <g data-topic="logistics" role="button" tabIndex={0} aria-label="支前 · 双向运输"
+            aria-expanded={supportOpen} cursor="pointer" onMouseDown={e=>e.stopPropagation()}
+            onClick={e=>{e.stopPropagation();setSupportOpen(!supportOpen)}}
+            onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();setSupportOpen(!supportOpen)}}}
+            transform={`translate(${worldState.regions.xuzhou.x} ${worldState.regions.xuzhou.y}) scale(${labelScale}) translate(${supportOffset.join(' ')})`}>
+            <rect x="-48" y="-9" width="96" height="18" rx="4" fill="#163c44" stroke="#a6f9ed"/>
+            <text textAnchor="middle" y="3" fontSize="9" fill="#bcfff9">支前 · 双向运输</text>
+          </g>}
           {snapshot && snapshotPoint && snapshotOffset && (
             <g transform={`translate(${snapshotPoint.x} ${snapshotPoint.y}) scale(${labelScale})`} data-topic={snapshot.topic ?? 'talks'}>
               <line x2={snapshotOffset[0]} y2={snapshotOffset[1]} stroke="#154950" strokeWidth={1.3} pointerEvents="none"/>
@@ -2614,7 +2654,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           ))}
         </g>
       </svg>
-      {supportPlan && (!focusedCampaign || focusedCampaign.id===supportPlan.eventId) && !tactical && <SupportFlow key={supportPlan.eventId} plan={supportPlan} playing={isPlaying}/>}
+      {supportPlan && supportVisible && <SupportFlow plan={supportPlan} playing={isPlaying} date={worldState.date}
+        open={supportOpen} setOpen={setSupportOpen} visit={()=>{setSupportOpen(false);onLifeEntry(railwayEntry)}}/>}
       <div className="map-key">
         <span><select className="zoom-choice" aria-label="地图缩放档位" value={zoom} onChange={e=>adjustZoom(Number(e.target.value)/zoom)}>
           {!zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {Math.round(zoom*100)}%</option>}
@@ -2622,6 +2663,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         </select> · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
         {layers.zones && visibleRegions.some(r=>(r.region.id===hoveredRegionId || r.region.id===selectedRegionId) && r.activeGarrisons.some(g=>g.factionId!==r.pointOwner)) && <span>驻 · 城点驻控与驻军所属不同</span>}
         {layers.military && localBattle && <span className="map-action-date">{localBattle.label} · {mapPeriod(localBattle.date,localBattle.endDate,worldState.date)}</span>}
+        {routes.length>0 && <button type="button" className="support-key" aria-expanded={supportOpen}
+          onClick={()=>setSupportOpen(!supportOpen)}>{supportOffset || (snapshot?.topic==='logistics' && snapshotOffset) ? '' : '支前 · 双向运输　'}青箭头为前送大方向示意，非具体线路</button>}
         {routeStops.length>0 && <div className="route-inspector" aria-label="已到达的行动节点">
           {routeStops.slice(detail==='全国' ? -1 : detail==='区域' ? -2 : -3).map(m=><div key={m.unitId+m.date}>
             <button type="button" title="在战术视角定位，保留当前日期" onClick={()=>inspectRoutePoint(m)}>◆ {m.date.slice(5)} {m.label}</button>

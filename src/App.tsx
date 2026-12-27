@@ -1,6 +1,7 @@
 import { Compare,type CompareMode } from './components/Compare';
 import { Reading, stories } from './components/Story';
 import { FirstVisit } from './components/FirstVisit';
+import type { LifeEntry } from './engine/life';
 import { getGuide, guideNext, stopIndex } from './engine/guide';
 import { Explore } from './components/Explore';
 import { initialDestination, progressKey, shareURL, type Destination } from './engine/navigation';
@@ -406,6 +407,13 @@ export const App: React.FC = () => {
     setInspectorOpen(true);
   };
 
+  function visitLifeEntry(item:LifeEntry) {
+    navigate({kind:'region',id:item.region,date:item.date},true);
+    setInspectorTab('event');
+    setSelectedRailwayId(item.railway ?? null);
+    setLayers(prev=>({...prev,transport:!!item.railway || prev.transport,policy:'kind' in item || !!item.topic || prev.policy}));
+  }
+
   function startGuide(campaignId = activeGuide.eventId) {
     const nextGuide = getGuide(campaignId);
     navigate({kind:'event',id:nextGuide.eventId,date:nextGuide.stops[0].date});
@@ -466,6 +474,7 @@ export const App: React.FC = () => {
           onSelectUnit={handleSelectUnit}
           onSelectRailway={setSelectedRailwayId}
           onOpenEventsForRegion={handleOpenEventsForRegion}
+          onLifeEntry={visitLifeEntry}
           onCivicEvent={id=>navigate({kind:'event',id,date:currentDate},true)}
           onPauseReading={()=>setIsPlaying(false)}
           focusedCampaign={focusedCampaign}
@@ -479,12 +488,7 @@ export const App: React.FC = () => {
           <Reading.Provider value={{compare,jump:(id,date)=>navigate({kind:'event',id,date},true),reviewId,review:id=>{setIsPlaying(false);setReviewId(id)}}}>
           <InspectorPanel
             onPrevious={historyStack.length ? previous : undefined}
-            onLifeEntry={item=>{
-              navigate({kind:'region',id:item.region,date:item.date},true);
-              setInspectorTab('event');
-              setSelectedRailwayId(item.railway ?? null);
-              setLayers(prev=>({...prev,transport:!!item.railway || prev.transport,policy:'kind' in item || !!item.topic || prev.policy}));
-            }}
+            onLifeEntry={visitLifeEntry}
             onStartGuide={startGuide}
             guiding={guided}
             guideCampaignId={guideCampaignId}

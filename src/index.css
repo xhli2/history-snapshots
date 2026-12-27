@@ -1589,3 +1589,16 @@ select {
 
 .zoom-choice {pointer-events:auto;cursor:pointer;font:inherit;font-weight:700;color:#ffdc91;border:1px solid #6c6147;border-radius:3px;background:#1b2b38;padding:2px 3px}
 .zoom-choice:hover,.zoom-choice:focus-visible {border-color:#ffdf99}
+
+.support-key {pointer-events:auto;text-align:left;font:inherit;color:#a1f7ed;background:none;border:0;padding:1px 0;cursor:pointer}
+.support-key:hover {text-decoration:underline}
+.support-flow .related-btn {margin-top:4px}
+@media (prefers-reduced-motion:no-preference){
+  .support-map-line {animation:supply-dash 3s linear infinite}
+}
+@keyframes supply-dash {to{stroke-dashoffset:var(--flow-distance)}}
+
+.support-record {margin:8px 0;padding:8px 10px;border-left:2px solid #75cabb;background:#172e35;font-size:11px;line-height:1.6;color:#d3e5e8}
+.support-record strong,.support-record a {color:#a4ede4}
+.support-record p {margin:4px 0}
+.support-record button {display:block;margin-top:5px}

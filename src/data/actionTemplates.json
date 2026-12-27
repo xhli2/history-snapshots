@@ -954,5 +954,214 @@
         "label": "洛阳攻坚"
       }
     ]
+  },
+  {
+    "eventId": "evt_1946_suzhong",
+    "stageId": "stage_sz_taixing",
+    "actions": [
+      {
+        "template": "point",
+        "units": [],
+        "label": "宣泰与如南作战"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1946_suzhong",
+    "stageId": "stage_sz_ruhuang",
+    "actions": [
+      {
+        "template": "point",
+        "units": [],
+        "label": "如黄路作战"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_shijiazhuang",
+    "stageId": "stage_qfd",
+    "actions": [
+      {
+        "template": "point",
+        "units": [],
+        "label": "清风店合围"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_shijiazhuang",
+    "stageId": "stage_sjz",
+    "actions": [
+      {
+        "template": "point",
+        "units": [],
+        "label": "石家庄攻坚"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_yichuan",
+    "stageId": "stage_yc_wazijie",
+    "actions": [
+      {
+        "template": "point",
+        "units": [],
+        "label": "瓦子街阻援"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_yichuan",
+    "stageId": "stage_yc_yanan",
+    "actions": [
+      {
+        "template": "point",
+        "units": [],
+        "label": "延安方向行动"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_yudong",
+    "stageId": "stage_yd_kaifeng",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "yd_cpc_huanye"
+        ],
+        "label": "开封攻坚"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_zhengzhou_kaifeng",
+    "stageId": "stage_zz_1948",
+    "actions": [
+      {
+        "template": "point",
+        "units": [],
+        "label": "郑州方向行动"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_zhengzhou_kaifeng",
+    "stageId": "stage_kf_1948",
+    "actions": [
+      {
+        "template": "point",
+        "units": [],
+        "label": "开封方向行动"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_crossing",
+    "stageId": "stage_dj_shanghai",
+    "actions": [
+      {
+        "template": "objective",
+        "units": [
+          "dj_3ye",
+          "sh_3ye_pincer"
+        ],
+        "label": "淞沪方向行动"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_kunming_defense",
+    "stageId": "stage_km_def_prelude",
+    "actions": [
+      {
+        "template": "engage",
+        "units": [
+          "km_kmt_luhan",
+          "km_cpc_bianzong"
+        ],
+        "targets": [
+          "km_kmt_8",
+          "km_kmt_26"
+        ],
+        "label": "昆明外围交战"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_kunming_defense",
+    "stageId": "stage_km_def_relief",
+    "actions": [
+      {
+        "template": "objective",
+        "units": [
+          "km_kmt_luhan",
+          "km_cpc_49div",
+          "km_cpc_bianzong"
+        ],
+        "label": "昆明方向驰援"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_chengdu",
+    "stageId": "stage_sw_chengdu",
+    "actions": [
+      {
+        "template": "objective",
+        "units": [
+          "sw_2ye",
+          "sw_1ye_south",
+          "sw_2ye_cut_yunnan"
+        ],
+        "label": "成都方向行动"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_shanghai_campaign",
+    "stageId": "stage_sh_wusongkou",
+    "actions": [
+      {
+        "template": "engage",
+        "units": [
+          "sh_3ye_pincer"
+        ],
+        "targets": [
+          "sh_kmt_retreat"
+        ],
+        "label": "吴淞口作战"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_shanghai_campaign",
+    "stageId": "stage_sh_takeover",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "sh_3ye_pincer"
+        ],
+        "targets": [
+          "sh_kmt_eliminated",
+          "sh_kmt_disarmed"
+        ],
+        "label": "上海市区攻坚"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_crossing",
+    "stageId": "stage_dj_wuhan",
+    "actions": [
+      {
+        "template": "objective",
+        "units": [
+          "dj_4ye"
+        ],
+        "label": "武汉方向推进"
+      }
+    ]
   }
 ]

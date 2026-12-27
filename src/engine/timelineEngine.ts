@@ -760,7 +760,7 @@ export function computeWorldState(
           const first = action.from ?? st.date;
           const last = action.to ?? st.endDate ?? evt.endDate ?? first;
           const result = !blocking && targetDate >= (st.resultDate ?? st.endDate ?? evt.endDate ?? st.date);
-          const kind = action.template === 'sail' || action.template === 'landing' ? action.template
+          const kind = action.template==='objective' ? 'objective' : action.template === 'sail' || action.template === 'landing' ? action.template
             : action.template === 'point' ? action.siteKind ?? st.battleMarker?.kind ?? 'arrival' : action.template === 'engage' ? 'engage'
             : action.template === 'withdraw' ? 'retreat' : action.template === 'handover' ? 'peaceful'
             : blocking ? 'blocking' : action.template === 'assault' ? 'assault' : 'siege';
@@ -772,6 +772,7 @@ export function computeWorldState(
             factionId:unitMap[action.units[0]]?.currentFactionId ?? evt.factionId,
             progress:Math.min(1,(daysBetween(first,targetDate)+frac)/Math.max(1,daysBetween(first,last))),
             actors:action.units,targets:action.targets,
+            siteOnly:action.template==='point' && !st.battleMarker && !action.siteKind,
           });
         }
       } else if (st.battleMarker) {
@@ -792,8 +793,14 @@ export function computeWorldState(
             stageId: st.id,
             x: pt.x,
             y: pt.y,
+            fromMarker:true,
+            actors:st.unitIds,
+            targets:st.targetUnitIds,
             kind: bm.kind,
-            label: resultVisible ? bm.label : st.actionLabel ?? bm.label,
+            label: resultVisible ? bm.label : st.actionLabel ?? ({
+              stage_cc1:'长春作战', stage_cc_fall:'长春撤防', stage_ya_evacuate:'延安方向行动',
+              stage_tb_17:'协议磋商', stage_tb_return:'返程途中',stage_gx_pursuit:'桂南追击'
+            } as Record<string,string>)[st.id] ?? bm.label,
             eliminatedNote: resultVisible ? bm.eliminatedNote : undefined,
             factionId: bm.factionId ?? evt.factionId,
             date: st.date,

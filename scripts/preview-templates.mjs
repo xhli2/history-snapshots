@@ -58,12 +58,14 @@ for (const {eventId,stageId,actions} of plans) {
       if (ids !== undefined) assert.ok(Array.isArray(ids) && new Set(ids).size===ids.length,'引用必须为不重复的数组')
     }
     if (live) {
-      assert.ok(['march','pursuit','cross','siege','assault','blocking','withdraw','handover','engage','point','sail','landing'].includes(action.template) && !action.review,'未接入或待核模板')
+      assert.ok(['objective','march','pursuit','cross','siege','assault','blocking','withdraw','handover','engage','point','sail','landing'].includes(action.template) && !action.review,'未接入或待核模板')
       if (!['march','pursuit'].includes(action.template)) assert.ok(stageId,'须绑定战役阶段')
       if (['sail','landing'].includes(action.template)) {
         assert.ok((action.unitAnchor || stage.battleMarker?.lonLat) && !action.region,'渡海或登陆须沿用已有事件坐标')
         assert.ok(action.units?.every(id=>stage.unitIds?.includes(id)),'须核对参战部队与阶段记录')
       }
+      if (action.template==='objective') assert.ok(stage.regionId && !action.region &&
+        action.units.every(id=>stage.unitIds?.includes(id)), '目标区域和部队须来自阶段')
       if (action.template==='siege') {
         assert.ok(event.patches.encirclement && stage.regionId && !action.region,'合围需有包围配置，目标沿用阶段地点')
       }

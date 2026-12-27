@@ -826,7 +826,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     if (layers.military) for (const b of [...mapBattles].sort((a,b)=>Number(!!b.eliminatedNote)-Number(!!a.eliminatedNote))) {
       const near=shownBattles.filter(p=>Math.hypot(p.x-b.x,p.y-b.y)<14*labelScale);
       if (near.length>=2 || near.some(p=>p.label===b.label)) continue;
-      if (b.actors && b.kind==='siege' && !b.eliminatedNote && detail !== '区域') continue;
+      if (!b.fromMarker && b.actors && b.kind==='siege' && !b.eliminatedNote && detail !== '区域') continue;
       reserve(b, 11, 11);
       if (detail === '全国' && !b.eliminatedNote && b.kind !== 'peaceful') continue;
       const w = Math.max(27, (b.label.length + (b.eliminatedNote ? b.eliminatedNote.length + 3 : 0))*4.6 + 7);
@@ -2344,7 +2344,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {layers.military && mapBattles && mapBattles.length > 0 && (
             <g className="layer-stage-battles" style={{ pointerEvents: 'none' }}>
               {mapBattles.map((sb) => {
-                const compactSiege = sb.actors && sb.kind==='siege' && !sb.eliminatedNote;
+                const compactSiege = !sb.fromMarker && sb.actors && sb.kind==='siege' && !sb.eliminatedNote;
                 if (compactSiege && detail !== '区域') return null;
                 const isPeace = sb.kind === 'peaceful' || sb.kind === 'arrival';
                 const isRetreat = sb.kind === 'retreat';
@@ -2373,7 +2373,17 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 return (
                   <g key={sb.id} data-stage={sb.stageId} data-action-kind={sb.kind} transform={`translate(${sb.x.toFixed(1)}, ${sb.y.toFixed(1)}) scale(${labelScale})`}>
                     <title>{`${sb.label}${sb.eliminatedNote ? `（${sb.eliminatedNote}）` : ''} · ${mapPeriod(sb.date,sb.endDate,worldState.date)}`}</title>
-                    {compactSiege || hideBar.has(sb.id) ? null : sb.kind==='sail' ? (
+                    {compactSiege || hideBar.has(sb.id) ? null : sb.kind==='objective' ? (
+                      <g fill="none" strokeLinecap="round">
+                        <circle r={9} stroke="#ffedc4" strokeWidth="4"/>
+                        <circle r={9} stroke="#674515" strokeWidth="2" strokeDasharray="5 4"/>
+                      </g>
+                    ) : sb.siteOnly ? (
+                      <g stroke="#233644" fill="none">
+                        <rect x="-7" y="-7" width="14" height="14" stroke="#fff3ca" strokeWidth="4"/>
+                        <rect x="-7" y="-7" width="14" height="14" strokeWidth="2"/>
+                      </g>
+                    ) : sb.kind==='sail' ? (
                       <g fill="#163e52" stroke="#a6f2ff" strokeWidth="1.6">
                         <circle className="crossing-ripple" r="12" fill="none" />
                         <path d="M-10 -2H10L5 4H-6Z M-4 -2V-7H3V-2"/>
@@ -2638,6 +2648,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               ? '行动关联 · ' + localBattle.actors.map(id=>unitById.get(id)?.currentName).filter(Boolean).slice(0,3).join('、')
               : '仅标行动地点，未定位参战分队'}</span>}
         </>}
+        {layers.military && mapBattles.some(b=>b.kind==='objective') && <span>虚圈 · 行动目标，不表示已到达</span>}
+        {layers.military && mapBattles.some(b=>b.siteOnly) && <span>□ 行动地点 · 无部队定位</span>}
         {layers.military && mapBattles.some(b=>b.kind==='engage') && <span>相向折线 · 交战</span>}
         {layers.military && siege && <span>红色实弧 · 围攻方向</span>}
         {layers.military && (blockingArc || blockingBar) && <span>阻援 · {[blockingArc && '金色弧段示方向', blockingBar && '金色双杠示位置'].filter(Boolean).join('，')}</span>}

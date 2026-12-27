@@ -1,4 +1,5 @@
 {
+  "objective": {"name":"行动方向","requires":"site","overview":"目标地区","detail":"关联部队，未推断到达时间"},
   "sail": {
     "name": "渡海",
     "requires": "site",

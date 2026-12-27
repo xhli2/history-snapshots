@@ -148,6 +148,8 @@ export interface StageBattleMarker {
 }
 
 export interface ActiveStageBattle {
+  siteOnly?: boolean;
+  fromMarker?: boolean;
   actors?: string[];
   targets?: string[];
   id: string;
@@ -155,7 +157,7 @@ export interface ActiveStageBattle {
   stageId: string;
   x: number;
   y: number;
-  kind: StageBattleKind | 'sail' | 'blocking' | 'assault' | 'engage';
+  kind: StageBattleKind | 'objective' | 'sail' | 'blocking' | 'assault' | 'engage';
   label: string;
   eliminatedNote?: string;
   factionId?: FactionId;

@@ -335,6 +335,11 @@ try {
   }
   assert.equal(yangshan(13),undefined)
   assert.equal(yangshan(29),undefined)
+  const concurrent=state('1949-05-24').activeStageBattles
+  const shanghai=b=>['stage_dj_shanghai','stage_sh_takeover'].includes(b.stageId)
+  assert.deepEqual(campaignBattles(concurrent).filter(shanghai).map(b=>b.kind),['assault'])
+  assert.deepEqual(campaignBattles(concurrent,'evt_1949_crossing').filter(shanghai).map(b=>b.kind),['objective'])
+  assert.ok(state('1947-10-20').activeStageBattles.some(b=>b.siteOnly && b.stageId==='stage_qfd' && !b.actors.length))
   const legs=[{x:0,y:0},{x:0,y:5},{x:-60,y:5}]
   assert.deepEqual(routeDirections(legs,1),[{x:-30,y:5,angle:180}])
   assert.deepEqual(routeDirections(legs,2),[])

@@ -144,5 +144,10 @@ export function hotspotLabels(scale:number) {
 }
 
 export function campaignBattles(battles:ActiveStageBattle[], focus?:string) {
-  return focus ? battles.filter(b=>b.eventId===focus) : battles;
+  if (focus) return battles.filter(b=>b.eventId===focus);
+  // Prefer the local, later phase when a larger campaign covers the same city.
+  const overlaps=(b:ActiveStageBattle)=>b.kind==='objective' && battles.some(other=>
+    other.eventId!==b.eventId && other.x===b.x && other.y===b.y && other.kind!=='objective' && !other.siteOnly);
+  return battles.some(overlaps) ? battles.filter(b=>!overlaps(b)) : battles;
+
 }

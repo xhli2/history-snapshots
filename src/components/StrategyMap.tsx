@@ -471,6 +471,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       line,
       segments: line.segments.map((seg) => ({
         ...seg,
+        projected: seg.coords.map(p=>projectLonLat(p,DEFAULT_CHINA_PROJECTION)),
         d: lineToSvgPath(seg.coords, DEFAULT_CHINA_PROJECTION),
       })),
     }));
@@ -909,7 +910,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     if (zoom < 2.2) {
       // Place banners last so cities and military actions keep their positions.
       if (layers.transport) for (const line of projectedRailLines) for (const seg of line.segments) {
-        const pts=seg.coords.map(p=>projectLonLat(p,DEFAULT_CHINA_PROJECTION));
+        const pts=seg.projected;
         for (let i=1; i<pts.length; i++) {
           const a=pts[i-1], b=pts[i];
           const steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(12*labelScale)));

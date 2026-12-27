@@ -66,6 +66,19 @@ try {
     assert.deepEqual(layout.place(anchor,15,6,[[0,0],[0,20]]),[0,20])
     assert.equal(layout.place(anchor,15,6,[[0,20]]),undefined)
   }
+  // Compare the indexed layout against exhaustive checks across row boundaries.
+  for (const scale of [.23,1,1.45]) {
+    const space=labelSpace(scale), boxes=[]
+    for (let i=0;i<480;i++) {
+      const p={x:(i*47)%513-202,y:(i*31)%239-121}
+      const w=i%41+4,h=i%17+3
+      const options=[[0,0],[12,-24],[-32,18],[0,47]]
+      const expected=options.find(([dx,dy])=>!boxes.some(b=>
+        Math.abs(p.x/scale+dx-b.x)<b.w+w+1 && Math.abs(p.y/scale+dy-b.y)<b.h+h+1))
+      assert.deepEqual(space.place(p,w,h,options),expected)
+      if (expected) boxes.push({x:p.x/scale+expected[0],y:p.y/scale+expected[1],w,h})
+    }
+  }
   const { computeVoronoiCells, contactPath } = await load('engine/voronoi')
   const sites = [{ id:'a', x:20, y:50 }, { id:'b', x:80, y:50 }]
   const owners = { a:{surfaceOwner:'cpc'}, b:{surfaceOwner:'kmt'} }

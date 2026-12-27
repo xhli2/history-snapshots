@@ -9,15 +9,31 @@ export function anchoredPan(pan: Point, anchor: Point, ratio: number): Point {
 
 // All boxes use half extents in the unscaled label coordinate system.
 export function labelSpace(scale: number) {
-  const boxes: { x:number; y:number; w:number; h:number }[] = [];
-  function reserve(pt: Point, w: number, h: number, dx = 0, dy = 0) {
-    boxes.push({ x: pt.x / scale + dx, y: pt.y / scale + dy, w, h });
+  // Only compare labels in overlapping horizontal strips. Keep the exact box
+  // test so bin boundaries do not change placement or the one-pixel gutter.
+  type Box = {x:number;y:number;w:number;h:number};
+  const rows = new Map<number,Box[]>();
+  const row = (y:number)=>Math.floor(y/32);
+  function reserve(pt:Point,w:number,h:number,dx=0,dy=0) {
+    const box={x:pt.x/scale+dx,y:pt.y/scale+dy,w,h};
+    for (let i=row(box.y-h); i<=row(box.y+h); i++) {
+      const band=rows.get(i);
+      if (band) band.push(box);
+      else rows.set(i,[box]);
+    }
+  }
+  function overlaps(x:number,y:number,w:number,h:number) {
+    for (let i=row(y-h-1); i<=row(y+h+1); i++) {
+      const band=rows.get(i);
+      if (band?.some(b=>Math.abs(x-b.x)<b.w+w+1 && Math.abs(y-b.y)<b.h+h+1)) return true;
+    }
+    return false;
   }
   function place(pt: Point, w: number, h: number, candidates: number[][]) {
     for (const offset of candidates) {
       const [dx, dy] = offset;
       const x = pt.x / scale + dx, y = pt.y / scale + dy;
-      if (boxes.some(b => Math.abs(x-b.x) < b.w+w+1 && Math.abs(y-b.y) < b.h+h+1)) continue;
+      if (overlaps(x,y,w,h)) continue;
       reserve(pt, w, h, dx, dy);
       return offset;
     }

@@ -144,6 +144,14 @@ git tag --sort=-version:refname
 
 查证前先用 `npm run history -- 检索词` 搜本地。联网补查后可运行 `npm run history -- --save "标题" "https://example.org/source" "关键词" "查证摘要"`，写入 `history-local/research/`。只保存明确录入的资料，不读取浏览器历史。重新生成项目索引不会改动 research、notes。
 
+## v0.54.4 路线史料与攻坚回放
+
+从战役卡跳转后，点右栏顶部的“返回上一事件”恢复原来的日期和视角。普通事件在结束前只显示起始时间。驻地与估算距离保持在同一行。
+
+- 选择 [转战陕北](https://xhli2.github.io/history-snapshots/?date=1947-04-14&event=evt_1947_yanan_withdraw)，倒拖到 4 月 13 日，对照羊马河节点的出现时间。
+- [羊山集](https://xhli2.github.io/history-snapshots/?date=1947-07-20&event=evt_1947_luxinan)与[洛阳](https://xhli2.github.io/history-snapshots/?date=1948-03-10&event=evt_1948_luoyang)使用攻坚动画，战果在相应日期显示。
+- 12 段路线中，9 段附有可核日期的行动节点。其余 3 段在行动结束日提供背景链接。◆ 说明行动有出处，路线与每日位置均为示意。详见[逐段核查表](docs/ACTION-COVERAGE.md)。
+
 ## v0.53.4 地图路线与事件阅读
 
 - 全国图上的虚线表示已走路线。长路线用箭头提示方向，当前机动段保留流动效果。放大后可点 ◆ 查阅节点出处。坐标为教学示意。

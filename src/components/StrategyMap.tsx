@@ -1663,6 +1663,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 <polyline points={points} fill="none" stroke="transparent" strokeWidth={9/zoom}/>
                 <polyline points={points} fill="none" stroke="#fff4ce" opacity=".85" strokeWidth={4*labelScale}/>
                 <polyline points={points} fill="none" stroke={color} strokeWidth={(selected?3:2.3)*labelScale}
+                  style={u.moving ? {animation: "march-flow 1.5s linear infinite", "--dash-cycle": -movement.dash.reduce((sum,n)=>sum+n,0)*labelScale} as React.CSSProperties : undefined}
                   strokeDasharray={movement.dash.map(n=>n*labelScale).join(' ')} opacity={selected?1:0.85}/>
                 {zoom>=2.5 && trail.points.slice(0,-1).map((p,i)=>
                   <circle key={i} cx={p.x} cy={p.y} r={2*labelScale} fill={color} stroke="#fff4ce" strokeWidth={labelScale}/>)}
@@ -2269,7 +2270,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       return (
                         <g transform={`rotate(${barAngle.toFixed(1)})`} strokeLinecap="round">
                           <path d="M-8 -3H8M-8 3H8" stroke="#352719" strokeWidth="4"/>
-                          <path d="M-8 -3H8M-8 3H8" stroke={ringColor} strokeWidth="2"/>
+                          <path className="battle-emphasis" d="M-8 -3H8M-8 3H8" stroke={ringColor} strokeWidth="2"/>
                         </g>
                       );
                     })()
@@ -2277,7 +2278,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       <path d="M0 -11L11 0 0 11 -11 0Z" fill="none" stroke="#79561b" strokeWidth="1.7"/>
                     ) : assaultArc ? null : sb.kind === 'assault' ? (
                       <g fill="none" stroke="#ac3329" strokeWidth="2.5">
-                        <circle r={16-sb.progress*6} strokeDasharray="9 5"/>
+                        <circle className="battle-emphasis" r={16-sb.progress*6} strokeDasharray="9 5"/>
                         <path d="M-12 -4L-8 0 -12 4 M12 -4L8 0 12 4"/>
                       </g>
                     ) : <>

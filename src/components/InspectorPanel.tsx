@@ -1,5 +1,5 @@
 import { stories, StoryCard } from './Story';
-import { commandAt, activeParent, formationParent } from '../engine/command';
+import { commandAt, activeParent, formationName, formationPaths } from '../engine/command';
 import { eventReading } from '../engine/reading';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
 import { GUIDES, getGuide } from '../engine/guide';
@@ -237,6 +237,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     ? activeParent(selectedUnit, worldState.units.find(u=>u.unit.id === selectedUnit.unit.parentUnitId))
     : undefined;
 
+  const paths = selectedUnit ? formationPaths(selectedUnit,formations,worldState.date) : [];
+  const children = selectedUnit && worldState.units.filter(child=>activeParent(child,selectedUnit));
   const political = politicalStep(worldState.date);
   const record = lastRecord(worldState.date);
   const matchingEvents =
@@ -1275,21 +1277,19 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 {selectedUnit.active && <details key={selectedUnit.unit.id} className="story">
                   <summary>当日建制、指挥与配属</summary>
                   <strong>建制记录</strong>
-                  {formations.filter(f =>
-                  f.linkedUnitIds?.includes(selectedUnit.unit.id) &&
-                  f.factionId === (selectedUnit.currentFactionId ?? selectedUnit.unit.factionId) &&
-                  f.validFrom <= worldState.date && worldState.date <= f.validUntil
-                ).map(f => (
-                  <div className="parent-unit-link" key={f.id}>
-                    当日关联编制 · {[formationParent(f, formations, worldState.date)?.name, f.name].filter(Boolean).join(' → ')}
-                  </div>
-                ))}
+                  {paths.map(path=><div className="parent-unit-link" key={path.map(f=>f.id).join('/')}>
+                  当日关联编制 · {path.map(f=>formationName(f,worldState.date)).join(' → ')}
+                </div>)}
+                {!!children?.length && <div>当日分兵
+                  {children.map(child=><button key={child.unit.id} className="related-btn"
+                    onClick={()=>navigate({kind:'unit',id:child.unit.id,date:worldState.date})}>{child.currentName}</button>)}
+                </div>}
                 {parentUnit && (
                   <div className="parent-unit-link" onClick={() => navigate({kind:"unit",id:parentUnit.unit.id,date:worldState.date})}>
                     ↳ 分兵隶属：<strong>{parentUnit.currentFullName}</strong>（点击切换）
                   </div>
                 )}
-                {!parentUnit && !formations.some(f=>f.linkedUnitIds?.includes(selectedUnit.unit.id) && f.validFrom<=worldState.date && worldState.date<=f.validUntil && f.factionId===(selectedUnit.currentFactionId??selectedUnit.unit.factionId)) && <div>未录入当日上级编制</div>}
+                {!parentUnit && !paths.length && <div>未录入当日上级编制</div>}
                 {commandAt(selectedUnit.unit.id,selectedUnit.currentFactionId??selectedUnit.unit.factionId,worldState.date,ordersOfBattle,allEvents).map(link=>
                   <p key={link.order+link.kind}><strong>{link.kind} · {link.from} 起</strong><br/>{link.text}
                   {link.source?.url && <a href={link.source.url} target="_blank" rel="noreferrer"> 查阅出处 ↗</a>}</p>)}
@@ -1482,9 +1482,9 @@ function FormationTree({ formations, date, eventId }: {
                 <div style={{ padding: '3px 5px', marginBottom: 3, marginLeft: depth * 12, background: 'rgba(17,22,28,0.65)', border: '1px solid #2b3440', borderRadius: 3, fontSize: 9.3 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 4 }}>
                     <strong style={{ color: node.factionId === 'cpc' ? '#f07167' : '#74a9e6' }}>
-                      {depth > 0 ? (isLast ? '└─ ' : '├─ ') : ''}{node.name}
+                      {depth > 0 ? (isLast ? '└─ ' : '├─ ') : ''}{formationHistory ? node.name : formationName(node,date)}
                     </strong>
-                    <span style={{ color: '#8ea1b5', whiteSpace: 'nowrap', fontSize: 8.6 }}>{node.validFrom}–{node.validUntil}</span>
+                    <span style={{ color: '#8ea1b5', whiteSpace: 'nowrap', fontSize: 8.6 }}>{node.validFrom}{formationHistory || date>=node.validUntil ? '–'+node.validUntil : ' 起'}</span>
                   </div>
                   {node.note && (formationHistory || date >= node.validUntil || node.note.includes('待考')) && <div style={{ color: '#cfd8e3', marginTop: 1, fontSize: 8.9 }}>{formationHistory || date >= node.validUntil ? node.note : '当期建制上级待考'}</div>}
                 </div>

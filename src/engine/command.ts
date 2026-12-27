@@ -27,3 +27,25 @@ export function commandAt(id:string,faction:string,date:string,orders:OrderOfBat
     });
   });
 }
+
+// A formation can be linked to a map unit without being its direct parent.
+export function formationName(f:FormationRecord,date:string) {
+  if(f.id==='fm_cpc_zhongye') return date<'1948-05-09'?'晋冀鲁豫野战军':'中原野战军';
+  return f.name.split('（→')[0];
+}
+
+export function formationPaths(unit:UnitState,formations:FormationRecord[],date:string) {
+  if(!unit.active) return [];
+  return formations.filter(f=>f.validFrom<=date && date<=f.validUntil &&
+    f.factionId===(unit.currentFactionId??unit.unit.factionId) &&
+    (f.linkedUnitIds?.includes(unit.unit.id) || (unit.unit.id==='unit_liu_deng' && f.id==='fm_cpc_zhongye')))
+    .map(f=>{
+      const path=[f];
+      let parent=formationParent(f,formations,date);
+      while(parent && !path.includes(parent)) {
+        path.unshift(parent);
+        parent=formationParent(parent,formations,date);
+      }
+      return path;
+    });
+}

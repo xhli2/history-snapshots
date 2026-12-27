@@ -70,3 +70,29 @@ export function campaignsAt(unitId:string,date:string) {
     return [{event,stages:started,orders:date>=(event.endDate??event.date) ? orders : []}];
   });
 }
+
+// Reading order only. These are dated map records, not a claim of subordination.
+const lines = [
+  ['cpc_xibei_1947','cpc_xibei_1948','cpc_1ye_1949'],
+  ['unit_liu_deng','zz_cpc_zhongye','hu_huaihai_zhongye','dj_2ye','sw_2ye'],
+  ['sz_cpc_huazhong','cpc_huanye_1947','yd_cpc_huanye','hu_huaihai_huanye','dj_3ye'],
+  ['ne_cpc_early','unit_cpc_ne','ls_dongye','dj_4ye']
+];
+
+export function nameAt(unit:MilitaryUnit,date:string) {
+  const transitions=(unit.nameTransitions??[]).filter(t=>t.date<=date).sort((a,b)=>a.date.localeCompare(b.date));
+  return transitions[transitions.length-1]?.name ?? unit.shortLabel;
+}
+
+export function unitTimeline(unit:MilitaryUnit,date:string) {
+  const ids=lines.find(line=>line.includes(unit.id))??[unit.id];
+  return ids.flatMap(id=>{
+    const other=byId.get(id);
+    if(!other || other.activeFrom>date) return [];
+    const days=new Set([other.activeFrom,...(other.nameTransitions??[]).map(t=>t.date),...(other.factionTransitions??[]).map(t=>t.date)]);
+    return [...days].filter(d=>d>=other.activeFrom && d<=date && d<=other.activeUntil).map(day=>{
+      const side=other.factionTransitions?.find(t=>t.date===day)?.factionId;
+      return {id,day,name:nameAt(other,day),side};
+    });
+  }).sort((a,b)=>a.day.localeCompare(b.day));
+}

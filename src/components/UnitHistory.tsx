@@ -1,5 +1,5 @@
 import type { Destination } from '../engine/navigation';
-import { campaignsAt, displayDate, lineage, linkedRecords, records } from '../engine/unitHistory';
+import { campaignsAt, displayDate, lineage, nameAt, unitTimeline, linkedRecords, records } from '../engine/unitHistory';
 import type { MilitaryUnit, UnitState } from '../types/schema';
 
 type Props = { date:string; navigate:(dest:Destination)=>void };
@@ -14,7 +14,7 @@ export function PersonUnits({id,date,navigate}: Props & {id:string}) {
       const day = displayDate(unit,date);
       return <button key={unit.id} onClick={()=>navigate({kind:'unit',id:unit.id,date:day})}>
         <small>{day===date ? '当日显示 · ' : ''}{unit.activeFrom} · {people.find(p=>p.person.id===id)?.listed ? '指挥名单' : '人物关联'}</small>
-        {unit.shortLabel}
+        {nameAt(unit,day)}
         {!!campaigns.length && <small>{campaigns.map(c=>c.event.title).join('、')}</small>}
       </button>;
     })}
@@ -25,12 +25,20 @@ export function UnitHistory({state,date,navigate}: Props & {state:UnitState}) {
   const {unit} = state;
   const record = records.get(unit.id);
   if (!record) return null;
+  const timeline=unitTimeline(unit,date);
   const links = lineage(unit).filter(l=>l.unit.activeFrom<=date);
   const campaigns=campaignsAt(unit.id,date);
   function jump(other:MilitaryUnit) {
     navigate({kind:'unit',id:other.id,date:displayDate(other,date)});
   }
   return <div className="record-links">
+    {timeline.length>1 && <details key={unit.id} className="story">
+      <summary>番号与阵营记录 · {timeline.length} 个时间点</summary>
+      <p>按地图记录起点和变更日排列。相关部队分期展示，日期不一定是改编日。</p>
+      {timeline.map(t=><button key={t.id+t.day} onClick={()=>navigate({kind:'unit',id:t.id,date:t.day})}>
+        {t.day} · {t.name}{t.side && ' · 阵营变更'}
+      </button>)}
+    </details>}
     <h4>指挥与关联人物</h4>
     <p>{unit.commander ?? '该部队的直接指挥人员待核实'}</p>
     {record.people.map(({person,listed})=>{
@@ -62,9 +70,9 @@ export function UnitHistory({state,date,navigate}: Props & {state:UnitState}) {
       <h4>编制沿革与关联记录</h4>
       <p>日期为地图展示期，改编时间以说明为准。</p>
       {links.map(({unit:other,label,note})=><button key={other.id} onClick={()=>jump(other)}>
-        <small>{label} · {other.activeFrom} 至 {other.activeUntil}</small>
-        {other.shortLabel}
-        {note && <small>{note}</small>}
+        <small>{label} · {other.activeFrom}{other.activeUntil<=date?' 至 '+other.activeUntil:' 起'}</small>
+        {nameAt(other,displayDate(other,date))}
+        {note && other.activeUntil<=date && <small>{note}</small>}
       </button>)}
     </>}
   </div>;

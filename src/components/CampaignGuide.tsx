@@ -21,7 +21,7 @@ export function CampaignGuide({date,index,playing,follow,title,stops,onStep,onFo
       <button onClick={onExit}>退出导览</button>
     </div>
     <div className="guide-steps">
-      {stops.map((s,i)=><button key={s.date} title={s.date+' · '+s.title} aria-label={s.date+' · '+s.title}
+      {stops.map((s,i)=><button key={s.date} title={s.date>date?'第 '+(i+1)+' 站':s.date+' · '+s.title} aria-label={s.date>date?'第 '+(i+1)+' 站':s.date+' · '+s.title}
         aria-current={index===i?'step':undefined} onClick={()=>onStep(i)} />)}
     </div>
     <div aria-live="polite">

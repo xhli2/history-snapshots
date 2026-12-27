@@ -4,6 +4,7 @@ on:
     tags:
       - 'v*-preview.*'
       - 'v0.50.4'
+      - 'v0.51.5'
 permissions:
   contents: read
 jobs:
@@ -32,9 +33,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=(--prerelease)
-          if [[ "$GITHUB_REF_NAME" == "v0.50.4" ]]; then flags=(); fi
+          if [[ "$GITHUB_REF_NAME" == "v0.50.4" || "$GITHUB_REF_NAME" == "v0.51.5" ]]; then flags=(); fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag "${flags[@]}" \
             --title "历史切片 · $GITHUB_REF_NAME" \
-            --notes "1945–1951 年历史地图。六场导览共 39 站，新增千里跃进大别山和孟良崮。行军轨迹区分已走路线与当前机动，点击行动节点可定位并查看出处。地图为教学示意，欢迎提交带出处的勘误。
+            --notes "1945–1951 年历史地图。六场导览共 39 站，孟良崮、鲁西南、千里跃进大别山试用分时叙事、关联跳转与战前战后对比。新增中原突围、陈谢兵团、济南、太原的行动模板，部分部队可查当日指挥与配属。地图为教学示意，欢迎提交带出处的勘误。
 
           [打开地图](https://xhli2.github.io/history-snapshots/) · [淮海战役](https://xhli2.github.io/history-snapshots/?event=huaihai) · [反馈问题](https://github.com/xhli2/history-snapshots/issues)"

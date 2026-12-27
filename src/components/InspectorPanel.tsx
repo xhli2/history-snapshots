@@ -252,8 +252,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     const events = allEvents.filter(e=>categoryFilter === 'all' || e.category === categoryFilter);
     const earlier = events.filter(e=>(e.endDate ?? e.date) < worldState.date)
       .sort((a,b)=>(b.endDate ?? b.date).localeCompare(a.endDate ?? a.date));
-    const later = events.filter(e=>e.date > worldState.date).sort((a,b)=>a.date.localeCompare(b.date));
-    return [...earlier.slice(0,1), ...later.slice(0,2)];
+    return earlier.slice(0,1);
   }, [allEvents, categoryFilter, worldState.date]);
 
   const filteredMilestones =
@@ -701,7 +700,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       className="demo-jump-btn"
                       onClick={() => onEnterCampaign('evt_1947_menglianggu')}
                     >
-                      <span>🎯 孟良崮战役（合围74师）</span>
+                      <span>🎯 孟良崮战役</span>
                       <span className="demo-jump-date">1947-05</span>
                     </button>
                     <button
@@ -914,7 +913,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                 <div className="stage-records">
                                   {bound.map(id=>{
                                     const unit = records.get(id)?.unit;
-                                    if (!unit) return null;
+                                    if (!unit || (unit.activeFrom && unit.activeFrom>worldState.date)) return null;
                                     const day = displayDate(unit,worldState.date);
                                     return <button type="button" className="related-btn" key={id} title={unit.fullName + ' · ' + day}
                                       onClick={e=>{e.stopPropagation(); navigate({kind:'unit',id,date:day});}}>
@@ -931,6 +930,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                       {evt.parentEventId && eventMap.get(evt.parentEventId) && (() => {
                         const parent = eventMap.get(evt.parentEventId!)!;
+                        if (parent.date>worldState.date) return null;
                         return (
                           <div className="related-links">
                             <span className="related-label">所属总览：</span>
@@ -1109,8 +1109,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               )}
               {nearby.length > 0 && filteredActiveEvents.length <= 2 && (
                 <nav className="nearby-events" aria-label="相邻事件">
-                  <strong>前后事件</strong>
-                  {nearby.filter(e=>e.date<=worldState.date).map(e=>{
+                  <strong>此前事件</strong>
+                  {nearby.map(e=>{
                     const earlier = e.date < worldState.date;
                     const date = earlier ? e.endDate ?? e.date : e.date;
                     return <button key={e.id} onClick={()=>navigate({kind:'event', id:e.id, date})}>

@@ -144,6 +144,17 @@ git tag --sort=-version:refname
 
 查证前先用 `npm run history -- 检索词` 搜本地。联网补查后可运行 `npm run history -- --save "标题" "https://example.org/source" "关键词" "查证摘要"`，写入 `history-local/research/`。只保存明确录入的资料，不读取浏览器历史。重新生成项目索引不会改动 research、notes。
 
+## v0.51.5 分时叙事与战前战后对比
+
+| 入口 | 可以试看的内容 |
+|---|---|
+| [孟良崮 · 5 月 13 日](https://xhli2.github.io/history-snapshots/?event=evt_1947_menglianggu&date=1947-05-13) | 在右栏切到完整回顾，再返回历史进程。日期保持不变，未发生的转折与战果重新隐藏。 |
+| [鲁西南 · 7 月 28 日](https://xhli2.github.io/history-snapshots/?event=evt_1947_luxinan&date=1947-07-28) | 打开战前战后对比。战前取开始前一天，战后取结束日。金框标出影响范围变化，金圈标出城点归属变化。 |
+| [千里跃进大别山 · 8 月 23 日](https://xhli2.github.io/history-snapshots/?event=evt_1947_dabieshan_leap&date=1947-08-23) | 通过背景链接前往鲁西南，使用返回按钮恢复原日期、镜头和图层。 |
+| [华东野战军 · 11 月 16 日](https://xhli2.github.io/history-snapshots/?unit=hu_huaihai_huanye&date=1948-11-16) | 在部队详情展开当日建制、指挥与配属，查看淮海战役总前委记录。 |
+
+三场样板使用 [叙事索引](src/data/narratives.json)。历史关联分别标注背景、承接或对照，战法对照不表示因果。完整回顾只解锁所选卡片，专题目录和搜索仍可用于主动查阅其他历史时期。对比只改变临时地图，退出后保持暂停，不改写分享地址或保存日期。同期城点变化不能直接归因于某场战役。
+
 ## v0.50.4 行军路线与局部战场
 
 - [千里跃进大别山](https://xhli2.github.io/history-snapshots/?event=evt_1947_dabieshan_leap&date=1947-08-23)可对照淡色已走路线与当前流动段。点击左下角已到达的行动节点会保留日期、暂停导览并放大，战术视角可查原始出处。

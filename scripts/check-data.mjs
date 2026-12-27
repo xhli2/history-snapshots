@@ -363,9 +363,10 @@ async function main() {
     const event=allEvents.find(e=>e.id===id);
     if (!event?.endDate || event.title!==story.title || !event.sources.length) {fail('叙事事件或来源无效 '+id);continue}
     const valid=d=>/^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
+    if (!story.background?.trim() || !story.objectives?.trim() || !story.impact?.trim() || !story.limit?.trim()) fail('缺少叙事字段 '+id);
     for (const link of story.relations) {
       const target=allEvents.find(e=>e.id===link.target);
-      if (!target || !valid(link.unlock) || link.unlock<target.date || link.unlock<event.date) fail('事件关系提前解锁 '+id);
+      if (!target || target.id===id || !link.note?.trim() || !valid(link.unlock) || link.unlock<target.date || link.unlock<event.date) fail('事件关系提前解锁 '+id);
     }
     for (const t of story.turns) {
       if (!valid(t.date)||t.date<event.date||t.date>event.endDate||!Number.isInteger(t.priority)||
@@ -374,6 +375,7 @@ async function main() {
     for (let day=event.date;day<=event.endDate;day=new Date(Date.parse(day)+86400000).toISOString().slice(0,10)) {
       const review=projectStory(event,story,allEvents,day,true);
       const card=projectStory(event,story,allEvents,day,false);
+      if (day===event.endDate && !card.result) fail('结果到期未解锁 '+id);
       if (!review.result || review.links.length!==story.relations.length ||
           card.links.some(l=>l.unlock>day||l.date>day) || card.turns.some(t=>t.date>day) ||
           (day<event.endDate && [story.impact,event.summary].some(value=>JSON.stringify(card).includes(value)))) fail('回顾切回进程时锁定失败 '+id);
@@ -381,7 +383,7 @@ async function main() {
       if (day<event.endDate && (card.result || /全歼|战果|战役胜利/.test(card.title))) fail('提前显示战果 '+id);
       for (const link of story.relations) {
         const target=allEvents.find(e=>e.id===link.target);
-        if (target && day<link.unlock && JSON.stringify(card).includes(target.title)) fail('提前透露关联标题 '+id+' '+day);
+        if (target && day<link.unlock && [target.title,target.milestoneLabel].filter(Boolean).some(name=>JSON.stringify(card).includes(name))) fail('提前透露关联标题 '+id+' '+day);
       }
     }
   }

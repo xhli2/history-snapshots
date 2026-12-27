@@ -357,6 +357,8 @@ export const App: React.FC = () => {
   };
 
   const handleEnterCampaign = (campaignId: string) => {
+    setReviewId('');
+    setGuideCampaignId(null);
     setGuided(false);
     const camp = dataset.events.find((e) => e.id === campaignId);
     if (!camp) return;

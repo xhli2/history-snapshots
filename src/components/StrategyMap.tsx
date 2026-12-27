@@ -578,6 +578,19 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   }
 
   // Show Huaihai zoom-in shortcut pill when not already zoomed into that theater
+  const routeStops = useMemo(() => {
+    if (!focusedCampaign || !layers.military) return [];
+    return visibleUnits.flatMap(u=>u.actionTrail?.eventId===focusedCampaign.id
+      ? u.actionTrail.milestones : []).sort((a,b)=>a.date.localeCompare(b.date));
+  }, [visibleUnits, focusedCampaign, layers.military]);
+  function inspectRoutePoint(point:Point) {
+    if (guide?.playing) guide.onPlay();
+    if (guide?.follow) guide.onFollow(false);
+    const scale = Math.max(4.6,zoom);
+    setZoom(scale);
+    setPan(guideFrame([],point,{x:cxView,y:cyView},scale));
+  }
+
   const activeTheaterCampaigns = useMemo(() => {
     if (focusedCampaign) return [];
     return worldState.activeEvents.filter(
@@ -1720,6 +1733,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               if (!trail || trail.points.length < 2) return null;
               const color = factionMap.get(u.currentFactionId ?? u.unit.factionId)?.color ?? '#614632';
               const movement = movementStyles[trail.kind];
+              const inFocus=trail.eventId===focusedCampaign?.id;
               const points = trail.points.map(p => p.x+','+p.y).join(' ');
               const movingLeg = u.moving && trail.points.length>1;
               const past = movingLeg ? trail.points.slice(0,-1) : trail.points;
@@ -1738,8 +1752,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   strokeDasharray={movement.dash.map(n=>n*labelScale).join(' ')} opacity={1}/>}
                 {zoom>=2.5 && trail.points.slice(0,-1).map((p,i)=>
                   <circle key={i} cx={p.x} cy={p.y} r={2*labelScale} fill={color} stroke="#fff4ce" strokeWidth={labelScale}/>)}
-                {(zoom >= 1.5 || selected) && trail.milestones.map(m =>
-                  <path key={m.date} transform={`translate(${m.x} ${m.y}) scale(${labelScale})`}
+                {(zoom >= 1.45 || selected || inFocus) && trail.milestones.map(m =>
+                  <path key={m.date} data-evidence={m.date} onClick={e=>{e.stopPropagation();inspectRoutePoint(m)}} transform={`translate(${m.x} ${m.y}) scale(${labelScale})`}
                     d="M0 -5 L5 0 0 5 -5 0Z" fill="#ffcf58" stroke="#34271c" strokeWidth={1.4}>
                     <title>{m.date} · {m.label}（地点示意）</title>
                   </path>)}
@@ -2535,9 +2549,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       {supportPlan && (!focusedCampaign || focusedCampaign.id===supportPlan.eventId) && !tactical && <SupportFlow key={supportPlan.eventId} plan={supportPlan} playing={isPlaying}/>}
       <div className="map-key">
         <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        {routeStops.length>0 && <div className="route-inspector" aria-label="已到达的行动节点">
+          {routeStops.slice(-3).map(m=><div key={m.unitId+m.date}>
+            <button type="button" title="在战术视角定位，保留当前日期" onClick={()=>inspectRoutePoint(m)}>◆ {m.date.slice(5)} {m.label}</button>
+            {detail==='战术' && <a href={m.url} target="_blank" rel="noreferrer" title={m.source}>出处 ↗</a>}
+          </div>)}
+        </div>}
         {layers.military && militaryFocus && <span>{detail==='战区' ? '查看合围与阻援 · 400% 进入战术视角' :
           tactical && !compactMap ? '参战关系示意 · 点击部队查看详情' : '未显示局部关系图 · 部队定位为示意'}</span>}
-        {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 行程示意，途中位置估算{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.5 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
+        {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 已走行程，流动段为当前机动{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.45 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
         {layers.military && assaults.length>0 && <span>红色围弧 · 城市攻坚</span>}

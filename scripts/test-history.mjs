@@ -184,6 +184,14 @@ try {
     assert.deepEqual(trail.milestones,[])
     assert.equal(unit(addDays(end,-1),id).actionTrail.context,undefined)
   }
+  for(const [id,startDay,endDay,label] of [['stage_ly_first','1948-03-08','1948-03-14','洛阳攻坚'],['stage_lxn_yangshan','1947-07-14','1947-07-28','羊山集攻坚']]) {
+    const marker=d=>state(d).activeStageBattles.filter(b=>b.stageId===id)
+    assert.equal(marker(startDay).length,1)
+    assert.equal(marker(startDay)[0].kind,'assault')
+    assert.notEqual(marker(endDay)[0].label,label)
+    assert.equal(marker(addDays(endDay,-1))[0].label,label)
+    assert.equal(marker(addDays(endDay,1)).length,0)
+  }
   const milestones = d => unit(d,'unit_liu_deng').actionTrail.milestones.map(m=>m.date)
   assert.deepEqual(milestones('1947-08-27'),['1947-06-30','1947-08-07','1947-08-27'])
   assert.deepEqual(milestones('1947-08-06'),['1947-06-30'])

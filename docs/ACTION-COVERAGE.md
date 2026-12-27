@@ -1,6 +1,6 @@
 # 地图行动覆盖核查
 
-共 101 个事件、114 个阶段。25 个事件接入至少一组模板，41 个阶段直接配置模板，其中 7 个阶段仅标地点。
+共 101 个事件、114 个阶段。26 个事件接入至少一组模板，43 个阶段直接配置模板，其中 7 个阶段仅标地点。
 
 运行 npm run audit:actions 更新。事件行统计直接配置的子阶段，0/0 表示没有子阶段。事件级行军可与原有阶段并行。覆盖只表示已配置，不能证明历史准确性。相交行程指绑定部队的两个不同坐标之间有时间段与阶段重合，不保证这条路线属于本场战斗。来源数按事件条目计。
 
@@ -16,7 +16,7 @@
 
 地点已知，暂无参战部队绑定，保留原标记类型：stage_dt_peace、stage_db_land、stage_db_return、stage_zs_retreat、stage_zs_dengbu、stage_zs_dinghai、stage_zs_outer。
 
-已有战斗标记、尚未直接配置行动模板的阶段（52）：stage_sd_siege、stage_sd_win、stage_hd_uprising、stage_hd_win、stage_cc1、stage_cc_fall、stage_jl_fall、stage_dt_siege、stage_jn_battle、stage_dt_dayanghu、stage_zjk、stage_sb_fengshan、stage_sx_1、stage_sx_2、stage_sx_3、stage_sb_4、stage_lw_encircle、stage_ya_evacuate、stage_lxn_yangshan、stage_jd_laiyang、stage_ly_first、stage_ly_withdraw、stage_ly_retake、stage_jl_lib_1948、stage_wx_win、stage_yd_suiqi、stage_xf_win、stage_ls_changchun_liaoxi、stage_ls_shenyang、stage_pj_xinbaoan、stage_pj_zhangjiakou、stage_dj_chongming_baozhen、stage_dj_chongming_qiaozhen、stage_fm_infil、stage_fm_block、stage_fm_win、stage_nw_lanzhou、stage_cg_hengbao、stage_gz_lib、stage_sw_chuanqian、stage_gx_advance、stage_gx_pursuit、stage_km_def_fight、stage_km_def_end、stage_hn_haikou、stage_hn_end、stage_xc_win、stage_tb_talks、stage_tb_17、stage_tb_return、stage_tb_telegram、stage_tb_entry。
+已有战斗标记、尚未直接配置行动模板的阶段（50）：stage_sd_siege、stage_sd_win、stage_hd_uprising、stage_hd_win、stage_cc1、stage_cc_fall、stage_jl_fall、stage_dt_siege、stage_jn_battle、stage_dt_dayanghu、stage_zjk、stage_sb_fengshan、stage_sx_1、stage_sx_2、stage_sx_3、stage_sb_4、stage_lw_encircle、stage_ya_evacuate、stage_jd_laiyang、stage_ly_withdraw、stage_ly_retake、stage_jl_lib_1948、stage_wx_win、stage_yd_suiqi、stage_xf_win、stage_ls_changchun_liaoxi、stage_ls_shenyang、stage_pj_xinbaoan、stage_pj_zhangjiakou、stage_dj_chongming_baozhen、stage_dj_chongming_qiaozhen、stage_fm_infil、stage_fm_block、stage_fm_win、stage_nw_lanzhou、stage_cg_hengbao、stage_gz_lib、stage_sw_chuanqian、stage_gx_advance、stage_gx_pursuit、stage_km_def_fight、stage_km_def_end、stage_hn_haikou、stage_hn_end、stage_xc_win、stage_tb_talks、stage_tb_17、stage_tb_return、stage_tb_telegram、stage_tb_entry。
 
 ## 机动路线出处
 
@@ -72,7 +72,7 @@
 | 1947-05-13 | 孟良崮战役 | evt_1947_menglianggu | 交战、机动、合围、攻坚 | 1/1 | 5 |
 | 1947-06-11 | 三战四平（四平攻坚战） | evt_1947_siping_3 | 攻坚、撤退 | 2/2 | 1 |
 | 1947-06-30 | 千里跃进大别山 | evt_1947_dabieshan_leap | 机动、追击、渡河或登陆 | 1/2 | 5 |
-| 1947-06-30 | 鲁西南战役 | evt_1947_luxinan | 机动、渡河或登陆 | 1/2 | 2 |
+| 1947-06-30 | 鲁西南战役 | evt_1947_luxinan | 机动、渡河或登陆、攻坚 | 2/2 | 2 |
 | 1947-07-17 | 全国土地会议 | evt_1947_national_land_conference | 会议资料 | 0/0 | 1 |
 | 1947-08-22 | 陈谢兵团挺进豫西与“品字形”战略反攻 | evt_1947_chenxie | 机动、渡河或登陆 | 1/2 | 1 |
 | 1947-09-01 | 胶东保卫战 | evt_1947_jiaodong | 原阶段显示 | 0/1 | 2 |
@@ -81,7 +81,7 @@
 | 1947-12-25 | 十二月会议（杨家沟会议） | evt_1947_dec_meeting | 会议资料 | 0/0 | 3 |
 | 1948-02-24 | 宜川（瓦子街）大捷与收复延安 | evt_1948_yichuan | 原阶段显示 | 0/2 | 2 |
 | 1948-03-04 | 四战四平（四平收复战） | evt_1948_siping_4 | 攻坚 | 1/1 | 1 |
-| 1948-03-08 | 洛阳战役（首克、撤出与再克） | evt_1948_luoyang | 原阶段显示 | 0/3 | 2 |
+| 1948-03-08 | 洛阳战役（首克、撤出与再克） | evt_1948_luoyang | 攻坚 | 1/3 | 2 |
 | 1948-03-09 | 吉林市解放 | evt_1948_jilin_lib | 原阶段显示 | 0/1 | 1 |
 | 1948-03-23 | 中共中央东渡黄河 | evt_1948_yellow_river_crossing | 事件资料 | 0/0 | 1 |
 | 1948-04-23 | 西府陇东战役（宝鸡拉锯） | evt_1948_xifu_longdong | 事件资料 | 0/0 | 1 |
@@ -182,7 +182,7 @@
 | 1947-06-30 | 阶段一：强渡黄河与鲁西南战役 | stage_1947_yellow_river | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
 | 1947-08-07 | 阶段二：隐蔽南下与抢渡汝河、淮河 | stage_1947_ru_huai | 渡河或登陆 | 区域锚点 | 有相交行程 |
 | 1947-06-30 | 强渡黄河突破防线 | stage_lxn_cross | 渡河或登陆 | 区域锚点 | 有相交行程 |
-| 1947-07-14 | 攻克羊山集 | stage_lxn_yangshan | 沿用原逻辑 | 区域锚点 | 有相交行程 |
+| 1947-07-14 | 攻克羊山集 | stage_lxn_yangshan | 攻坚 | 区域锚点 | 有相交行程 |
 | 1947-08-22 | 强渡黄河·切断陇海线 | stage_cx_cross | 渡河或登陆 | 区域锚点 | 有相交行程 |
 | 1948-03-08 | 洛阳战役·巩固中原反攻 | stage_cx_luoyang | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
 | 1947-09-01 | 莱阳及胶东东线反攻 | stage_jd_laiyang | 沿用原逻辑 | 区域锚点 | 有相交行程 |
@@ -191,7 +191,7 @@
 | 1948-02-24 | 瓦子街围歼整编第29军 | stage_yc_wazijie | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
 | 1948-04-15 | 乘胜收复延安 | stage_yc_yanan | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
 | 1948-03-04 | 最终解放四平 | stage_sp4_win | 攻坚 | 区域锚点 | 有相交行程 |
-| 1948-03-08 | 首次攻克洛阳 | stage_ly_first | 沿用原逻辑 | 区域锚点 | 有相交行程 |
+| 1948-03-08 | 首次攻克洛阳 | stage_ly_first | 攻坚 | 区域锚点 | 有相交行程 |
 | 1948-03-17 | 主动撤出与国军重占 | stage_ly_withdraw | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1948-04-05 | 再克洛阳 | stage_ly_retake | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1948-03-09 | 解放军进驻吉林 | stage_jl_lib_1948 | 沿用原逻辑 | 区域锚点 | 有部队，未见位移 |

@@ -925,5 +925,34 @@
         "to": "1949-12-09"
       }
     ]
+  },
+  {
+    "eventId": "evt_1947_luxinan",
+    "stageId": "stage_lxn_yangshan",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "lxn_cpc_ld"
+        ],
+        "targets": [
+          "lxn_kmt_66div"
+        ],
+        "label": "羊山集攻坚"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1948_luoyang",
+    "stageId": "stage_ly_first",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "chenxie_bingtuan"
+        ],
+        "label": "洛阳攻坚"
+      }
+    ]
   }
 ]

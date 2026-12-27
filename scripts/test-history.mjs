@@ -423,6 +423,16 @@ try {
     assert.equal(/起义/.test(u.currentName),day>='1948-11-08')
     if(day<'1948-11-08') assert.doesNotMatch(u.currentFullName+u.mission,/起义/)
   }
+  const sea = d=>state('1950-'+d).activeStageBattles.filter(b=>b.eventId==='evt_1950_hainan')
+  for (const [day,kind,count] of [['03-05','sail',1],['03-06','landing',1],['03-07',null,0],['03-11','landing',1],
+    ['03-26','landing',2],['04-16','sail',2],['04-17','landing',2],['04-16','sail',2]]) {
+    assert.equal(sea(day).length,count,day)
+    assert.ok(sea(day).every(b=>b.kind===kind && b.actors.length===1 && !b.label.includes('海口')))
+    assert.equal(new Set(sea(day).map(b=>b.x)).size,count)
+  }
+  assert.ok(hasCrossing('1947-08-22','cp_maojindu_1947'))
+  assert.ok(!hasCrossing('1947-08-23','cp_maojindu_1947'))
+  assert.ok(hasCrossing('1950-10-06','cp_jinsha_1950'))
   const visited = new Set()
   for (let d = start; d < end;) {
     const next = index.next(d, addDays(d,8))

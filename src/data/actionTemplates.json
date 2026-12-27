@@ -701,5 +701,163 @@
         "label": "太原总攻"
       }
     ]
+  },
+  {
+    "eventId": "evt_1947_chenxie",
+    "stageId": "stage_cx_cross",
+    "actions": [
+      {
+        "template": "cross",
+        "units": [
+          "chenxie_bingtuan"
+        ],
+        "points": [
+          "cp_maojindu_1947"
+        ],
+        "from": "1947-08-22",
+        "to": "1947-08-22"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1950_chamdo",
+    "stageId": "stage_cd_cross",
+    "actions": [
+      {
+        "template": "cross",
+        "units": [
+          "tb_cpc_18jun"
+        ],
+        "points": [
+          "cp_jinsha_1950"
+        ],
+        "from": "1950-10-06",
+        "to": "1950-10-06"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1950_hainan",
+    "stageId": "stage_hn_vanguard",
+    "actions": [
+      {
+        "template": "sail",
+        "units": [
+          "hn_40_vanguard"
+        ],
+        "from": "1950-03-05",
+        "to": "1950-03-05",
+        "label": "西段先遣渡海",
+        "unitAnchor": true
+      },
+      {
+        "template": "landing",
+        "units": [
+          "hn_40_vanguard"
+        ],
+        "from": "1950-03-06",
+        "to": "1950-03-06",
+        "label": "白马井登陆",
+        "unitAnchor": true
+      },
+      {
+        "template": "sail",
+        "units": [
+          "hn_43_vanguard"
+        ],
+        "from": "1950-03-10",
+        "to": "1950-03-10",
+        "label": "东段先遣渡海",
+        "unitAnchor": true
+      },
+      {
+        "template": "landing",
+        "units": [
+          "hn_43_vanguard"
+        ],
+        "from": "1950-03-11",
+        "to": "1950-03-11",
+        "label": "赤水港一带登陆",
+        "unitAnchor": true
+      },
+      {
+        "template": "landing",
+        "units": [
+          "hn_40_vanguard"
+        ],
+        "from": "1950-03-26",
+        "to": "1950-03-26",
+        "label": "西段后续登陆",
+        "unitAnchor": true
+      },
+      {
+        "template": "landing",
+        "units": [
+          "hn_43_vanguard"
+        ],
+        "from": "1950-03-26",
+        "to": "1950-03-26",
+        "label": "东段后续登陆",
+        "unitAnchor": true
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1950_hainan",
+    "stageId": "stage_hn_main",
+    "actions": [
+      {
+        "template": "cross",
+        "units": [
+          "hn_40_main",
+          "hn_43_main"
+        ],
+        "points": [
+          "cp_qiongzhou_1950"
+        ],
+        "from": "1950-04-16",
+        "to": "1950-04-16"
+      },
+      {
+        "template": "sail",
+        "units": [
+          "hn_40_main"
+        ],
+        "from": "1950-04-16",
+        "to": "1950-04-16",
+        "label": "西段主力渡海",
+        "unitAnchor": true
+      },
+      {
+        "template": "sail",
+        "units": [
+          "hn_43_main"
+        ],
+        "from": "1950-04-16",
+        "to": "1950-04-16",
+        "label": "东段主力渡海",
+        "unitAnchor": true
+      },
+      {
+        "template": "landing",
+        "units": [
+          "hn_40_main"
+        ],
+        "from": "1950-04-17",
+        "to": "1950-04-17",
+        "label": "临高角登陆",
+        "unitAnchor": true
+      },
+      {
+        "template": "landing",
+        "units": [
+          "hn_43_main"
+        ],
+        "from": "1950-04-17",
+        "to": "1950-04-17",
+        "label": "东段主力登陆",
+        "unitAnchor": true
+      }
+    ]
   }
 ]

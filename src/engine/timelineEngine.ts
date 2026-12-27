@@ -749,7 +749,10 @@ export function computeWorldState(
           if (action.template === 'siege' && actions.some(a=>a.template==='assault')) continue;
           const blocking = action.template === 'blocking';
           const region = action.region ?? st.regionId;
-          const coords = blocking ? st.blockingPointLonLat : st.battleMarker?.lonLat;
+          const coords = action.unitAnchor
+            ? unitMap[action.units[0]]?.unit.keyframes?.find(k=>k.date===targetDate)?.lonLat
+            : blocking ? st.blockingPointLonLat : st.battleMarker?.lonLat;
+          if (action.unitAnchor && !coords) continue;
           const pt = coords && !action.region ? projectLonLat(coords,projection) : region && regions[region];
           if (!pt) continue;
           const first = action.from ?? st.date;
@@ -762,7 +765,7 @@ export function computeWorldState(
           activeStageBattles.push({
             id:[evt.id,st.id,action.template,region,action.units[0]].join('__'), eventId:evt.id,stageId:st.id,
             x:pt.x,y:pt.y,kind,date:first,endDate:last,
-            label:(result && st.battleMarker?.label) || action.label || st.actionLabel || st.battleMarker?.label || st.title,
+            label:(result && !action.unitAnchor && st.battleMarker?.label) || action.label || st.actionLabel || st.battleMarker?.label || st.title,
             eliminatedNote:result ? st.battleMarker?.eliminatedNote : undefined,
             factionId:unitMap[action.units[0]]?.currentFactionId ?? evt.factionId,
             progress:Math.min(1,(daysBetween(first,targetDate)+frac)/Math.max(1,daysBetween(first,last))),

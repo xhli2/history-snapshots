@@ -1,6 +1,6 @@
 # 地图行动覆盖核查
 
-共 101 个事件、113 个阶段。20 个事件接入至少一组模板，34 个阶段直接配置模板，其中 7 个阶段仅标地点。
+共 101 个事件、113 个阶段。22 个事件接入至少一组模板，38 个阶段直接配置模板，其中 7 个阶段仅标地点。
 
 运行 npm run audit:actions 更新。事件行统计直接配置的子阶段，0/0 表示没有子阶段。事件级行军可与原有阶段并行。覆盖只表示已配置，不能证明历史准确性。相交行程指绑定部队的两个不同坐标之间有时间段与阶段重合，不保证这条路线属于本场战斗。来源数按事件条目计。
 
@@ -8,7 +8,7 @@
 
 地点已知，暂无参战部队绑定，保留原标记类型：stage_dt_peace、stage_db_land、stage_db_return、stage_zs_retreat、stage_zs_dengbu、stage_zs_dinghai、stage_zs_outer。
 
-已有战斗标记、尚未直接配置行动模板的阶段（57）：stage_sd_siege、stage_sd_win、stage_hd_uprising、stage_hd_win、stage_cc1、stage_cc_fall、stage_jl_fall、stage_dt_siege、stage_jn_battle、stage_dt_dayanghu、stage_zjk、stage_sb_fengshan、stage_sx_1、stage_sx_2、stage_sx_3、stage_sb_4、stage_lw_encircle、stage_ya_evacuate、stage_lxn_yangshan、stage_jd_laiyang、stage_ly_first、stage_ly_withdraw、stage_ly_retake、stage_jl_lib_1948、stage_wx_win、stage_yd_suiqi、stage_xf_win、stage_ls_changchun_liaoxi、stage_ls_shenyang、stage_pj_xinbaoan、stage_pj_zhangjiakou、stage_dj_chongming_baozhen、stage_dj_chongming_qiaozhen、stage_fm_infil、stage_fm_block、stage_fm_win、stage_cg_changsha、stage_nw_lanzhou、stage_cg_hengbao、stage_sy_peace、stage_gz_lib、stage_sw_chuanqian、stage_gx_advance、stage_gx_pursuit、stage_km_def_fight、stage_km_def_end、stage_hn_vanguard、stage_hn_main、stage_hn_haikou、stage_hn_end、stage_xc_win、stage_cd_cross、stage_tb_talks、stage_tb_17、stage_tb_return、stage_tb_telegram、stage_tb_entry。
+已有战斗标记、尚未直接配置行动模板的阶段（54）：stage_sd_siege、stage_sd_win、stage_hd_uprising、stage_hd_win、stage_cc1、stage_cc_fall、stage_jl_fall、stage_dt_siege、stage_jn_battle、stage_dt_dayanghu、stage_zjk、stage_sb_fengshan、stage_sx_1、stage_sx_2、stage_sx_3、stage_sb_4、stage_lw_encircle、stage_ya_evacuate、stage_lxn_yangshan、stage_jd_laiyang、stage_ly_first、stage_ly_withdraw、stage_ly_retake、stage_jl_lib_1948、stage_wx_win、stage_yd_suiqi、stage_xf_win、stage_ls_changchun_liaoxi、stage_ls_shenyang、stage_pj_xinbaoan、stage_pj_zhangjiakou、stage_dj_chongming_baozhen、stage_dj_chongming_qiaozhen、stage_fm_infil、stage_fm_block、stage_fm_win、stage_cg_changsha、stage_nw_lanzhou、stage_cg_hengbao、stage_sy_peace、stage_gz_lib、stage_sw_chuanqian、stage_gx_advance、stage_gx_pursuit、stage_km_def_fight、stage_km_def_end、stage_hn_haikou、stage_hn_end、stage_xc_win、stage_tb_talks、stage_tb_17、stage_tb_return、stage_tb_telegram、stage_tb_entry。
 
 ## 事件
 
@@ -47,7 +47,7 @@
 | 1947-06-30 | 千里跃进大别山 | evt_1947_dabieshan_leap | 机动、追击、渡河或登陆 | 1/2 | 5 |
 | 1947-06-30 | 鲁西南战役 | evt_1947_luxinan | 机动、渡河或登陆 | 1/2 | 2 |
 | 1947-07-17 | 全国土地会议 | evt_1947_national_land_conference | 会议资料 | 0/0 | 1 |
-| 1947-08-22 | 陈谢兵团挺进豫西与“品字形”战略反攻 | evt_1947_chenxie | 机动 | 0/2 | 1 |
+| 1947-08-22 | 陈谢兵团挺进豫西与“品字形”战略反攻 | evt_1947_chenxie | 机动、渡河或登陆 | 1/2 | 1 |
 | 1947-09-01 | 胶东保卫战 | evt_1947_jiaodong | 原阶段显示 | 0/1 | 2 |
 | 1947-10-10 | 《中国土地法大纲》颁布 | evt_1947_land_reform_law | 政策图层 | 0/0 | 2 |
 | 1947-10-20 | 清风店战役与石家庄解放 | evt_1947_shijiazhuang | 原阶段显示 | 0/2 | 2 |
@@ -110,10 +110,10 @@
 | 1949-12-20 | 成都战役 | evt_1949_chengdu | 原阶段显示 | 0/1 | 1 |
 | 1950-01-17 | 滇南战役 | evt_1950_diannan | 事件资料 | 0/0 | 1 |
 | 1950-02-15 | 进军西藏政治动员与准备 | evt_1950_tibet_prep | 原阶段显示 | 0/1 | 1 |
-| 1950-03-05 | 海南岛战役 | evt_1950_hainan | 原阶段显示 | 0/4 | 5 |
+| 1950-03-05 | 海南岛战役 | evt_1950_hainan | 渡海、登陆、渡河或登陆 | 2/4 | 5 |
 | 1950-03-12 | 西昌战役 | evt_1950_xichang | 原阶段显示 | 0/1 | 4 |
 | 1950-05-13 | 舟山群岛撤守与接管 | evt_1950_zhoushan | 仅知地点 | 4/4 | 3 |
-| 1950-10-06 | 昌都战役（以打促和） | evt_1950_chamdo | 原阶段显示 | 0/1 | 4 |
+| 1950-10-06 | 昌都战役（以打促和） | evt_1950_chamdo | 渡河或登陆 | 1/1 | 4 |
 | 1951-04-29 | 《十七条协议》与和平解放西藏 | evt_1951_tibet_peace | 原阶段显示 | 0/5 | 2 |
 
 ## 阶段
@@ -156,7 +156,7 @@
 | 1947-08-07 | 阶段二：隐蔽南下与抢渡汝河、淮河 | stage_1947_ru_huai | 渡河或登陆 | 区域锚点 | 有相交行程 |
 | 1947-06-30 | 强渡黄河突破防线 | stage_lxn_cross | 渡河或登陆 | 区域锚点 | 有相交行程 |
 | 1947-07-14 | 攻克羊山集 | stage_lxn_yangshan | 沿用原逻辑 | 区域锚点 | 有相交行程 |
-| 1947-08-22 | 强渡黄河·切断陇海线 | stage_cx_cross | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
+| 1947-08-22 | 强渡黄河·切断陇海线 | stage_cx_cross | 渡河或登陆 | 区域锚点 | 有相交行程 |
 | 1948-03-08 | 洛阳战役·巩固中原反攻 | stage_cx_luoyang | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
 | 1947-09-01 | 莱阳及胶东东线反攻 | stage_jd_laiyang | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1947-10-20 | 第一阶段：清风店围歼第3军 | stage_qfd | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
@@ -218,8 +218,8 @@
 | 1949-12-20 | 进犯部队撤退·保卫战胜利 | stage_km_def_end | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1949-12-20 | 成都解放 | stage_sw_chengdu | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1950-02-15 | 政治动员与后勤备战 | stage_tb_prep | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
-| 1950-03-05 | 先遣偷渡琼州海峡 | stage_hn_vanguard | 沿用原逻辑 | 区域锚点 | 有相交行程 |
-| 1950-04-16 | 主力强渡·突破防线 | stage_hn_main | 沿用原逻辑 | 区域锚点 | 有相交行程 |
+| 1950-03-05 | 先遣偷渡琼州海峡 | stage_hn_vanguard | 渡海、登陆 | 区域锚点 | 有相交行程 |
+| 1950-04-16 | 主力强渡·突破防线 | stage_hn_main | 渡河或登陆、渡海、登陆 | 区域锚点 | 有相交行程 |
 | 1950-04-18 | 解放海口 | stage_hn_haikou | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1950-04-24 | 海南全岛解放 | stage_hn_end | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1950-03-27 | 解放西昌与肃清残敌 | stage_xc_win | 沿用原逻辑 | 区域锚点 | 有部队，未见位移 |
@@ -227,7 +227,7 @@
 | 1950-05-16 | 进驻登步岛 | stage_zs_dengbu | 仅知地点 | 独立坐标 | 无部队绑定 |
 | 1950-05-17 | 进驻定海 | stage_zs_dinghai | 仅知地点 | 独立坐标 | 无部队绑定 |
 | 1950-05-18 | 外围岛屿接管 | stage_zs_outer | 仅知地点 | 独立坐标 | 无部队绑定 |
-| 1950-10-06 | 渡金沙江·解放昌都 | stage_cd_cross | 沿用原逻辑 | 区域锚点 | 有相交行程 |
+| 1950-10-06 | 渡金沙江·解放昌都 | stage_cd_cross | 渡河或登陆 | 区域锚点 | 有相交行程 |
 | 1951-04-29 | 西藏代表抵京谈判 | stage_tb_talks | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1951-05-23 | 签订《十七条协议》 | stage_tb_17 | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1951-08-17 | 达赖返拉萨听取汇报 | stage_tb_return | 沿用原逻辑 | 区域锚点 | 有相交行程 |

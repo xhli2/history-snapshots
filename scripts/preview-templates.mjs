@@ -42,7 +42,12 @@ for (const {eventId,stageId,actions} of plans) {
   console.log(key)
   for (const action of actions) {
     for (const name of Object.keys(action)) {
-      assert.ok(['template','siteKind','from','to','label','review','units','targets','region','points','railway','previousUnit','trailFrom'].includes(name),'未知字段 '+name)
+      assert.ok(['template','unitAnchor','siteKind','from','to','label','review','units','targets','region','points','railway','previousUnit','trailFrom'].includes(name),'未知字段 '+name)
+    }
+    if (action.unitAnchor!==undefined) {
+      assert.ok(action.unitAnchor===true && ['sail','landing'].includes(action.template) &&
+        action.units?.length===1 && action.from && action.from===action.to &&
+        units.get(action.units[0])?.keyframes?.some(k=>k.date===action.from && k.lonLat),'船运锚点须对应当日参战单位坐标')
     }
     if (action.siteKind !== undefined) assert.ok(action.template==='point' && action.siteKind==='engage', '地点行动类型无效')
     for (const ids of [action.units,action.targets,action.points]) {
@@ -52,7 +57,7 @@ for (const {eventId,stageId,actions} of plans) {
       assert.ok(['march','pursuit','cross','siege','assault','blocking','withdraw','handover','engage','point','sail','landing'].includes(action.template) && !action.review,'未接入或待核模板')
       if (!['march','pursuit'].includes(action.template)) assert.ok(stageId,'须绑定战役阶段')
       if (['sail','landing'].includes(action.template)) {
-        assert.ok(stage.battleMarker?.lonLat && !action.region,'渡海或登陆须沿用已有事件坐标')
+        assert.ok((action.unitAnchor || stage.battleMarker?.lonLat) && !action.region,'渡海或登陆须沿用已有事件坐标')
         assert.ok(action.units?.every(id=>stage.unitIds?.includes(id)),'须核对参战部队与阶段记录')
       }
       if (action.template==='siege') {

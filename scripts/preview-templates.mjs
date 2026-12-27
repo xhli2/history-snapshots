@@ -42,8 +42,9 @@ for (const {eventId,stageId,actions} of plans) {
   console.log(key)
   for (const action of actions) {
     for (const name of Object.keys(action)) {
-      assert.ok(['template','from','to','label','review','units','targets','region','points','railway','previousUnit','trailFrom'].includes(name),'未知字段 '+name)
+      assert.ok(['template','siteKind','from','to','label','review','units','targets','region','points','railway','previousUnit','trailFrom'].includes(name),'未知字段 '+name)
     }
+    if (action.siteKind !== undefined) assert.ok(action.template==='point' && action.siteKind==='engage', '地点行动类型无效')
     for (const ids of [action.units,action.targets,action.points]) {
       if (ids !== undefined) assert.ok(Array.isArray(ids) && new Set(ids).size===ids.length,'引用必须为不重复的数组')
     }

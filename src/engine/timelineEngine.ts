@@ -756,7 +756,7 @@ export function computeWorldState(
           const last = action.to ?? st.endDate ?? evt.endDate ?? first;
           const result = !blocking && targetDate >= (st.resultDate ?? st.endDate ?? evt.endDate ?? st.date);
           const kind = action.template === 'sail' || action.template === 'landing' ? action.template
-            : action.template === 'point' ? st.battleMarker?.kind ?? 'arrival' : action.template === 'engage' ? 'engage'
+            : action.template === 'point' ? action.siteKind ?? st.battleMarker?.kind ?? 'arrival' : action.template === 'engage' ? 'engage'
             : action.template === 'withdraw' ? 'retreat' : action.template === 'handover' ? 'peaceful'
             : blocking ? 'blocking' : action.template === 'assault' ? 'assault' : 'siege';
           activeStageBattles.push({

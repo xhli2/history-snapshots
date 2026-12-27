@@ -206,6 +206,7 @@ try {
   assert.deepEqual(kindsOn('1947-04-14','stage_ya_yangmahe'),['engage'])
   assert.deepEqual(kindsOn('1947-04-15','stage_ya_yangmahe'),[])
   assert.equal(unit('1947-05-05','cpc_xibei_1947').actionTrail,undefined)
+  for (const day of ['05','04','03']) assert.deepEqual(kindsOn('1949-11-'+day,'stage_db_land'),[day==='03'?'landing':'engage'])
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
   const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,supportFor,economyRecord,seatTrail,politicalStep} = await load('engine/life')
   const {mapDetail,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')

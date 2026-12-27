@@ -532,7 +532,16 @@
     "actions": [
       {
         "template": "point",
-        "units": []
+        "units": [],
+        "to": "1949-11-03",
+        "label": "登步岛登陆"
+      },
+      {
+        "template": "point",
+        "units": [],
+        "from": "1949-11-04",
+        "siteKind": "engage",
+        "label": "登步岛争夺"
       }
     ]
   },

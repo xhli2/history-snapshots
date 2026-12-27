@@ -1,3 +1,4 @@
+import { CampaignStrength } from './CampaignStrength';
 import { stories, StoryCard } from './Story';
 import { commandAt, activeParent, formationName, formationPaths } from '../engine/command';
 import { eventReading } from '../engine/reading';
@@ -828,6 +829,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
                       <div className="event-title">{evt.title}</div>
+                      <CampaignStrength event={evt} date={worldState.date} snapshots={campaignSnapshots}/>
                       {!guiding && evt.id===primaryId && <Topics eventId={evt.id} events={allEvents} date={worldState.date} onLifeEntry={onLifeEntry}/>}
                       {story && <StoryCard event={evt} date={worldState.date} events={allEvents}/>}
                       {evt.id===supportEvent && <SupportRecord date={worldState.date} visit={()=>onLifeEntry(railwayEntry)}/>}

@@ -6,20 +6,20 @@
     "date": "1948-11-05",
     "label": "战前态势（1948-11-05）",
     "cpc": {
-      "engagedWan": 60.0,
+      "engagedWan": null,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": null,
       "reorganizedWan": null
     },
     "kmt": {
-      "engagedWan": 80.0,
+      "engagedWan": null,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": null,
       "reorganizedWan": null
     },
-    "strengthBasis": "战役双方总参战兵力常用教学口径（含后续增援兵团）",
+    "strengthBasis": "战前同日兵力待核，不回填全役总数",
     "confidence": "estimated",
     "sources": [
       {
@@ -117,7 +117,10 @@
     },
     "strengthBasis": "战役总览口径（解放军伤亡含阵亡/负伤/失踪近似估算，国军被歼总数约55.5万但伤亡/被俘/起义/改编细项待核实）",
     "confidence": "estimated",
+    "comparison": {"scope":"全役参战概数，解放军含部分地方武装。","source":"https://www.mod.gov.cn/gfbw/gfjy_index/zyhd/4834270.html","scopeSource":"https://www.sport.gov.cn/n4/n133/n136/c321731/content_4.html","smallerWinner":"cpc"},
     "sources": [
+      {"title":"国防部 · 纪念淮海战役胜利70周年仪式","type":"reference","url":"https://www.mod.gov.cn/gfbw/gfjy_index/zyhd/4834270.html"},
+      {"title":"《中国共产党简史》 · 国家体育总局转载","type":"reference","url":"https://www.sport.gov.cn/n4/n133/n136/c321731/content_4.html"},
       {
         "title": "淮海战役（中国共产党新闻网）",
         "type": "reference",
@@ -202,7 +205,7 @@
       "reorganizedWan": null
     },
     "kmt": {
-      "engagedWan": 18.0,
+      "engagedWan": null,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": 8.0,
@@ -226,7 +229,7 @@
     "date": "1948-11-02",
     "label": "战后汇总（1948-11-02）",
     "cpc": {
-      "engagedWan": 70.0,
+      "engagedWan": 103,
       "casualtiesWan": 6.9,
       "capturedWan": null,
       "uprisingWan": null,
@@ -239,9 +242,11 @@
       "uprisingWan": null,
       "reorganizedWan": null
     },
-    "strengthBasis": "战役总览口径（国军共歼灭约47.2万，分项细数待原始战报核实留空 null）",
+    "strengthBasis": "战役发起时含地方武装，战果为全役汇总（国军共歼灭约47.2万，分项细数待原始战报核实留空 null）",
     "confidence": "estimated",
+    "comparison": {"scope":"战役发起时，解放军含地方武装。战前快照仅计野战主力。","source":"https://www.sport.gov.cn/n4/n133/n136/c321731/content_4.html"},
     "sources": [
+      {"title":"《中国共产党简史》 · 国家体育总局转载","type":"reference","url":"https://www.sport.gov.cn/n4/n133/n136/c321731/content_4.html"},
       {
         "title": "复盘经典战例丨辽沈战役",
         "type": "reference",
@@ -416,7 +421,7 @@
       "reorganizedWan": null
     },
     "kmt": {
-      "engagedWan": 3.2,
+      "engagedWan": null,
       "casualtiesWan": 1.3,
       "capturedWan": 1.97,
       "uprisingWan": null,
@@ -476,7 +481,7 @@
       "reorganizedWan": null
     },
     "kmt": {
-      "engagedWan": 9.0,
+      "engagedWan": null,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": null,
@@ -536,7 +541,7 @@
       "reorganizedWan": null
     },
     "kmt": {
-      "engagedWan": 10.4,
+      "engagedWan": null,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": 2.0,
@@ -596,7 +601,7 @@
       "reorganizedWan": null
     },
     "kmt": {
-      "engagedWan": 13.5,
+      "engagedWan": null,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": null,
@@ -619,7 +624,7 @@
     "date": "1949-04-20",
     "label": "渡江启动（1949-04-20）",
     "cpc": {
-      "engagedWan": 100.0,
+      "engagedWan": null,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": null,
@@ -632,7 +637,7 @@
       "uprisingWan": null,
       "reorganizedWan": null
     },
-    "strengthBasis": "“百万雄师过大江”教学口径，细分留空",
+    "strengthBasis": "战前同日兵力待核，不回填全役总数",
     "confidence": "estimated",
     "sources": [
       {
@@ -656,7 +661,7 @@
       "reorganizedWan": null
     },
     "kmt": {
-      "engagedWan": 43.0,
+      "engagedWan": null,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": null,
@@ -716,7 +721,7 @@
       "reorganizedWan": null
     },
     "kmt": {
-      "engagedWan": 15.3,
+      "engagedWan": null,
       "casualtiesWan": null,
       "capturedWan": 4.0,
       "uprisingWan": null,

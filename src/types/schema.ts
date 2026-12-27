@@ -691,6 +691,7 @@ export interface CampaignSnapshotSide {
 }
 
 export interface CampaignSnapshot {
+  comparison?: { scope: string; source: string; scopeSource?: string; smallerWinner?: 'cpc' | 'kmt' };
   id: string;
   eventId: string;
   stageId?: string;

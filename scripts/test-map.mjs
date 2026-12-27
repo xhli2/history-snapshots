@@ -6,6 +6,25 @@ import assert from 'node:assert/strict'
 const server=await createServer({server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom',configFile:false,logLevel:'error'})
 try{
  const {dataset,TIMELINE_START,chinaGeoJson1947,chinaGeoJsonModern,historicalProvinces}=await server.ssrLoadModule('/src/data/index.ts')
+ const {CampaignStrength}=await server.ssrLoadModule('/src/components/CampaignStrength.tsx')
+ const {Reading}=await server.ssrLoadModule('/src/components/Story.tsx')
+ const strength=(id,date,reviewId='',snapshots=dataset.campaignSnapshots)=>{
+   const event=dataset.events.find(e=>e.id===id)
+   return renderToStaticMarkup(createElement(Reading.Provider,{value:{reviewId}},createElement(CampaignStrength,{event,date,snapshots})))
+ }
+ const hh='evt_1948_huaihai_stub'
+ for(const review of ['',hh,'evt_1948_liaoshen','']){
+   const html=strength(hh,'1948-11-06',review)
+   assert.equal(html.includes('以少胜多'),review===hh)
+   assert.equal(html.includes('60 万'),review===hh)
+ }
+ assert.match(strength(hh,'1949-01-10'),/1 ∶ 1\.3/)
+ const ls=strength('evt_1948_liaoshen','1948-11-02')
+ assert.match(ls,/103 万/)
+ assert.doesNotMatch(ls,/以少胜多/)
+ const post=dataset.campaignSnapshots.find(s=>s.id==='snap_hh_post')
+ assert.match(strength(hh,post.date,'',[{...post,cpc:{...post.cpc,engagedWan:null}}]),/暂缺可靠统计/)
+ assert.doesNotMatch(strength(hh,post.date,'',[{...post,comparison:undefined}]),/strength-estimate/)
  const {computeWorldState}=await server.ssrLoadModule('/src/engine/timelineEngine.ts')
  const {StrategyMap}=await server.ssrLoadModule('/src/components/StrategyMap.tsx')
  const {SupportFlow,SupportRecord}=await server.ssrLoadModule('/src/components/SupportFlow.tsx')

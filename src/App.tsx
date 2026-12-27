@@ -462,6 +462,8 @@ export const App: React.FC = () => {
           onSelectUnit={handleSelectUnit}
           onSelectRailway={setSelectedRailwayId}
           onOpenEventsForRegion={handleOpenEventsForRegion}
+          onCivicEvent={id=>navigate({kind:'event',id,date:currentDate},true)}
+          onPauseReading={()=>setIsPlaying(false)}
           focusedCampaign={focusedCampaign}
           onEnterCampaign={handleEnterCampaign}
           onExitCampaign={handleExitCampaign}

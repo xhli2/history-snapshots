@@ -21,13 +21,13 @@ export const lifeEntries: LifeEntry[] = [
   {date:'1948-09-30', region:'shanghai',topic:'economy',eventId:'evt_1948_gold_yuan_reform',title:'上海 · 原定交兑期限',
    text:'金圆券改革原定居民须在此期限前交兑金银、外汇。上海是观察政策影响的城市之一，日期仅表示原定期限，不能据此推算实际交兑量。',
    source:'https://paper.people.com.cn/hqrw/html/2012-07/26/content_1095406.htm?div=-1'},
-  {date:'1948-11-06', region:'xuzhou', topic:'logistics', title:'淮海 · 双向运输',
+  {date:'1948-11-06',eventId:'evt_1948_huaihai_stub', region:'xuzhou', topic:'logistics', title:'淮海 · 双向运输',
    text:'从徐州周边看战场。支前队伍用小车、担架和船只往返，向前线送粮食、弹药，回程把伤病员送往后方。徐州是读图参照点。',
    source:support},
   {date:'1948-11-16', region:'suxian', railway:'rail_jinpu', title:'宿县 · 军事联系中断',
    text:'宿县易手，国民党军在徐州和蚌埠之间的联系被切断。仅凭这一记录，不能判断津浦线各段是否仍有列车运行。',
    source:'https://cpc.people.com.cn/GB/64162/64164/4416006.html'},
-  {date:'1949-01-10', region:'xuzhou', topic:'logistics', title:'淮海 · 支前总量',
+  {date:'1949-01-10',eventId:'evt_1948_huaihai_stub', region:'xuzhou', topic:'logistics', title:'淮海 · 支前总量',
    text:'淮海战役结束。全战役累计动员约 543 万支前民工，使用20 万余副担架。这是整个战役的统计，不能当作徐州当天的人数。',
    source:'https://www.81.cn/js_208592/jdt_208593/10181246.html'},
   {date:'1949-03-24', region:'jinan', railway:'rail_jinpu', title:'津浦北段 · 修通',
@@ -62,6 +62,10 @@ export function railwayProgress(date: string, railway: string) {
 export function economyRecord(date:string) {
   return lifeEntries.filter(item=>item.topic==='economy' && item.date<=date).pop();
 }
+export function civicLink(entry:LifeEntry|undefined, active:{id:string}[]) {
+  return active.find(e=>e.id===entry?.eventId)?.id;
+}
+
 export function civicSnapshot(date: string) {
   return lifeEntries.find(item => item.date === date && item.topic);
 }
@@ -92,7 +96,7 @@ export const politicalSteps: PoliticalStep[] = [
     text:'中央机关迁至北平。这里显示的是机关驻地变化。'},
   {date:'1949-04-01',until:'1949-04-14',region:'beiping',kind:'talks',title:'北平和谈',source:year49,
     text:'南京方面代表团与中共代表团在北平展开和平谈判。'},
-  {date:'1949-04-15',until:'1949-04-19',region:'beiping',kind:'talks',title:'提出最后修正案',source:year49,
+  {date:'1949-04-15',eventId:'evt_1949_beiping_talks',until:'1949-04-19',region:'beiping',kind:'talks',title:'提出最后修正案',source:year49,
     text:'中共代表团提出《国内和平协定（最后修正案）》，等待南京方面答复。'},
   {date:'1949-04-20',until:'1949-04-20',region:'nanjing',kind:'talks',title:'南京方面拒绝签署',source:year49,
     text:'南京方面拒绝接受最后修正案，和谈未能达成协议。'},

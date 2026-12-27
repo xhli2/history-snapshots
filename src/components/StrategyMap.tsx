@@ -1,6 +1,6 @@
 import { activeParent } from '../engine/command';
 import { SupportFlow } from './SupportFlow';
-import { supportFor, economyRecord, seatTrail, politicalStep, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
+import { supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
@@ -118,6 +118,8 @@ interface StrategyMapProps {
   onSelectRegion: (regionId: string) => void;
   onSelectUnit: (unitId: string) => void;
   onSelectRailway: (railwayId: string | null) => void;
+  onCivicEvent: (id:string)=>void;
+  onPauseReading: ()=>void;
   onOpenEventsForRegion: (regionId: string) => void;
   focusedCampaign: HistoricalEvent | null;
   onEnterCampaign: (campaignId: string) => void;
@@ -265,7 +267,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   onSelectRegion,
   onSelectUnit,
   onSelectRailway,
-  onOpenEventsForRegion,
+  onCivicEvent, onPauseReading, onOpenEventsForRegion,
   focusedCampaign,
   onEnterCampaign,
   onExitCampaign,
@@ -752,12 +754,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const [showEconomy, setShowEconomy] = useState(false);
   useEffect(()=>setShowEconomy(false),[layers.policy,worldState.date]);
   const diplomatic = politicalStep(worldState.date);
-  const snapshot = layers.policy && !focusedCampaign ? civicSnapshot(worldState.date) ??
+  const snapshot = showCivic ? civicSnapshot(worldState.date) ??
     (diplomatic?.kind === 'talks' && diplomatic.date >= '1949-04-15' ? diplomatic : undefined) : undefined;
   useEffect(()=>setOpenSnapshot(''), [worldState.date, layers.policy]);
+  const linkedEvent = civicLink(snapshot,worldState.activeEvents);
   function toggleSnapshot() {
+    onPauseReading();
     onSelectRailway(null);
-    setOpenSnapshot(current=>current === worldState.date ? '' : worldState.date);
+    setOpenSnapshot(current=>current === snapshot?.date ? '' : snapshot?.date ?? '');
   }
   const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
@@ -2262,7 +2266,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
           {/* Civic / Conference / Policy Markers (v15.1, moved outside battle conditional in v15.2) */}
           {showCivic && <g className="layer-civic-markers">
-              {civicPins.map(({event:evt,region:rid,label:shortTag,pt,dx,dy})=>{
+              {civicPins.map(({event:evt,label:shortTag,pt,dx,dy})=>{
                   const stroke =
                     evt.factionId === 'kmt'
                       ? '#8cc2ff'
@@ -2274,14 +2278,17 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   return (
                     <g
                       key={evt.id}
+                      data-civic={evt.id} tabIndex={0} role="button" aria-label={'查看'+shortTag}
+                      onMouseDown={e=>e.stopPropagation()}
+                      onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();onCivicEvent(evt.id)}}}
                       transform={`translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${labelScale})`}
                       style={{ cursor: 'pointer', opacity: 0.9 }}
                       onClick={(e) => {
                         e.stopPropagation();
-                        onOpenEventsForRegion(rid);
+                        onCivicEvent(evt.id);
                       }}
                     >
-                      <title>{`${evt.date}${evt.endDate && evt.endDate !== evt.date ? `—${evt.endDate}` : ''} · ${evt.title}`}</title>
+                      <title>{`${evt.date}${evt.endDate && evt.endDate<=worldState.date && evt.endDate !== evt.date ? `—${evt.endDate}` : ''} · ${evt.title}`}</title>
                       <line x1={-dx} y1={-dy} stroke="#263443" strokeWidth={0.9} pointerEvents="none"/>
                       <circle cx={0} cy={0} r={5} fill="none" stroke={stroke} strokeWidth={1.1} strokeOpacity={0.55}>
                         <animate attributeName="r" values="5;14;5" dur="3.4s" repeatCount="indefinite" />
@@ -2647,6 +2654,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           <button className="related-btn" style={{float:'right'}} onClick={()=>setOpenSnapshot('')}>关闭</button>
           <strong>{snapshot.date} · {snapshot.title}</strong>
           <div className="rail-history"><div>{snapshot.text}</div>
+            {linkedEvent && <button className="related-btn" onClick={()=>{setOpenSnapshot('');onCivicEvent(linkedEvent)}}>查看当日关联事件</button>}
             <a href={snapshot.source} target="_blank" rel="noreferrer">查阅史料 ↗</a>
           </div>
         </div>
@@ -2753,12 +2761,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         </button>
       </div>
 
-      {layers.policy && activePolicyEvents.length > 0 && !focusedCampaign && (
+      {showCivic && activePolicyEvents.length > 0 && (
         <div className="map-overlay-hud">
           {activePolicyEvents.map((pe) => (
             <div className="hud-banner" key={pe.id}>
               <div className="hud-banner-title">
-                <span>政策专题 · {pe.title}</span>
+                <button className="related-btn" onClick={()=>onCivicEvent(pe.id)}>查看政策 · {pe.title}</button>
                 <span style={{ fontFamily: 'monospace', fontSize: 10 }}>{pe.date}</span>
               </div>
               <div className="hud-banner-body">
@@ -2766,7 +2774,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               </div>
               {economy && pe.id===economy.eventId && <>
                 <button type="button" className="related-btn" aria-expanded={showEconomy}
-                  onClick={()=>setShowEconomy(!showEconomy)}>上海民生 · {economy.date} {showEconomy?'收起':'查看'}</button>
+                  onClick={()=>{onPauseReading();setShowEconomy(!showEconomy)}}>上海民生 · {economy.date} {showEconomy?'收起':'查看'}</button>
                 {showEconomy && <div className="rail-history">
                   <div>{economy.text}</div>
                   <a href={economy.source} target="_blank" rel="noreferrer">查阅史料 ↗</a>

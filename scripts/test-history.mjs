@@ -246,7 +246,7 @@ try {
   assert.equal(unit('1947-05-05','cpc_xibei_1947').actionTrail,undefined)
   for (const day of ['05','04','03']) assert.deepEqual(kindsOn('1949-11-'+day,'stage_db_land'),[day==='03'?'landing':'engage'])
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
-  const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,supportFor,economyRecord,seatTrail,politicalStep} = await load('engine/life')
+  const {civicLink,lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,supportFor,economyRecord,seatTrail,politicalStep} = await load('engine/life')
   const {hotspotLabels,campaignBattles}=await load('engine/mapLayout')
   for (const scale of [.2,.5,1,1.45]) {
     const allow=hotspotLabels(scale)
@@ -259,6 +259,12 @@ try {
   const sampleBattles=[{eventId:'a'},{eventId:'b'}]
   assert.deepEqual(campaignBattles(sampleBattles,'a'),[sampleBattles[0]])
   assert.equal(campaignBattles(sampleBattles),sampleBattles)
+  for(const date of ['1948-08-19','1948-09-30','1948-11-06','1949-01-10','1949-04-15']) {
+    const item=civicSnapshot(date)??politicalStep(date)
+    assert.ok(civicLink(item,state(date).activeEvents),date)
+    assert.equal(civicLink(item,[]),undefined)
+  }
+  assert.equal(civicLink(politicalStep('1949-04-16'),state('1949-04-16').activeEvents),undefined)
   const {mapDetail,routeDirections,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
   assert.deepEqual([1,1.449,1.45,2.499,2.5,3.999,4,7.5].map(mapDetail),
     ['全国','全国','区域','区域','战区','战区','战术','战术'])

@@ -1566,3 +1566,10 @@ select {
 
 @keyframes turn-emphasis { from {r:12;opacity:1} to {r:31;opacity:0} }
 .turn-pulse {opacity:0;animation:turn-emphasis 1.8s ease-out both}
+
+.compare {position:fixed;inset:0 12px 0 auto;margin:auto 0;width:min(280px,88vw);height:fit-content;max-height:85vh;overflow:auto;background:#192734;color:#e4edf5;padding:14px;border:1px solid #e1bc63;font-size:13px;line-height:1.6}
+.compare::backdrop {background:transparent}
+.compare button[aria-pressed=true] {background:#ffdb76;color:#121a21}
+[data-comparing] .map-viewport > :not(svg),[data-comparing] .story-return {visibility:hidden}
+[data-comparing] .inspector-panel {opacity:.12}
+[data-comparing] .timeline-bar {opacity:.4}

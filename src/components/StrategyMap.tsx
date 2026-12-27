@@ -95,6 +95,7 @@ function cpcHqStarPose(worldState: WorldState, labelScale: number) {
 }
 
 interface StrategyMapProps {
+  compareBase?: Record<string,RegionState>;
   pulse?:import('../engine/playback').TurningPoint;
   camera: React.MutableRefObject<{zoom:number;pan:Point}>;
   restoredCamera?: {zoom:number;pan:Point};
@@ -246,7 +247,7 @@ function pocketLabelOffset(r: RegionState) {
 }
 
 export const StrategyMap: React.FC<StrategyMapProps> = ({
-  pulse,camera, restoredCamera, destination, guide,
+  compareBase,pulse,camera, restoredCamera, destination, guide,
   isPlaying,
   worldState,
   factions,
@@ -1082,6 +1083,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               {voronoiCells.map((cell) => {
                 const rs = worldState.regions[cell.id];
                 if (!rs || !cell.pathD) return null;
+                const changed=compareBase?.[cell.id] && compareBase[cell.id].surfaceOwner!==rs.surfaceOwner;
                 const faction = factionMap.get(rs.surfaceOwner);
                 const fill =
                   rs.surfaceOwner === 'neutral'
@@ -1092,8 +1094,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     key={cell.id}
                     d={cell.pathD}
                     fill={fill}
-                    stroke="rgba(60,52,40,0.12)"
-                    strokeWidth={0.7 / Math.sqrt(zoom)}
+                    stroke={changed?"#ffda44":"rgba(60,52,40,0.12)"}
+                    strokeWidth={(changed?3:0.7) / Math.sqrt(zoom)}
                   />
                 );
               })}
@@ -2454,6 +2456,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             </g>
           )}
 
+          {compareBase && visibleRegions.filter(r=>compareBase[r.region.id]?.pointOwner!==r.pointOwner).map(r=>
+            <circle key={r.region.id} cx={r.x} cy={r.y} r={10*labelScale} stroke="#ffd544" strokeWidth={3*labelScale} fill="none"/>)}
           {layers.military && pulse && turnPoint && <g key={pulse.eventId+pulse.date} pointerEvents="none"
             transform={`translate(${turnPoint.x} ${turnPoint.y}) scale(${labelScale})`} data-turn={pulse.date}>
             <circle className="turn-pulse" r="14" fill="none" stroke="#ffdf73" strokeWidth="3"/>

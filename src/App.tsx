@@ -1,3 +1,4 @@
+import { Compare,type CompareMode } from './components/Compare';
 import { Reading, stories } from './components/Story';
 import { FirstVisit } from './components/FirstVisit';
 import { getGuide, guideNext, stopIndex } from './engine/guide';
@@ -14,7 +15,7 @@ import {
   TIMELINE_START,
 } from './data';
 import { addDays, computeWorldState, daysBetween } from './engine/timelineEngine';
-import type { EventCategory, InspectorTab, LayerVisibility, PlaceNameMode } from './types/schema';
+import type { HistoricalEvent, EventCategory, InspectorTab, LayerVisibility, PlaceNameMode } from './types/schema';
 import { Header } from './components/Header';
 import { StrategyMap } from './components/StrategyMap';
 import { TimelineBar } from './components/TimelineBar';
@@ -242,10 +243,25 @@ export const App: React.FC = () => {
       camera:camera.current,url:location.href,sync:syncAddress.current};
   }
   const [historyStack,setStack]=useState<ReturnType<typeof snapshot>[]>([]);
+  const [comparison,setComparison]=useState<HistoricalEvent>();
+  const [compareMode,chooseMode]=useState<CompareMode>('changes');
+  const pair=useMemo(()=>comparison && ({
+    before:computeWorldState(addDays(comparison.date,-1),dataset,TIMELINE_START),
+    after:computeWorldState(comparison.endDate ?? comparison.date,dataset,TIMELINE_START)
+  }),[comparison]);
+  function compare(event:HistoricalEvent) {
+    if (currentDate<(event.endDate??event.date)) return;
+    const frame=snapshot('compare');
+    setStack(s=>[...s,frame]);
+    setIsPlaying(false);
+    setComparison(event);
+    chooseMode('changes');
+  }
   function previous() {
     const frame=historyStack[historyStack.length-1];
     if (!frame) return;
     setStack(stack=>stack.slice(0,-1));
+    if (frame.kind==='compare') {setComparison(undefined);restoreCamera({...frame.camera});return}
     setIsPlaying(false);
     setCurrentDate(frame.currentDate);
     dayFractionRef.current=frame.dayFraction;
@@ -313,10 +329,10 @@ export const App: React.FC = () => {
   const current = currentSelection();
   const address = shareURL(location.href, current);
   useEffect(() => {
-    if (syncAddress.current && !isPlaying && address !== location.href) {
+    if (!comparison && syncAddress.current && !isPlaying && address !== location.href) {
       history.replaceState(history.state, '', address);
     }
-  }, [address, isPlaying]);
+  }, [address, isPlaying, comparison]);
 
   const handleSelectRegion = (regionId: string) => {
     setSelectedRegionId(regionId);
@@ -399,7 +415,8 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-comparing={comparison ? compareMode : undefined}>
+      {comparison && pair && <Compare event={comparison} mode={compareMode} before={pair.before} after={pair.after} choose={chooseMode} exit={previous}/>}
       <Header
         tools={<Explore current={current} navigate={navigate} pause={()=>setIsPlaying(false)} />}
         currentDate={currentDate}
@@ -420,13 +437,13 @@ export const App: React.FC = () => {
       <div className="landscape-note">建议横屏查看地图，可收起右栏扩大视野。</div>
       {!guided && !isPlaying && !focusedCampaignId && <FirstVisit start={()=>startGuide('evt_1948_huaihai_stub')} />}
       <main className="app-main">
-        <StrategyMap pulse={pulse?.date===currentDate ? pulse.point : undefined} camera={camera} restoredCamera={restoredCamera}
-          guide={guided ? {date:currentDate,index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,
+        <StrategyMap compareBase={compareMode==='changes'?pair?.before.regions:undefined} pulse={!pair && pulse?.date===currentDate ? pulse.point : undefined} camera={camera} restoredCamera={restoredCamera}
+          guide={!pair && guided ? {date:currentDate,index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,
             onExit:handleExitCampaign, onStep:i=>{setIsPlaying(false); resetDayFraction(); setFollow(true); setCurrentDate(stops[i].date);}
           } : null}
           destination={destination}
           isPlaying={isPlaying}
-          worldState={worldState}
+          worldState={pair ? compareMode==='before' ? pair.before : pair.after : worldState}
           factions={dataset.factions}
           geoJsonModern={chinaGeoJsonModern}
           geoJson1947={chinaGeoJson1947}
@@ -434,7 +451,7 @@ export const App: React.FC = () => {
           railways={dataset.railways}
           terrain={dataset.terrain}
           placeNameMode={placeNameMode}
-          layers={guided ? {...layers, military:true, zones:true, transport:true} : layers}
+          layers={pair ? {...layers,voronoi:true,zones:true,military:false,policy:false,transport:false,cityStats:false,contact:false} : guided ? {...layers, military:true, zones:true, transport:true} : layers}
           onToggleLayer={handleToggleLayer}
           selectedRegionId={selectedRegionId}
           selectedUnitId={inspectorTab === 'unit' ? selectedUnitId : null}
@@ -451,7 +468,7 @@ export const App: React.FC = () => {
         />
 
         {inspectorOpen && (
-          <Reading.Provider value={{jump:(id,date)=>navigate({kind:'event',id,date},true),reviewId,review:id=>{setIsPlaying(false);setReviewId(id)}}}>
+          <Reading.Provider value={{compare,jump:(id,date)=>navigate({kind:'event',id,date},true),reviewId,review:id=>{setIsPlaying(false);setReviewId(id)}}}>
           {historyStack.length>0 && <button className="story-return pixel-btn" onClick={previous}>← 返回上一事件</button>}
           <InspectorPanel
             onLifeEntry={item=>{

@@ -243,8 +243,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? worldState.activeEvents
       : worldState.activeEvents.filter((e) => e.category === categoryFilter);
 
-  const filteredActiveEvents = guiding || focusedCampaignId
-    ? [...matchingEvents].sort((a,b) => Number(b.id === (guiding ? guideCampaignId : focusedCampaignId)) - Number(a.id === (guiding ? guideCampaignId : focusedCampaignId)))
+  const primaryId=guiding ? guideCampaignId : focusedCampaignId ?? (destination.kind==='event' ? destination.id : null);
+  const filteredActiveEvents = primaryId
+    ? [...matchingEvents].sort((a,b) => Number(b.id===primaryId)-Number(a.id===primaryId))
     : matchingEvents;
 
   const nearby = useMemo(() => {

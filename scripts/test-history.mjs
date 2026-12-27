@@ -259,7 +259,7 @@ try {
   const sampleBattles=[{eventId:'a'},{eventId:'b'}]
   assert.deepEqual(campaignBattles(sampleBattles,'a'),[sampleBattles[0]])
   assert.equal(campaignBattles(sampleBattles),sampleBattles)
-  const {mapDetail,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
+  const {mapDetail,routeDirections,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
   assert.deepEqual([1,1.449,1.45,2.499,2.5,3.999,4,7.5].map(mapDetail),
     ['全国','全国','区域','区域','战区','战区','战术','战术'])
   for (const [date,arc] of [['1948-12-01','sdj_south_block'],['1948-10-12','ls_tashan_block']]) {
@@ -281,6 +281,10 @@ try {
   }
   assert.deepEqual(guideFrame([{x:20,y:70},{x:40,y:30}],{x:1,y:1},{x:50,y:50},3),{x:60,y:0})
   assert.deepEqual(guideFrame([],{x:1,y:1},{x:50,y:50},1),{x:0,y:0})
+  const legs=[{x:0,y:0},{x:0,y:5},{x:-60,y:5}]
+  assert.deepEqual(routeDirections(legs,1),[{x:-30,y:5,angle:180}])
+  assert.deepEqual(routeDirections(legs,2),[])
+  assert.equal(routeDirections(legs,.08).length,2)
   assert.equal(new Set(Object.values(movementStyles).map(m=>m.dash.join())).size,3)
   const suxianMain = unit('1948-11-16','hu_huaihai_zhongye')
   assert.equal(suxianMain.introLabelOpacity,0)

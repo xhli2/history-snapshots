@@ -70,6 +70,15 @@ export function guideFrame(points:Point[], fallback:Point, center:Point, zoom:nu
   return zoom===1 ? {x:0,y:0} : {x:(center.x-point.x)*zoom,y:(center.y-point.y)*zoom};
 }
 
+// One cue per long, completed leg. Keep clear of both endpoint counters.
+export function routeDirections(points:Point[], scale:number) {
+  return points.slice(1).flatMap((p,i)=>{
+    const a=points[i], dx=p.x-a.x, dy=p.y-a.y;
+    if (Math.hypot(dx,dy)<52*scale) return [];
+    return [{x:a.x+dx/2,y:a.y+dy/2,angle:Math.atan2(dy,dx)*180/Math.PI}];
+  });
+}
+
 export const movementStyles = {
   march: {label:'行军',dash:[5,2],arrow:'M-17 -4 L-11 0 L-17 4'},
   pursuit: {label:'追击或追堵',dash:[8,2,2,2],arrow:'M-23 -4 L-17 0 L-23 4 M-17 -4 L-11 0 L-17 4'},

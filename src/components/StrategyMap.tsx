@@ -4,7 +4,7 @@ import { supportFor, economyRecord, seatTrail, politicalStep, civicMarkers, civi
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
-import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, mapDetail, blockingSymbols, guideFrame, movementStyles, focusUnitName } from '../engine/mapLayout';
+import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, mapDetail, blockingSymbols, guideFrame, routeDirections, movementStyles, focusUnitName } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -1786,6 +1786,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 <polyline points={points} fill="none" stroke="#fff4ce" opacity=".85" strokeWidth={4*labelScale}/>
                 {past.length>1 && <polyline data-leg="past" points={past.map(p=>p.x+','+p.y).join(' ')} fill="none" stroke={color}
                   strokeWidth={2*labelScale} strokeDasharray={movement.dash.map(n=>n*labelScale).join(' ')} opacity={selected ? .9 : .65}/>}
+                {!secondary && routeDirections(past,labelScale).map(({x,y,angle},i)=>
+                  <path key={i} data-leg="direction" transform={`translate(${x} ${y}) rotate(${angle}) scale(${labelScale})`}
+                    d="M-3 -4 L3 0 L-3 4 Z" fill={color} stroke="#fff4ce" strokeWidth="1" pointerEvents="none"/>)}
                 {movingLeg && <polyline data-leg="current" points={prev.x+','+prev.y+' '+u.x+','+u.y} fill="none" stroke={color} strokeWidth={(selected?3:2.6)*labelScale}
                   style={u.moving ? {animation: "march-flow 1.5s linear infinite", "--dash-cycle": -movement.dash.reduce((sum,n)=>sum+n,0)*labelScale} as React.CSSProperties : undefined}
                   strokeDasharray={movement.dash.map(n=>n*labelScale).join(' ')} opacity={1}/>}
@@ -2602,7 +2605,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         </div>}
         {layers.military && militaryFocus && <span>{detail==='战区' ? '查看合围与阻援 · 400% 进入战术视角' :
           tactical && !compactMap ? '参战关系示意 · 点击部队查看详情' : '未显示局部关系图 · 部队定位为示意'}</span>}
-        {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线 · 已走行程，流动段为当前机动{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.45 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
+        {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线与箭头 · 已走方向，流动段 · 当前机动{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.45 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
         {layers.military && assaults.length>0 && <span>红色围弧 · 城市攻坚</span>}

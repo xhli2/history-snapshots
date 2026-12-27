@@ -4,6 +4,7 @@
  * Usage:
  *   npm run check-data
  */
+import { projectStory } from '../src/engine/locks.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -357,6 +358,33 @@ async function main() {
     }
   }
 
+  const narratives=await readJson('narratives.json');
+  for (const [id,story] of Object.entries(narratives)) {
+    const event=allEvents.find(e=>e.id===id);
+    if (!event?.endDate || event.title!==story.title || !event.sources.length) {fail('叙事事件或来源无效 '+id);continue}
+    const valid=d=>/^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
+    for (const link of story.relations) {
+      const target=allEvents.find(e=>e.id===link.target);
+      if (!target || !valid(link.unlock) || link.unlock<target.date || link.unlock<event.date) fail('事件关系提前解锁 '+id);
+    }
+    for (const t of story.turns) {
+      if (!valid(t.date)||t.date<event.date||t.date>event.endDate||!Number.isInteger(t.priority)||
+          (t.region ? !regionIds.has(t.region) : !event.childStages.some(s=>s.crossingPoints?.some(p=>p.id===t.crossing)))) fail('无效转折 '+id);
+    }
+    for (let day=event.date;day<=event.endDate;day=new Date(Date.parse(day)+86400000).toISOString().slice(0,10)) {
+      const review=projectStory(event,story,allEvents,day,true);
+      const card=projectStory(event,story,allEvents,day,false);
+      if (!review.result || review.links.length!==story.relations.length ||
+          card.links.some(l=>l.unlock>day||l.date>day) || card.turns.some(t=>t.date>day) ||
+          (day<event.endDate && [story.impact,event.summary].some(value=>JSON.stringify(card).includes(value)))) fail('回顾切回进程时锁定失败 '+id);
+
+      if (day<event.endDate && (card.result || /全歼|战果|战役胜利/.test(card.title))) fail('提前显示战果 '+id);
+      for (const link of story.relations) {
+        const target=allEvents.find(e=>e.id===link.target);
+        if (target && day<link.unlock && JSON.stringify(card).includes(target.title)) fail('提前透露关联标题 '+id+' '+day);
+      }
+    }
+  }
   for (const e of allEvents) {
     if (e.parentEventId) {
       if (e.parentEventId === e.id) fail(`[父事件自环] event:${e.id} parentEventId 指向自身`);

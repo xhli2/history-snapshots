@@ -1,0 +1,83 @@
+{
+  "evt_1947_menglianggu": {
+    "title": "孟良崮战役",
+    "background": "鲁中山地道路有限，整编第74师与邻部之间的距离，直接影响相互支援。",
+    "objectives": "华东野战军寻机分割对手，整编第74师需要保持与邻部的联系。",
+    "impact": "整编第74师被歼，国民党军在鲁中的进攻失去一支主力。",
+    "limit": "合围圈表示部队间的阻隔，不能据此判断各山头的控制范围。",
+    "relations": [
+      {
+        "target": "evt_1947_dabieshan_leap",
+        "unlock": "1947-06-30",
+        "kind": "对照",
+        "note": "对照鲁中山地合围与黄河南岸的远距离机动。"
+      }
+    ],
+    "turns": [
+      {
+        "date": "1947-05-15",
+        "region": "menglianggu",
+        "priority": 2,
+        "label": "孟良崮合围"
+      },
+      {
+        "date": "1947-05-16",
+        "region": "menglianggu",
+        "priority": 3,
+        "label": "攻山总攻"
+      }
+    ]
+  },
+  "evt_1947_luxinan": {
+    "title": "鲁西南战役",
+    "background": "黄河横在晋冀鲁豫野战军主力与鲁西南之间，渡口决定了部队能在哪里展开。",
+    "objectives": "渡河部队力求打开南进通道，守军依托黄河防线阻止突破。",
+    "impact": "鲁西南作战为主力继续向大别山方向南进创造了条件。",
+    "limit": "渡口图标代表渡河区域，多支部队的行动不能用一个点精确定位。",
+    "relations": [
+      {
+        "target": "evt_1947_dabieshan_leap",
+        "unlock": "1947-07-28",
+        "kind": "承接",
+        "note": "从黄河突破口回看整个南进行程。"
+      }
+    ],
+    "turns": [
+      {
+        "date": "1947-07-28",
+        "region": "yangshanji",
+        "priority": 3,
+        "label": "羊山集战斗结束"
+      }
+    ]
+  },
+  "evt_1947_dabieshan_leap": {
+    "title": "千里跃进大别山",
+    "background": "从黄河向南，主力需要穿过铁路、黄泛区和多条河流。看图时可先找渡口。",
+    "objectives": "刘邓大军力求向南机动，国民党军从不同方向追堵。",
+    "impact": "主力活动范围从鲁西南延伸到鄂豫皖交界，沿途城镇的归属仍需逐城判断。",
+    "limit": "多路行军概括为一条主力路线，途中位置是估算值。",
+    "relations": [
+      {
+        "target": "evt_1947_luxinan",
+        "unlock": "1947-07-28",
+        "kind": "背景",
+        "note": "鲁西南战役打开了继续向南机动的通道。"
+      }
+    ],
+    "turns": [
+      {
+        "date": "1947-08-23",
+        "crossing": "cp_ruhe_1947",
+        "priority": 2,
+        "label": "抢渡汝河"
+      },
+      {
+        "date": "1947-08-27",
+        "region": "dabieshan",
+        "priority": 3,
+        "label": "主力进入大别山区"
+      }
+    ]
+  }
+}

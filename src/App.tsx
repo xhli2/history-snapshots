@@ -1,3 +1,4 @@
+import { Reading } from './components/Story';
 import { FirstVisit } from './components/FirstVisit';
 import { getGuide, guideNext, stopIndex } from './engine/guide';
 import { Explore } from './components/Explore';
@@ -27,6 +28,7 @@ export const App: React.FC = () => {
     try { saved = localStorage.getItem(progressKey); } catch { /* Storage may be disabled. */ }
     return initialDestination(window.location.search, saved);
   });
+  const [reviewId,setReviewId]=useState('');
   const [destination, setDestination] = useState(initial);
   const syncAddress = useRef(['date','event','person','region','unit'].some(k=>new URLSearchParams(location.search).has(k)));
   const [currentDate, setCurrentDate] = useState(initial.date);
@@ -227,6 +229,7 @@ export const App: React.FC = () => {
   };
 
   function navigate(next: Destination) {
+    setReviewId('');
     setGuided(false);
     const event = next.kind === 'event' ? dataset.events.find(e=>e.id===next.id) : undefined;
     setIsPlaying(false);
@@ -400,6 +403,7 @@ export const App: React.FC = () => {
         />
 
         {inspectorOpen && (
+          <Reading.Provider value={{reviewId,review:id=>{setIsPlaying(false);setReviewId(id)}}}>
           <InspectorPanel
             onLifeEntry={item=>{
               navigate({kind:'region',id:item.region,date:item.date});
@@ -436,6 +440,7 @@ export const App: React.FC = () => {
             onEnterCampaign={handleEnterCampaign}
             onExitCampaign={handleExitCampaign}
           />
+          </Reading.Provider>
         )}
       </main>
 

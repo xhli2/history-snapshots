@@ -1,3 +1,4 @@
+import { stories, StoryCard } from './Story';
 import { activeParent, formationParent } from '../engine/command';
 import { eventReading } from '../engine/reading';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
@@ -242,8 +243,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? worldState.activeEvents
       : worldState.activeEvents.filter((e) => e.category === categoryFilter);
 
-  const filteredActiveEvents = guiding
-    ? [...matchingEvents].sort((a,b) => Number(b.id === guideCampaignId) - Number(a.id === guideCampaignId))
+  const filteredActiveEvents = guiding || focusedCampaignId
+    ? [...matchingEvents].sort((a,b) => Number(b.id === (guiding ? guideCampaignId : focusedCampaignId)) - Number(a.id === (guiding ? guideCampaignId : focusedCampaignId)))
     : matchingEvents;
 
   const nearby = useMemo(() => {
@@ -797,6 +798,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   const {unfolding, stages, text} = eventReading(evt,worldState.date,worldState.activeStageBattles);
                   const isTheaterCapable = Boolean(evt.theaterCenterLonLat && evt.childStages?.length);
                   const isFocused = focusedCampaignId === evt.id;
+                  const story = stories[evt.id];
 
                   return (
                     <article id={'event-'+evt.id} className={'event-item' + (destination.kind==='event' && destination.id===evt.id ? ' located' : '')} key={evt.id}>
@@ -808,8 +810,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
                       <div className="event-title">{evt.title}</div>
-                      {text && <div className="event-summary">{guiding && evt.id===tour.eventId ? tour.stops.find(s=>s.date===worldState.date)?.text ?? text : text}</div>}
-                      {unfolding && !inTour && <details className="life-notes" key={evt.id}>
+                      {story && <StoryCard event={evt} date={worldState.date} events={allEvents}/>}
+                      {text && (!story || unfolding || guiding) && <div className="event-summary">{guiding && evt.id===tour.eventId ? tour.stops.find(s=>s.date===worldState.date)?.text ?? text : text}</div>}
+                      {!story && unfolding && !inTour && <details className="life-notes" key={evt.id}>
                         <summary>完整历史回顾（含后续结果）</summary>
                         <p>{evt.summary}</p>
                       </details>}
@@ -823,7 +826,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         ))}
 
                       <div className="event-period">
-                        {evt.datePrecision === 'month' ? '约 ' + evt.date.slice(0,7) + ' 至 ' + (evt.endDate ?? evt.date).slice(0,7) + ' · 月级估计'
+                        {story && unfolding ? evt.date + ' 起 · 进行中' : evt.datePrecision === 'month' ? '约 ' + evt.date.slice(0,7) + ' 至 ' + (evt.endDate ?? evt.date).slice(0,7) + ' · 月级估计'
                           : evt.endDate && evt.endDate !== evt.date ? evt.date + ' 至 ' + evt.endDate : '单日节点'}
                         {' · '}{evt.sources.length} 条来源
                       </div>
@@ -892,7 +895,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                             >
                               <div className="stage-head">
                                 <span>
-                                  {ongoing ? st.actionLabel ?? '本阶段进行中' : st.title}
+                                  {ongoing && story ? '行动进行中' : ongoing ? st.actionLabel ?? '本阶段进行中' : st.title}
                                   {st.operationType === 'parallel_operation' && (
                                     <span style={{ display: 'inline-block', marginLeft: 5, padding: '0 4px', fontSize: 8.2, lineHeight: '14px', borderRadius: 3, border: '1px solid rgba(114, 189, 255, 0.45)', background: 'rgba(65, 132, 204, 0.16)', color: '#a8d4ff', verticalAlign: 'middle' }}>同步行动</span>
                                   )}
@@ -942,7 +945,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       })()}
 
                       {(() => {
-                        const childEvts = Array.from(eventMap.values()).filter((ce) => ce.parentEventId === evt.id);
+                        const childEvts = Array.from(eventMap.values()).filter((ce) => ce.parentEventId === evt.id && ce.date<=worldState.date);
                         if (childEvts.length === 0) return null;
                         return (
                           <div className="related-links">
@@ -961,12 +964,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         );
                       })()}
 
-                      {evt.relatedEventIds && evt.relatedEventIds.length > 0 && (
+                      {!story && evt.relatedEventIds && evt.relatedEventIds.length > 0 && (
                         <div className="related-links">
                           <span className="related-label">关联节点：</span>
                           {evt.relatedEventIds.map((rid) => {
                             const target = eventMap.get(rid);
-                            if (!target) return null;
+                            if (!target || target.date>worldState.date) return null;
                             return (
                               <button
                                 key={rid}
@@ -1096,11 +1099,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       )}
 
                       </>}
-                      <SourcesBlock
-                        confidence={evt.confidence}
+                      {!story && <SourcesBlock confidence={evt.confidence}
                         confidenceNote={unfolding ? undefined : evt.confidenceNote}
-                        sources={evt.sources}
-                      />
+                        sources={evt.sources} />}
                     </article>
                   );
                 })
@@ -1108,7 +1109,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               {nearby.length > 0 && filteredActiveEvents.length <= 2 && (
                 <nav className="nearby-events" aria-label="相邻事件">
                   <strong>前后事件</strong>
-                  {nearby.map(e=>{
+                  {nearby.filter(e=>e.date<=worldState.date).map(e=>{
                     const earlier = e.date < worldState.date;
                     const date = earlier ? e.endDate ?? e.date : e.date;
                     return <button key={e.id} onClick={()=>navigate({kind:'event', id:e.id, date})}>

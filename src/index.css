@@ -1554,3 +1554,9 @@ select {
 .route-inspector button {font:inherit;cursor:pointer;text-align:left;color:#ffdb80;background:none;border:0;padding:2px 0}
 .route-inspector button:hover {text-decoration:underline}
 .route-inspector a {color:#a6eaff;white-space:nowrap}
+
+.story {display:grid;gap:6px;margin:7px 0;font-size:12px;line-height:1.55;color:#d9e6ed}
+.story summary,.story a {cursor:pointer;color:#f7cc74}
+.story details {padding:5px 7px;background:#151f28;border-left:2px solid #ab8647}
+.story p {margin:5px 0}
+.story small {color:#b1c4ce}

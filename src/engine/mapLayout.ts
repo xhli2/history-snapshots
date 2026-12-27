@@ -41,6 +41,14 @@ export function labelSpace(scale: number) {
   return { reserve, place };
 }
 
+export function mapPeriod(start:string,end:string|undefined,today:string,monthly=false) {
+  const first=monthly ? start.slice(0,7) : start;
+  if (!end || end===start) return first;
+  if (today<end) return first+' 起';
+  const last=monthly ? end.slice(0,7) : end;
+  return first===last ? first : first+' 至 '+last;
+}
+
 export function mapDetail(zoom:number) {
   return zoom < 1.45 ? '全国' : zoom < 2.5 ? '区域' : zoom < 4 ? '战区' : '战术';
 }

@@ -4,7 +4,7 @@ import { supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMa
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
-import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, mapDetail, blockingSymbols, guideFrame, routeDirections, movementStyles, focusUnitName } from '../engine/mapLayout';
+import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, movementStyles, focusUnitName } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -2366,7 +2366,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   r.arcSegments?.length && r.encircledLabel && Math.hypot(sb.x-r.x,sb.y-r.y)<1);
                 return (
                   <g key={sb.id} data-stage={sb.stageId} data-action-kind={sb.kind} transform={`translate(${sb.x.toFixed(1)}, ${sb.y.toFixed(1)}) scale(${labelScale})`}>
-                    <title>{`${sb.label}${sb.eliminatedNote ? `（${sb.eliminatedNote}）` : ''} · ${sb.date}–${sb.endDate}`}</title>
+                    <title>{`${sb.label}${sb.eliminatedNote ? `（${sb.eliminatedNote}）` : ''} · ${mapPeriod(sb.date,sb.endDate,worldState.date)}`}</title>
                     {compactSiege || hideBar.has(sb.id) ? null : sb.kind==='sail' ? (
                       <g fill="#163e52" stroke="#a6f2ff" strokeWidth="1.6">
                         <circle className="crossing-ripple" r="12" fill="none" />
@@ -2559,7 +2559,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     {labelText}
                   </text>
                   <text x={0} y={6.5} textAnchor="middle" fill="#cfd6df" fontSize="5.8" fontFamily="monospace">
-                    {camp.date.slice(0, 7)} – {camp.endDate?.slice(0, 7)}
+                    {mapPeriod(camp.date,camp.endDate,worldState.date,true)}
                   </text>
                 </g>
               </g>
@@ -2624,7 +2624,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && mapBattles.some(b=>b.kind==='sail') && <span>船形 · 渡海行动，位置示意</span>}
         {layers.military && mapBattles.some(b=>b.kind==='landing' && b.actors) && <span>蓝色环 · 登陆区域示意</span>}
         {layers.military && localBattle && <>
-          <span>{localBattle.label} · {localBattle.date}{localBattle.endDate !== localBattle.date && ' 至 ' + localBattle.endDate}</span>
+          <span>{localBattle.label} · {mapPeriod(localBattle.date,localBattle.endDate,worldState.date)}</span>
           {localBattle.eventId === 'evt_1949_kinmen'
             ? <span>金门 · 第十兵团一部参战，图示不标精确航路</span>
             : detail === '战术' && localBattle.actors && <span>{localBattle.actors.length

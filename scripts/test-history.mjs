@@ -284,7 +284,7 @@ try {
     assert.equal(civicLink(item,[]),undefined)
   }
   assert.equal(civicLink(politicalStep('1949-04-16'),state('1949-04-16').activeEvents),undefined)
-  const {mapDetail,routeDirections,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
+  const {mapPeriod,mapDetail,routeDirections,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
   assert.deepEqual([1,1.449,1.45,2.499,2.5,3.999,4,7.5].map(mapDetail),
     ['全国','全国','区域','区域','战区','战区','战术','战术'])
   for (const [date,arc] of [['1948-12-01','sdj_south_block'],['1948-10-12','ls_tashan_block']]) {
@@ -308,6 +308,11 @@ try {
   }
   assert.deepEqual(guideFrame([{x:20,y:70},{x:40,y:30}],{x:1,y:1},{x:50,y:50},3),{x:60,y:0})
   assert.deepEqual(guideFrame([],{x:1,y:1},{x:50,y:50},1),{x:0,y:0})
+  for(const [day,expected] of [['08','08 起'],['14','08 至 1948-03-14'],['13','08 起']]) {
+    assert.equal(mapPeriod('1948-03-08','1948-03-14','1948-03-'+day),'1948-03-'+expected)
+  }
+  assert.equal(mapPeriod('1948-11-06','1949-01-10','1948-12-01',true),'1948-11 起')
+  assert.equal(mapPeriod('1947-01-01','1947-01-01','1947-01-01'),'1947-01-01')
   const legs=[{x:0,y:0},{x:0,y:5},{x:-60,y:5}]
   assert.deepEqual(routeDirections(legs,1),[{x:-30,y:5,angle:180}])
   assert.deepEqual(routeDirections(legs,2),[])

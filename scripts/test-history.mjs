@@ -73,7 +73,7 @@ try {
   assert.match(contactPath(cells,owners), /^M50,/)
   assert.equal(contactPath(cells,{ ...owners, b:owners.a }), '')
   assert.equal(contactPath(computeVoronoiCells(sites.map(s => ({...s,maxRadius:15})),100,100),owners), '')
-  const { formationParent } = await load('engine/command')
+  const { activeParent, formationParent } = await load('engine/command')
   for (const f of dataset.formations.filter(f=>f.parentFormationId)) {
     for (const date of [f.validFrom,f.validUntil]) {
       assert.equal(formationParent(f,dataset.formations,date)?.id,f.parentFormationId,f.id)
@@ -345,6 +345,30 @@ try {
   for (const id of ['hu_huaihai_kmt_12','hu_huaihai_kmt_du']) assert.ok(parallel.units.find(u=>u.unit.id===id).encircled)
   assert.equal(state('1948-12-16').regions.shuangduiji.encircledLabel,undefined)
   assert.equal(state('1949-01-11').regions.chenguanzhuang.encircledLabel,undefined)
+  let daysChecked = 0
+  for (let date=start; date<=end; date=addDays(date,1)) {
+    const frame = state(date)
+    const byId = new Map(frame.units.map(u=>[u.unit.id,u]))
+    for (const u of frame.units) {
+      if (!u.unit.parentUnitId) continue
+      const p = byId.get(u.unit.parentUnitId)
+      const parent = activeParent(u,p)
+      const faction = x=>x.currentFactionId ?? x.unit.factionId
+      assert.equal(!!parent,!!(u.active && p?.active && faction(u)===faction(p)),date+u.unit.id)
+      if (parent) assert.equal(activeParent(u,{...parent,active:false}),undefined)
+    }
+    const seen = new Set()
+    for (const b of frame.activeStageBattles) {
+      const context = date+' '+b.id
+      assert.ok(!seen.has(b.id),context)
+      seen.add(b.id)
+      assert.ok(b.date<=date && date<=b.endDate,context)
+      assert.ok([b.x,b.y,b.progress].every(Number.isFinite),context)
+      assert.ok(b.progress>=0 && b.progress<=1,context)
+    }
+    daysChecked++
+  }
+  console.log('逐日检查从属、标记时段、坐标与动画进度：'+daysChecked+' 天')
   const visited = new Set()
   for (let d = start; d < end;) {
     const next = index.next(d, addDays(d,8))

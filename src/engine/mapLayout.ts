@@ -65,3 +65,19 @@ export function focusUnitName(u:UnitState, campaignId:string|undefined, zoom:num
     u.unit.role==='main' && !u.inResolutionWindow && !u.encircled &&
     (!!u.introLabelOpacity || !!u.unit.keyframes?.some(frame=>frame.date===date));
 }
+
+// Labels from independent layers share a budget at coincident map anchors.
+// A selected or hovered object can still be inspected on demand.
+export function hotspotLabels(scale:number) {
+  const accepted: {point:Point; text:string}[]=[];
+  return (point:Point,text:string) => {
+    const near=accepted.filter(a=>Math.hypot(a.point.x-point.x,a.point.y-point.y)<=6*scale);
+    if (near.length>=2 || near.some(a=>a.text===text)) return false;
+    accepted.push({point,text});
+    return true;
+  };
+}
+
+export function campaignBattles(battles:ActiveStageBattle[], focus?:string) {
+  return focus ? battles.filter(b=>b.eventId===focus) : battles;
+}

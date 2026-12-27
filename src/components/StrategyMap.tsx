@@ -4,7 +4,7 @@ import { supportFor, economyRecord, seatTrail, politicalStep, civicMarkers, civi
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
-import { anchoredPan, labelSpace, mapDetail, blockingSymbols, guideFrame, movementStyles, focusUnitName } from '../engine/mapLayout';
+import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, mapDetail, blockingSymbols, guideFrame, movementStyles, focusUnitName } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -374,8 +374,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return () => observer.disconnect();
   }, []);
   const detail = mapDetail(zoom);
+  const mapBattles = useMemo(()=>campaignBattles(worldState.activeStageBattles,focusedCampaign?.id),
+    [worldState.activeStageBattles,focusedCampaign?.id]);
   const localBattle = zoom >= 2.5 && focusedCampaign
-    ? worldState.activeStageBattles.find(b => b.eventId === focusedCampaign.id)
+    ? mapBattles.find(b => b.eventId === focusedCampaign.id)
     : undefined;
   const labelScale = Math.min(1.45, Math.max(0.82, 1 / viewportScale)) / Math.pow(zoom, 0.79);
 
@@ -725,12 +727,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   };
 
   const {hideArc,hideBar} = useMemo(()=>blockingSymbols(worldState.activeEvents,
-    worldState.activeStageBattles, visibleRegions, zoom),
-    [worldState.activeEvents,worldState.activeStageBattles,visibleRegions,zoom]);
+    mapBattles, visibleRegions, zoom),
+    [worldState.activeEvents,mapBattles,visibleRegions,zoom]);
   const showCivic = layers.policy && !focusedCampaign && !guide;
   const militaryFocus = detail==='战术' || detail==='战区';
-  const assaults = useMemo(()=>worldState.activeStageBattles.filter(b=>b.kind==='assault'),
-    [worldState.activeStageBattles]);
+  const assaults = useMemo(()=>mapBattles.filter(b=>b.kind==='assault'),
+    [mapBattles]);
   const [moreLayers,setMoreLayers] = useState(false);
   const [openSnapshot, setOpenSnapshot] = useState('');
   const supportPlan = layers.policy && supportFor(worldState.activeEvents,worldState.date);
@@ -748,7 +750,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
+  const { pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
     const { reserve, place } = labelSpace(labelScale);
     if (bannerBox) reserve({x:cxView+(bannerBox.x-cxView-pan.x)/zoom,y:cyView+(bannerBox.y-cyView-pan.y)/zoom},
       bannerBox.w/(zoom*labelScale),bannerBox.h/(zoom*labelScale));
@@ -801,12 +803,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       reserve(r, r.encircledLabel.length * 4 + 3, 6, dx, dy);
     }
     // Reserve blocking and assault symbols before placing the first label, including nearby relief forces.
-    if (layers.military) for (const b of worldState.activeStageBattles) {
+    if (layers.military) for (const b of mapBattles) {
       if (b.kind === 'blocking') reserve(b, 11, 7);
       if (b.kind === 'assault') reserve(b, 20, 17);
     }
-    const shownBattles: typeof worldState.activeStageBattles = [];
-    if (layers.military) for (const b of [...worldState.activeStageBattles].sort((a,b)=>Number(!!b.eliminatedNote)-Number(!!a.eliminatedNote))) {
+    const shownBattles: typeof mapBattles = [];
+    if (layers.military) for (const b of [...mapBattles].sort((a,b)=>Number(!!b.eliminatedNote)-Number(!!a.eliminatedNote))) {
       const near=shownBattles.filter(p=>Math.hypot(p.x-b.x,p.y-b.y)<14*labelScale);
       if (near.length>=2 || near.some(p=>p.label===b.label)) continue;
       if (b.actors && b.kind==='siege' && !b.eliminatedNote && detail !== '区域') continue;
@@ -865,7 +867,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     if (layers.military && zoom>=2.2) for (const r of visibleRegions) {
       if (!r.encircledLabel || (r.encirclementStage ?? 2)<2 || (overview && sectors.includes(r))) continue;
       const arc = r.arcSegments?.find(a=>a.task==='blocking' && !hideArc.has(a.id) &&
-        !worldState.activeStageBattles.some(b=>hideBar.has(b.id) && a.label.startsWith(b.label)));
+        !mapBattles.some(b=>hideBar.has(b.id) && a.label.startsWith(b.label)));
       if (!arc) continue;
       const theta = (arc.startAngle+arc.endAngle)*Math.PI/360;
       const w = Math.max(18,arc.label.split(/[（(]/)[0].length*3.5+4);
@@ -922,8 +924,26 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         if (offset) shortcutOffsets.set(camp.id,offset);
       }
     }
-    return { outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, compactMap, tactical, collapsedSector, pan, worldState.activeCrossings, projectedRailLines,bannerBox]);
+    const allow = hotspotLabels(labelScale);
+    const pocketLabels = new Set<string>();
+    for (const r of visibleRegions) {
+      if (cityOffsets.has(r.region.id) && !allow(r,r.region.historicalShortName)) cityOffsets.delete(r.region.id);
+    }
+    for (const b of shownBattles) {
+      if (!allow(b,b.label)) battleOffsets.delete(b.id);
+    }
+    for (const u of counters) {
+      if (outcomeOffsets.has(u.unit.id) && !allow(u,u.unit.outcomeLabel!)) outcomeOffsets.delete(u.unit.id);
+    }
+    for (const r of visibleRegions) {
+      if (layers.military && zoom>=1.8 && r.encircledLabel && (r.encirclementStage??2)>=2 &&
+          !(overview && sectors.includes(r)) && allow(r,r.encircledLabel)) pocketLabels.add(r.region.id);
+    }
+    for (const u of counters) {
+      if (unitOffsets.has(u.unit.id) && !allow(u,mapUnitName(u))) unitOffsets.delete(u.unit.id);
+    }
+    return { pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, compactMap, tactical, collapsedSector, pan, worldState.activeCrossings, projectedRailLines,bannerBox]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -1302,7 +1322,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const opening = 22 + 24 * progress;
                 const [elx, ely] = pocketLabelOffset(rs);
                 const supplyTag = supplyTags.get(rs.region.id);
-                const duplicatePocket = worldState.activeStageBattles.some(b=>battleOffsets.has(b.id) &&
+                const duplicatePocket = !pocketLabels.has(rs.region.id) || mapBattles.some(b=>battleOffsets.has(b.id) &&
                   b.label===rs.encircledLabel && Math.hypot(b.x-rs.x,b.y-rs.y)<1);
 
                 return (
@@ -1734,13 +1754,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               const color = factionMap.get(u.currentFactionId ?? u.unit.factionId)?.color ?? '#614632';
               const movement = movementStyles[trail.kind];
               const inFocus=trail.eventId===focusedCampaign?.id;
+              const secondary=!!focusedCampaign && !inFocus && selectedUnitId!==u.unit.id && hoveredUnitId!==u.unit.id && !highlightedUnitIds?.includes(u.unit.id);
               const points = trail.points.map(p => p.x+','+p.y).join(' ');
               const movingLeg = u.moving && trail.points.length>1;
               const past = movingLeg ? trail.points.slice(0,-1) : trail.points;
               const prev = trail.points[trail.points.length-2];
               const angle = Math.atan2(u.y-prev.y,u.x-prev.x)*180/Math.PI;
               const selected = selectedUnitId === u.unit.id || hoveredUnitId === u.unit.id;
-              return <g key={u.unit.id} data-action={trail.kind} data-unit={u.unit.id}
+              return <g key={u.unit.id} data-action={trail.kind} data-unit={u.unit.id} opacity={secondary ? .28 : 1}
                 onClick={e=>{e.stopPropagation();onSelectUnit(u.unit.id)}} cursor="pointer">
                 <title>{u.unit.shortLabel} · {trail.label ?? movement.label}（示意）</title>
                 <polyline points={points} fill="none" stroke="transparent" strokeWidth={9/zoom}/>
@@ -2286,9 +2307,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           )}
 
           {/* Stage-Synchronized Battle Ripples, Ambush/Siege Pulses & Outcome Badges (v9) */}
-          {layers.military && worldState.activeStageBattles && worldState.activeStageBattles.length > 0 && (
+          {layers.military && mapBattles && mapBattles.length > 0 && (
             <g className="layer-stage-battles" style={{ pointerEvents: 'none' }}>
-              {worldState.activeStageBattles.map((sb) => {
+              {mapBattles.map((sb) => {
                 const compactSiege = sb.actors && sb.kind==='siege' && !sb.eliminatedNote;
                 if (compactSiege && detail !== '区域') return null;
                 const isPeace = sb.kind === 'peaceful' || sb.kind === 'arrival';
@@ -2564,8 +2585,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && visibleRegions.some(r=>r.breakoutAngle!==undefined && r.encircledLabel) && <span>缺口外箭头 · 突围方向</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='pursuit') && <span>点划线 · 追击或追堵</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='withdraw') && <span>短虚线 · 撤出</span>}
-        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='sail') && <span>船形 · 渡海行动，位置示意</span>}
-        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='landing' && b.actors) && <span>蓝色环 · 登陆区域示意</span>}
+        {layers.military && mapBattles.some(b=>b.kind==='sail') && <span>船形 · 渡海行动，位置示意</span>}
+        {layers.military && mapBattles.some(b=>b.kind==='landing' && b.actors) && <span>蓝色环 · 登陆区域示意</span>}
         {layers.military && localBattle && <>
           <span>{localBattle.label} · {localBattle.date}{localBattle.endDate !== localBattle.date && ' 至 ' + localBattle.endDate}</span>
           {localBattle.eventId === 'evt_1949_kinmen'
@@ -2574,9 +2595,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               ? '行动关联 · ' + localBattle.actors.map(id=>unitById.get(id)?.unit.shortLabel).filter(Boolean).slice(0,3).join('、')
               : '仅标行动地点，未定位参战分队'}</span>}
         </>}
-        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='engage') && <span>相向折线 · 交战</span>}
+        {layers.military && mapBattles.some(b=>b.kind==='engage') && <span>相向折线 · 交战</span>}
         {layers.military && hideBar.size>0 && <span>黄色弧段 · 阻援方向</span>}
-        {layers.military && worldState.activeStageBattles.some(b=>b.kind==='blocking' && !hideBar.has(b.id)) && <span>黄色双平行线 · 阻援（垂直来援方向）</span>}
+        {layers.military && mapBattles.some(b=>b.kind==='blocking' && !hideBar.has(b.id)) && <span>黄色双平行线 · 阻援（垂直来援方向）</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}
         {layers.transport && railways.some(r=>r.segments.some(s=>s.disruption?.date===worldState.date)) && <span>红色路段 · 当日军事联系中断</span>}
         {layers.military && visibleRegions.some(r=>r.supplyFromPoint && r.encircledLabel && !(overview && sectors.includes(r))) && <span>虚线 × · 补给受阻示意</span>}

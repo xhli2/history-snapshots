@@ -218,6 +218,18 @@ try {
   for (const day of ['05','04','03']) assert.deepEqual(kindsOn('1949-11-'+day,'stage_db_land'),[day==='03'?'landing':'engage'])
   assert.deepEqual(actionsOn('1949-11-03','stage_db_land')[0].actors,[])
   const {lifeEntries,lastRecord,railwayProgress,civicSnapshot,civicMarkers,supportFor,economyRecord,seatTrail,politicalStep} = await load('engine/life')
+  const {hotspotLabels,campaignBattles}=await load('engine/mapLayout')
+  for (const scale of [.2,.5,1,1.45]) {
+    const allow=hotspotLabels(scale)
+    assert.ok(allow({x:0,y:0},'宿县'))
+    assert.ok(!allow({x:scale,y:0},'宿县'))
+    assert.ok(allow({x:scale,y:0},'战果'))
+    assert.ok(!allow({x:2*scale,y:0},'部队'))
+    assert.ok(allow({x:10*scale,y:0},'部队'))
+  }
+  const sampleBattles=[{eventId:'a'},{eventId:'b'}]
+  assert.deepEqual(campaignBattles(sampleBattles,'a'),[sampleBattles[0]])
+  assert.equal(campaignBattles(sampleBattles),sampleBattles)
   const {mapDetail,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
   assert.deepEqual([1,1.449,1.45,2.499,2.5,3.999,4,7.5].map(mapDetail),
     ['全国','全国','区域','区域','战区','战区','战术','战术'])

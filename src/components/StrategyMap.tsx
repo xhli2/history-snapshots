@@ -346,6 +346,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return () => observer.disconnect();
   }, []);
   const detail = mapDetail(zoom);
+  const localBattle = zoom >= 2.5 && focusedCampaign
+    ? worldState.activeStageBattles.find(b => b.eventId === focusedCampaign.id)
+    : undefined;
   const labelScale = Math.min(1.45, Math.max(0.82, 1 / viewportScale)) / Math.pow(zoom, 0.79);
 
   const factionMap = useMemo(() => {
@@ -2481,7 +2484,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='withdraw') && <span>短虚线 · 撤出</span>}
         {layers.military && worldState.activeStageBattles.some(b=>b.kind==='sail') && <span>船形 · 渡海行动，位置示意</span>}
         {layers.military && worldState.activeStageBattles.some(b=>b.kind==='landing' && b.actors) && <span>蓝色环 · 登陆区域示意</span>}
-        {layers.military && zoom >= 2.5 && worldState.activeStageBattles.some(b=>b.actors?.includes('fz_3ye_10') && b.eventId==='evt_1949_kinmen') && <span>金门 · 第十兵团一部参战，图示不标精确航路</span>}
+        {layers.military && localBattle && <>
+          <span>{localBattle.label} · {localBattle.date}{localBattle.endDate !== localBattle.date && ' 至 ' + localBattle.endDate}</span>
+          {localBattle.eventId === 'evt_1949_kinmen'
+            ? <span>金门 · 第十兵团一部参战，图示不标精确航路</span>
+            : detail === '战术' && localBattle.actors && <span>{localBattle.actors.length
+              ? '行动关联 · ' + localBattle.actors.map(id=>unitById.get(id)?.unit.shortLabel).filter(Boolean).slice(0,3).join('、')
+              : '仅标行动地点，未定位参战分队'}</span>}
+        </>}
         {layers.military && worldState.activeStageBattles.some(b=>b.kind==='engage') && <span>相向折线 · 交战</span>}
         {layers.military && hideBar.size>0 && <span>黄色弧段 · 阻援方向</span>}
         {layers.military && worldState.activeStageBattles.some(b=>b.kind==='blocking' && !hideBar.has(b.id)) && <span>黄色双平行线 · 阻援（垂直来援方向）</span>}

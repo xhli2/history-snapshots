@@ -8,6 +8,7 @@ on:
       - 'v0.52.3'
       - 'v0.53.4'
       - 'v0.54.4'
+      - 'v0.55.4'
 permissions:
   contents: read
 jobs:
@@ -36,9 +37,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=(--prerelease)
-          if [[ "$GITHUB_REF_NAME" == "v0.50.4" || "$GITHUB_REF_NAME" == "v0.51.5" || "$GITHUB_REF_NAME" == "v0.52.3" || "$GITHUB_REF_NAME" == "v0.53.4" || "$GITHUB_REF_NAME" == "v0.54.4" ]]; then flags=(); fi
+          if [[ "$GITHUB_REF_NAME" == "v0.50.4" || "$GITHUB_REF_NAME" == "v0.51.5" || "$GITHUB_REF_NAME" == "v0.52.3" || "$GITHUB_REF_NAME" == "v0.53.4" || "$GITHUB_REF_NAME" == "v0.54.4" || "$GITHUB_REF_NAME" == "v0.55.4" ]]; then flags=(); fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag "${flags[@]}" \
             --title "历史切片 · $GITHUB_REF_NAME" \
-            --notes "1945–1951 年历史地图。六场导览共 39 站，七场战役支持历史进程与完整回顾。新增七个路线节点和三条行动背景，补充羊山集与洛阳攻坚动画。返回按钮移入右栏顶部，修正常规事件结束日期提前显示和驻地折行。地图为教学示意，欢迎提交带出处的勘误。
+            --notes "1945–1951 年历史地图。六场导览共 39 站，七场战役支持历史进程与完整回顾。地图图例、悬停提示和横幅按日期解锁。调整行军方向符号与攻坚动画，分级展示行动节点。可选推算接触线新增当日变化标记。地图为教学示意，欢迎提交带出处的勘误。
 
           [打开地图](https://xhli2.github.io/history-snapshots/) · [淮海战役](https://xhli2.github.io/history-snapshots/?event=huaihai) · [反馈问题](https://github.com/xhli2/history-snapshots/issues)"

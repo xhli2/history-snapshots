@@ -144,6 +144,13 @@ git tag --sort=-version:refname
 
 查证前先用 `npm run history -- 检索词` 搜本地。联网补查后可运行 `npm run history -- --save "标题" "https://example.org/source" "关键词" "查证摘要"`，写入 `history-local/research/`。只保存明确录入的资料，不读取浏览器历史。重新生成项目索引不会改动 research、notes。
 
+## v0.55.4 地图回放与缩放
+
+- [洛阳攻坚](https://xhli2.github.io/history-snapshots/?date=1948-03-08&event=evt_1948_luoyang)的图例与悬停提示随日期解锁。结束前仅显示开始日期，倒拖也会重新锁定。
+- [羊山集](https://xhli2.github.io/history-snapshots/?date=1947-07-14&event=evt_1947_luxinan)可逐日拖到 7 月 28 日。红弧按攻坚时段收拢，不代表实测包围半径、兵力或战果完成比例。
+- 全国与区域图分别列出最近一个、两个已到达的行军节点。250% 起优先显示当前行动，400% 起可查看关联部队和节点出处。
+- “更多图层”中可开启“推算接触线”。橙色虚线标出当天新增段，区域及更近视角还会用灰色点线标出当天消失段。线段由影响区共边推算，仅供读图。
+
 ## v0.54.4 路线史料与攻坚回放
 
 从战役卡跳转后，点右栏顶部的“返回上一事件”恢复原来的日期和视角。普通事件在结束前只显示起始时间。驻地与估算距离保持在同一行。

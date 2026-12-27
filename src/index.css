@@ -1323,7 +1323,8 @@ select {
 .map-svg:active .map-camera-group { transition: none; }
 .map-svg { cursor: grab; }
 .map-svg:active { cursor: grabbing; }
-.map-key { line-height: 1.45; }
+.map-key { line-height: 1.45; max-width:min(360px,65%); }
+.map-action-date {color:#ffe199;font-weight:700}
 .map-floating-card { bottom: 145px; max-width: calc(100% - 16px); }
 @media (prefers-reduced-motion: reduce) {
   .map-camera-group { transition: none; }

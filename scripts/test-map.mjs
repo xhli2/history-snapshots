@@ -16,6 +16,15 @@ try{
    factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,geoJson1947:chinaGeoJson1947,historicalProvinces,railways:dataset.railways,terrain:dataset.terrain,placeNameMode:'historical',
    layers:{policy,military:true,zones:true,transport:true,terrain:true,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
  }
+ const west=draw('1948-11-06',2.8,true,null)
+ assert.ok(west.includes('data-city-name="xining"') && west.includes('data-garrison="xining"'))
+ assert.ok(!draw('1949-09-05',2.8,true,null).includes('data-garrison="xining"'))
+ for(const [day,locked] of [['08',true],['14',false],['09',true]]) {
+   const html=draw('1948-03-'+day,4.4,true,'evt_1948_luoyang')
+   const legend=html.match(/class="map-action-date">([^<]+)/)?.[1]
+   assert.ok(legend && legend.includes('1948-03-08'))
+   assert.equal(legend.includes('1948-03-14'),!locked)
+ }
  for(const z of [1,1.45,1.69,2.6,2.8,4,4.2,6]){
   const html=draw('1948-11-16',z)
   const count=html.match(/data-rear=/g)?.length??0

@@ -282,22 +282,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const [hoveredRailwayId, setHoveredRailwayId] = useState<string | null>(null);
   const [hoveredUnitId, setHoveredUnitId] = useState<string | null>(null);
   const [hoveredArc, setHoveredArc] = useState<EncirclementArcSegment | null>(null);
-  const bannerRef = useRef<HTMLDivElement>(null);
-  const [bannerBox,setBannerBox] = useState<{x:number;y:number;w:number;h:number}>();
-  React.useLayoutEffect(()=>{
-    const banner=bannerRef.current, svg=mapSvg.current;
-    if (!banner || !svg) { setBannerBox(undefined); return; }
-    const measure=()=>{
-      const matrix=svg.getScreenCTM();
-      if (!matrix) return;
-      const rect=banner.getBoundingClientRect();
-      const center=new DOMPoint(rect.left+rect.width/2,rect.top+rect.height/2).matrixTransform(matrix.inverse());
-      setBannerBox({x:center.x,y:center.y,w:(rect.width/2+5)/matrix.a,h:(rect.height/2+5)/matrix.d});
-    };
-    const observer=new ResizeObserver(measure);
-    observer.observe(svg); observer.observe(banner); measure();
-    return ()=>observer.disconnect();
-  },[focusedCampaign?.id,!!guide]);
+  const [overlayBoxes,setOverlayBoxes]=useState<{x:number;y:number;w:number;h:number}[]>([]);
   const mapSvg = useRef<SVGSVGElement>(null);
   useEffect(() => {
     const svg = mapSvg.current;
@@ -752,6 +737,26 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const routes=useMemo(()=>supportVisible ? supportDirections(worldState.regions,zoom) : [],
     [supportVisible,worldState.regions,zoom]);
   useEffect(()=>{if(!supportVisible) setSupportOpen(false)},[supportVisible]);
+  React.useLayoutEffect(()=>{
+    const svg=mapSvg.current;
+    if (!svg?.parentElement) return;
+    const panels=Array.from(svg.parentElement.querySelectorAll('.campaign-focus-banner,.campaign-guide,.support-flow,.map-zoom-controls'));
+    const measure=()=>{
+      const matrix=svg.getScreenCTM();
+      if (!matrix?.a || !matrix.d) return;
+      const inverse=matrix.inverse();
+      setOverlayBoxes(panels.map(panel=>{
+        const rect=panel.getBoundingClientRect();
+        const center=new DOMPoint(rect.left+rect.width/2,rect.top+rect.height/2).matrixTransform(inverse);
+        return {x:center.x,y:center.y,w:(rect.width/2+5)/matrix.a,h:(rect.height/2+5)/matrix.d};
+      }));
+    };
+    const observer=new ResizeObserver(measure);
+    observer.observe(svg);
+    panels.forEach(panel=>observer.observe(panel));
+    measure();
+    return ()=>observer.disconnect();
+  },[focusedCampaign?.id,!!guide,supportVisible]);
   const economy = economyRecord(worldState.date);
   const [showEconomy, setShowEconomy] = useState(false);
   useEffect(()=>setShowEconomy(false),[layers.policy,worldState.date]);
@@ -768,9 +773,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
+  const { terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
     const { reserve, place } = labelSpace(labelScale);
-    if (bannerBox) reserve({x:cxView+(bannerBox.x-cxView-pan.x)/zoom,y:cyView+(bannerBox.y-cyView-pan.y)/zoom},
+    for (const bannerBox of overlayBoxes) reserve({x:cxView+(bannerBox.x-cxView-pan.x)/zoom,y:cyView+(bannerBox.y-cyView-pan.y)/zoom},
       bannerBox.w/(zoom*labelScale),bannerBox.h/(zoom*labelScale));
     if (layers.military) for (const cp of worldState.activeCrossings) {
       reserve(cp,14,14);
@@ -960,8 +965,25 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (unitOffsets.has(u.unit.id) && !allow(u,mapUnitName(u))) unitOffsets.delete(u.unit.id);
     }
     const rearLabels=routes.map(({point})=>place(point,22,9,[[0,-18],[0,18],[32,0],[-32,0],[24,-18],[-24,18]]));
-    return { rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,bannerBox,routes]);
+    // Background names are optional. Do not displace action or city labels.
+    const terrainLabels=new Set<string>();
+    if (!focusedCampaign) {
+      const names=new Set(visibleRegions.filter(r=>cityOffsets.has(r.region.id)).map(r=>r.region.historicalShortName));
+      function keep(key:string,name:string,pt:Point,dy:number) {
+        if (names.has(name) || !place(pt,name.length*5.6+3,7,[[0,dy]])) return;
+        terrainLabels.add(key);
+        names.add(name);
+      }
+      if(layers.historicalProvinces && zoom>=1.45) for(const p of projectedHistProvinces) {
+        if(p.priority!=='secondary'||zoom>=2.5) keep('province:'+p.id,p.name,p.pt,0);
+      }
+      if(layers.terrain) {
+        if(zoom>=1.3) for(const river of projectedTerrain.rivers) keep('river:'+river.id,river.name,river.mid,-6);
+        for(const m of projectedTerrain.mountains) keep('mountain:'+m.id,m.name,m.mid,7);
+      }
+    }
+    return { terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,overlayBoxes,routes,projectedTerrain,projectedHistProvinces]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -1190,13 +1212,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {zoom >= 1.3 && !focusedCampaign && (
+                  {terrainLabels.has('river:'+r.id) && (
                     <text
                       x={r.mid.x}
                       y={r.mid.y - 3 * labelScale}
                       textAnchor="middle"
-                      fill="rgba(53, 98, 130, 0.72)"
-                      fontSize={7.6 * labelScale}
+                      fill="#345f75"
+                      style={{paintOrder:'stroke',stroke:'#eee7d8',strokeWidth:1.9*labelScale}}
+                      fontSize={8.8 * labelScale}
                       fontStyle="italic"
                     >
                       {r.name}
@@ -1222,12 +1245,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       strokeWidth={1.1 / Math.sqrt(zoom)}
                     />
                   ))}
-                  {!focusedCampaign && !visibleRegions.some(r=>cityOffsets.has(r.region.id) && r.region.historicalShortName===m.name) && (
+                  {terrainLabels.has('mountain:'+m.id) && (
                     <text
                       x={m.mid.x}
                       y={m.mid.y + 10 * labelScale}
                       textAnchor="middle"
-                      fill="rgba(73, 55, 36, 0.88)"
+                      fill="#58442f" style={{paintOrder:'stroke',stroke:'#efe2ce',strokeWidth:2*labelScale}}
                       fontSize={9 * labelScale}
                       letterSpacing="0.8"
                     >
@@ -1243,7 +1266,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {layers.historicalProvinces && zoom >= 1.45 && !focusedCampaign && (
             <g className="layer-historical-provinces" style={{ pointerEvents: 'none' }}>
               {projectedHistProvinces.map((hp) => {
-                if (hp.priority === 'secondary' && zoom < 2.5) return null;
+                if (!terrainLabels.has('province:'+hp.id)) return null;
                 return (
                   <g key={hp.id} transform={`translate(${hp.pt.x}, ${hp.pt.y}) scale(${labelScale})`}>
                     <text
@@ -2702,7 +2725,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
       {guide && <CampaignGuide {...guide} />}
       {focusedCampaign && !guide && (
-        <div ref={bannerRef} className="campaign-focus-banner">
+        <div className="campaign-focus-banner">
           <span>🎯 战区视角：{focusedCampaign.theaterLabel || focusedCampaign.title}</span>
           <button type="button" className="pixel-btn active" onClick={onExitCampaign}>
             返回全国视角

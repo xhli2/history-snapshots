@@ -1,3 +1,4 @@
+import { activeParent, formationParent } from '../engine/command';
 import { eventReading } from '../engine/reading';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
 import { GUIDES, getGuide } from '../engine/guide';
@@ -231,7 +232,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         : '行军途中 / 野外机动')
     : '';
   const parentUnit = selectedUnit?.unit.parentUnitId
-    ? worldState.units.find((u) => u.active && selectedUnit.active && u.unit.id === selectedUnit.unit.parentUnitId && u.currentFactionId === selectedUnit.currentFactionId)
+    ? activeParent(selectedUnit, worldState.units.find(u=>u.unit.id === selectedUnit.unit.parentUnitId))
     : undefined;
 
   const political = politicalStep(worldState.date);
@@ -1274,7 +1275,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   f.validFrom <= worldState.date && worldState.date <= f.validUntil
                 ).map(f => (
                   <div className="parent-unit-link" key={f.id}>
-                    当日关联编制 · {[formations.find(p => p.id === f.parentFormationId)?.name, f.name].filter(Boolean).join(' → ')}
+                    当日关联编制 · {[formationParent(f, formations, worldState.date)?.name, f.name].filter(Boolean).join(' → ')}
                   </div>
                 ))}
                 {parentUnit && (

@@ -73,6 +73,13 @@ try {
   assert.match(contactPath(cells,owners), /^M50,/)
   assert.equal(contactPath(cells,{ ...owners, b:owners.a }), '')
   assert.equal(contactPath(computeVoronoiCells(sites.map(s => ({...s,maxRadius:15})),100,100),owners), '')
+  const { formationParent } = await load('engine/command')
+  for (const f of dataset.formations.filter(f=>f.parentFormationId)) {
+    for (const date of [f.validFrom,f.validUntil]) {
+      assert.equal(formationParent(f,dataset.formations,date)?.id,f.parentFormationId,f.id)
+    }
+    assert.equal(formationParent(f,dataset.formations,addDays(f.validUntil,1)),undefined)
+  }
   const state = date => computeWorldState(date, dataset, start)
   const index = buildPlaybackIndex(dataset.events, dataset.units)
   const flips = [

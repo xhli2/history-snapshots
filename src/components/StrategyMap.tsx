@@ -1,3 +1,4 @@
+import { activeParent } from '../engine/command';
 import { SupportFlow } from './SupportFlow';
 import { supportFor, economyRecord, seatTrail, politicalStep, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
@@ -546,7 +547,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
   function currentParent(unit: UnitState) {
     const parent = unit.unit.parentUnitId ? unitById.get(unit.unit.parentUnitId) : undefined;
-    return unit.active && parent?.active && unit.currentFactionId === parent.currentFactionId ? parent : undefined;
+    return activeParent(unit, parent);
   }
 
   // Show Huaihai zoom-in shortcut pill when not already zoomed into that theater

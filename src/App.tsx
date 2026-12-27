@@ -228,7 +228,50 @@ export const App: React.FC = () => {
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  function navigate(next: Destination) {
+  const camera=useRef({zoom:1,pan:{x:0,y:0}});
+  const [restoredCamera,restoreCamera]=useState<typeof camera.current>();
+  function snapshot(kind:'link'|'compare') {
+    return {kind,currentDate,dayFraction,destination,reviewId,layers,inspectorTab,inspectorOpen,
+      focusedCampaignId,selectedUnitId,selectedRegionId,selectedRailwayId,categoryFilter,
+      guideCampaignId,guided,follow,highlightedUnitIds,placeNameMode,showPatchPreview,
+      camera:camera.current,url:location.href,sync:syncAddress.current};
+  }
+  const [historyStack,setStack]=useState<ReturnType<typeof snapshot>[]>([]);
+  function previous() {
+    const frame=historyStack[historyStack.length-1];
+    if (!frame) return;
+    setStack(stack=>stack.slice(0,-1));
+    setIsPlaying(false);
+    setCurrentDate(frame.currentDate);
+    dayFractionRef.current=frame.dayFraction;
+    dayAccumRef.current=0;
+    setDayFraction(frame.dayFraction);
+    setDestination(frame.destination);
+    setReviewId(frame.reviewId);
+    setLayers(frame.layers);
+    setPlaceNameMode(frame.placeNameMode);
+    setShowPatchPreview(frame.showPatchPreview);
+    setInspectorTab(frame.inspectorTab);
+    setInspectorOpen(frame.inspectorOpen);
+    setSelectedUnitId(frame.selectedUnitId);
+    setSelectedRegionId(frame.selectedRegionId);
+    setSelectedRailwayId(frame.selectedRailwayId);
+    setCategoryFilter(frame.categoryFilter);
+    setFocusedCampaignId(frame.focusedCampaignId);
+    setGuideCampaignId(frame.guideCampaignId);
+    setGuided(frame.guided);
+    setFollow(frame.follow);
+    setHighlightedUnitIds(frame.highlightedUnitIds);
+    restoreCamera({...frame.camera});
+    syncAddress.current=frame.sync;
+    history.replaceState(history.state,'',frame.url);
+  }
+  function navigate(next: Destination, linked=false) {
+    if (linked) {
+      const frame=snapshot('link');
+      setStack(stack=>[...stack,frame]);
+    } else setStack([]);
+    setGuideCampaignId(null);
     setReviewId('');
     setGuided(false);
     const event = next.kind === 'event' ? dataset.events.find(e=>e.id===next.id) : undefined;
@@ -372,7 +415,7 @@ export const App: React.FC = () => {
       <div className="landscape-note">建议横屏查看地图，可收起右栏扩大视野。</div>
       {!guided && !isPlaying && !focusedCampaignId && <FirstVisit start={()=>startGuide('evt_1948_huaihai_stub')} />}
       <main className="app-main">
-        <StrategyMap
+        <StrategyMap camera={camera} restoredCamera={restoredCamera}
           guide={guided ? {date:currentDate,index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,
             onExit:handleExitCampaign, onStep:i=>{setIsPlaying(false); resetDayFraction(); setFollow(true); setCurrentDate(stops[i].date);}
           } : null}
@@ -403,7 +446,8 @@ export const App: React.FC = () => {
         />
 
         {inspectorOpen && (
-          <Reading.Provider value={{reviewId,review:id=>{setIsPlaying(false);setReviewId(id)}}}>
+          <Reading.Provider value={{jump:(id,date)=>navigate({kind:'event',id,date},true),reviewId,review:id=>{setIsPlaying(false);setReviewId(id)}}}>
+          {historyStack.length>0 && <button className="story-return pixel-btn" onClick={previous}>← 返回上一事件</button>}
           <InspectorPanel
             onLifeEntry={item=>{
               navigate({kind:'region',id:item.region,date:item.date});

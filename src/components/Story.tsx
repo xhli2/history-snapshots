@@ -5,7 +5,7 @@ import type { HistoricalEvent } from '../types/schema';
 
 export const stories:Record<string,Story>=index;
 export const Reading = createContext({
-  reviewId:'', review: (id:string)=>{void id},
+  jump:(id:string,date:string)=>{void id;void date},reviewId:'', review: (id:string)=>{void id},
 });
 export function StoryCard({event,date,events}:{event:HistoricalEvent;date:string;events:HistoricalEvent[]}) {
   const session=useContext(Reading);
@@ -16,6 +16,10 @@ export function StoryCard({event,date,events}:{event:HistoricalEvent;date:string
     <button className="related-btn" aria-pressed={review} onClick={()=>session.review(review?'':event.id)}>
       {review?'返回历史进程':'完整回顾（含后续）'}
     </button>
+    {card.links.length>0 && <nav aria-label="历史关联">{card.links.map(link=>
+      <div key={link.target}><button className="related-btn" onClick={()=>session.jump(link.target,link.date)}>
+        {link.kind} · {link.title} ↗
+      </button><div>{link.note}</div></div>)}</nav>}
     <details><summary>背景与双方目标</summary><p>{card.background}</p><p>{card.objectives}</p></details>
     {card.turns.map(t=><div key={t.date}>{t.date} · {t.label}</div>)}
     {card.result ? <details key={review?'review':'ended'} open={review}>

@@ -95,6 +95,8 @@ function cpcHqStarPose(worldState: WorldState, labelScale: number) {
 }
 
 interface StrategyMapProps {
+  camera: React.MutableRefObject<{zoom:number;pan:Point}>;
+  restoredCamera?: {zoom:number;pan:Point};
   guide: GuideControls | null;
   destination: Destination;
   isPlaying: boolean;
@@ -243,7 +245,7 @@ function pocketLabelOffset(r: RegionState) {
 }
 
 export const StrategyMap: React.FC<StrategyMapProps> = ({
-  destination, guide,
+  camera, restoredCamera, destination, guide,
   isPlaying,
   worldState,
   factions,
@@ -348,6 +350,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     const pair = (stop.compareRegions ?? []).map(id=>worldState.regions[id]).filter(Boolean);
     setPan(guideFrame(pair,point,{x:cxView,y:cyView},stop.zoom));
   }, [stop, guide?.follow, destination, guideMarker?.x, guideMarker?.y]);
+
+  useEffect(()=>{camera.current={zoom,pan}},[camera,zoom,pan]);
+  useEffect(()=>{
+    if (restoredCamera) {setZoom(restoredCamera.zoom);setPan(restoredCamera.pan)}
+  },[restoredCamera]);
 
   // CSS transitions keep running even when SVG animations are paused.
   React.useLayoutEffect(() => {

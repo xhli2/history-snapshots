@@ -1560,3 +1560,6 @@ select {
 .story details {padding:5px 7px;background:#151f28;border-left:2px solid #ab8647}
 .story p {margin:5px 0}
 .story small {color:#b1c4ce}
+
+.app-main {position:relative}
+.story-return {position:absolute;right:12px;bottom:12px;z-index:32;background:#1b3043;color:#ffdc89}

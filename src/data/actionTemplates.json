@@ -629,5 +629,45 @@
         "label": "古宁头一带交战"
       }
     ]
+  },
+  {
+    "eventId": "evt_1946_zhongyuan_breakout",
+    "actions": [
+      {
+        "template": "march",
+        "units": [
+          "cpc_zhongyuan_1946"
+        ],
+        "label": "突围",
+        "from": "1946-06-26",
+        "to": "1946-08-05"
+      },
+      {
+        "template": "pursuit",
+        "units": [
+          "zy_kmt_north"
+        ],
+        "targets": [
+          "cpc_zhongyuan_1946"
+        ],
+        "from": "1946-07-09",
+        "to": "1946-08-08",
+        "label": "追堵"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1947_chenxie",
+    "actions": [
+      {
+        "template": "march",
+        "units": [
+          "chenxie_bingtuan"
+        ],
+        "from": "1947-08-22",
+        "to": "1947-10-10",
+        "label": "挺进豫西"
+      }
+    ]
   }
 ]

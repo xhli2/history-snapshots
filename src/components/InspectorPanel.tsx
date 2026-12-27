@@ -623,6 +623,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               <strong>{person.name}</strong>
               <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>
               <p>{person.description}</p>
+              {person.sources?.filter(s=>s.url && s.date && s.date<=worldState.date).map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">查阅任命记录 ↗</a>)}
               {!worldState.characters.some(c=>c.character.id===person.id) && <p>当日无行程记录</p>}
               {allEvents.filter(e=>e.date<=worldState.date && (e.patches.characterMove?.characterId===person.id || (worldState.date>=(e.endDate??e.date) && e.summary.includes(person.name)))).map(e=>
                 <button className="pixel-btn" key={e.id} onClick={()=>navigate({kind:'event',id:e.id,date:e.date})}>{e.date} · {e.title}</button>)}
@@ -1164,7 +1165,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                           const curRole = cs.character.roles!.find((r) => worldState.date >= r.from && worldState.date <= r.to);
                           return (
                             <div style={{ fontSize: 9.5, color: '#ffd98a', marginTop: 1 }}>
-                              当前职务：{curRole?.title ?? cs.character.title}
+                              当前职务：{curRole?.title ?? '当日职务待考'}
                             </div>
                           );
                         })()}

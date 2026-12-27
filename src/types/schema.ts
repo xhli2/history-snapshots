@@ -22,6 +22,7 @@ export interface Point {
 export type SourceType = 'archive' | 'chronicle' | 'monograph' | 'memoir' | 'reference';
 
 export interface SourceCitation {
+  date?: string;
   title: string;
   author?: string;
   type?: SourceType;
@@ -294,6 +295,7 @@ export type PixelAvatarKey =
   | 'scroll';
 
 export interface CharacterDef {
+  sources?: SourceCitation[];
   id: string;
   name: string;
   title: string;
@@ -651,6 +653,7 @@ export interface HistoryDataset {
 export type FormationLevel = 'hq' | 'field_army' | 'army_group' | 'military_region' | 'column' | 'corps' | 'division';
 
 export interface FormationRecord {
+  reorganization?: { month:string; after:string; name:string };
   id: string;
   name: string;
   factionId: FactionId;

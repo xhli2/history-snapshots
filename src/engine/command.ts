@@ -31,7 +31,14 @@ export function commandAt(id:string,faction:string,date:string,orders:OrderOfBat
 // A formation can be linked to a map unit without being its direct parent.
 export function formationName(f:FormationRecord,date:string) {
   if(f.id==='fm_cpc_zhongye') return date<'1948-05-09'?'晋冀鲁豫野战军':'中原野战军';
-  return f.name.split('（→')[0];
+  const original=f.name.split('（→')[0];
+  const change=f.reorganization;
+  if(change && date>change.after) {
+    if(date.slice(0,7)>change.month) return change.name;
+    if(date.slice(0,7)===change.month) return original+'（本月改编，日期待核）';
+  }
+  if(f.parentFormationId==='fm_cpc_zhongye' && date<'1948-05-09') return original.replace(/^中野/,'晋冀鲁豫野战军');
+  return original;
 }
 
 export function formationPaths(unit:UnitState,formations:FormationRecord[],date:string) {

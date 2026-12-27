@@ -121,6 +121,12 @@ try {
   assert.equal(pathAt('1948-05-08').at(-1),'晋冀鲁豫野战军')
   assert.equal(pathAt('1948-05-09').at(-1),'中原野战军')
   assert.ok(dataset.formations.every(f=>!formationName(f,f.validFrom).includes('→')))
+  for(const f of dataset.formations.filter(f=>f.reorganization)){
+    assert.match(formationName(f,'1948-11-02'),/纵队$/)
+    assert.match(formationName(f,'1948-11-20'),/日期待核/)
+    assert.equal(formationName(f,'1948-12-01'),f.reorganization.name)
+    assert.match(formationName(f,'1948-10-01'),/纵队$/)
+  }
   const links=(id,date)=>commandAt(id,'cpc',date,dataset.ordersOfBattle,dataset.events).map(l=>l.kind)
   assert.deepEqual(links('hu_huaihai_huanye','1948-11-15'),[])
   assert.deepEqual(links('hu_huaihai_huanye','1948-11-16'),['战役指挥'])

@@ -1,5 +1,5 @@
 import { activeParent } from '../engine/command';
-import { railwayEntry, supportDirections } from '../engine/support';
+import { railwayEntry, supportDirections, totals } from '../engine/support';
 import { SupportFlow } from './SupportFlow';
 import { type LifeEntry, supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
 import { sectorInfo } from './SectorDiagram';
@@ -765,7 +765,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     (diplomatic?.kind === 'talks' && diplomatic.date >= '1949-04-15' ? diplomatic : undefined) : undefined;
   useEffect(()=>setOpenSnapshot(''), [worldState.date, layers.policy]);
   const linkedEvent = civicLink(snapshot,worldState.activeEvents);
+  const transportSnapshot=snapshot?.topic==='logistics' && snapshot.date<totals.date && supportVisible;
   function toggleSnapshot() {
+    if (transportSnapshot) {setSupportOpen(!supportOpen);return;}
     onPauseReading();
     onSelectRailway(null);
     setOpenSnapshot(current=>current === snapshot?.date ? '' : snapshot?.date ?? '');
@@ -2390,7 +2392,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             <g transform={`translate(${snapshotPoint.x} ${snapshotPoint.y}) scale(${labelScale})`} data-topic={snapshot.topic ?? 'talks'}>
               <line x2={snapshotOffset[0]} y2={snapshotOffset[1]} stroke="#154950" strokeWidth={1.3} pointerEvents="none"/>
               <g transform={`translate(${snapshotOffset.join(' ')})`} cursor="pointer" role="button" tabIndex={0}
-                aria-label={snapshot.title} aria-expanded={openSnapshot === snapshot.date}
+                aria-label={snapshot.title} aria-expanded={transportSnapshot ? supportOpen : openSnapshot === snapshot.date}
                 onMouseDown={e=>e.stopPropagation()}
                 onClick={e=>{e.stopPropagation(); toggleSnapshot()}}
                 onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggleSnapshot()}}}>

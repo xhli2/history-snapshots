@@ -1,4 +1,5 @@
-import { rearAreas, railwayEntry } from '../engine/support';
+import React from 'react';
+import { rearAreas, railwayEntry, totals } from '../engine/support';
 import type { SupportPlan } from '../engine/life';
 
 export function SupportFlow({plan,playing,date,open,setOpen,visit}: {
@@ -29,4 +30,15 @@ export function SupportFlow({plan,playing,date,open,setOpen,visit}: {
       </div>
     </>}
   </aside>
+}
+
+export function SupportRecord({date,visit}:{date:string;visit:()=>void}):React.ReactElement {
+  return <div className="support-record">
+    <strong>淮海支前 · 战役总计</strong>
+    {date>=totals.date ? <>
+      <p>据不完全统计，战役累计出动支前民工约 543 万人、大小车 88 万余辆、担架约 20.6 万副。按全战役统计，不拆每日。</p>
+      <a href="https://dajs.gov.cn/art/2020/4/13/art_120_10020.html" target="_blank" rel="noreferrer">江苏省档案馆 · 支前统计 ↗</a>
+    </> : <p>支前队伍前送物资、后送伤员。全战役合计在战役结束后显示。</p>}
+    {date>=railwayEntry.date && <button className="related-btn" onClick={visit}>11 月 16 日 · 宿县与津浦线 ↗</button>}
+  </div>;
 }

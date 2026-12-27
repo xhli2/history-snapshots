@@ -1,7 +1,8 @@
 import { stories, StoryCard } from './Story';
 import { commandAt, activeParent, formationName, formationPaths } from '../engine/command';
 import { eventReading } from '../engine/reading';
-import { railwayEntry, totals, supportEvent } from '../engine/support';
+import { SupportRecord } from './SupportFlow';
+import { railwayEntry, supportEvent } from '../engine/support';
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { Topics } from './Topics';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
@@ -829,14 +830,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       <div className="event-title">{evt.title}</div>
                       {!guiding && evt.id===primaryId && <Topics eventId={evt.id} events={allEvents} date={worldState.date} onLifeEntry={onLifeEntry}/>}
                       {story && <StoryCard event={evt} date={worldState.date} events={allEvents}/>}
-                      {evt.id===supportEvent && <div className="support-record">
-                        <strong>淮海支前 · 战役总计</strong>
-                        {worldState.date>=totals.date ? <>
-                          <p>据不完全统计，战役累计出动支前民工约 543 万人、大小车 88 万余辆、担架约 20.6 万副。按全战役统计，不拆每日。</p>
-                          <a href="https://dajs.gov.cn/art/2020/4/13/art_120_10020.html" target="_blank" rel="noreferrer">江苏省档案馆 · 支前统计 ↗</a>
-                        </> : <p>支前队伍前送物资、后送伤员。全战役合计在战役结束后显示。</p>}
-                        {worldState.date>=railwayEntry.date && <button className="related-btn" onClick={()=>onLifeEntry(railwayEntry)}>11 月 16 日 · 宿县与津浦线 ↗</button>}
-                      </div>}
+                      {evt.id===supportEvent && <SupportRecord date={worldState.date} visit={()=>onLifeEntry(railwayEntry)}/>}
                       {evt.id===supportEvent && evt.regionIds?.map(id=>{
                         const info=sectorInfo(id);
                         if(!info || !worldState.regions[id]?.siegeTargets?.includes(info.defenderId)) return null;

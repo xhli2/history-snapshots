@@ -8,7 +8,7 @@ try{
  const {dataset,TIMELINE_START,chinaGeoJson1947,chinaGeoJsonModern,historicalProvinces}=await server.ssrLoadModule('/src/data/index.ts')
  const {computeWorldState}=await server.ssrLoadModule('/src/engine/timelineEngine.ts')
  const {StrategyMap}=await server.ssrLoadModule('/src/components/StrategyMap.tsx')
- const {SupportFlow}=await server.ssrLoadModule('/src/components/SupportFlow.tsx')
+ const {SupportFlow,SupportRecord}=await server.ssrLoadModule('/src/components/SupportFlow.tsx')
  const {supportFor}=await server.ssrLoadModule('/src/engine/life.ts')
  const draw=(date,zoom,policy=true,focus='evt_1948_huaihai_stub')=>{
   const worldState=computeWorldState(date,dataset,TIMELINE_START)
@@ -39,6 +39,12 @@ try{
   const card=renderToStaticMarkup(createElement(SupportFlow,{plan,date,playing:false,open:true}))
   assert.equal(card.includes('宿县与津浦线'),date==='1948-11-16')
   assert.ok(card.includes('8s'))
+ }
+ for(const date of ['1948-11-06','1948-11-16','1949-01-10','1949-01-09']){
+   const record=renderToStaticMarkup(createElement(SupportRecord,{date}))
+   assert.equal(record.includes('543 万人'),date==='1949-01-10')
+   assert.equal(record.includes('江苏省档案馆'),date==='1949-01-10')
+   assert.equal(record.includes('宿县与津浦线'),date>='1948-11-16')
  }
  console.log('支前渲染通过：8 档缩放、4 项隐藏条件、宿县日期锁与暂停示意。')
 }finally{await server.close()}

@@ -433,6 +433,18 @@ try {
   assert.ok(hasCrossing('1947-08-22','cp_maojindu_1947'))
   assert.ok(!hasCrossing('1947-08-23','cp_maojindu_1947'))
   assert.ok(hasCrossing('1950-10-06','cp_jinsha_1950'))
+  for (const d of ['1949-08-04','1949-08-05','1949-08-04']) {
+    const announced = d.endsWith('04')
+    const phase=actionsOn(d,'stage_cg_changsha')[0]
+    assert.equal(phase.kind,'peaceful')
+    assert.deepEqual(phase.actors,[announced?'cs_kmt_defection':'dj_4ye'])
+    assert.equal(phase.label,announced?'长沙通电起义':'长沙和平接管')
+    assert.equal(state(d).regions.changsha.pointOwner,announced?'kmt':'cpc')
+  }
+  assert.equal(unit('1949-09-19','sy_kmt_dongqiwu').currentFactionId,'cpc')
+  assert.deepEqual(kindsOn('1949-09-19','stage_sy_peace'),['peaceful'])
+  assert.deepEqual(kindsOn('1949-12-09','stage_km_declaration'),['peaceful'])
+  assert.deepEqual(kindsOn('1949-12-10','stage_km_declaration'),[])
   const visited = new Set()
   for (let d = start; d < end;) {
     const next = index.next(d, addDays(d,8))

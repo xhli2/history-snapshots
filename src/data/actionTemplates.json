@@ -859,5 +859,59 @@
         "unitAnchor": true
       }
     ]
+  },
+  {
+    "eventId": "evt_1949_changsha_peace",
+    "stageId": "stage_cg_changsha",
+    "actions": [
+      {
+        "template": "handover",
+        "units": [
+          "cs_kmt_defection"
+        ],
+        "label": "长沙通电起义",
+        "from": "1949-08-04",
+        "to": "1949-08-04"
+      },
+      {
+        "template": "handover",
+        "units": [
+          "dj_4ye"
+        ],
+        "label": "长沙和平接管",
+        "from": "1949-08-05",
+        "to": "1949-08-05"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_suiyuan_peace",
+    "stageId": "stage_sy_peace",
+    "actions": [
+      {
+        "template": "handover",
+        "units": [
+          "sy_kmt_dongqiwu"
+        ],
+        "label": "归绥通电起义",
+        "from": "1949-09-19",
+        "to": "1949-09-19"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_kunming_uprising",
+    "stageId": "stage_km_declaration",
+    "actions": [
+      {
+        "template": "handover",
+        "units": [
+          "km_kmt_luhan"
+        ],
+        "label": "昆明通电起义",
+        "from": "1949-12-09",
+        "to": "1949-12-09"
+      }
+    ]
   }
 ]

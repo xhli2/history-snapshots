@@ -686,6 +686,7 @@
     "childStages": [
       {
         "id": "stage_cg_changsha",
+        "actionLabel": "长沙通电起义",
         "date": "1949-08-04",
         "endDate": "1949-08-05",
         "title": "长沙和平解放",
@@ -693,7 +694,7 @@
         "regionId": "changsha",
         "battleMarker": {
           "kind": "peaceful",
-          "label": "长沙起义",
+          "label": "长沙和平接管",
           "factionId": "cpc"
         },
         "unitIds": [

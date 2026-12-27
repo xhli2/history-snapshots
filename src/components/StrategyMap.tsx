@@ -2609,6 +2609,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && visibleRegions.some(r=>r.breakoutAngle!==undefined && r.encircledLabel) && <span>缺口外箭头 · 突围方向</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='pursuit') && <span>点划线 · 追击或追堵</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='withdraw') && <span>短虚线 · 撤出</span>}
+        {layers.military && mapBattles.some(b=>b.kind==='peaceful' && b.actors?.length) && <span>◇ 协议、起义或接管 · 城点按实际记录变色</span>}
         {layers.military && mapBattles.some(b=>b.kind==='sail') && <span>船形 · 渡海行动，位置示意</span>}
         {layers.military && mapBattles.some(b=>b.kind==='landing' && b.actors) && <span>蓝色环 · 登陆区域示意</span>}
         {layers.military && localBattle && <>

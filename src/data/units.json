@@ -4546,7 +4546,7 @@
       {
         "date": "1949-08-04",
         "factionId": "cpc",
-        "note": "程潜、陈明仁通电起义，长沙和平解放",
+        "note": "程潜、陈明仁通电起义",
         "transitionType": "uprising"
       }
     ]
@@ -8659,6 +8659,14 @@
   },
   {
     "id": "sy_kmt_dongqiwu",
+    "factionTransitions": [
+      {
+        "date": "1949-09-19",
+        "factionId": "cpc",
+        "transitionType": "uprising",
+        "note": "董其武等在归绥通电起义"
+      }
+    ],
     "shortLabel": "绥远起义部队",
     "fullName": "绥远省军政人员（董其武部起义）",
     "factionId": "kmt",

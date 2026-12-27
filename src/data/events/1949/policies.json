@@ -90,6 +90,22 @@
   },
   {
     "id": "evt_1949_kunming_uprising",
+    "childStages": [
+      {
+        "id": "stage_km_declaration",
+        "date": "1949-12-09",
+        "endDate": "1949-12-09",
+        "title": "昆明通电起义",
+        "summary": "卢汉在昆明通电起义。城点按当日归属记录显示。",
+        "regionId": "kunming",
+        "unitIds": ["km_kmt_luhan"],
+        "battleMarker": {
+          "kind": "peaceful",
+          "label": "昆明通电起义",
+          "factionId": "cpc"
+        }
+      }
+    ],
     "parentEventId": "evt_1949_southwest",
     "date": "1949-12-09",
     "endDate": "1949-12-13",

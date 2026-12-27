@@ -27,9 +27,16 @@ import {
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
+// Only cache immutable UTC values. Scrubbing still rebuilds every dated state.
+const parsedDays = new Map<string, number>();
 export function parseDateUTC(dateStr: string): number {
+  const hit = parsedDays.get(dateStr);
+  if (hit !== undefined) return hit;
   const [y, m, d] = dateStr.split('-').map(Number);
-  return Date.UTC(y, (m || 1) - 1, d || 1);
+  const value = Date.UTC(y, (m || 1) - 1, d || 1);
+  if (parsedDays.size >= 4096) parsedDays.clear();
+  parsedDays.set(dateStr, value);
+  return value;
 }
 
 export function daysBetween(startDate: string, endDate: string): number {

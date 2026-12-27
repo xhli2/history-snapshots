@@ -137,6 +137,9 @@ export const App: React.FC = () => {
     } else holdUntil.current = 0;
     let raf = 0;
     let last = performance.now();
+    let paceDay = '';
+    let paceTarget = 1;
+    let paceText = '';
     const frame = (now: number) => {
       const dt = Math.min(0.25, (now - last) / 1000);
       last = now;
@@ -144,26 +147,30 @@ export const App: React.FC = () => {
         let stepSpeed = speed;
         if (smartPacing) {
           const d = currentDateRef.current;
-          const pacing = stagePacing(dataset.events, d);
-          let inBattle = pacing !== null;
-          let nearEvent = false;
-          for (const evt of dataset.events) {
-            const s = evt.date;
-            const e = evt.endDate || evt.date;
-            if (d >= s && d <= e) {
-              nearEvent = true;
-              if (KEY_CAMPAIGN_IDS.has(evt.id)) inBattle = true;
-            } else {
-              const distS = Math.abs(daysBetween(d, s));
-              const distE = Math.abs(daysBetween(d, e));
-              if (Math.min(distS, distE) <= 4) nearEvent = true;
+          if (d !== paceDay) {
+            paceDay = d;
+            const pacing = stagePacing(dataset.events, d);
+            let inBattle = pacing !== null;
+            let nearEvent = false;
+            for (const evt of dataset.events) {
+              const s = evt.date;
+              const e = evt.endDate || evt.date;
+              if (d >= s && d <= e) {
+                nearEvent = true;
+                if (KEY_CAMPAIGN_IDS.has(evt.id)) inBattle = true;
+              } else {
+                const distS = Math.abs(daysBetween(d, s));
+                const distE = Math.abs(daysBetween(d, e));
+                if (Math.min(distS, distE) <= 4) nearEvent = true;
+              }
+              if (inBattle) break;
             }
-            if (inBattle) break;
+            paceTarget = inBattle ? 0.45 : nearEvent ? 1.0 : 2.75;
+            paceText = inBattle ? '智能慢放·' + (pacing ?? '战役') : nearEvent ? '正常节奏' : '智能快进';
           }
-          const target = inBattle ? 0.45 : nearEvent ? 1.0 : 2.75;
-          smoothedSpeedRef.current = smoothedSpeedRef.current * 0.72 + target * 0.28;
+          smoothedSpeedRef.current = smoothedSpeedRef.current * 0.72 + paceTarget * 0.28;
           stepSpeed = smoothedSpeedRef.current;
-          const label = inBattle ? '智能慢放·' + (pacing ?? '战役') : nearEvent ? '正常节奏' : '智能快进';
+          const label = paceText;
           if (pacingLabelRef.current !== label) {
             pacingLabelRef.current = label;
             setSmartPacingLabel(label);

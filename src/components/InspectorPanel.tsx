@@ -1,5 +1,5 @@
 import { stories, StoryCard } from './Story';
-import { activeParent, formationParent } from '../engine/command';
+import { commandAt, activeParent, formationParent } from '../engine/command';
 import { eventReading } from '../engine/reading';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
 import { GUIDES, getGuide } from '../engine/guide';
@@ -1269,7 +1269,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   </span>
                 </div>
 
-                {selectedUnit.active && formations.filter(f =>
+                {selectedUnit.active && <details key={selectedUnit.unit.id} className="story">
+                  <summary>当日建制、指挥与配属</summary>
+                  <strong>建制记录</strong>
+                  {formations.filter(f =>
                   f.linkedUnitIds?.includes(selectedUnit.unit.id) &&
                   f.factionId === (selectedUnit.currentFactionId ?? selectedUnit.unit.factionId) &&
                   f.validFrom <= worldState.date && worldState.date <= f.validUntil
@@ -1283,7 +1286,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     ↳ 分兵隶属：<strong>{parentUnit.currentFullName}</strong>（点击切换）
                   </div>
                 )}
-
+                {!parentUnit && !formations.some(f=>f.linkedUnitIds?.includes(selectedUnit.unit.id) && f.validFrom<=worldState.date && worldState.date<=f.validUntil && f.factionId===(selectedUnit.currentFactionId??selectedUnit.unit.factionId)) && <div>未录入当日上级编制</div>}
+                {commandAt(selectedUnit.unit.id,selectedUnit.currentFactionId??selectedUnit.unit.factionId,worldState.date,ordersOfBattle,allEvents).map(link=>
+                  <p key={link.order+link.kind}><strong>{link.kind} · {link.from} 起</strong><br/>{link.text}
+                  {link.source?.url && <a href={link.source.url} target="_blank" rel="noreferrer"> 查阅出处 ↗</a>}</p>)}
+                <small>仅列当日有记录的关系。共同参战不能证明隶属。</small>
+                </details>}
                 <div className="stat-grid">
                   <div className="stat-box">
                     <div className="stat-label">兵力（估）</div>

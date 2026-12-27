@@ -91,7 +91,13 @@ try {
   assert.match(contactPath(cells,owners), /^M50,/)
   assert.equal(contactPath(cells,{ ...owners, b:owners.a }), '')
   assert.equal(contactPath(computeVoronoiCells(sites.map(s => ({...s,maxRadius:15})),100,100),owners), '')
-  const { activeParent, formationParent } = await load('engine/command')
+  const { activeParent, formationParent,commandAt } = await load('engine/command')
+  const links=(id,date)=>commandAt(id,'cpc',date,dataset.ordersOfBattle,dataset.events).map(l=>l.kind)
+  assert.deepEqual(links('hu_huaihai_huanye','1948-11-15'),[])
+  assert.deepEqual(links('hu_huaihai_huanye','1948-11-16'),['战役指挥'])
+  assert.deepEqual(links('hu_huaihai_huanye','1949-01-11'),[])
+  assert.deepEqual(links('yd_cpc_huanye','1948-06-27'),['临时配属','协同作战'])
+  assert.deepEqual(links('ty_cpc_18','1949-04-24'),['临时配属'])
   for (const f of dataset.formations.filter(f=>f.parentFormationId)) {
     for (const date of [f.validFrom,f.validUntil]) {
       assert.equal(formationParent(f,dataset.formations,date)?.id,f.parentFormationId,f.id)

@@ -106,6 +106,17 @@
   },
   {
     "id": "oob_hh_cpc_front_committee",
+    "commandLinks": [
+      {
+        "kind": "战役指挥",
+        "units": [
+          "hu_huaihai_huanye",
+          "hu_huaihai_zhongye"
+        ],
+        "from": "1948-11-16",
+        "text": "淮海战役总前委统筹华野、中野的作战与支前。"
+      }
+    ],
     "eventId": "evt_1948_huaihai_stub",
     "sideFactionId": "cpc",
     "formationUnitId": null,
@@ -483,6 +494,22 @@
   },
   {
     "id": "oob_yd_cpc_huanye",
+    "commandLinks": [
+      {
+        "kind": "临时配属",
+        "units": [
+          "yd_cpc_huanye"
+        ],
+        "text": "睢杞阶段有中野配属的阻援部队，资料未细分番号。"
+      },
+      {
+        "kind": "协同作战",
+        "units": [
+          "yd_cpc_huanye"
+        ],
+        "text": "华野豫东兵团与中原野战军配合作战。"
+      }
+    ],
     "eventId": "evt_1948_yudong",
     "sideFactionId": "cpc",
     "formationUnitId": "yd_cpc_huanye",
@@ -628,6 +655,15 @@
   },
   {
     "id": "oob_ty_cpc_18",
+    "commandLinks": [
+      {
+        "kind": "临时配属",
+        "units": [
+          "ty_cpc_18"
+        ],
+        "text": "太原总攻阶段的兵力记录含配属炮兵，未细分各兵团的配属数量。"
+      }
+    ],
     "eventId": "evt_1949_taiyuan",
     "sideFactionId": "cpc",
     "formationUnitId": "ty_cpc_18",

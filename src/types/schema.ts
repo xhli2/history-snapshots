@@ -660,6 +660,7 @@ export interface FormationRecord {
 }
 
 export interface OrderOfBattleEntry {
+  commandLinks?: {kind:'战役指挥'|'临时配属'|'协同作战';units:string[];text:string;from?:string;to?:string}[];
   id: string;
   eventId: string;
   /** Optional stage association (e.g. Huaihai stage_hh_nian_zhuang / shuangduiji / chenguanzhuang) */

@@ -468,6 +468,14 @@ async function main() {
   for (const o of ordersOfBattle || []) {
     if (!o.id || oobIds.has(o.id)) fail(`[OOB重复] id=${o.id}`);
     oobIds.add(o.id);
+    for (const link of o.commandLinks??[]) {
+      const event=allEvents.find(e=>e.id===o.eventId);
+      const scope=o.stageId ? event?.childStages?.find(s=>s.id===o.stageId) : event;
+      const from=link.from??scope?.date, to=link.to??scope?.endDate??scope?.date;
+      if (!scope || !o.sources?.length || !link.units.length || link.units.some(id=>!unitIds.has(id)) ||
+        !['战役指挥','临时配属','协同作战'].includes(link.kind) || from>to || from<scope.date ||
+        to>(scope.endDate??scope.date)) fail('指挥关系范围或来源有误 '+o.id);
+    }
     if (!eventIds.has(o.eventId)) fail(`[OOB引用] oob:${o.id} eventId=${o.eventId}`);
     if (!factionIds.has(o.sideFactionId)) fail(`[OOB引用] oob:${o.id} sideFactionId=${o.sideFactionId}`);
     if (o.formationUnitId && !unitIds.has(o.formationUnitId)) fail(`[OOB引用] oob:${o.id} formationUnitId=${o.formationUnitId}`);

@@ -729,6 +729,8 @@ export function computeWorldState(
   for (const { date, delta } of pending.sort((a, b) => a.date.localeCompare(b.date))) {
     const region = regions[delta.regionId];
     if (!region || date > targetDate) continue;
+    // Capture the first value only, even if several patches land on one day.
+    if (date===targetDate && (delta.owner || delta.surfaceOwner)) region.surfaceAtDawn ??= region.surfaceOwner;
     applyRegionDelta(region, delta);
     if (date === targetDate && delta.label) {
       region.recentDeltaText = delta.label;

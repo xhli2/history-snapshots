@@ -493,6 +493,7 @@ export interface RegionState {
   region: Region;
   pointOwner: FactionId;
   surfaceOwner: FactionId;
+  surfaceAtDawn?: FactionId;
   troopsWan: number;
   economyBreakdown: EconomyBreakdown;
   economyTotal: number;

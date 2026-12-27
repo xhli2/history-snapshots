@@ -121,7 +121,27 @@ export function computeVoronoiCells(
 }
 
 // Only draw shared edges. Radius caps may leave a gap or shorten one side.
-export function contactPath(cells: VoronoiCell[], owners: Record<string, { surfaceOwner: string }>) {
+type Ownership = Record<string, {surfaceOwner:string;surfaceAtDawn?:string}>;
+export function contactLayers(cells:VoronoiCell[],owners:Ownership) {
+  const prior:Ownership={};
+  let changed=false;
+  for(const [id,r] of Object.entries(owners)) {
+    const before=r.surfaceAtDawn ?? r.surfaceOwner;
+    if(before!==r.surfaceOwner) changed=true;
+    prior[id]={surfaceOwner:before};
+  }
+  const separated=(table:Ownership)=>(a:string,b:string)=>{
+    const x=table[a].surfaceOwner, y=table[b].surfaceOwner;
+    return !((x==='cpc' && y==='kmt') || (y==='cpc' && x==='kmt'));
+  };
+  return {
+    current:contactPath(cells,owners),
+    added:changed ? contactPath(cells,owners,separated(prior)) : '',
+    removed:changed ? contactPath(cells,prior,separated(owners)) : ''
+  };
+}
+
+export function contactPath(cells: VoronoiCell[], owners: Ownership, include?:(a:string,b:string)=>boolean) {
   const paths: string[] = [];
   const blue = cells.filter(c => owners[c.id]?.surfaceOwner === 'kmt');
   for (const cell of cells) {
@@ -134,6 +154,7 @@ export function contactPath(cells: VoronoiCell[], owners: Record<string, { surfa
       const onLine = (p: Point) => Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) < 1e-6 * len;
       const t = (p: Point) => ((p.x - a.x) * dx + (p.y - a.y) * dy) / (len * len);
       for (const other of blue) {
+        if (include && !include(cell.id,other.id)) continue;
         const hits = other.polygon.filter(onLine).map(t);
         if (hits.length < 2) continue;
         const lo = Math.max(0, Math.min(...hits)), hi = Math.min(1, Math.max(...hits));

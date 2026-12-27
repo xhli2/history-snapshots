@@ -89,10 +89,16 @@ try {
       if (expected) boxes.push({x:p.x/scale+expected[0],y:p.y/scale+expected[1],w,h})
     }
   }
-  const { computeVoronoiCells, contactPath } = await load('engine/voronoi')
+  const { computeVoronoiCells, contactLayers, contactPath } = await load('engine/voronoi')
   const sites = [{ id:'a', x:20, y:50 }, { id:'b', x:80, y:50 }]
   const owners = { a:{surfaceOwner:'cpc'}, b:{surfaceOwner:'kmt'} }
   const cells = computeVoronoiCells(sites,100,100)
+  const fresh=contactLayers(cells,{...owners,b:{surfaceOwner:'kmt',surfaceAtDawn:'cpc'}})
+  assert.ok(fresh.added && fresh.added===fresh.current && !fresh.removed)
+  const gone=contactLayers(cells,{...owners,b:{surfaceOwner:'cpc',surfaceAtDawn:'kmt'}})
+  assert.ok(gone.removed && !gone.current && !gone.added)
+  const swap=contactLayers(cells,{a:{surfaceOwner:'kmt',surfaceAtDawn:'cpc'},b:{surfaceOwner:'cpc',surfaceAtDawn:'kmt'}})
+  assert.ok(swap.current && !swap.added && !swap.removed)
   assert.match(contactPath(cells,owners), /^M50,/)
   assert.equal(contactPath(cells,{ ...owners, b:owners.a }), '')
   assert.equal(contactPath(computeVoronoiCells(sites.map(s => ({...s,maxRadius:15})),100,100),owners), '')

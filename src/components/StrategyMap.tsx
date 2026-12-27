@@ -29,7 +29,7 @@ import {
   buildCurvedArcPath,
   projectLonLat,
 } from '../engine/geoProjection';
-import { computeVoronoiCells, contactPath } from '../engine/voronoi';
+import { computeVoronoiCells, contactLayers } from '../engine/voronoi';
 import { formatTroopsWan } from '../engine/timelineEngine';
 
 function cpcHqStarPose(worldState: WorldState, labelScale: number) {
@@ -515,7 +515,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     [historicalProvinces]
   );
 
-  const contact = useMemo(() => layers.contact ? contactPath(voronoiCells, worldState.regions) : '',
+  const contact = useMemo(() => layers.contact ? contactLayers(voronoiCells, worldState.regions) : null,
     [layers.contact, voronoiCells, worldState.regions]);
   const activeRailwayId = layers.transport ? selectedRailwayId || hoveredRailwayId : null;
   const activeRailwayInfo = useMemo(() => {
@@ -1264,8 +1264,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
           {contact && (
             <g className="layer-contact" clipPath="url(#chinaMainlandClip)" pointerEvents="none" fill="none">
-              <path d={contact} stroke="#fff4d5" strokeWidth={3.6} vectorEffect="non-scaling-stroke" opacity={0.75} />
-              <path d={contact} stroke="#60405c" strokeWidth={1.65} strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
+              {contact.removed && detail!=='全国' && <path data-contact="removed" d={contact.removed} stroke="#475462" strokeWidth={2} strokeDasharray="2 5" vectorEffect="non-scaling-stroke"/>}
+              <path d={contact.current} stroke="#fff4d5" strokeWidth={3.6} vectorEffect="non-scaling-stroke" opacity={0.75} />
+              <path d={contact.current} stroke="#60405c" strokeWidth={1.65} strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
+              {contact.added && <path data-contact="added" d={contact.added} stroke="#ad4611" strokeWidth={2.6} strokeDasharray="6 4" vectorEffect="non-scaling-stroke"/>}
             </g>
           )}
           {/* Clickable & Hoverable Trunk Railways */}
@@ -2620,7 +2622,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           tactical && !compactMap ? '参战关系示意 · 点击部队查看详情' : '未显示局部关系图 · 部队定位为示意'}</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线与箭头 · 已走方向，流动段 · 当前机动{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.45 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
-        {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
+        {layers.contact && <span>紫虚线 · 推算接触线，非实测战线{contact?.added && ' · 橙色为今日新增'}{contact?.removed && detail!=='全国' && ' · 灰点线为今日消失'}</span>}
         {layers.military && assaults.length>0 && <span>红色围弧 · 攻坚时段示意</span>}
         {layers.military && visibleRegions.some(r=>r.breakoutAngle!==undefined && r.encircledLabel) && <span>缺口外箭头 · 突围方向</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='pursuit') && <span>点划线 · 追击或追堵</span>}

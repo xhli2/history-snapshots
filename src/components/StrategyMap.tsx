@@ -1,7 +1,7 @@
 import { activeParent } from '../engine/command';
 import { SupportFlow } from './SupportFlow';
 import { supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
-import { SectorDiagram, sectorInfo } from './SectorDiagram';
+import { sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
 import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
@@ -373,13 +373,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     }
   }, [isPlaying, guide?.follow]);
 
-  const [compactMap, setCompactMap] = useState(true);
   const [viewportScale, setViewportScale] = useState(1);
   useEffect(() => {
     const svg = mapSvg.current;
     if (!svg) return;
     const observer = new ResizeObserver(() => {
-      setCompactMap(svg.clientWidth < 590);
       const scale = svg.getScreenCTM()?.a;
       if (scale) setViewportScale(scale);
     });
@@ -554,7 +552,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return { eventCountByRegion: counts, eventTitlesByRegion: titles };
   }, [worldState.activeEvents]);
 
-  const [collapsedSector, setCollapsedSector] = useState('');
   const sectors = useMemo(() => Object.values(worldState.regions).filter(p =>
     p.siegeTargets?.includes(sectorInfo(p.region.id)?.defenderId ?? "") &&
     (!guide || p.region.campaignId === focusedCampaign?.id)
@@ -566,7 +563,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     .sort((a,b)=>Math.hypot(a.x-cxView,a.y-cyView)-Math.hypot(b.x-cxView,b.y-cyView))[0] : undefined;
   function inspectSector(p: {x:number;y:number}) {
     if (guide?.follow) guide.onFollow(false);
-    setCollapsedSector('');
     setZoom(6);
     setPan({x:(cxView-p.x)*6,y:(cyView-p.y)*6});
   }
@@ -769,12 +765,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     const { reserve, place } = labelSpace(labelScale);
     if (bannerBox) reserve({x:cxView+(bannerBox.x-cxView-pan.x)/zoom,y:cyView+(bannerBox.y-cyView-pan.y)/zoom},
       bannerBox.w/(zoom*labelScale),bannerBox.h/(zoom*labelScale));
-    if (!compactMap && tactical && tactical.id !== collapsedSector) {
-      const left = tactical.x > 2*cxView*0.58 ? 36 : 2*cxView-350;
-      const top = Math.max(135,Math.min(2*cyView-300,tactical.y-155));
-      reserve({x:cxView+(left+157-cxView-pan.x)/zoom,y:cyView+(top+110-cyView-pan.y)/zoom},
-        162/(zoom*labelScale),115/(zoom*labelScale));
-    }
     if (layers.military) for (const cp of worldState.activeCrossings) {
       reserve(cp,14,14);
       if (zoom>=2) reserve(cp,cp.label.length*4+4,7,0,-14);
@@ -958,7 +948,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (unitOffsets.has(u.unit.id) && !allow(u,mapUnitName(u))) unitOffsets.delete(u.unit.id);
     }
     return { pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, compactMap, tactical, collapsedSector, pan, worldState.activeCrossings, projectedRailLines,bannerBox]);
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,bannerBox]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -2597,7 +2587,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             <g key={p.region.id} data-pocket={p.region.id} cursor="pointer"
               transform={`translate(${p.x} ${p.y})`}
               onMouseDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();inspectSector(p)}}>
-              <title>查看{sectorInfo(p.region.id)?.place}参战关系</title>
+              <title>放大查看{sectorInfo(p.region.id)?.place}合围态势</title>
               <circle r={detail === '全国' ? 4 : 9/zoom} fill="transparent"/>
               {p.arcSegments?.length && (p.encirclementStage ?? 2) >= 2 ? p.arcSegments.filter(seg=>!hideArc.has(seg.id)).map(seg => (
                 <path key={seg.id} data-arc={seg.id} d={describeArcPath(0,0,seg.task === 'siege' ? 3 : 4,seg.startAngle,seg.endAngle)}
@@ -2609,14 +2599,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             <g key={p.region.id} data-pocket={p.region.id} cursor="pointer"
               transform={`translate(${p.x} ${p.y}) scale(${1/zoom})`}
               onMouseDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();inspectSector(p)}}>
-              <title>查看{sectorInfo(p.region.id)?.place}参战关系</title>
+              <title>放大查看{sectorInfo(p.region.id)?.place}合围态势</title>
               <circle r={21} fill="#24384b" pointerEvents="stroke" fillOpacity={0} stroke="#382a23" strokeWidth="6"/>
               <circle r={21} fill="none" stroke="#ffcd5a" strokeWidth="3" strokeDasharray="15 4"/>
             </g>
           ))}
         </g>
-        {!compactMap && tactical && tactical.id !== collapsedSector &&
-          <SectorDiagram {...tactical} width={2*cxView} height={2*cyView} select={onSelectUnit} close={()=>setCollapsedSector(tactical.id)}/>}
       </svg>
       {supportPlan && (!focusedCampaign || focusedCampaign.id===supportPlan.eventId) && !tactical && <SupportFlow key={supportPlan.eventId} plan={supportPlan} playing={isPlaying}/>}
       <div className="map-key">
@@ -2630,7 +2618,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         </div>}
         {layers.military && detail==='区域' && focusedCampaign && mapBattles.length>0 && <span>放大至 250% 查看当前行动</span>}
         {layers.military && detail==='战区' && !!localBattle?.actors?.length && <span>放大至 400% 查看参战部队</span>}
-        {layers.military && tactical && !compactMap && <span>参战关系示意 · 点击部队查看详情</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线与箭头 · 已走方向，流动段 · 当前机动{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.45 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫虚线 · 推算接触线，非实测战线{contact?.added && ' · 橙色为今日新增'}{contact?.removed && detail!=='全国' && ' · 灰点线为今日消失'}</span>}

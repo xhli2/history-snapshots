@@ -1580,3 +1580,9 @@ select {
 .topic-paths .life-dates p {font-size:11px;line-height:1.55;color:#d2deea}
 
 .topic-paths button:disabled {color:#97dcc8;cursor:default;border-color:#467e72}
+
+.sector-record {text-align:center}
+.sector-record summary {text-align:left}
+.sector-record button {width:100%;background:#692e2c;color:#fff4df;border:1px solid #ed9980;border-radius:3px;padding:6px;margin:5px 0;cursor:pointer}
+.sector-record button:last-of-type {background:#234971;border-color:#79bcff}
+.sector-record small {color:#bacddd}

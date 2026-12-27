@@ -9,7 +9,7 @@ on:
       - 'v0.53.4'
       - 'v0.54.4'
       - 'v0.55.4'
-      - 'v0.58.0'
+      - 'v0.58.1'
 permissions:
   contents: read
 jobs:
@@ -38,9 +38,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=(--prerelease)
-          if [[ "$GITHUB_REF_NAME" == "v0.50.4" || "$GITHUB_REF_NAME" == "v0.51.5" || "$GITHUB_REF_NAME" == "v0.52.3" || "$GITHUB_REF_NAME" == "v0.53.4" || "$GITHUB_REF_NAME" == "v0.54.4" || "$GITHUB_REF_NAME" == "v0.55.4" || "$GITHUB_REF_NAME" == "v0.58.0" ]]; then flags=(); fi
+          if [[ "$GITHUB_REF_NAME" == "v0.50.4" || "$GITHUB_REF_NAME" == "v0.51.5" || "$GITHUB_REF_NAME" == "v0.52.3" || "$GITHUB_REF_NAME" == "v0.53.4" || "$GITHUB_REF_NAME" == "v0.54.4" || "$GITHUB_REF_NAME" == "v0.55.4" || "$GITHUB_REF_NAME" == "v0.58.1" ]]; then flags=(); fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag "${flags[@]}" \
             --title "历史切片 · $GITHUB_REF_NAME" \
-            --notes "1945–1951 年历史地图。六场导览共 39 站，七场战役支持历史进程与完整回顾。新增六条历史专题、32 个按日解锁的阅读节点，串联四条野战军记录。新增行动目标符号，补充战斗与地点标记，按战役视角区分上海同城行动。地图为教学示意，欢迎提交带出处的勘误。
+            --notes "1945–1951 年历史地图。六场导览共 39 站，七场战役支持历史进程与完整回顾。新增六条历史专题、32 个按日解锁的阅读节点，串联四条野战军记录。新增行动目标符号，补充战斗与地点标记，按战役视角区分上海同城行动。淮海参战关系移至右栏，按需展开。地图为教学示意，欢迎提交带出处的勘误。
 
           [打开地图](https://xhli2.github.io/history-snapshots/) · [淮海战役](https://xhli2.github.io/history-snapshots/?event=huaihai) · [反馈问题](https://github.com/xhli2/history-snapshots/issues)"

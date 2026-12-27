@@ -1,6 +1,7 @@
 import { stories, StoryCard } from './Story';
 import { commandAt, activeParent, formationName, formationPaths } from '../engine/command';
 import { eventReading } from '../engine/reading';
+import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { Topics } from './Topics';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
 import { GUIDES, getGuide } from '../engine/guide';
@@ -826,6 +827,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       <div className="event-title">{evt.title}</div>
                       {!guiding && evt.id===primaryId && <Topics eventId={evt.id} events={allEvents} date={worldState.date} onLifeEntry={onLifeEntry}/>}
                       {story && <StoryCard event={evt} date={worldState.date} events={allEvents}/>}
+                      {evt.id==='evt_1948_huaihai_stub' && evt.regionIds?.map(id=>{
+                        const info=sectorInfo(id);
+                        if(!info || !worldState.regions[id]?.siegeTargets?.includes(info.defenderId)) return null;
+                        return <SectorDiagram key={id} id={id} select={unitId=>navigate({kind:'unit',id:unitId,date:worldState.date})}/>;
+                      })}
                       {text && (!story || unfolding || guiding) && <div className="event-summary">{guiding && evt.id===tour.eventId ? tour.stops.find(s=>s.date===worldState.date)?.text ?? text : text}</div>}
                       {!story && unfolding && !inTour && <details className="life-notes" key={evt.id}>
                         <summary>完整历史回顾（含后续结果）</summary>

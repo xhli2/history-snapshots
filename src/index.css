@@ -1562,7 +1562,8 @@ select {
 .story small {color:#b1c4ce}
 
 .app-main {position:relative}
-.story-return {position:absolute;right:12px;bottom:12px;z-index:32;background:#1b3043;color:#ffdc89}
+.unit-location {display:inline-block;white-space:nowrap;max-width:100%;overflow-x:auto;vertical-align:middle}
+.story-return {flex:none;align-self:flex-start;margin:6px 10px;background:#1b3043;color:#ffdc89}
 
 @keyframes turn-emphasis { from {r:12;opacity:1} to {r:31;opacity:0} }
 .turn-pulse {opacity:0;animation:turn-emphasis 1.8s ease-out both}

@@ -473,8 +473,8 @@ export const App: React.FC = () => {
 
         {inspectorOpen && (
           <Reading.Provider value={{compare,jump:(id,date)=>navigate({kind:'event',id,date},true),reviewId,review:id=>{setIsPlaying(false);setReviewId(id)}}}>
-          {historyStack.length>0 && <button className="story-return pixel-btn" onClick={previous}>← 返回上一事件</button>}
           <InspectorPanel
+            onPrevious={historyStack.length ? previous : undefined}
             onLifeEntry={item=>{
               navigate({kind:'region',id:item.region,date:item.date});
               setInspectorTab('event');

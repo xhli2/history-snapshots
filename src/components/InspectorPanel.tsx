@@ -29,6 +29,7 @@ import { formatTroopsWan } from '../engine/timelineEngine';
 import { buildCityChronicle } from '../engine/cityChronicle';
 
 interface InspectorPanelProps {
+  onPrevious?: ()=>void;
   onLifeEntry: (item: LifeEntry) => void;
   onStartGuide: (campaignId: string) => void;
   guideCampaignId?: string | null;
@@ -163,7 +164,7 @@ const EconomyBar: React.FC<{ label: string; value: number; max?: number; color: 
 };
 
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
-  destination, person, navigate, onLifeEntry, onStartGuide, guiding, guideCampaignId,
+  destination, person, navigate, onPrevious, onLifeEntry, onStartGuide, guiding, guideCampaignId,
   activeTab,
   onChangeTab,
   worldState,
@@ -262,6 +263,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
   return (
     <aside className="inspector-panel">
+      {onPrevious && <button className="story-return pixel-btn" onClick={onPrevious}>← 返回上一事件</button>}
       {/* 3-Tab Switcher */}
       <div className="inspector-tabs" role="tablist" aria-label="详情栏分页">
         <button
@@ -826,7 +828,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         ))}
 
                       <div className="event-period">
-                        {story && unfolding ? evt.date + ' 起 · 进行中' : evt.datePrecision === 'month' ? '约 ' + evt.date.slice(0,7) + ' 至 ' + (evt.endDate ?? evt.date).slice(0,7) + ' · 月级估计'
+                        {unfolding ? (evt.datePrecision==='month' ? '约 '+evt.date.slice(0,7) : evt.date) + ' 起 · 进行中' : evt.datePrecision === 'month' ? '约 ' + evt.date.slice(0,7) + ' 至 ' + (evt.endDate ?? evt.date).slice(0,7) + ' · 月级估计'
                           : evt.endDate && evt.endDate !== evt.date ? evt.date + ' 至 ' + evt.endDate : '单日节点'}
                         {' · '}{evt.sources.length} 条来源
                       </div>
@@ -1332,7 +1334,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       style={{ fontSize: 12.5, color: '#7dd3a8', cursor: 'pointer' }}
                       onClick={() => selectedUnit.currentRegionId && onSelectRegion(selectedUnit.currentRegionId)}
                     >
-                      {unitRegionName?.split(/(?=（)/).map((part,i)=><span key={i} style={{whiteSpace:'nowrap'}}>{part}</span>)}
+                      <span className="unit-location">{unitRegionName}</span>
                       {selectedUnit.moving ? '（机动）' : ''}
                     </div>
                     {selectedUnit.unit.initialRegionId !== selectedUnit.currentRegionId && (

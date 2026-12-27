@@ -6,9 +6,24 @@ export type Destination = { kind: Kind; id: string; date: string; stop?:number }
 type Entry = { kind: Kind; id: string; title: string; terms: string; from?: string; until?: string };
 export const kinds = { event:'事件', region:'地点', unit:'部队', person:'人物', date:'日期' };
 export const progressKey = 'history-snapshots:last-date';
+const places = new Map(dataset.regions.map(r=>[r.id,r]));
+const people = new Map(dataset.characters.map(c=>[c.id,c]));
+function describe(e:Entry,date:string){
+  const r=e.kind==='region' && places.get(e.id);
+  if(r){
+    const title=r.rename && date>=r.rename.date ? r.rename.short : r.historicalShortName;
+    return {title,hint:title===r.modernShortName ? r.modernName : '今 '+r.modernShortName};
+  }
+  const person=e.kind==='person' && people.get(e.id);
+  if(person){
+    const role=person.roles?.find(r=>r.from<=date && date<=r.to);
+    return {title:e.title,hint:role?.title ?? (person.roles?.length?'当日职务待考':person.title)};
+  }
+  return {title:e.title,hint:e.from??''};
+}
 const entries: Entry[] = [
   ...dataset.events.map(e => ({kind:'event' as const,id:e.id,title:e.title,terms:e.milestoneLabel ?? '',from:e.date,until:e.endDate ?? e.date})),
-  ...dataset.regions.map(r => ({kind:'region' as const,id:r.id,title:r.name,terms:[r.historicalName,r.modernName,r.modernShortName,r.historicalShortName].join(' ')})),
+  ...dataset.regions.map(r => ({kind:'region' as const,id:r.id,title:r.name,terms:[r.historicalName,r.modernName,r.modernShortName,r.historicalShortName,r.rename?.short,r.rename?.full].join(' ')})),
   ...dataset.characters.map(c => ({kind:'person' as const,id:c.id,title:c.name,terms:c.title})),
   ...dataset.units.map(u => ({kind:'unit' as const,id:u.id,title:u.fullName,terms:[u.shortLabel,u.commander,...(u.nameTransitions ?? []).map(t=>t.name)].join(' '),from:u.activeFrom,until:u.activeUntil})),
 ];
@@ -33,8 +48,7 @@ export function lookup(input: string, date: string) {
       e.terms.toLowerCase().replace(/\s/g,'').includes(query) ? 3 : -1;
     return {e,score};
   }).filter(x=>x.score>=0).sort((a,b)=>a.score-b.score).map(({e})=>({
-    ...target(e,e.kind==='event' ? e.from! : date), title:e.title,
-    hint:e.kind==='region' ? e.terms.split(' ')[1] : e.kind==='person' ? e.terms : e.from ?? '',
+    ...target(e,e.kind==='event' ? e.from! : date), ...describe(e,date),
   }));
 }
 

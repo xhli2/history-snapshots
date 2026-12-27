@@ -135,6 +135,11 @@ export const App: React.FC = () => {
     if (guided && stops[guideIndex].date === currentDateRef.current) {
       holdUntil.current = performance.now() + 6500;
     } else holdUntil.current = 0;
+    // Never consume time spent in a background tab as campaign progress.
+    const pauseHidden = () => {
+      if (document.hidden) setIsPlaying(false);
+    };
+    document.addEventListener('visibilitychange', pauseHidden);
     let raf = 0;
     let last = performance.now();
     let paceDay = '';
@@ -226,7 +231,10 @@ export const App: React.FC = () => {
       raf = window.requestAnimationFrame(frame);
     };
     raf = window.requestAnimationFrame(frame);
-    return () => window.cancelAnimationFrame(raf);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      document.removeEventListener('visibilitychange', pauseHidden);
+    };
   }, [isPlaying, speed, smartPacing, KEY_CAMPAIGN_IDS, guided, guideIndex, stops,focusedCampaignId]);
 
   const handlePlaceNameModeChange = (mode: PlaceNameMode) => {

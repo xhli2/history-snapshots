@@ -32,6 +32,12 @@ try {
   assert.equal(lookup('1949-02-29',start).length,0)
   assert.equal(lookup('粟裕',start)[0].kind,'person')
   assert.equal(lookup('北京',start)[0].id,'beiping')
+  for(const [query,day,title] of [
+    ['北京','1949-09-26','北平'],['北平','1949-09-27','北京'],
+    ['石家庄','1947-11-12','石门'],['石门','1947-12-26','石家庄']
+  ])assert.equal(lookup(query,day).find(r=>r.kind==='region').title,title)
+  assert.equal(lookup('朱德','1949-09-30')[0].hint,'当日职务待考')
+  assert.match(lookup('朱德','1949-10-01')[0].hint,/总司令/)
   assert.equal(lookup('刘邓大军',start)[0].date,'1947-07-29')
   for (const slug of ['huaihai','liaoshen','pingjin','dujiang']) {
     const dest = initialDestination('?event='+slug,null)

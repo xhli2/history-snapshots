@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useMemo, useEffect, useRef, useState } from 'react';
 import { kinds, lookup, shareURL, type Destination } from '../engine/navigation';
 
 export function Explore({current, navigate, pause}: {
@@ -10,11 +10,12 @@ export function Explore({current, navigate, pause}: {
   const [query,setQuery] = useState('');
   const [index,setIndex] = useState(0);
   const [message,setMessage] = useState('');
-  const results = lookup(query,current.date);
-  const url = shareURL(window.location.href,current);
+  const results = useMemo(()=>query ? lookup(query,current.date) : [],[query,current.date]);
+  const [url,setUrl] = useState('');
   function open(next: typeof mode) {
     pause();
     setMode(next);
+    if(next==='share') setUrl(shareURL(window.location.href,current));
     setMessage('');
     setQuery('');
     setIndex(0);
@@ -38,7 +39,7 @@ export function Explore({current, navigate, pause}: {
   return <>
     <button className="pixel-btn" title="搜索（/）" onClick={()=>open('search')}>搜索</button>
     <button className="pixel-btn" onClick={()=>open('share')}>分享</button>
-    <dialog className="explore" ref={dialog} aria-labelledby="explore-title">
+    <dialog className="explore" ref={dialog} onClose={()=>setQuery('')} aria-labelledby="explore-title">
       <div className="explore-head"><strong id="explore-title">{mode==='search' ? '搜索历史地图' : '分享当前时刻'}</strong>
         <button className="pixel-btn" onClick={()=>dialog.current?.close()}>关闭</button></div>
       {mode==='share' ? <>
@@ -64,10 +65,12 @@ export function Explore({current, navigate, pause}: {
         {!query.trim() ? <div className="examples">试试 {['淮海战役','北平','粟裕','刘邓大军','1949-10-01'].map(q=>
           <button key={q} className="pixel-btn" onClick={()=>{setQuery(q);input.current?.focus();}}>{q}</button>)}</div> :
           !results.length ? <p>没有匹配结果。可输入 1945-08-01 至 1951-11-01 之间的日期。</p> :
+          <>
+          <small role="status">{results.length} 项 · ↑↓ 选择，回车定位</small>
           <div className="matches">{results.map((r,i)=>
             <button key={r.kind+r.id} className={index===i?'chosen':''} onClick={()=>select(r)}>
               <span>{kinds[r.kind]}</span><b>{r.title}</b><small>{r.hint}</small>
-            </button>)}</div>}
+            </button>)}</div></>}
       </>}
     </dialog>
   </>;

@@ -4,7 +4,7 @@ import { supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMa
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
-import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, movementStyles, focusUnitName } from '../engine/mapLayout';
+import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -1804,9 +1804,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     d="M0 -5 L5 0 0 5 -5 0Z" fill="#ffcf58" stroke="#34271c" strokeWidth={1.4}>
                     <title>{m.date} · {m.label}（地点示意）</title>
                   </path>)}
-                {u.moving && Math.hypot(u.x-prev.x,u.y-prev.y)>14*labelScale &&
-                  <path d={movement.arrow} transform={`translate(${u.x} ${u.y}) rotate(${angle}) scale(${labelScale})`}
-                    fill="none" stroke={color} strokeWidth="2.6" strokeLinejoin="round"/>}
+                {movingLeg && !secondary && <g transform={`translate(${u.x} ${u.y}) rotate(${angle}) scale(${labelScale})`} pointerEvents="none">
+                  {marchCues(Math.hypot(u.x-prev.x,u.y-prev.y)/labelScale,trail.kind).map(distance=>
+                    <g key={distance} data-leg="heading" transform={`translate(-${distance} 0)`} fill="none" strokeLinejoin="round">
+                      <path d={movement.arrow} stroke="#fff4ce" strokeWidth="4.6"/>
+                      <path d={movement.arrow} stroke={color} strokeWidth="2.5"/>
+                    </g>)}
+                </g>}
               </g>;
             })}
           </g>}

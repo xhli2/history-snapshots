@@ -100,6 +100,15 @@ export function routeDirections(points:Point[], scale:number) {
   return cues.length || !fallback ? cues : [fallback];
 }
 
+// End the cue behind the counter. Long legs repeat the direction without
+// extending the route past today's interpolated position.
+export function marchCues(length:number,kind:keyof typeof movementStyles) {
+  const tail=kind==='pursuit' ? 23 : 18;
+  const offsets:number[]=[];
+  for(let distance=0;distance+tail+4<=length && offsets.length<4;distance+=76) offsets.push(distance);
+  return offsets;
+}
+
 export const movementStyles = {
   march: {label:'行军',dash:[5,2],arrow:'M-17 -4 L-11 0 L-17 4'},
   pursuit: {label:'追击或追堵',dash:[8,2,2,2],arrow:'M-23 -4 L-17 0 L-23 4 M-17 -4 L-11 0 L-17 4'},

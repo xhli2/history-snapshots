@@ -95,6 +95,7 @@ function cpcHqStarPose(worldState: WorldState, labelScale: number) {
 }
 
 interface StrategyMapProps {
+  pulse?:import('../engine/playback').TurningPoint;
   camera: React.MutableRefObject<{zoom:number;pan:Point}>;
   restoredCamera?: {zoom:number;pan:Point};
   guide: GuideControls | null;
@@ -245,7 +246,7 @@ function pocketLabelOffset(r: RegionState) {
 }
 
 export const StrategyMap: React.FC<StrategyMapProps> = ({
-  camera, restoredCamera, destination, guide,
+  pulse,camera, restoredCamera, destination, guide,
   isPlaying,
   worldState,
   factions,
@@ -340,6 +341,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   }, [destination]);
 
   const stop = guide ? guide.stops[guide.index] : null;
+  const turnPoint = pulse?.region ? worldState.regions[pulse.region] :
+    pulse?.crossing ? worldState.activeCrossings.find(p=>p.id===pulse.crossing) : undefined;
   const guideMarker = stop?.crossingId
     ? worldState.activeCrossings.find(cp => cp.id === stop.crossingId)
     : stop?.battleStageId ? worldState.activeStageBattles.find(b => b.stageId === stop.battleStageId) : undefined;
@@ -2451,6 +2454,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             </g>
           )}
 
+          {layers.military && pulse && turnPoint && <g key={pulse.eventId+pulse.date} pointerEvents="none"
+            transform={`translate(${turnPoint.x} ${turnPoint.y}) scale(${labelScale})`} data-turn={pulse.date}>
+            <circle className="turn-pulse" r="14" fill="none" stroke="#ffdf73" strokeWidth="3"/>
+          </g>}
           {guideMarker && (
             <circle data-guide-marker={guideMarker.id} cx={guideMarker.x} cy={guideMarker.y}
               r={13*labelScale} stroke="#fff2b8" strokeWidth={2*labelScale} strokeDasharray={3*labelScale}

@@ -1,9 +1,9 @@
-import { Reading } from './components/Story';
+import { Reading, stories } from './components/Story';
 import { FirstVisit } from './components/FirstVisit';
 import { getGuide, guideNext, stopIndex } from './engine/guide';
 import { Explore } from './components/Explore';
 import { initialDestination, progressKey, shareURL, type Destination } from './engine/navigation';
-import { buildPlaybackIndex, stagePacing } from './engine/playback';
+import { selectTurn, type TurningPoint, buildPlaybackIndex, stagePacing } from './engine/playback';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   chinaGeoJson1947,
@@ -20,6 +20,7 @@ import { StrategyMap } from './components/StrategyMap';
 import { TimelineBar } from './components/TimelineBar';
 import { InspectorPanel } from './components/InspectorPanel';
 
+const turningPoints=Object.entries(stories).flatMap(([eventId,s])=>s.turns.map(t=>({...t,eventId})));
 const playback = buildPlaybackIndex(dataset.events, dataset.units);
 
 export const App: React.FC = () => {
@@ -52,6 +53,8 @@ export const App: React.FC = () => {
   const [speed, setSpeed] = useState<number>(2);
   const [smartPacing, setSmartPacing] = useState<boolean>(true);
   const [smartPacingLabel, setSmartPacingLabel] = useState<string>('正常节奏');
+  const [pulse,setPulse]=useState<{point:TurningPoint;date:string}>();
+  useEffect(()=>{if (pulse && pulse.date!==currentDate) setPulse(undefined)},[pulse,currentDate]);
   const [notice, setNotice] = useState<{ date: string; text: string } | null>(null);
   const dayAccumRef = useRef<number>(0);
   const smoothedSpeedRef = useRef<number>(1);
@@ -199,6 +202,8 @@ export const App: React.FC = () => {
           }
         }
         if (date !== currentDateRef.current) {
+          const point=selectTurn(turningPoints,currentDateRef.current,date,focusedCampaignId ?? undefined);
+          setPulse(point ? {point,date}:undefined);
           currentDateRef.current = date;
           setCurrentDate(date);
         }
@@ -213,7 +218,7 @@ export const App: React.FC = () => {
     };
     raf = window.requestAnimationFrame(frame);
     return () => window.cancelAnimationFrame(raf);
-  }, [isPlaying, speed, smartPacing, KEY_CAMPAIGN_IDS, guided, guideIndex, stops]);
+  }, [isPlaying, speed, smartPacing, KEY_CAMPAIGN_IDS, guided, guideIndex, stops,focusedCampaignId]);
 
   const handlePlaceNameModeChange = (mode: PlaceNameMode) => {
     setPlaceNameMode(mode);
@@ -415,7 +420,7 @@ export const App: React.FC = () => {
       <div className="landscape-note">建议横屏查看地图，可收起右栏扩大视野。</div>
       {!guided && !isPlaying && !focusedCampaignId && <FirstVisit start={()=>startGuide('evt_1948_huaihai_stub')} />}
       <main className="app-main">
-        <StrategyMap camera={camera} restoredCamera={restoredCamera}
+        <StrategyMap pulse={pulse?.date===currentDate ? pulse.point : undefined} camera={camera} restoredCamera={restoredCamera}
           guide={guided ? {date:currentDate,index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,
             onExit:handleExitCampaign, onStep:i=>{setIsPlaying(false); resetDayFraction(); setFollow(true); setCurrentDate(stops[i].date);}
           } : null}

@@ -669,5 +669,37 @@
         "label": "挺进豫西"
       }
     ]
+  },
+  {
+    "eventId": "evt_1948_jinan",
+    "stageId": "stage_jn_siege",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "cpc_huanye_1947"
+        ],
+        "targets": [
+          "jn_kmt_wang"
+        ],
+        "label": "济南攻坚"
+      }
+    ]
+  },
+  {
+    "eventId": "evt_1949_taiyuan",
+    "stageId": "stage_ty_assault",
+    "actions": [
+      {
+        "template": "assault",
+        "units": [
+          "ty_cpc_18"
+        ],
+        "targets": [
+          "ty_kmt_yan"
+        ],
+        "label": "太原总攻"
+      }
+    ]
   }
 ]

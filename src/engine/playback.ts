@@ -60,3 +60,13 @@ export function stagePacing(events: HistoricalEvent[], date: string) {
   }
   return action;
 }
+
+export type TurningPoint = import('./locks.mjs').Turn & {eventId:string};
+export function selectTurn(points:TurningPoint[],from:string,to:string,focus?:string) {
+  let best:TurningPoint|undefined;
+  for (const p of points) {
+    if (p.date<=from || p.date>to || (focus && p.eventId!==focus)) continue;
+    if (!best || p.priority>best.priority || (p.priority===best.priority && p.date>best.date)) best=p;
+  }
+  return best;
+}

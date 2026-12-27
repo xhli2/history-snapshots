@@ -1,6 +1,6 @@
 # 地图行动覆盖核查
 
-共 101 个事件、113 个阶段。18 个事件接入至少一组模板，32 个阶段直接配置模板，其中 7 个阶段仅标地点。
+共 101 个事件、113 个阶段。20 个事件接入至少一组模板，34 个阶段直接配置模板，其中 7 个阶段仅标地点。
 
 运行 npm run audit:actions 更新。事件行统计直接配置的子阶段，0/0 表示没有子阶段。事件级行军可与原有阶段并行。覆盖只表示已配置，不能证明历史准确性。相交行程指绑定部队的两个不同坐标之间有时间段与阶段重合，不保证这条路线属于本场战斗。来源数按事件条目计。
 
@@ -8,7 +8,7 @@
 
 地点已知，暂无参战部队绑定，保留原标记类型：stage_dt_peace、stage_db_land、stage_db_return、stage_zs_retreat、stage_zs_dengbu、stage_zs_dinghai、stage_zs_outer。
 
-已有战斗标记、尚未直接配置行动模板的阶段（58）：stage_sd_siege、stage_sd_win、stage_hd_uprising、stage_hd_win、stage_cc1、stage_cc_fall、stage_jl_fall、stage_dt_siege、stage_jn_battle、stage_dt_dayanghu、stage_zjk、stage_sb_fengshan、stage_sx_1、stage_sx_2、stage_sx_3、stage_sb_4、stage_lw_encircle、stage_ya_evacuate、stage_lxn_yangshan、stage_jd_laiyang、stage_ly_first、stage_ly_withdraw、stage_ly_retake、stage_jl_lib_1948、stage_wx_win、stage_yd_suiqi、stage_xf_win、stage_ls_changchun_liaoxi、stage_ls_shenyang、stage_jn_siege、stage_pj_xinbaoan、stage_pj_zhangjiakou、stage_dj_chongming_baozhen、stage_dj_chongming_qiaozhen、stage_fm_infil、stage_fm_block、stage_fm_win、stage_cg_changsha、stage_nw_lanzhou、stage_cg_hengbao、stage_sy_peace、stage_gz_lib、stage_sw_chuanqian、stage_gx_advance、stage_gx_pursuit、stage_km_def_fight、stage_km_def_end、stage_hn_vanguard、stage_hn_main、stage_hn_haikou、stage_hn_end、stage_xc_win、stage_cd_cross、stage_tb_talks、stage_tb_17、stage_tb_return、stage_tb_telegram、stage_tb_entry。
+已有战斗标记、尚未直接配置行动模板的阶段（57）：stage_sd_siege、stage_sd_win、stage_hd_uprising、stage_hd_win、stage_cc1、stage_cc_fall、stage_jl_fall、stage_dt_siege、stage_jn_battle、stage_dt_dayanghu、stage_zjk、stage_sb_fengshan、stage_sx_1、stage_sx_2、stage_sx_3、stage_sb_4、stage_lw_encircle、stage_ya_evacuate、stage_lxn_yangshan、stage_jd_laiyang、stage_ly_first、stage_ly_withdraw、stage_ly_retake、stage_jl_lib_1948、stage_wx_win、stage_yd_suiqi、stage_xf_win、stage_ls_changchun_liaoxi、stage_ls_shenyang、stage_pj_xinbaoan、stage_pj_zhangjiakou、stage_dj_chongming_baozhen、stage_dj_chongming_qiaozhen、stage_fm_infil、stage_fm_block、stage_fm_win、stage_cg_changsha、stage_nw_lanzhou、stage_cg_hengbao、stage_sy_peace、stage_gz_lib、stage_sw_chuanqian、stage_gx_advance、stage_gx_pursuit、stage_km_def_fight、stage_km_def_end、stage_hn_vanguard、stage_hn_main、stage_hn_haikou、stage_hn_end、stage_xc_win、stage_cd_cross、stage_tb_talks、stage_tb_17、stage_tb_return、stage_tb_telegram、stage_tb_entry。
 
 ## 事件
 
@@ -68,7 +68,7 @@
 | 1948-08-19 | 金圆券改革 | evt_1948_gold_yuan_reform | 政策图层 | 0/0 | 2 |
 | 1948-09-08 | 中共中央政治局扩大会议（九月会议） | evt_1948_sep_politburo | 会议资料 | 0/0 | 2 |
 | 1948-09-12 | 辽沈战役 | evt_1948_liaoshen | 阻援、攻坚 | 1/3 | 4 |
-| 1948-09-16 | 济南战役 | evt_1948_jinan | 原阶段显示 | 0/1 | 2 |
+| 1948-09-16 | 济南战役 | evt_1948_jinan | 攻坚 | 1/1 | 2 |
 | 1948-10-22 | 郑州与开封解放 | evt_1948_zhengzhou_kaifeng | 原阶段显示 | 0/2 | 1 |
 | 1948-11-01 | 人民解放军统一整编 | evt_1948_pla_reorganization | 事件资料 | 0/0 | 2 |
 | 1948-11-06 | 淮海战役 | evt_1948_huaihai_stub | 机动、合围、阻援、攻坚 | 4/4 | 6 |
@@ -80,7 +80,7 @@
 | 1949-03-05 | 七届二中全会与“进京赶考” | evt_1949_7th_plenum | 事件资料 | 0/0 | 2 |
 | 1949-04-01 | 国共北平和谈 | evt_1949_beiping_talks | 人物行程文字 | 0/0 | 2 |
 | 1949-04-20 | 渡江战役 | evt_1949_crossing | 渡河或登陆 | 1/5 | 7 |
-| 1949-04-20 | 太原总攻与解放 | evt_1949_taiyuan | 原阶段显示 | 0/1 | 1 |
+| 1949-04-20 | 太原总攻与解放 | evt_1949_taiyuan | 攻坚 | 1/1 | 1 |
 | 1949-05-01 | 大同和平解放 | evt_1949_datong_peace | 仅知地点 | 1/1 | 1 |
 | 1949-05-12 | 上海战役（战役进程与城市接管） | evt_1949_shanghai_campaign | 原阶段显示 | 0/2 | 3 |
 | 1949-05-20 | 西北战场进程（1949） | evt_1949_northwest | 事件资料 | 0/0 | 1 |
@@ -175,7 +175,7 @@
 | 1948-09-12 | 第一阶段：锦州攻坚与塔山阻援 | stage_ls_jinzhou | 阻援、攻坚 | 区域锚点 | 有相交行程 |
 | 1948-10-16 | 第二阶段：长春解放与辽西围歼 | stage_ls_changchun_liaoxi | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1948-10-29 | 第三阶段：解放沈阳 | stage_ls_shenyang | 沿用原逻辑 | 区域锚点 | 有相交行程 |
-| 1948-09-16 | 攻克济南与吴化文起义 | stage_jn_siege | 沿用原逻辑 | 区域锚点 | 有相交行程 |
+| 1948-09-16 | 攻克济南与吴化文起义 | stage_jn_siege | 攻坚 | 区域锚点 | 有相交行程 |
 | 1948-10-22 | 郑州解放 | stage_zz_1948 | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
 | 1948-10-24 | 开封解放 | stage_kf_1948 | 沿用原逻辑 | 区域锚点 | 无部队绑定 |
 | 1948-11-06 | 第一阶段：围歼碾庄 | stage_hh_nian_zhuang | 合围 | 区域锚点 | 有相交行程 |
@@ -193,7 +193,7 @@
 | 1949-05-17 | 第三阶段：淞沪战役·解放上海 | stage_dj_shanghai | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1949-06-01 | 第四阶段：崇明岛堡镇解放 | stage_dj_chongming_baozhen | 沿用原逻辑 | 独立坐标 | 有部队，未见位移 |
 | 1949-06-02 | 第五阶段：崇明县城（桥镇）全岛解放 | stage_dj_chongming_qiaozhen | 沿用原逻辑 | 独立坐标 | 有部队，未见位移 |
-| 1949-04-20 | 太原总攻 | stage_ty_assault | 沿用原逻辑 | 区域锚点 | 有相交行程 |
+| 1949-04-20 | 太原总攻 | stage_ty_assault | 攻坚 | 区域锚点 | 有相交行程 |
 | 1949-05-01 | 大同和平解放 | stage_dt_peace | 仅知地点 | 区域锚点 | 无部队绑定 |
 | 1949-05-12 | 第一阶段：钳击吴淞口与高桥 | stage_sh_wusongkou | 沿用原逻辑 | 区域锚点 | 有相交行程 |
 | 1949-05-24 | 第二阶段：市区谨慎攻坚与城市接管 | stage_sh_takeover | 沿用原逻辑 | 区域锚点 | 有相交行程 |

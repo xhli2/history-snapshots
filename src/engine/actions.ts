@@ -78,7 +78,7 @@ export function applyActions(events: HistoricalEvent[], units: Record<string,Uni
           if (!points.some(q => Math.hypot(p.x-q.x,p.y-q.y)<0.001)) return [];
           return [{...item,...p}];
         }).sort((a,b)=>a.date.localeCompare(b.date));
-        u.actionTrail = {milestones,kind:action.template,points, label:action.label,
+        u.actionTrail = {eventId:event.id,milestones,kind:action.template,points, label:action.label,
           targets: (action.targets ?? []).filter(target=>units[target]?.active)};
       }
     }

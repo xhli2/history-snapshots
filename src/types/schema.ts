@@ -529,7 +529,7 @@ export interface UnitState {
   fromPoint?: Point;
   toPoint?: Point;
   trailPoints?: Point[];
-  actionTrail?: {milestones:(Point & {unitId:string; date:string; label:string; source:string; url:string})[]; kind:'march'|'pursuit'|'withdraw'; points:Point[]; label?:string; targets:string[]};
+  actionTrail?: {eventId:string; milestones:(Point & {unitId:string; date:string; label:string; source:string; url:string})[]; kind:'march'|'pursuit'|'withdraw'; points:Point[]; label?:string; targets:string[]};
   pathPoints?: Point[];
   progress: number;
   routeLabel?: string;

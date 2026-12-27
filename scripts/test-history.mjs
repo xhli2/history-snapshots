@@ -158,6 +158,8 @@ try {
   assert.deepEqual(underway47.actionTrail.points.at(-1),{x:underway47.x,y:underway47.y})
   assert.ok(!underway47.actionTrail.points.some(p=>p.x===underway47.toPoint.x && p.y===underway47.toPoint.y))
   assert.equal(unit('1947-08-18','unit_kmt_central').actionTrail.kind,'pursuit')
+  assert.equal(underway47.actionTrail.eventId,'evt_1947_dabieshan_leap')
+  assert.equal(underway47.actionTrail.points.at(-1).x,underway47.x)
   assert.deepEqual(unit('1947-08-18','unit_kmt_central').actionTrail.targets,['unit_liu_deng'])
   assert.equal(state('1947-08-23').regions.dabieshan.encircledLabel,undefined)
   const line47 = date => state(date).activeBlockadeLines.find(b=>b.id==='bl_longhai_1947')

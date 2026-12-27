@@ -1540,3 +1540,11 @@ select {
 
 .timeline-controls .stage-toast time {display:block;text-align:center;font:10px/15px monospace;white-space:nowrap}
 .timeline-bar .timeline-controls .stage-toast {padding-inline:2px !important;max-width:none !important}
+
+@media (prefers-reduced-motion:no-preference) {
+  .contact-phase, .assault-phase { transform-box:fill-box; transform-origin:center; }
+  .contact-phase { animation:contact-close 1.8s ease-in-out infinite; }
+  .assault-phase { animation:assault-in 1.8s ease-out infinite; }
+}
+@keyframes contact-close { 50% { transform:scaleX(.72) } }
+@keyframes assault-in { from {transform:scale(1.18);opacity:.48} to {transform:scale(.88);opacity:1} }

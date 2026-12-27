@@ -1721,6 +1721,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               const color = factionMap.get(u.currentFactionId ?? u.unit.factionId)?.color ?? '#614632';
               const movement = movementStyles[trail.kind];
               const points = trail.points.map(p => p.x+','+p.y).join(' ');
+              const movingLeg = u.moving && trail.points.length>1;
+              const past = movingLeg ? trail.points.slice(0,-1) : trail.points;
               const prev = trail.points[trail.points.length-2];
               const angle = Math.atan2(u.y-prev.y,u.x-prev.x)*180/Math.PI;
               const selected = selectedUnitId === u.unit.id || hoveredUnitId === u.unit.id;
@@ -1729,9 +1731,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 <title>{u.unit.shortLabel} · {trail.label ?? movement.label}（示意）</title>
                 <polyline points={points} fill="none" stroke="transparent" strokeWidth={9/zoom}/>
                 <polyline points={points} fill="none" stroke="#fff4ce" opacity=".85" strokeWidth={4*labelScale}/>
-                <polyline points={points} fill="none" stroke={color} strokeWidth={(selected?3:2.3)*labelScale}
+                {past.length>1 && <polyline data-leg="past" points={past.map(p=>p.x+','+p.y).join(' ')} fill="none" stroke={color}
+                  strokeWidth={2*labelScale} strokeDasharray={movement.dash.map(n=>n*labelScale).join(' ')} opacity={selected ? .9 : .65}/>}
+                {movingLeg && <polyline data-leg="current" points={prev.x+','+prev.y+' '+u.x+','+u.y} fill="none" stroke={color} strokeWidth={(selected?3:2.6)*labelScale}
                   style={u.moving ? {animation: "march-flow 1.5s linear infinite", "--dash-cycle": -movement.dash.reduce((sum,n)=>sum+n,0)*labelScale} as React.CSSProperties : undefined}
-                  strokeDasharray={movement.dash.map(n=>n*labelScale).join(' ')} opacity={selected?1:0.85}/>
+                  strokeDasharray={movement.dash.map(n=>n*labelScale).join(' ')} opacity={1}/>}
                 {zoom>=2.5 && trail.points.slice(0,-1).map((p,i)=>
                   <circle key={i} cx={p.x} cy={p.y} r={2*labelScale} fill={color} stroke="#fff4ce" strokeWidth={labelScale}/>)}
                 {(zoom >= 1.5 || selected) && trail.milestones.map(m =>
@@ -2312,7 +2316,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                         <circle r="4" fill="#67e5f4"/>
                       </g>
                     ) : sb.kind === 'engage' ? (
-                      <g fill="none" strokeLinecap="round">
+                      <g className="contact-phase" fill="none" strokeLinecap="round">
                         <path d="M-8 -6L-4 0 -8 6 M8 -6L4 0 8 6" stroke="#fff3dc" strokeWidth="4"/>
                         <path d="M-8 -6L-4 0 -8 6 M8 -6L4 0 8 6" stroke="#ae3b2a" strokeWidth="2.4"/>
                       </g>
@@ -2347,7 +2351,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       <path d="M0 -11L11 0 0 11 -11 0Z" fill="none" stroke="#79561b" strokeWidth="1.7"/>
                     ) : assaultArc ? null : sb.kind === 'assault' ? (
                       <g fill="none" stroke="#ac3329" strokeWidth="2.5">
-                        <circle className="battle-emphasis" r={16-sb.progress*6} strokeDasharray="9 5"/>
+                        <circle className="assault-phase" r={16-sb.progress*6} strokeDasharray="9 5"/>
                         <path d="M-12 -4L-8 0 -12 4 M12 -4L8 0 12 4"/>
                       </g>
                     ) : <>

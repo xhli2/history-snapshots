@@ -274,6 +274,8 @@ try {
       assert.deepEqual([...blockingSymbols(w.activeEvents,w.activeStageBattles,[pocket],3).hideArc],[arc])
       continue
     }
+    assert.equal(symbols(2.49).blockingArc,true)
+    assert.equal(symbols(2.5).blockingBar,true)
     assert.equal(symbols(1.64).hideBar.size,1,date)
     assert.deepEqual([...symbols(2.5).hideArc],[arc])
     assert.equal(symbols(4).hideBar.size,0)

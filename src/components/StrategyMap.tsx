@@ -738,7 +738,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     dragRef.current.active = false;
   };
 
-  const {hideArc,hideBar} = useMemo(()=>blockingSymbols(worldState.activeEvents,
+  const {hideArc,hideBar,siege,blockingArc,blockingBar} = useMemo(()=>blockingSymbols(worldState.activeEvents,
     mapBattles, visibleRegions, zoom),
     [worldState.activeEvents,mapBattles,visibleRegions,zoom]);
   const showCivic = layers.policy && !focusedCampaign && !guide;
@@ -1457,7 +1457,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                                     ? '#ffe082'
                                     : isSiege
                                     ? '#c83e37'
-                                    : '#e6b84c'
+                                    : '#ffd269'
                                 }
                                 strokeWidth={(isSegHovered || isParentSelected ? 4.4 : isSiege ? 3.8 : 2.5) * labelScale}
                                 strokeDasharray={isSiege ? undefined : `${3.8 * labelScale} ${2.8 * labelScale}`}
@@ -1553,8 +1553,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                         transform={`translate(${rs.blockingPoint.x}, ${rs.blockingPoint.y}) scale(${labelScale})`}
                         style={{ pointerEvents: 'none' }}
                       >
-                        <circle cx={0} cy={0} r={6} fill="#9f2b25" stroke="#11161c" strokeWidth={1.2} />
-                        <path d="M -2.8 -2.8 L 2.8 2.8 M 2.8 -2.8 L -2.8 2.8" stroke="#fff" strokeWidth={1.7} />
+                        <title>{rs.blockingLabel ?? '阻援位置示意'}</title>
+                        <path d="M-6 -2.5H6M-6 2.5H6" stroke="#352719" strokeWidth="4"/>
+                        <path d="M-6 -2.5H6M-6 2.5H6" stroke="#ffd269" strokeWidth="2"/>
                         {zoom >= 1.8 && rs.blockingLabel && (
                           <text
                             x={10}
@@ -2624,8 +2625,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               : '仅标行动地点，未定位参战分队'}</span>}
         </>}
         {layers.military && mapBattles.some(b=>b.kind==='engage') && <span>相向折线 · 交战</span>}
-        {layers.military && hideBar.size>0 && <span>黄色弧段 · 阻援方向</span>}
-        {layers.military && mapBattles.some(b=>b.kind==='blocking' && !hideBar.has(b.id)) && <span>黄色双平行线 · 阻援（垂直来援方向）</span>}
+        {layers.military && siege && <span>红色实弧 · 围攻方向</span>}
+        {layers.military && (blockingArc || blockingBar) && <span>阻援 · {[blockingArc && '金色弧段示方向', blockingBar && '金色双杠示位置'].filter(Boolean).join('，')}</span>}
         {layers.transport && <span>棕色铁路 · 两端阵营不同</span>}
         {layers.transport && railways.some(r=>r.segments.some(s=>s.disruption?.date===worldState.date)) && <span>红色路段 · 当日军事联系中断</span>}
         {layers.military && visibleRegions.some(r=>r.supplyFromPoint && r.encircledLabel && !(overview && sectors.includes(r))) && <span>虚线 × · 补给受阻示意</span>}

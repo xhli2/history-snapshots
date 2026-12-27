@@ -59,7 +59,13 @@ export function blockingSymbols(events:HistoricalEvent[], battles:ActiveStageBat
     if (zoom < 2.5) hideBar.add(b.id);
     else hideArc.add(arc.id);
   }
-  return {hideBar,hideArc};
+  const arcs = regions.filter(r=>r.encircledLabel && (r.encirclementStage??2)>=2)
+    .flatMap(r=>r.arcSegments??[]).filter(a=>!hideArc.has(a.id));
+  return {hideBar,hideArc,
+    siege:arcs.some(a=>a.task==='siege'),
+    blockingArc:arcs.some(a=>a.task==='blocking'),
+    blockingBar:regions.some(r=>r.encircledLabel && r.blockingPoint && !r.arcSegments?.some(a=>a.task==='blocking')) || battles.some(b=>b.kind==='blocking' && !hideBar.has(b.id))};
+
 }
 
 // Center a comparison on its two subjects instead of an unrelated nearby city.

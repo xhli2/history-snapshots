@@ -1,7 +1,8 @@
+import { GUIDES } from './guide';
 import { dataset, TIMELINE_START, TIMELINE_END } from '../data';
 
 export type Kind = 'event' | 'region' | 'unit' | 'person' | 'date';
-export type Destination = { kind: Kind; id: string; date: string };
+export type Destination = { kind: Kind; id: string; date: string; stop?:number };
 type Entry = { kind: Kind; id: string; title: string; terms: string; from?: string; until?: string };
 export const kinds = { event:'事件', region:'地点', unit:'部队', person:'人物', date:'日期' };
 export const progressKey = 'history-snapshots:last-date';
@@ -51,6 +52,11 @@ export function initialDestination(query: string, saved: string | null): Destina
     const id = params.get(e.kind);
     return id === e.id || (e.kind==='event' && id && eventAliases.get(id)===e.id);
   });
+  const raw=params.get('stop');
+  if(entry?.kind==='event' && raw && /^[1-9]\d*$/.test(raw)) {
+    const station=GUIDES.find(g=>g.eventId===entry.id)?.stops[Number(raw)-1];
+    if(station) return {kind:'event',id:entry.id,date:station.date,stop:Number(raw)};
+  }
   return entry ? target(entry, !validDate(requested) && entry.from ? entry.from : date) : {kind:'date',id:'',date};
 }
 export function shareURL(location: string, dest: Destination) {
@@ -59,5 +65,7 @@ export function shareURL(location: string, dest: Destination) {
   url.hash = '';
   url.searchParams.set('date', dest.date);
   if (dest.kind !== 'date' && dest.id) url.searchParams.set(dest.kind,dest.kind==='event' ? publicIds.get(dest.id) ?? dest.id : dest.id);
+  if (dest.kind==='event' && dest.stop && GUIDES.find(g=>g.eventId===dest.id)?.stops[dest.stop-1]?.date===dest.date)
+    url.searchParams.set('stop',String(dest.stop));
   return url.href;
 }

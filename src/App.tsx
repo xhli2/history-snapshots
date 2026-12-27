@@ -43,8 +43,8 @@ export const App: React.FC = () => {
   const [focusedCampaignId, setFocusedCampaignId] = useState<string | null>(
     initial.kind === 'event' && dataset.events.find(e=>e.id===initial.id)?.theaterCenterLonLat ? initial.id : null);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>(initial.kind === 'unit' || initial.kind === 'region' ? initial.kind : 'event');
-  const [guided, setGuided] = useState(false);
-  const [guideCampaignId, setGuideCampaignId] = useState<string | null>(null);
+  const [guided, setGuided] = useState(!!initial.stop);
+  const [guideCampaignId, setGuideCampaignId] = useState<string | null>(initial.stop ? initial.id : null);
   const activeGuide = getGuide(guideCampaignId);
   const stops = activeGuide.stops;
   const [follow, setFollow] = useState(true);
@@ -318,6 +318,8 @@ export const App: React.FC = () => {
     (destination.kind === 'event' ? destination.id : null)));
   const person = destination.kind === 'person' ? dataset.characters.find(c=>c.id===destination.id) : undefined;
   function currentSelection(): Destination {
+    // Between stops the shared link points to the last reached station.
+    if (guided) return {kind:'event',id:activeGuide.eventId,date:stops[guideIndex].date,stop:guideIndex+1};
     const date = currentDate;
     if (inspectorTab === 'region' && selectedRegionId) return { kind:'region', id:selectedRegionId, date };
     if (inspectorTab === 'unit' && selectedUnitId && worldState.units.some(u=>u.active && u.unit.id===selectedUnitId))
@@ -331,10 +333,10 @@ export const App: React.FC = () => {
   const current = currentSelection();
   const address = shareURL(location.href, current);
   useEffect(() => {
-    if (!comparison && syncAddress.current && !isPlaying && address !== location.href) {
+    if (!comparison && syncAddress.current && (guided || !isPlaying) && address !== location.href) {
       history.replaceState(history.state, '', address);
     }
-  }, [address, isPlaying, comparison]);
+  }, [address, isPlaying, comparison, guided]);
 
   const handleSelectRegion = (regionId: string) => {
     setSelectedRegionId(regionId);

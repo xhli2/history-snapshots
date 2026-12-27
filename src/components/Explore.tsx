@@ -42,7 +42,7 @@ export function Explore({current, navigate, pause}: {
       <div className="explore-head"><strong id="explore-title">{mode==='search' ? '搜索历史地图' : '分享当前时刻'}</strong>
         <button className="pixel-btn" onClick={()=>dialog.current?.close()}>关闭</button></div>
       {mode==='share' ? <>
-        <p>{current.date} · {current.kind==='date' ? '时间轴' : kinds[current.kind]}　链接保留日期和所选对象，手动缩放与图层设置不随链接保存。</p>
+        <p>{current.date} · {current.stop ? '导览第 '+current.stop+' 站 · 打开后暂停在本站' : (current.kind==='date' ? '时间轴' : kinds[current.kind])+' · 保留日期和所选对象'}。手动缩放和图层设置不随链接保存。</p>
         <input ref={input} readOnly aria-label="分享链接" value={url} onFocus={e=>e.target.select()} />
         <button className="pixel-btn active" onClick={async()=>{
           try { await navigator.clipboard.writeText(url); setMessage('链接已复制'); }

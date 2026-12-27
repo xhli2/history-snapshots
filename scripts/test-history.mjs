@@ -435,6 +435,14 @@ try {
   }
   const {guideNext, stopIndex, GUIDES} = await load('engine/guide')
   for (const {eventId, stops} of GUIDES) {
+    stops.forEach((s,i)=>{
+      const dest={kind:'event',id:eventId,date:s.date,stop:i+1}
+      const url=new URL(shareURL('https://example.org/map/?event=huaihai&stop=8',dest))
+      assert.deepEqual(initialDestination(url.search,end),dest)
+      url.searchParams.set('date',start)
+      assert.deepEqual(initialDestination(url.search,null),dest)
+    })
+    for (const bad of ['0','-1','2.5','99','x']) assert.equal(initialDestination('?event='+eventId+'&stop='+bad,null).stop,undefined)
     const event = dataset.events.find(e=>e.id===eventId)
     assert.equal(stops[0].date,event.date,eventId)
     assert.equal(stops.at(-1).date,event.endDate,eventId)

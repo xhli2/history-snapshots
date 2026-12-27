@@ -4,6 +4,14 @@
 
 运行 npm run audit:actions 更新。事件行统计直接配置的子阶段，0/0 表示没有子阶段。事件级行军可与原有阶段并行。覆盖只表示已配置，不能证明历史准确性。相交行程指绑定部队的两个不同坐标之间有时间段与阶段重合，不保证这条路线属于本场战斗。来源数按事件条目计。
 
+## 可读性抽查
+
+按阶段起止日检查同坐标或同区域的并行阶段，无结束日只看首日。每组列首次重合，实际文字遮挡还需按缩放检查。
+
+- 1948-03-08 luoyang · stage_cx_luoyang、stage_ly_first
+- 1949-05-24 shanghai · stage_dj_shanghai、stage_sh_takeover
+共 2 组。全国检查路线方向，区域检查节点，战区检查符号互斥，战术检查文字避让。
+
 ## 待核清单
 
 地点已知，暂无参战部队绑定，保留原标记类型：stage_dt_peace、stage_db_land、stage_db_return、stage_zs_retreat、stage_zs_dengbu、stage_zs_dinghai、stage_zs_outer。

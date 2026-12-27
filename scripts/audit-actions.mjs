@@ -35,7 +35,7 @@ for(const event of events) {
     const location = st.battleMarker?.lonLat?'独立坐标':st.regionId?'区域锚点':st.crossingPoints?.length?'渡点':'需查地点'
     const note = actions.length ? label(actions) : '沿用原逻辑'
     if (!actions.length && st.battleMarker) uncovered.push(st.id)
-    if (actions.some(a=>a.template==='point')) pointOnly.push(st.id)
+    if (actions.length && actions.every(a=>a.template==='point')) pointOnly.push(st.id)
     stages.push('| '+[st.date,escape(st.title),st.id,note,location,evidence(ids,actions.find(a=>a.trailFrom)?.trailFrom ?? st.date,st.endDate??event.endDate??st.date)].join(' | ')+' |')
   }
   const state = direct.length||attached.length ? label([...direct,...attached]) :
@@ -46,9 +46,29 @@ for(const event of events) {
 const coveredEvents = new Set(plans.map(p=>p.eventId)).size
 const coveredStages = plans.filter(p=>p.stageId).length
 const summary = '共 '+events.length+' 个事件、'+stages.length+' 个阶段。'+coveredEvents+' 个事件接入至少一组模板，'+coveredStages+' 个阶段直接配置模板，其中 '+pointOnly.length+' 个阶段仅标地点。'
+// Group by actual anchor, not by overlapping event titles.
+const hotspots = new Map()
+for (const e of events) for (const s of e.childStages ?? []) {
+  const anchor = s.battleMarker?.lonLat?.join(',') || s.regionId
+  if (!anchor) continue
+  for (let t=Date.parse(s.date);t<=Date.parse(s.endDate??s.date);t+=86400000) {
+    const key = new Date(t).toISOString().slice(0,10)+' '+anchor
+    if (!hotspots.has(key)) hotspots.set(key,[])
+    hotspots.get(key).push(s.id)
+  }
+}
+const collisions = new Map()
+for (const [key,ids] of hotspots) {
+  const group = ids.join('、')
+  if (ids.length>1 && !collisions.has(group)) collisions.set(group,key)
+}
 const report = [
   '# 地图行动覆盖核查','',summary,'',
   '运行 npm run audit:actions 更新。事件行统计直接配置的子阶段，0/0 表示没有子阶段。事件级行军可与原有阶段并行。覆盖只表示已配置，不能证明历史准确性。相交行程指绑定部队的两个不同坐标之间有时间段与阶段重合，不保证这条路线属于本场战斗。来源数按事件条目计。','',
+  '## 可读性抽查','',
+  '按阶段起止日检查同坐标或同区域的并行阶段，无结束日只看首日。每组列首次重合，实际文字遮挡还需按缩放检查。','',
+  ...[...collisions].map(([ids,key])=>'- '+key+' · '+ids),
+  '共 '+collisions.size+' 组。全国检查路线方向，区域检查节点，战区检查符号互斥，战术检查文字避让。','',
   '## 待核清单','',
   '地点已知，暂无参战部队绑定，保留原标记类型：'+(pointOnly.join('、')||'无')+'。','',
   '已有战斗标记、尚未直接配置行动模板的阶段（'+uncovered.length+'）：'+(uncovered.join('、')||'无')+'。','',

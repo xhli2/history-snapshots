@@ -4189,7 +4189,7 @@
       {
         "date": "1949-09-25",
         "name": "新疆起义部队",
-        "fullName": "新疆国民党驻军（陶峙岳/包尔汉和平起义）"
+        "fullName": "新疆国民党驻军（陶峙岳率部起义）"
       }
     ],
     "factionId": "kmt",
@@ -4208,7 +4208,7 @@
     },
     "role": "main",
     "campaignId": "evt_1949_northwest",
-    "commander": "陶峙岳 / 包尔汉",
+    "commander": "陶峙岳",
     "mission": "通电脱离国民党政府，实现新疆和平解放",
     "outcome": "defected",
     "resolvedAt": "1949-09-25",
@@ -4243,7 +4243,7 @@
       {
         "date": "1949-09-25",
         "factionId": "cpc",
-        "note": "陶峙岳、包尔汉通电起义，新疆和平解放",
+        "note": "陶峙岳率新疆驻军通电起义",
         "transitionType": "uprising"
       }
     ]

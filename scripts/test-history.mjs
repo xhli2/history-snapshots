@@ -496,8 +496,26 @@ try {
   assert.equal(state('1948-12-16').regions.shuangduiji.encircledLabel,undefined)
   assert.equal(state('1949-01-11').regions.chenguanzhuang.encircledLabel,undefined)
   let daysChecked = 0
+  // 地方控制可与驻军名义番号不同。迪化军方比省政府早一天通电。
+  const localCommands=new Set(['g_yc_1','g_xn_1','g_dh_1','g_km_1'])
+  for(const [day,control,garrison] of [
+    ['09-24','local','g_dh_1'],['09-25','local','g_dh_transition'],
+    ['09-26','cpc','g_dh_transition'],['10-19','cpc','g_dh_transition'],
+    ['10-20','cpc','g_dh_2'],['09-25','local','g_dh_transition']
+  ]){
+    const city=state('1949-'+day).regions.dihua
+    assert.equal(city.pointOwner,control)
+    assert.deepEqual(city.activeGarrisons.map(g=>g.id),[garrison])
+  }
   for (let date=start; date<=end; date=addDays(date,1)) {
     const frame = state(date)
+    for (const region of Object.values(frame.regions)) {
+      for (const g of region.activeGarrisons) {
+        if(region.pointOwner==='local' && localCommands.has(g.id) && g.factionId==='kmt') continue
+        if(g.id==='g_dh_transition' && date==='1949-09-25' && g.factionId==='cpc') continue
+        assert.equal(g.factionId,region.pointOwner,date+' '+g.id)
+      }
+    }
     const byId = new Map(frame.units.map(u=>[u.unit.id,u]))
     for (const u of frame.units) {
       if (!u.unit.parentUnitId) continue

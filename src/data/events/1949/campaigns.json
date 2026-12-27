@@ -274,7 +274,7 @@
   {
     "id": "evt_1949_northwest",
     "date": "1949-05-20",
-    "endDate": "1949-09-25",
+    "endDate": "1949-09-26",
     "type": "theater_campaign",
     "category": "campaign",
     "title": "西北战场进程（1949）",
@@ -626,11 +626,11 @@
     "id": "evt_1949_xinjiang_peace",
     "parentEventId": "evt_1949_northwest",
     "date": "1949-09-25",
-    "endDate": "1949-09-25",
+    "endDate": "1949-09-26",
     "type": "region_update",
     "category": "campaign",
     "title": "新疆和平解放",
-    "summary": "1949年9月25日陶峙岳、包尔汉于迪化通电起义，新疆和平解放。",
+    "summary": "9月25日，陶峙岳率新疆驻军通电起义。26日，包尔汉率省政府方面通电起义。地图按军政双方通电完成日标记政治归属。",
     "regionIds": [
       "dihua"
     ],
@@ -639,6 +639,7 @@
     "confidence": "confirmed",
     "datePrecision": "day",
     "sources": [
+      {"title":"百炼成钢 · 新疆和平解放","type":"reference","url":"https://yjt.hunan.gov.cn/yjt/tszt/xczl/aqscdtjb/202109/t20210929_22459092.html"},
       {
         "title": "中国共产党大事记·1949年",
         "type": "chronicle",
@@ -652,10 +653,31 @@
           "pointOwner": "cpc",
           "surfaceOwner": "cpc",
           "label": "新疆和平解放",
-          "effectiveDate": "1949-09-25"
+          "effectiveDate": "1949-09-26"
         }
       ]
     }
+  },
+  {
+    "id": "evt_1949_dihua_entry",
+    "date": "1949-10-20",
+    "type": "region_update",
+    "category": "campaign",
+    "title": "解放军进驻迪化",
+    "summary": "10月20日，人民解放军到达迪化（今乌鲁木齐）。新疆军政方面已于9月分别通电起义。",
+    "regionIds": [
+      "dihua"
+    ],
+    "confidence": "confirmed",
+    "datePrecision": "day",
+    "sources": [
+      {
+        "title": "新疆人大 · 人民解放军进驻迪化",
+        "type": "reference",
+        "url": "https://www.xjpcsc.gov.cn/article/6d42f44529d3407db8a5a63fdef1bad9"
+      }
+    ],
+    "patches": {}
   },
   {
     "id": "evt_1949_changsha_peace",

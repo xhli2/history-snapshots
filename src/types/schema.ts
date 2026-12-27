@@ -590,6 +590,7 @@ export interface WorldState {
 }
 
 export interface GarrisonRecord {
+  sources?: SourceCitation[];
   id: string;
   regionId: string;
   from: string;

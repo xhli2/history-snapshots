@@ -11,6 +11,7 @@ on:
       - 'v0.55.4'
       - 'v0.58.1'
       - 'v0.59.4'
+      - 'v0.60.1'
 permissions:
   contents: read
 jobs:
@@ -39,9 +40,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=(--prerelease)
-          if [[ "$GITHUB_REF_NAME" == "v0.50.4" || "$GITHUB_REF_NAME" == "v0.51.5" || "$GITHUB_REF_NAME" == "v0.52.3" || "$GITHUB_REF_NAME" == "v0.53.4" || "$GITHUB_REF_NAME" == "v0.54.4" || "$GITHUB_REF_NAME" == "v0.55.4" || "$GITHUB_REF_NAME" == "v0.58.1" || "$GITHUB_REF_NAME" == "v0.59.4" ]]; then flags=(); fi
+          if [[ "$GITHUB_REF_NAME" == "v0.50.4" || "$GITHUB_REF_NAME" == "v0.51.5" || "$GITHUB_REF_NAME" == "v0.52.3" || "$GITHUB_REF_NAME" == "v0.53.4" || "$GITHUB_REF_NAME" == "v0.54.4" || "$GITHUB_REF_NAME" == "v0.55.4" || "$GITHUB_REF_NAME" == "v0.58.1" || "$GITHUB_REF_NAME" == "v0.59.4" || "$GITHUB_REF_NAME" == "v0.60.1" ]]; then flags=(); fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag "${flags[@]}" \
             --title "历史切片 · $GITHUB_REF_NAME" \
-            --notes "1945–1951 年历史地图。六场导览共 39 站，七场战役支持历史进程与完整回顾。支持分享单个导览站点。新增地图缩放档位、驻军徽标和地形标注避让。淮海支前增加后方方向示意、宿县交通关联和战役总量。地图为教学示意，欢迎提交带出处的勘误。
+            --notes "1945–1951 年历史地图。六场导览共 39 站，七场战役支持历史进程与完整回顾。支持分享单个导览站点。新增淮海、辽沈兵力对比和分年复核清单。区分新疆军政通电与解放军进驻迪化。地图为教学示意，欢迎提交带出处的勘误。
 
           [打开地图](https://xhli2.github.io/history-snapshots/) · [淮海战役](https://xhli2.github.io/history-snapshots/?event=huaihai) · [反馈问题](https://github.com/xhli2/history-snapshots/issues)"

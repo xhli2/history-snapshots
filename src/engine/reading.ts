@@ -25,7 +25,8 @@ export function eventReading(event: HistoricalEvent, date: string, battles:Activ
   // Reuse only today's stop. A later stop can describe a result still in the future.
   const stop = GUIDES.find(g=>g.eventId===event.id)?.stops.find(s=>s.date===date);
   const activity = battles.length ? dayActions(event,date,battles).join(' · ') : '';
-  const fallback = event.category === 'policy' ? '政策已公布，查看下方的相关地点与出处。'
+  const fallback = event.id === 'evt_1949_xinjiang_peace' ? '陶峙岳率新疆驻军通电起义。'
+    : event.category === 'policy' ? '政策已公布，查看下方的相关地点与出处。'
     : active.length ? ''
     : '事件进行中。完整回顾包含后续进展。';
   return { unfolding, stages, text: !unfolding ? event.summary :

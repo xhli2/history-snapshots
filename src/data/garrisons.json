@@ -593,22 +593,33 @@
     "factionId": "kmt",
     "unitName": "新疆警备总司令部",
     "leaders": [
-      "陶峙岳",
-      "包尔汉"
+      "陶峙岳"
     ],
-    "note": "1949年9月25日通电起义，实现新疆和平解放。"
+    "note": "按驻军番号标示，城市底色反映地方控制。"
+  },
+  {
+    "id": "g_dh_transition",
+    "regionId": "dihua",
+    "from": "1949-09-25",
+    "to": "1949-10-19",
+    "factionId": "cpc",
+    "unitName": "新疆起义部队",
+    "leaders": ["陶峙岳"],
+    "sources": [{"title":"百炼成钢 · 新疆和平解放","type":"reference","url":"https://yjt.hunan.gov.cn/yjt/tszt/xczl/aqscdtjb/202109/t20210929_22459092.html"}],
+    "note": "按驻军通电后的政治归属标示，解放军尚未进驻。"
   },
   {
     "id": "g_dh_2",
     "regionId": "dihua",
-    "from": "1949-09-25",
+    "from": "1949-10-20",
+    "sources": [{"title":"新疆人大 · 人民解放军进驻迪化","type":"reference","url":"https://www.xjpcsc.gov.cn/article/6d42f44529d3407db8a5a63fdef1bad9"}],
     "to": "1951-11-01",
     "factionId": "cpc",
     "unitName": "第一野战军第1兵团",
     "leaders": [
       "王震"
     ],
-    "note": "西北全境解放。"
+    "note": "10月20日，解放军进驻迪化。"
   },
   {
     "id": "g_wh_1",

@@ -144,6 +144,13 @@ git tag --sort=-version:refname
 
 查证前先用 `npm run history -- 检索词` 搜本地。联网补查后可运行 `npm run history -- --save "标题" "https://example.org/source" "关键词" "查证摘要"`，写入 `history-local/research/`。只保存明确录入的资料，不读取浏览器历史。重新生成项目索引不会改动 research、notes。
 
+## v0.58.0 历史脉络、当日编制与地图行动
+
+- 在右栏“专题导览”里展开“淮海支前与铁路”，按日期查看徐州的双向运输、宿县的军事联系以及津浦线分段修通。专题只展示已经发生的记录。通过关联跳转进入资料页后，可点右栏顶部返回。
+- [淮海战役](https://xhli2.github.io/history-snapshots/?date=1948-11-16&event=huaihai)的“关联专题”可直接打开宿县史料。其他专题覆盖谈判与政治协商、土地政策、货币与日常生活、城市接管、筹备与建国。专题按时间提供对照阅读，先后发生本身不能证明因果关系。
+- [部队详情](https://xhli2.github.io/history-snapshots/?date=1949-04-10&unit=dj_4ye)可展开“番号与阵营记录”。四条主线按地图展示期和变更日期排列。点击时间点查看当时的记录，单独展开“当日建制、指挥与配属”查看上级、分兵和有依据的指挥关系。
+- [上海](https://xhli2.github.io/history-snapshots/?date=1949-05-24)在全国图优先显示市区攻坚，切换至[渡江战役](https://xhli2.github.io/history-snapshots/?date=1949-05-24&event=dujiang)可看淞沪方向。空心方框表示地点，虚圈表示行动目标，两者都不能证明部队已经到达。
+
 ## v0.55.4 地图回放与缩放
 
 - [洛阳攻坚](https://xhli2.github.io/history-snapshots/?date=1948-03-08&event=evt_1948_luoyang)的图例与悬停提示随日期解锁。结束前仅显示开始日期，倒拖也会重新锁定。

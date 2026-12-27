@@ -1,6 +1,7 @@
 import { stories, StoryCard } from './Story';
 import { commandAt, activeParent, formationName, formationPaths } from '../engine/command';
 import { eventReading } from '../engine/reading';
+import { Topics } from './Topics';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
 import { GUIDES, getGuide } from '../engine/guide';
 import { displayDate } from '../engine/unitHistory';
@@ -241,6 +242,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const children = selectedUnit && worldState.units.filter(child=>activeParent(child,selectedUnit));
   const political = politicalStep(worldState.date);
   const record = lastRecord(worldState.date);
+  const localReading = destination.kind==='region' && destination.date===worldState.date
+    ? [...lifeEntries,...politicalSteps].find(item=>item.date===worldState.date && item.region===destination.id)
+    : undefined;
   const matchingEvents =
     categoryFilter === 'all'
       ? worldState.activeEvents
@@ -616,7 +620,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>
               <p>{person.description}</p>
               {!worldState.characters.some(c=>c.character.id===person.id) && <p>当日无行程记录</p>}
-              {allEvents.filter(e=>e.patches.characterMove?.characterId===person.id || e.summary.includes(person.name)).map(e=>
+              {allEvents.filter(e=>e.date<=worldState.date && (e.patches.characterMove?.characterId===person.id || (worldState.date>=(e.endDate??e.date) && e.summary.includes(person.name)))).map(e=>
                 <button className="pixel-btn" key={e.id} onClick={()=>navigate({kind:'event',id:e.id,date:e.date})}>{e.date} · {e.title}</button>)}
               <PersonUnits id={person.id} date={worldState.date} navigate={navigate} />
             </section>}
@@ -624,8 +628,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               <button key={item.eventId} type="button" className="guide-start focus-start" onClick={()=>onStartGuide(item.eventId)}>
                 <strong>▶ 从头导览 · {item.title}</strong><span>{item.stops.length} 站</span>
               </button>)}
+            {!guiding && localReading && <section className="life-notes" aria-label="当日地点史料">
+              <strong>{localReading.date} · {localReading.title}</strong>
+              <p>{localReading.text}</p>
+              <a href={localReading.source} target="_blank" rel="noreferrer">查阅出处 ↗</a>
+            </section>}
             {!guiding && !person && <details className="life-notes topic-library">
               <summary>专题导览 · 战役、政治与民生</summary>
+              <Topics events={allEvents} date={worldState.date} onLifeEntry={onLifeEntry}/>
               <div className="topic-section">战役回放</div>
             {GUIDES.map((item) => (
               <button key={item.eventId} type="button" className="guide-start" onClick={() => onStartGuide(item.eventId)}>
@@ -640,7 +650,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <a href={political.source} target="_blank" rel="noreferrer">查阅当年大事记 ↗</a>
               </div>}
               <div className="life-dates">
-                {politicalSteps.map(item=><button key={item.date} type="button"
+                {politicalSteps.filter(item=>item.date<=worldState.date).map(item=><button key={item.date} type="button"
                   aria-pressed={political === item} onClick={()=>onLifeEntry(item)}>
                   <time>{item.date}</time>{item.title}
                 </button>)}
@@ -649,7 +659,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             <details className="life-notes">
               <summary>交通与民生 · 换币、支前与铁路抢修</summary>
               <div className="life-dates">
-                {lifeEntries.map(item=><button key={item.date} type="button"
+                {lifeEntries.filter(item=>item.date<=worldState.date).map(item=><button key={item.date} type="button"
                   aria-pressed={record === item} onClick={()=>onLifeEntry(item)}>
                   <time>{item.date}</time>{item.title}
                 </button>)}
@@ -814,6 +824,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
                       <div className="event-title">{evt.title}</div>
+                      {!guiding && evt.id===primaryId && <Topics eventId={evt.id} events={allEvents} date={worldState.date} onLifeEntry={onLifeEntry}/>}
                       {story && <StoryCard event={evt} date={worldState.date} events={allEvents}/>}
                       {text && (!story || unfolding || guiding) && <div className="event-summary">{guiding && evt.id===tour.eventId ? tour.stops.find(s=>s.date===worldState.date)?.text ?? text : text}</div>}
                       {!story && unfolding && !inTour && <details className="life-notes" key={evt.id}>

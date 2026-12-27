@@ -1573,3 +1573,10 @@ select {
 [data-comparing] .map-viewport > :not(svg),[data-comparing] .story-return {visibility:hidden}
 [data-comparing] .inspector-panel {opacity:.12}
 [data-comparing] .timeline-bar {opacity:.4}
+
+.topic-paths .life-dates {max-height:260px}
+.topic-paths .life-dates > div {border-left:2px solid #52758c;padding-left:6px}
+.topic-paths .life-dates button {width:100%;color:#ffe199}
+.topic-paths .life-dates p {font-size:11px;line-height:1.55;color:#d2deea}
+
+.topic-paths button:disabled {color:#97dcc8;cursor:default;border-color:#467e72}

@@ -35,8 +35,8 @@ export function UnitHistory({state,date,navigate}: Props & {state:UnitState}) {
     {timeline.length>1 && <details key={unit.id} className="story">
       <summary>番号与阵营记录 · {timeline.length} 个时间点</summary>
       <p>按地图记录起点和变更日排列。相关部队分期展示，日期不一定是改编日。</p>
-      {timeline.map(t=><button key={t.id+t.day} onClick={()=>navigate({kind:'unit',id:t.id,date:t.day})}>
-        {t.day} · {t.name}{t.side && ' · 阵营变更'}
+      {timeline.map((t,i)=><button key={t.id+t.day} onClick={()=>navigate({kind:'unit',id:t.id,date:t.day})}>
+        {t.day} · {t.name}{t.side ? ' · 阵营变更' : timeline[i-1]?.name===t.name ? ' · 另一阶段记录' : ''}
       </button>)}
     </details>}
     <h4>指挥与关联人物</h4>

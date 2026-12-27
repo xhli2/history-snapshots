@@ -17,6 +17,15 @@ try {
   assert.equal(selectTurn(turns,'1947-05-12','1947-05-09'),undefined)
   assert.equal(selectTurn(turns,'1947-05-12','1947-05-12'),undefined)
   assert.equal(selectTurn(turns,'1947-05-09','1947-05-19','other'),undefined)
+  const {topicsAt}=await load('engine/topics')
+  const chapters=topicsAt(dataset.events,end)
+  assert.deepEqual(chapters.map(c=>c.steps.length),[8,3,3,8,5,5])
+  for(const {steps} of chapters) for(const step of steps) {
+    const visible=d=>topicsAt(dataset.events,d).flatMap(c=>c.steps).some(s=>s.label===step.label)
+    assert.ok(visible(step.date),step.label)
+    assert.ok(!visible(addDays(step.date,-1)),step.label)
+    assert.ok(step.entry?.source || step.event?.sources.length,step.label)
+  }
   const {lookup, initialDestination, shareURL} = await load('engine/navigation')
   const { projectLonLat } = await load('engine/geoProjection')
   assert.equal(lookup('1948年2月29日',start)[0].date,'1948-02-29')

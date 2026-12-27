@@ -323,6 +323,8 @@ export const App: React.FC = () => {
     if (inspectorTab === 'unit' && selectedUnitId && worldState.units.some(u=>u.active && u.unit.id===selectedUnitId))
       return { kind:'unit', id:selectedUnitId, date };
     if (inspectorTab === 'event' && person) return { kind:'person', id:person.id, date };
+    if (inspectorTab==='event' && destination.kind==='region' && destination.id===selectedRegionId)
+      return {kind:'region',id:selectedRegionId,date};
     if (activeEvent) return { kind:'event', id:activeEvent.id, date };
     return { kind:'date', id:'', date };
   }
@@ -476,7 +478,7 @@ export const App: React.FC = () => {
           <InspectorPanel
             onPrevious={historyStack.length ? previous : undefined}
             onLifeEntry={item=>{
-              navigate({kind:'region',id:item.region,date:item.date});
+              navigate({kind:'region',id:item.region,date:item.date},true);
               setInspectorTab('event');
               setSelectedRailwayId(item.railway ?? null);
               setLayers(prev=>({...prev,transport:!!item.railway || prev.transport,policy:'kind' in item || !!item.topic || prev.policy}));

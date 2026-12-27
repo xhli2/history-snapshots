@@ -1586,3 +1586,6 @@ select {
 .sector-record button {width:100%;background:#692e2c;color:#fff4df;border:1px solid #ed9980;border-radius:3px;padding:6px;margin:5px 0;cursor:pointer}
 .sector-record button:last-of-type {background:#234971;border-color:#79bcff}
 .sector-record small {color:#bacddd}
+
+.zoom-choice {pointer-events:auto;cursor:pointer;font:inherit;font-weight:700;color:#ffdc91;border:1px solid #6c6147;border-radius:3px;background:#1b2b38;padding:2px 3px}
+.zoom-choice:hover,.zoom-choice:focus-visible {border-color:#ffdf99}

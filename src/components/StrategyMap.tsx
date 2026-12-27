@@ -4,7 +4,7 @@ import { supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMa
 import { sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
-import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
+import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, cityLabelMetrics, zoomPresets, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -892,11 +892,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (minor && !local && zoom < (r.isHighlighted ? 2.5 : 4)) continue;
       if (minor && local && zoom < 1.45) continue;
       const dual = r.activeGarrisons.some((g) => g.factionId !== r.pointOwner);
-      const w = (Math.max(r.region.historicalShortName.length, r.region.modernShortName.length) + (dual ? 2 : 0)) * (minor ? 5 : 6.5) + 1;
+      const w = cityLabelMetrics(Math.max(r.region.historicalShortName.length,r.region.modernShortName.length),
+        !!minor,['capital','major'].includes(r.region.importance??''),r.region.importance==='frontier',dual).halfWidth;
       const offset = place(r,w+2,10,[r.region.labelOffset ?? [0,-15],[0,-15],[0,15],[w+8,0],[-w-8,0],
         [17,-16],[-17,-16],[17,16],[-17,16],[0,-24],[0,24],[-31,-13],[31,-13],[-31,13],[31,13],
         [0,-32],[0,32],[40,0],[-40,0],[28,-20],[-28,-20],[28,20],[-28,20],...(local || r.isHighlighted || (stop && zoom>=2.5) ? [[0,-44],[0,44],[48,24],[-48,24],[48,-24],[-48,-24],[-54,0],[54,0],[36,44],[-36,44],[36,-44],[-36,-44],[0,60],[0,-60],[-66,18],[66,18],[-66,-18],[66,-18]] : [])]);
-      const fallback = !offset && stop && zoom>=2.5 && (local || r.isHighlighted || r.region.campaignId===focusedCampaign?.id)
+      const fallback = !offset && zoom>=2.5 && (dual || r.region.id===selectedRegionId ||
+        (stop && (local || r.isHighlighted || r.region.campaignId===focusedCampaign?.id)))
         ? place(r,w+2,10,[48,60,72,84].flatMap(radius=>Array.from({length:16},(_,i)=>
           [Math.round(radius*Math.cos(i*Math.PI/8)),Math.round(radius*Math.sin(i*Math.PI/8))])))
         : undefined;
@@ -1590,13 +1592,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const showLabel = cityOffsets.has(region.id) || isHovered || isSelected || showDetailPill;
                 const isSplit = rs.pointOwner !== rs.surfaceOwner;
                 const garrisonMismatch = rs.activeGarrisons.find((g) => g.factionId !== rs.pointOwner);
+                const cityName=getCityShortLabel(rs);
+                const metrics=cityLabelMetrics(cityName.length,!!isMinorNode,isMajor,isFrontier,!!garrisonMismatch);
                 const dotR = (isMinorNode ? 2.6 : isMajor ? 5.2 : isFrontier ? 3.5 : 4.1) * labelScale;
                 const [ox, oy] = cityOffsets.get(region.id) ?? region.labelOffset ?? [0, -10];
                 const clusterCount = eventCountByRegion.get(region.id) ?? 0;
 
                 return (
                   <g
-                    key={region.id}
+                    key={region.id} data-city={region.id}
                     onClick={(e) => {
                       e.stopPropagation();
                       onSelectRegion(region.id);
@@ -1675,18 +1679,22 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     )}
                     {showLabel && (
                       <g transform={`translate(${rs.x + ox * labelScale}, ${rs.y + oy * labelScale}) scale(${labelScale})`}>
-                        <text
-                          x={0}
+                        <text data-city-name={region.id}
+                          x={-metrics.badge/2}
                           y={3}
                           textAnchor="middle"
                           fill={isMinorNode ? '#3b3328' : '#171d24'}
-                          fontSize={isMajor ? '12.8' : isMinorNode ? '9.8' : isFrontier ? '10.6' : '11.4'}
+                          fontSize={metrics.font}
                           fontWeight={isMajor ? '800' : isMinorNode ? '600' : '700'}
                           style={{ paintOrder: 'stroke', stroke: '#f8f2e4', strokeWidth: isMinorNode ? 2.6 : 3.1 }}
                         >
-                          {getCityShortLabel(rs)}
-                          {garrisonMismatch ? ' ·驻' : ''}
+                          {cityName}
                         </text>
+                        {garrisonMismatch && <g data-garrison={region.id} transform={`translate(${cityName.length*metrics.font/2+1} -1)`}>
+                          <title>{cityName} · 城点驻控与驻军记录分列，点击查看详情</title>
+                          <rect x="-7" y="-7" width="14" height="14" rx="3" fill="#253548" stroke="#fff1cf" strokeWidth="1.2"/>
+                          <text textAnchor="middle" y="3.6" fill="#ffdf95" fontSize="10" fontWeight="700">驻</text>
+                        </g>}
 
                         {showDetailPill && (
                           <g transform="translate(0, 13)">
@@ -2608,7 +2616,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       </svg>
       {supportPlan && (!focusedCampaign || focusedCampaign.id===supportPlan.eventId) && !tactical && <SupportFlow key={supportPlan.eventId} plan={supportPlan} playing={isPlaying}/>}
       <div className="map-key">
-        <span>{detail} · {Math.round(zoom * 100)}% · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        <span><select className="zoom-choice" aria-label="地图缩放档位" value={zoom} onChange={e=>adjustZoom(Number(e.target.value)/zoom)}>
+          {!zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {Math.round(zoom*100)}%</option>}
+          {zoomPresets.map(z=><option key={z} value={z}>{mapDetail(z)} · {Math.round(z*100)}%</option>)}
+        </select> · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        {layers.zones && visibleRegions.some(r=>(r.region.id===hoveredRegionId || r.region.id===selectedRegionId) && r.activeGarrisons.some(g=>g.factionId!==r.pointOwner)) && <span>驻 · 城点驻控与驻军所属不同</span>}
         {layers.military && localBattle && <span className="map-action-date">{localBattle.label} · {mapPeriod(localBattle.date,localBattle.endDate,worldState.date)}</span>}
         {routeStops.length>0 && <div className="route-inspector" aria-label="已到达的行动节点">
           {routeStops.slice(detail==='全国' ? -1 : detail==='区域' ? -2 : -3).map(m=><div key={m.unitId+m.date}>

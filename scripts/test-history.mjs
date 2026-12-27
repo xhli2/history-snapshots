@@ -308,7 +308,7 @@ try {
     assert.equal(civicLink(item,[]),undefined)
   }
   assert.equal(civicLink(politicalStep('1949-04-16'),state('1949-04-16').activeEvents),undefined)
-  const {assaultGlyph,mapPeriod,mapDetail,routeDirections,marchCues,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
+  const {cityLabelMetrics,zoomPresets,assaultGlyph,mapPeriod,mapDetail,routeDirections,marchCues,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
   assert.deepEqual([1,1.449,1.45,2.499,2.5,3.999,4,7.5].map(mapDetail),
     ['全国','全国','区域','区域','战区','战区','战术','战术'])
   for (const [date,arc] of [['1948-12-01','sdj_south_block'],['1948-10-12','ls_tashan_block']]) {
@@ -358,6 +358,10 @@ try {
   assert.deepEqual(campaignBattles(concurrent).filter(shanghai).map(b=>b.kind),['assault'])
   assert.deepEqual(campaignBattles(concurrent,'evt_1949_crossing').filter(shanghai).map(b=>b.kind),['objective'])
   assert.ok(state('1947-10-20').activeStageBattles.some(b=>b.siteOnly && b.stageId==='stage_qfd' && !b.actors.length))
+  assert.deepEqual(zoomPresets.map(z=>mapDetail(z)),['全国','区域','战区','战术','战术'])
+  assert.equal(zoomPresets[2],2.8)
+  const xiningMetrics=dual=>cityLabelMetrics(2,false,false,true,dual)
+  assert.equal(xiningMetrics(true).halfWidth-xiningMetrics(false).halfWidth,9)
   const legs=[{x:0,y:0},{x:0,y:5},{x:-60,y:5}]
   assert.deepEqual(routeDirections(legs,1),[{x:-30,y:5,angle:180}])
   assert.deepEqual(routeDirections(legs,2),[])

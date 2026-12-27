@@ -59,6 +59,14 @@ export function mapPeriod(start:string,end:string|undefined,today:string,monthly
   return first===last ? first : first+' 至 '+last;
 }
 
+export const zoomPresets=[1,1.69,2.8,4.2,6];
+
+export function cityLabelMetrics(characters:number,minor:boolean,major:boolean,frontier:boolean,dual:boolean) {
+  const font=minor?10:major?12.8:frontier?11:11.4;
+  const badge=dual?18:0;
+  return {font,badge,halfWidth:Math.ceil((characters*font+badge)/2)+3};
+}
+
 export function mapDetail(zoom:number) {
   return zoom < 1.45 ? '全国' : zoom < 2.5 ? '区域' : zoom < 4 ? '战区' : '战术';
 }

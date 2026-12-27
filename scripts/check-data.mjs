@@ -470,6 +470,9 @@ async function main() {
   for (const o of ordersOfBattle || []) {
     if (!o.id || oobIds.has(o.id)) fail(`[OOB重复] id=${o.id}`);
     oobIds.add(o.id);
+    for (const word of [o.displayName,o.role,o.subUnitsNote,o.strengthBasis].join(' ').match(/[a-zA-Z0-9]+(?:_[a-zA-Z0-9]+)+/g)??[]) {
+      if(unitIds.has(word)) fail('战斗序列文案含内部编号 '+o.id+' '+word);
+    }
     for (const link of o.commandLinks??[]) {
       const event=allEvents.find(e=>e.id===o.eventId);
       const scope=o.stageId ? event?.childStages?.find(s=>s.id===o.stageId) : event;

@@ -448,7 +448,7 @@
       }
     ],
     "stageId": "stage_mlg_siege",
-    "subUnitsNote": "第1/4/6/8/9纵队主攻（6纵穿插垛庄断后路：mlg_6col_cutoff），第2/3/7/10纵队阻援"
+    "subUnitsNote": "第1/4/6/8/9纵队主攻（第6纵队穿插垛庄，切断退路），第2/3/7/10纵队阻援"
   },
   {
     "id": "oob_mlg_kmt_74",
@@ -828,7 +828,7 @@
       }
     ],
     "stageId": "stage_sh_takeover",
-    "subUnitsNote": "拆分为被歼残部（sh_kmt_eliminated）与放下武器接受改编守军（sh_kmt_disarmed），细分兵力待核实"
+    "subUnitsNote": "拆分为被歼残部与放下武器接受改编守军，细分兵力待核实"
   },
   {
     "id": "oob_nw_cpc_1ye",
@@ -849,7 +849,7 @@
       }
     ],
     "stageId": "stage_nw_lanzhou",
-    "subUnitsNote": "第1兵团迂回临夏/西宁（nw_1bg_linxia_flank）、第2兵团第4军穿插罗局镇（nw_2bg_4corps_infil）、第19兵团钳马与任山河分割（nw_19bg_clamp）"
+    "subUnitsNote": "第1兵团迂回临夏/西宁、第2兵团第4军穿插罗局镇、第19兵团钳马与任山河分割"
   },
   {
     "id": "oob_nw_kmt_ma",

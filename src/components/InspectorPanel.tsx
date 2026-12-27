@@ -3,7 +3,7 @@ import { commandAt, activeParent, formationParent } from '../engine/command';
 import { eventReading } from '../engine/reading';
 import { politicalSteps, politicalStep, lifeEntries, lastRecord, type LifeEntry } from '../engine/life';
 import { GUIDES, getGuide } from '../engine/guide';
-import { displayDate, records } from '../engine/unitHistory';
+import { displayDate } from '../engine/unitHistory';
 import { UnitHistory, PersonUnits } from './UnitHistory';
 import type { Destination } from '../engine/navigation';
 import React, { useMemo, useState } from 'react';
@@ -912,12 +912,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                               {bound.length > 0 && (isStageLit || (worldState.date>=st.date && worldState.date<=(st.endDate ?? evt.endDate ?? st.date))) && (
                                 <div className="stage-records">
                                   {bound.map(id=>{
-                                    const unit = records.get(id)?.unit;
+                                    const state = worldState.units.find(u=>u.unit.id===id);
+                                    const unit = state?.unit;
                                     if (!unit || (unit.activeFrom && unit.activeFrom>worldState.date)) return null;
                                     const day = displayDate(unit,worldState.date);
-                                    return <button type="button" className="related-btn" key={id} title={unit.fullName + ' · ' + day}
+                                    return <button type="button" className="related-btn" key={id} title={state?.currentFullName + ' · ' + day}
                                       onClick={e=>{e.stopPropagation(); navigate({kind:'unit',id,date:day});}}>
-                                      {unit.shortLabel}
+                                      {state?.currentName}
                                     </button>;
                                   })}
                                 </div>
@@ -1201,7 +1202,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </div>
               {unitListOpen && (
               <div className="unit-selector-row collapsible-scroll">
-                {worldState.units.map((u) => {
+                {worldState.units.filter(u=>u.unit.activeFrom<=worldState.date).map((u) => {
                   const sym = u.unit.commandGroup
                     ? COMMAND_SYMBOL_GLYPH[u.unit.commandGroup.symbol]
                     : '';
@@ -1212,10 +1213,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       className={`cat-chip ${selectedUnit?.unit.id === u.unit.id ? 'active' : ''}`}
                       style={{ opacity: u.active ? 1 : 0.52 }}
                       onClick={() => navigate({kind:"unit",id:u.unit.id,date:u.active ? worldState.date : u.unit.activeFrom})}
-                      title={`活跃期：${u.unit.activeFrom} ~ ${u.unit.activeUntil}`}
+                      title={u.currentFullName}
                     >
                       {sym ? `${sym} ` : ''}
-                      {u.unit.shortLabel}
+                      {u.currentName}
                     </button>
                   );
                 })}
@@ -1262,7 +1263,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <div className="lifecycle-line">
                   <span>
                     活跃周期：<code>{selectedUnit.unit.activeFrom}</code> ~{' '}
-                    <code>{selectedUnit.unit.activeUntil}</code>
+                    <code>{selectedUnit.unit.activeUntil<=worldState.date?selectedUnit.unit.activeUntil:'当前'}</code>
                   </span>
                   <span style={{ color: selectedUnit.active ? '#7dd3a8' : '#f08a7e', fontWeight: 700 }}>
                     {selectedUnit.active ? '● 当前活跃' : '○ 非活跃期'}
@@ -1318,7 +1319,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         身份变化：{selectedUnit.currentTransitionNote}
                       </div>
                     )}
-                    {selectedUnit.unit.resolvedAt && (
+                    {selectedUnit.unit.resolvedAt && selectedUnit.unit.resolvedAt<=worldState.date && (
                       <div style={{ fontSize: 8.5, color: '#8fa0b5', marginTop: 2 }}>
                         结局日期：{selectedUnit.unit.resolvedAt}（地图淡出至 {selectedUnit.unit.activeUntil ?? '—'}）
                       </div>
@@ -1331,7 +1332,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       style={{ fontSize: 12.5, color: '#7dd3a8', cursor: 'pointer' }}
                       onClick={() => selectedUnit.currentRegionId && onSelectRegion(selectedUnit.currentRegionId)}
                     >
-                      {unitRegionName}
+                      {unitRegionName?.split(/(?=（)/).map((part,i)=><span key={i} style={{whiteSpace:'nowrap'}}>{part}</span>)}
                       {selectedUnit.moving ? '（机动）' : ''}
                     </div>
                     {selectedUnit.unit.initialRegionId !== selectedUnit.currentRegionId && (
@@ -1346,7 +1347,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                 <div className="unit-meta-block">
                   {selectedUnit.actionTrail && <p className="event-period">
-                    {selectedUnit.actionTrail.label ?? '行军'}{selectedUnit.actionTrail.targets.map(id=>worldState.units.find(u=>u.unit.id===id)?.unit.shortLabel).join('、')}
+                    {selectedUnit.actionTrail.label ?? '行军'}{selectedUnit.actionTrail.targets.map(id=>worldState.units.find(u=>u.unit.id===id)?.currentName).join('、')}
                     · 主力方向示意，途中位置按日期估算。
                     {selectedUnit.actionTrail.milestones.length ? "节点日期与行动有出处，坐标为示意。" : "本段暂未标注逐点出处。"}
                   </p>}
@@ -1378,7 +1379,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       {selectedUnit.unit.equipment}
                     </div>
                   )}
-                  {selectedUnit.unit.historicalNote && (
+                  {selectedUnit.unit.activeUntil<=worldState.date && selectedUnit.unit.historicalNote && (
                     <div style={{ color: '#b7c2d0', marginTop: 2 }}>
                       {selectedUnit.unit.historicalNote}
                     </div>
@@ -1409,8 +1410,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                 <SourcesBlock
                   confidence={selectedUnit.unit.confidence}
-                  confidenceNote={selectedUnit.unit.confidenceNote}
-                  sources={selectedUnit.unit.sources}
+                  confidenceNote={selectedUnit.unit.activeUntil<=worldState.date ? selectedUnit.unit.confidenceNote : undefined}
+                  sources={selectedUnit.unit.activeUntil<=worldState.date || !selectedUnit.unit.resolvedAt && !selectedUnit.unit.factionTransitions?.length ? selectedUnit.unit.sources : []}
                 />
               </section>
             )}

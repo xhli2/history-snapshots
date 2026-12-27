@@ -79,5 +79,145 @@
         "label": "主力进入大别山区"
       }
     ]
+  },
+  "evt_1948_huaihai_stub": {
+    "title": "淮海战役",
+    "background": "徐州处在津浦、陇海两条铁路的交会处。沿线城镇关系到兵力调动和补给。",
+    "objectives": "华东野战军和中原野战军寻求分割对手，徐州方面需要维持各兵团之间的联系。",
+    "impact": "徐州一带的战局改变了长江以北的军事态势。",
+    "limit": "合围弧段表示方向，各部实际兵力须结合战斗序列的统计口径阅读。",
+    "relations": [
+      {
+        "target": "evt_1947_dabieshan_leap",
+        "unlock": "1948-11-06",
+        "kind": "背景",
+        "note": "沿主力行程回看中原战场的形成。"
+      },
+      {
+        "target": "evt_1948_gold_yuan_reform",
+        "unlock": "1948-11-06",
+        "kind": "同期背景",
+        "note": "查看当时城市经济与物价政策。"
+      },
+      {
+        "target": "evt_1949_crossing",
+        "unlock": "1949-04-20",
+        "kind": "后续",
+        "note": "沿津浦线向南，对照长江两岸的行动。"
+      }
+    ],
+    "turns": [
+      {
+        "date": "1948-11-16",
+        "region": "suxian",
+        "label": "宿县交通切断",
+        "priority": 1
+      },
+      {
+        "date": "1948-12-15",
+        "region": "shuangduiji",
+        "label": "双堆集战斗结束",
+        "priority": 2
+      },
+      {
+        "date": "1949-01-10",
+        "region": "chenguanzhuang",
+        "label": "陈官庄战斗结束",
+        "priority": 3
+      }
+    ]
+  },
+  "evt_1948_liaoshen": {
+    "title": "辽沈战役",
+    "background": "北宁线连接东北与华北。锦州一带的交通决定关内外兵力如何往来。",
+    "objectives": "东北野战军试图切断通道，守军需要维持据点间的联系。",
+    "impact": "东北战局结束后，东北野战军可以转向关内。",
+    "limit": "城点易手与外围作战分别记录，不能将城点日期当作整个地区的结束日期。",
+    "relations": [
+      {
+        "target": "evt_1948_pingjin",
+        "unlock": "1948-11-29",
+        "kind": "承接",
+        "note": "追踪东北野战军入关以后的行动。"
+      }
+    ],
+    "turns": [
+      {
+        "date": "1948-10-15",
+        "region": "jinzhou",
+        "label": "锦州易手",
+        "priority": 1
+      },
+      {
+        "date": "1948-11-02",
+        "region": "shenyang",
+        "label": "沈阳易手",
+        "priority": 2
+      }
+    ]
+  },
+  "evt_1948_pingjin": {
+    "title": "平津战役",
+    "background": "北平、天津和张家口之间有铁路相连，向东还有通往海港的通道。",
+    "objectives": "解放军力图分隔沿线守军，守军面临集中防守或转移的选择。",
+    "impact": "天津攻坚和北平和平交接使两座城市通过不同途径完成控制权转换。",
+    "limit": "协议达成和实际接管分日记录。",
+    "relations": [
+      {
+        "target": "evt_1948_liaoshen",
+        "unlock": "1948-11-29",
+        "kind": "背景",
+        "note": "回看入关前东北战场的态势。"
+      }
+    ],
+    "turns": [
+      {
+        "date": "1949-01-15",
+        "region": "tianjin",
+        "label": "天津战斗结束",
+        "priority": 1
+      },
+      {
+        "date": "1949-01-31",
+        "region": "beiping",
+        "label": "北平和平交接",
+        "priority": 2
+      }
+    ]
+  },
+  "evt_1949_crossing": {
+    "title": "渡江战役",
+    "background": "长江横贯东西，渡口、江防和南岸交通线影响部队能否继续推进。",
+    "objectives": "进攻部队需要建立渡江通道，守军依托长江组织江防。",
+    "impact": "部队在南岸展开，南京、武汉和上海先后易手。",
+    "limit": "渡口表示行动江段，不能将涟漪理解为精确航线或各船同时出发。",
+    "relations": [
+      {
+        "target": "evt_1948_huaihai_stub",
+        "unlock": "1949-04-20",
+        "kind": "背景",
+        "note": "对照徐州至长江北岸的战场变化。"
+      },
+      {
+        "target": "evt_1948_pingjin",
+        "unlock": "1949-04-20",
+        "kind": "对照",
+        "note": "比较天津攻坚和北平交接。"
+      }
+    ],
+    "turns": [
+      {
+        "date": "1949-04-23",
+        "region": "nanjing",
+        "label": "南京易手",
+        "priority": 1
+      },
+      {
+        "date": "1949-05-27",
+        "region": "shanghai",
+        "label": "上海易手",
+        "priority": 2
+      }
+    ]
   }
 }

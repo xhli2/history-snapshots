@@ -484,7 +484,7 @@ export const App: React.FC = () => {
             guideCampaignId={guideCampaignId}
             person={person}
             destination={destination}
-            navigate={navigate}
+            navigate={dest=>navigate(dest,dest.kind==='event')}
             activeTab={inspectorTab}
             onChangeTab={setInspectorTab}
             worldState={worldState}
@@ -516,7 +516,12 @@ export const App: React.FC = () => {
         startDate={TIMELINE_START}
         endDate={TIMELINE_END}
         currentDate={currentDate}
+        onMilestone={event=>navigate({kind:'event',id:event.id,date:event.date},true)}
         onChangeDate={(date) => {
+          if (focusedCampaign && (date<focusedCampaign.date || date>(focusedCampaign.endDate??focusedCampaign.date))) {
+            navigate({kind:'date',id:'',date});
+            return;
+          }
           if (guided && (date < stops[0].date || date > stops[stops.length-1].date)) handleExitCampaign();
           setIsPlaying(false);
           resetDayFraction();

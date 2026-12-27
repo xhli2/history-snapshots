@@ -1038,8 +1038,15 @@
   },
   {
     "id": "hu_huaihai_jiawang_defection",
-    "shortLabel": "贾汪起义",
-    "fullName": "何基沣·张克侠部阵前起义（第3绥靖区）",
+    "shortLabel": "贾汪守军",
+    "fullName": "第3绥靖区何基沣、张克侠部",
+    "nameTransitions": [
+      {
+        "date": "1948-11-08",
+        "name": "贾汪起义",
+        "fullName": "何基沣·张克侠部阵前起义（第3绥靖区）"
+      }
+    ],
     "factionId": "kmt",
     "initialRegionId": "xuzhou",
     "initialTroopsWan": 2.3,
@@ -1423,8 +1430,15 @@
   },
   {
     "id": "ls_cc_kmt_60",
-    "shortLabel": "第60军(起义)",
-    "fullName": "国民党军第60军（曾泽生部，起义后编为第50军）",
+    "shortLabel": "第60军",
+    "fullName": "国民党军第60军（曾泽生部）",
+    "nameTransitions": [
+      {
+        "date": "1948-10-17",
+        "name": "第60军(起义)",
+        "fullName": "国民党军第60军（曾泽生部，起义后编为第50军）"
+      }
+    ],
     "factionId": "kmt",
     "initialRegionId": "changchun",
     "initialTroopsWan": null,
@@ -1484,8 +1498,15 @@
   },
   {
     "id": "ls_cc_kmt_new7",
-    "shortLabel": "新7军(投诚)",
+    "shortLabel": "新7军",
     "fullName": "国民党军新编第7军（李鸿部）",
+    "nameTransitions": [
+      {
+        "date": "1948-10-19",
+        "name": "新7军(投诚)",
+        "fullName": "国民党军新编第7军（李鸿部）"
+      }
+    ],
     "factionId": "kmt",
     "initialRegionId": "changchun",
     "initialTroopsWan": null,
@@ -3452,8 +3473,15 @@
   },
   {
     "id": "jn_wuhuawen_defection",
-    "shortLabel": "吴化文起义",
-    "fullName": "整编第96军军长吴化文部阵前起义",
+    "shortLabel": "吴化文部",
+    "fullName": "整编第96军吴化文部",
+    "nameTransitions": [
+      {
+        "date": "1948-09-19",
+        "name": "吴化文起义",
+        "fullName": "整编第96军军长吴化文部阵前起义"
+      }
+    ],
     "factionId": "kmt",
     "initialRegionId": "jinan",
     "initialTroopsWan": 2,
@@ -4155,8 +4183,15 @@
   },
   {
     "id": "kmt_xinjiang_peace",
-    "shortLabel": "新疆起义部队",
-    "fullName": "新疆国民党驻军（陶峙岳/包尔汉和平起义）",
+    "shortLabel": "新疆驻军",
+    "fullName": "新疆国民党驻军",
+    "nameTransitions": [
+      {
+        "date": "1949-09-25",
+        "name": "新疆起义部队",
+        "fullName": "新疆国民党驻军（陶峙岳/包尔汉和平起义）"
+      }
+    ],
     "factionId": "kmt",
     "initialRegionId": "dihua",
     "initialTroopsWan": 7,
@@ -4453,8 +4488,15 @@
   },
   {
     "id": "cs_kmt_defection",
-    "shortLabel": "长沙起义部队",
-    "fullName": "长沙绥靖公署/第1兵团（程潜、陈明仁起义）",
+    "shortLabel": "长沙守军",
+    "fullName": "长沙绥靖公署及第1兵团",
+    "nameTransitions": [
+      {
+        "date": "1949-08-04",
+        "name": "长沙起义部队",
+        "fullName": "长沙绥靖公署/第1兵团（程潜、陈明仁起义）"
+      }
+    ],
     "factionId": "kmt",
     "initialRegionId": "changsha",
     "initialTroopsWan": 7,
@@ -4744,8 +4786,15 @@
   },
   {
     "id": "km_kmt_luhan",
-    "shortLabel": "卢汉起义部队",
-    "fullName": "卢汉起义部队（云南地方军政力量）",
+    "shortLabel": "卢汉部",
+    "fullName": "云南地方军政力量",
+    "nameTransitions": [
+      {
+        "date": "1949-12-09",
+        "name": "卢汉起义部队",
+        "fullName": "卢汉起义部队（云南地方军政力量）"
+      }
+    ],
     "factionId": "kmt",
     "initialRegionId": "kunming",
     "initialTroopsWan": 4,
@@ -5397,8 +5446,15 @@
   },
   {
     "id": "sh_kmt_disarmed",
-    "shortLabel": "上海缴械守军",
-    "fullName": "国民党军上海放下武器接受改编守军",
+    "shortLabel": "上海守军",
+    "fullName": "国民党军上海守军",
+    "nameTransitions": [
+      {
+        "date": "1949-05-27",
+        "name": "上海缴械守军",
+        "fullName": "国民党军上海放下武器接受改编守军"
+      }
+    ],
     "factionId": "kmt",
     "initialRegionId": "shanghai",
     "initialTroopsWan": null,

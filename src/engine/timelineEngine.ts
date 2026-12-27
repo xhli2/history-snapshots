@@ -331,7 +331,7 @@ export function computeWorldState(
                 pathPoints = [pA, pB];
               }
             }
-            mission = t < 0.7 ? (a.mission ?? mission) : (b.mission ?? a.mission ?? mission);
+            mission = a.mission ?? sortedKf.filter(k=>k.date<=targetDate && k.mission).pop()?.mission;
             encircled = Boolean(t < 1 ? a.encircled : b.encircled);
             transferMode = a.transferMode ?? b.transferMode;
             if (typeof a.spotted === 'boolean') spotted = a.spotted;
@@ -414,8 +414,8 @@ export function computeWorldState(
       locationType === 'city'
         ? nearestName
         : locationType === 'nearby'
-        ? `${nearestName}附近（约${distKmRounded} km）`
-        : `野外机动（距${nearestName}约${distKmRounded} km）`;
+        ? `${nearestName}附近（约${distKmRounded}\u00a0km）`
+        : `野外机动（距${nearestName}约${distKmRounded}\u00a0km）`;
     // Straight legs already have their reached keyframes. Never append an unreached endpoint.
     if (pathPoints && pathPoints.length > 1 && moving && (transferMode === 'rail' || transferMode === 'air' || transferMode === 'sea')) {
       const travelled: Point[] = [];

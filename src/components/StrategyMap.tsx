@@ -1083,7 +1083,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               {voronoiCells.map((cell) => {
                 const rs = worldState.regions[cell.id];
                 if (!rs || !cell.pathD) return null;
-                const changed=compareBase?.[cell.id] && compareBase[cell.id].surfaceOwner!==rs.surfaceOwner;
+
                 const faction = factionMap.get(rs.surfaceOwner);
                 const fill =
                   rs.surfaceOwner === 'neutral'
@@ -1094,11 +1094,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     key={cell.id}
                     d={cell.pathD}
                     fill={fill}
-                    stroke={changed?"#ffda44":"rgba(60,52,40,0.12)"}
-                    strokeWidth={(changed?3:0.7) / Math.sqrt(zoom)}
+                    stroke="rgba(60,52,40,0.12)"
+                    strokeWidth={0.7 / Math.sqrt(zoom)}
                   />
                 );
               })}
+              {compareBase && voronoiCells.filter(c=>c.pathD && compareBase[c.id]?.surfaceOwner!==worldState.regions[c.id]?.surfaceOwner).map(c=>
+                <g key={c.id} fill="none" strokeLinejoin="round" pointerEvents="none">
+                  <path d={c.pathD} stroke="#553910" strokeWidth={6} vectorEffect="non-scaling-stroke"/>
+                  <path d={c.pathD} stroke="#ffda44" strokeWidth={3.5} vectorEffect="non-scaling-stroke"/>
+                </g>)}
             </g>
           )}
 
@@ -1776,7 +1781,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               const selected = selectedUnitId === u.unit.id || hoveredUnitId === u.unit.id;
               return <g key={u.unit.id} data-action={trail.kind} data-unit={u.unit.id} opacity={secondary ? .28 : 1}
                 onClick={e=>{e.stopPropagation();onSelectUnit(u.unit.id)}} cursor="pointer">
-                <title>{u.unit.shortLabel} · {trail.label ?? movement.label}（示意）</title>
+                <title>{u.currentName} · {trail.label ?? movement.label}（示意）</title>
                 <polyline points={points} fill="none" stroke="transparent" strokeWidth={9/zoom}/>
                 <polyline points={points} fill="none" stroke="#fff4ce" opacity=".85" strokeWidth={4*labelScale}/>
                 {past.length>1 && <polyline data-leg="past" points={past.map(p=>p.x+','+p.y).join(' ')} fill="none" stroke={color}
@@ -2457,7 +2462,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           )}
 
           {compareBase && visibleRegions.filter(r=>compareBase[r.region.id]?.pointOwner!==r.pointOwner).map(r=>
-            <circle key={r.region.id} cx={r.x} cy={r.y} r={10*labelScale} stroke="#ffd544" strokeWidth={3*labelScale} fill="none"/>)}
+            <g key={r.region.id} fill="none"><circle cx={r.x} cy={r.y} r={11*labelScale} stroke="#533514" strokeWidth={6*labelScale}/><circle cx={r.x} cy={r.y} r={11*labelScale} stroke="#ffdf55" strokeWidth={3.6*labelScale}/></g>)}
           {layers.military && pulse && turnPoint && <g key={pulse.eventId+pulse.date} pointerEvents="none"
             transform={`translate(${turnPoint.x} ${turnPoint.y}) scale(${labelScale})`} data-turn={pulse.date}>
             <circle className="turn-pulse" r="14" fill="none" stroke="#ffdf73" strokeWidth="3"/>
@@ -2611,7 +2616,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {localBattle.eventId === 'evt_1949_kinmen'
             ? <span>金门 · 第十兵团一部参战，图示不标精确航路</span>
             : detail === '战术' && localBattle.actors && <span>{localBattle.actors.length
-              ? '行动关联 · ' + localBattle.actors.map(id=>unitById.get(id)?.unit.shortLabel).filter(Boolean).slice(0,3).join('、')
+              ? '行动关联 · ' + localBattle.actors.map(id=>unitById.get(id)?.currentName).filter(Boolean).slice(0,3).join('、')
               : '仅标行动地点，未定位参战分队'}</span>}
         </>}
         {layers.military && mapBattles.some(b=>b.kind==='engage') && <span>相向折线 · 交战</span>}

@@ -417,6 +417,12 @@ try {
     const snapshots = stops.map(s=>frameAt(s.date))
     for (let i=stops.length-1;i>=0;i--) assert.deepEqual(frameAt(stops[i].date),snapshots[i],stops[i].date)
   }
+  const defector='hu_huaihai_jiawang_defection'
+  for (const day of ['1948-11-06','1948-11-07','1948-11-08','1948-11-06']) {
+    const u=unit(day,defector)
+    assert.equal(/起义/.test(u.currentName),day>='1948-11-08')
+    if(day<'1948-11-08') assert.doesNotMatch(u.currentFullName+u.mission,/起义/)
+  }
   const visited = new Set()
   for (let d = start; d < end;) {
     const next = index.next(d, addDays(d,8))

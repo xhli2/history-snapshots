@@ -6,6 +6,7 @@ interface TimelineBarProps {
   startDate: string;
   endDate: string;
   currentDate: string;
+  onMilestone:(event:HistoricalEvent)=>void;
   onChangeDate: (date: string) => void;
   isPlaying: boolean;
   onTogglePlay: () => void;
@@ -91,7 +92,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
   startDate,
   endDate,
   currentDate,
-  onChangeDate,
+  onChangeDate,onMilestone,
   isPlaying,
   onTogglePlay,
   speed,
@@ -257,7 +258,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
                 type="button"
                 className={`milestone-pin ${matchesFilter ? 'pin-match' : 'pin-dim'}`}
                 style={{ left: `clamp(32px, ${pct}%, calc(100% - 32px))`, zIndex: CORE_MILESTONE_IDS.has(m.id) ? 3 : 2 }}
-                onClick={() => onChangeDate(m.date)}
+                onClick={() => onMilestone(m)}
                 title={`${m.date} · ${m.title}`}
               >
                 {m.milestoneLabel || m.title}
@@ -283,7 +284,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
                   opacity: matchesFilter ? 0.85 : 0.35,
                   zIndex: 1,
                 }}
-                onClick={() => onChangeDate(m.date)}
+                onClick={() => onMilestone(m)}
                 title={`${m.date} · ${m.title}`}
               />
             );

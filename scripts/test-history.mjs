@@ -173,6 +173,11 @@ try {
   assert.equal(island('1950-05-20','evt_1950_zhoushan'),undefined)
   assert.equal(lookup('古宁头',start)[0].date,'1949-10-24')
   // The two records share a route, not two simultaneously active counters.
+  for(const m of JSON.parse((await import('node:fs')).readFileSync('src/data/routeEvidence.json','utf8'))) {
+    const reached = date=>unit(date,m.unitId)?.actionTrail?.milestones.some(p=>p.unitId===m.unitId && p.date===m.date) ?? false
+    assert.ok(reached(m.date),m.label)
+    assert.equal(reached(addDays(m.date,-1)),false,m.label)
+  }
   const milestones = d => unit(d,'unit_liu_deng').actionTrail.milestones.map(m=>m.date)
   assert.deepEqual(milestones('1947-08-27'),['1947-06-30','1947-08-07','1947-08-27'])
   assert.deepEqual(milestones('1947-08-06'),['1947-06-30'])

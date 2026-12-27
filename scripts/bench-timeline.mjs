@@ -8,7 +8,9 @@ try {
   const {computeWorldState}=await server.ssrLoadModule('/src/engine/timelineEngine.ts')
   const dates=['1947-05-15','1947-08-27','1948-10-15','1948-11-16','1948-12-12','1949-01-15','1949-04-21','1949-10-20']
   const frames=[...dates,...dates.slice().reverse()].flatMap(date=>[0,.25,.5,.9].map(frac=>[date,frac]))
-  const compute=([date,frac])=>computeWorldState(date,dataset,TIMELINE_START,undefined,frac)
+  const start=process.argv.includes('--long-span')?'1840-01-01':TIMELINE_START
+  console.log('基准起点',start,'，事件与采样日期不变')
+  const compute=([date,frac])=>computeWorldState(date,dataset,start,undefined,frac)
   const hash=createHash('sha256')
   for(const frame of frames) hash.update(JSON.stringify(compute(frame)))
   const samples=[]

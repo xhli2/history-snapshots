@@ -902,7 +902,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                             const bound = [...new Set([...(st.unitIds ?? []), ...(st.targetUnitIds ?? []),
                               ...(st.arcSegments ?? []).map(a=>a.unitId),
                               ...ordersOfBattle.filter(o=>o.eventId===evt.id && o.stageId===st.id && o.formationUnitId).map(o=>o.formationUnitId!),
-                            ])];
+                            ])].filter(id=>worldState.units.some(({unit})=>unit.id===id && (!unit.activeFrom || unit.activeFrom<=worldState.date)));
                             const isStageLit = bound.length > 0 && highlightedUnitIds && bound.every((id) => highlightedUnitIds.includes(id)) && highlightedUnitIds.length === bound.length;
                             return (
                             <div
@@ -936,7 +936,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                   {st.date}
                                 </span>
                               </div>
-                              {!ongoing && <div className="stage-summary">{st.summary}</div>}
+                              {!ongoing && (worldState.date>(st.endDate??st.date)
+                                ? <details className="stage-summary" onClick={e=>e.stopPropagation()}>
+                                    <summary>已结束 · 回顾本阶段</summary>{st.summary}
+                                  </details>
+                                : <div className="stage-summary">{st.summary}</div>)}
                               {bound.length > 0 && (isStageLit || (worldState.date>=st.date && worldState.date<=(st.endDate ?? evt.endDate ?? st.date))) && (
                                 <div className="stage-records">
                                   {bound.map(id=>{

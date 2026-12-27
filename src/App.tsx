@@ -25,7 +25,22 @@ import { InspectorPanel } from './components/InspectorPanel';
 const turningPoints=Object.entries(stories).flatMap(([eventId,s])=>s.turns.map(t=>({...t,eventId})));
 const playback = buildPlaybackIndex(dataset.events, dataset.units);
 
+// Draft frames update only the map. The inspector, URL and reading progress
+// share a single committed date until the pointer is released.
+const PreviewMap = React.forwardRef<(date:string|null)=>void,React.ComponentProps<typeof StrategyMap>>(
+  function PreviewMap(props,ref){
+    const [date,setDate]=useState<string|null>(null);
+    React.useImperativeHandle(ref,()=>value=>{
+      if(value===null) setDate(null);
+      else React.startTransition(()=>setDate(value));
+    },[]);
+    const frame=useMemo(()=>date ? computeWorldState(date,dataset,TIMELINE_START) : null,[date]);
+    return <StrategyMap {...props} worldState={frame??props.worldState}/>;
+  }
+);
+
 export const App: React.FC = () => {
+  const preview=useRef<((date:string|null)=>void)|null>(null);
   const [initial] = useState(() => {
     let saved = null;
     try { saved = localStorage.getItem(progressKey); } catch { /* Storage may be disabled. */ }
@@ -466,7 +481,7 @@ export const App: React.FC = () => {
       <div className="landscape-note">建议横屏查看地图，可收起右栏扩大视野。</div>
       {!guided && !isPlaying && !focusedCampaignId && <FirstVisit start={()=>startGuide('evt_1948_huaihai_stub')} />}
       <main className="app-main">
-        <StrategyMap compareBase={compareMode==='changes'?pair?.before.regions:undefined} pulse={!pair && pulse?.date===currentDate ? pulse.point : undefined} camera={camera} restoredCamera={restoredCamera}
+        <PreviewMap ref={preview} compareBase={compareMode==='changes'?pair?.before.regions:undefined} pulse={!pair && pulse?.date===currentDate ? pulse.point : undefined} camera={camera} restoredCamera={restoredCamera}
           guide={!pair && guided ? {date:currentDate,index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,
             onExit:handleExitCampaign, onStep:i=>{setIsPlaying(false); resetDayFraction(); setFollow(true); setCurrentDate(stops[i].date);}
           } : null}
@@ -537,7 +552,7 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      <TimelineBar
+      <TimelineBar onPause={()=>setIsPlaying(false)} onPreview={date=>preview.current?.(date)}
         startDate={TIMELINE_START}
         endDate={TIMELINE_END}
         currentDate={currentDate}

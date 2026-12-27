@@ -25,6 +25,8 @@ import {
   type ProjectionConfig,
 } from './geoProjection';
 
+import { chronological } from './chronology';
+
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 // Only cache immutable UTC values. Scrubbing still rebuilds every dated state.
@@ -276,7 +278,7 @@ export function computeWorldState(
 
     // Smooth multi-leg keyframe interpolation when scrubbing timeline
     if (u.keyframes && u.keyframes.length > 0) {
-      const sortedKf = [...u.keyframes].sort((a, b) => parseDateUTC(a.date) - parseDateUTC(b.date));
+      const sortedKf = chronological(u.keyframes);
       const firstMs = parseDateUTC(sortedKf[0].date);
       const lastMs = parseDateUTC(sortedKf[sortedKf.length - 1].date);
 
@@ -383,7 +385,7 @@ export function computeWorldState(
     let currentTransitionType: UnitState['currentTransitionType'] = undefined;
     let currentTransitionNote: string | undefined = undefined;
     if (u.factionTransitions && u.factionTransitions.length > 0) {
-      const sortedFt = [...u.factionTransitions].sort((a, b) => parseDateUTC(a.date) - parseDateUTC(b.date));
+      const sortedFt = chronological(u.factionTransitions);
       for (const ft of sortedFt) {
         if (parseDateUTC(ft.date) <= targetMs) {
           currentFactionId = ft.factionId;
@@ -395,7 +397,7 @@ export function computeWorldState(
     let currentName = u.shortLabel;
     let currentFullName = u.fullName;
     if (u.nameTransitions && u.nameTransitions.length > 0) {
-      const sortedNt = [...u.nameTransitions].sort((a, b) => parseDateUTC(a.date) - parseDateUTC(b.date));
+      const sortedNt = chronological(u.nameTransitions);
       for (const nt of sortedNt) {
         if (parseDateUTC(nt.date) <= targetMs) {
           currentName = nt.name;
@@ -498,16 +500,12 @@ export function computeWorldState(
   const activeStageBattles: ActiveStageBattle[] = [];
   const activeBlockadeLines: ActiveBlockadeLine[] = [];
 
-  const sortedEvents = [...data.events].sort((a, b) => {
-    const diff = parseDateUTC(a.date) - parseDateUTC(b.date);
-    return diff !== 0 ? diff : a.id.localeCompare(b.id);
-  });
+  const sortedEvents = chronological(data.events,(a,b)=>a.id.localeCompare(b.id));
 
   // A campaign can span independent changes in the same city.
   const pending: { date: string; delta: RegionDeltaPatch }[] = [];
   for (const evt of sortedEvents) {
-    const startMs = parseDateUTC(evt.date);
-    if (targetMs < startMs) continue;
+    if (evt.date > targetDate) break;
 
     appliedEventIds.push(evt.id);
     const hasEnded = targetDate > (evt.endDate ?? evt.date);

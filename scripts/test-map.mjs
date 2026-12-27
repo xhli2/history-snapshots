@@ -19,6 +19,9 @@ try{
    assert.equal(html.includes('60 万'),review===hh)
  }
  assert.match(strength(hh,'1949-01-10'),/1 ∶ 1\.3/)
+ const jinan=strength('evt_1948_jinan','1948-09-24')
+ assert.match(jinan,/战前估算/)
+ assert.doesNotMatch(jinan,/暂缺可靠统计|strength-estimate/)
  const ls=strength('evt_1948_liaoshen','1948-11-02')
  assert.match(ls,/103 万/)
  assert.doesNotMatch(ls,/以少胜多/)

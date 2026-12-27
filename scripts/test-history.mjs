@@ -91,6 +91,18 @@ try {
     assert.deepEqual(layout.place(anchor,15,6,[[0,0],[0,20]]),[0,20])
     assert.equal(layout.place(anchor,15,6,[[0,20]]),undefined)
   }
+  const bounded=labelSpace(1,{left:0,right:100,top:0,bottom:100})
+  assert.deepEqual(bounded.place({x:98,y:2},12,6,[[8,0],[-14,-10],[-14,10]]),[-14,10])
+  assert.equal(bounded.place({x:0,y:99},12,6,[[0,0],[14,5]]),undefined)
+  const {chronological}=await load('engine/chronology')
+  assert.equal(chronological(dataset.events),dataset.events)
+  for(const unit of dataset.units){
+    for(const rows of [unit.keyframes,unit.nameTransitions,unit.factionTransitions]){
+      if(rows) assert.equal(chronological(rows),rows)
+    }
+  }
+  const reverse=dataset.events.slice().reverse()
+  assert.deepEqual(chronological(reverse,(a,b)=>a.id.localeCompare(b.id)),dataset.events)
   // Compare the indexed layout against exhaustive checks across row boundaries.
   for (const scale of [.23,1,1.45]) {
     const space=labelSpace(scale), boxes=[]

@@ -41,6 +41,8 @@ const eventModules = import.meta.glob('./events/**/*.json', {
   eager: true,
 }) as Record<string, { default: HistoricalEvent[] } | HistoricalEvent[]>;
 
+import { prepare } from '../engine/chronology';
+
 function loadMergedEvents(): HistoricalEvent[] {
   const merged: HistoricalEvent[] = [];
   for (const mod of Object.values(eventModules)) {
@@ -49,22 +51,23 @@ function loadMergedEvents(): HistoricalEvent[] {
       merged.push(...list);
     }
   }
-  return merged.sort((a, b) => {
-    const dateDiff = a.date.localeCompare(b.date);
-    if (dateDiff !== 0) return dateDiff;
-    return a.id.localeCompare(b.id);
-  });
+  return prepare(merged,(a,b)=>a.id.localeCompare(b.id));
 }
 
 export const dataset: HistoryDataset = {
   factions: factionsJson as Faction[],
   regions: regionsJson as Region[],
-  units: unitsJson as MilitaryUnit[],
+  units: (unitsJson as MilitaryUnit[]).map(unit=>({
+    ...unit,
+    keyframes:unit.keyframes && prepare(unit.keyframes),
+    factionTransitions:unit.factionTransitions && prepare(unit.factionTransitions),
+    nameTransitions:unit.nameTransitions && prepare(unit.nameTransitions),
+  })),
   characters: charactersJson as CharacterDef[],
   railways: railwaysJson as RailwayLine[],
   terrain: terrainJson as TerrainData,
   events: loadMergedEvents(),
-  forceBalance: forceBalanceJson as ForceBalancePoint[],
+  forceBalance: prepare(forceBalanceJson as ForceBalancePoint[]),
   garrisons: garrisonsJson as GarrisonRecord[],
   hqTimelines: hqTimelinesJson as HqTimeline[],
   ordersOfBattle: ordersOfBattleJson as OrderOfBattleEntry[],

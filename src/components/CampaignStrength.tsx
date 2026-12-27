@@ -16,6 +16,10 @@ export function CampaignStrength({event, date, snapshots}: Props) {
   const red = record.cpc.engagedWan;
   const blue = record.kmt.engagedWan;
   if (!comparison || !red || !blue || confidence === 'disputed') {
+    const pre=snapshots.find(s=>s.eventId===event.id && s.phase==='pre');
+    if(pre?.cpc.engagedWan && pre.kmt.engagedWan){
+      return <small className="strength-note">战前估算 · {pre.strengthBasis} 详见兵力快照。</small>;
+    }
     return <small className="strength-note">双方兵力 · 暂缺可靠统计（同一口径）</small>;
   }
   const estimate = confidence === 'estimated';

@@ -1,3 +1,4 @@
+import { chronological } from '../engine/chronology';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { EventCategory, ForceBalancePoint, HistoricalEvent } from '../types/schema';
 import { addDays, daysBetween, parseDateUTC } from '../engine/timelineEngine';
@@ -7,6 +8,8 @@ interface TimelineBarProps {
   endDate: string;
   currentDate: string;
   onMilestone:(event:HistoricalEvent)=>void;
+  onPreview:(date:string|null)=>void;
+  onPause:()=>void;
   onChangeDate: (date: string) => void;
   isPlaying: boolean;
   onTogglePlay: () => void;
@@ -48,7 +51,7 @@ function interpolateForceBalance(
   if (!points || points.length === 0) {
     return { kmtWan: 0, cpcWan: 0, kmtPct: 50, cpcPct: 50 };
   }
-  const sorted = [...points].sort((a, b) => parseDateUTC(a.date) - parseDateUTC(b.date));
+  const sorted = chronological(points);
   const tMs = parseDateUTC(dateStr);
   const firstMs = parseDateUTC(sorted[0].date);
   const lastMs = parseDateUTC(sorted[sorted.length - 1].date);
@@ -88,11 +91,62 @@ function interpolateForceBalance(
   return { kmtWan, cpcWan, kmtPct, cpcPct, note };
 }
 
+type ScrubProps = Pick<TimelineBarProps,'startDate'|'onChangeDate'|'onPreview'|'onPause'> & {day:number; max:number};
+
+function Scrubber({startDate,onChangeDate,onPreview,onPause,day,max}:ScrubProps) {
+  const [draft,setDraft]=useState<number|null>(null);
+  const pointer=useRef<number|null>(null);
+  const pending=useRef<number|null>(null);
+  const next=useRef<number|null>(null);
+  const cancel=()=>{
+    if(next.current!==null) window.clearTimeout(next.current);
+    next.current=null;
+  };
+  useEffect(()=>cancel,[]);
+  function finish(commit:boolean){
+    if(pointer.current===null) return;
+    pointer.current=null;
+    cancel();
+    const value=pending.current;
+    pending.current=null;
+    setDraft(null);
+    onPreview(null);
+    if(commit && value!==null) onChangeDate(addDays(startDate,value));
+  }
+  const date=addDays(startDate,draft??day);
+  return <div className="scrub-track">
+    {draft!==null && <output>地图预览 · {date}</output>}
+    <input type="range" className="scrubber-input" min={0} max={max}
+      value={draft??day} aria-label="历史时间轴滑块" aria-valuetext={date}
+      onPointerDown={e=>{
+        if(e.button!==0 || pointer.current!==null) return;
+        pointer.current=e.pointerId;
+        if(e.currentTarget.hasPointerCapture(e.pointerId)===false && e.isTrusted)
+          e.currentTarget.setPointerCapture(e.pointerId);
+        onPause();
+      }}
+      onChange={e=>{
+        const value=Number(e.target.value);
+        if(pointer.current===null) {onChangeDate(addDays(startDate,value));return;}
+        pending.current=value;
+        setDraft(value);
+        if(next.current===null) next.current=window.setTimeout(()=>{
+          next.current=null;
+          if(pending.current!==null) onPreview(addDays(startDate,pending.current));
+        },80);
+      }}
+      onPointerUp={e=>{if(pointer.current===e.pointerId) finish(true)}}
+      onPointerCancel={()=>finish(false)} onLostPointerCapture={()=>finish(true)}
+      onBlur={()=>finish(true)} onKeyDown={e=>{if(e.key==='Escape') finish(false)}}
+    />
+  </div>;
+}
+
 export const TimelineBar: React.FC<TimelineBarProps> = ({
   startDate,
   endDate,
   currentDate,
-  onChangeDate,onMilestone,
+  onChangeDate,onMilestone,onPreview,onPause,
   isPlaying,
   onTogglePlay,
   speed,
@@ -291,15 +345,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
           })}
         </div>
 
-        <input
-          type="range"
-          className="scrubber-input"
-          min={0}
-          max={totalDays}
-          value={currentDay}
-          onChange={(e) => onChangeDate(addDays(startDate, Number(e.target.value)))}
-          aria-label="历史时间轴滑块"
-        />
+        <Scrubber startDate={startDate} day={currentDay} max={totalDays} onPreview={onPreview} onPause={onPause} onChangeDate={onChangeDate}/>
 
         <div className="scrubber-ticks">
           <span>1945-08</span>

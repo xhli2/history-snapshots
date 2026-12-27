@@ -8,7 +8,7 @@ export function anchoredPan(pan: Point, anchor: Point, ratio: number): Point {
 }
 
 // All boxes use half extents in the unscaled label coordinate system.
-export function labelSpace(scale: number) {
+export function labelSpace(scale: number, bounds?: {left:number;right:number;top:number;bottom:number}) {
   // Only compare labels in overlapping horizontal strips. Keep the exact box
   // test so bin boundaries do not change placement or the one-pixel gutter.
   type Box = {x:number;y:number;w:number;h:number};
@@ -33,6 +33,7 @@ export function labelSpace(scale: number) {
     for (const offset of candidates) {
       const [dx, dy] = offset;
       const x = pt.x / scale + dx, y = pt.y / scale + dy;
+      if (bounds && (x-w<bounds.left || x+w>bounds.right || y-h<bounds.top || y+h>bounds.bottom)) continue;
       if (overlaps(x,y,w,h)) continue;
       reserve(pt, w, h, dx, dy);
       return offset;

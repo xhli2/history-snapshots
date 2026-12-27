@@ -1602,3 +1602,17 @@ select {
 .support-record strong,.support-record a {color:#a4ede4}
 .support-record p {margin:4px 0}
 .support-record button {display:block;margin-top:5px}
+
+.scrub-track {position:relative; display:flex; align-items:center;}
+.scrub-track output {position:absolute; left:50%; bottom:100%; transform:translateX(-50%); background:#17212c; color:#ffe5a0; padding:4px 8px; white-space:nowrap; pointer-events:none; z-index:5;}
+.scrub-track input {touch-action:none;}
+
+.stage-summary summary { cursor:pointer; color:#accbe6; }
+@media (min-width: 901px) {
+  .map-viewport .map-key {
+    position:static; flex:0 0 54px; width:100%; max-width:none;
+    display:flex; align-content:flex-start; align-items:center; gap:3px 14px;
+    flex-wrap:wrap; padding:6px 10px; box-sizing:border-box;
+    overflow:auto; scrollbar-gutter:stable; pointer-events:auto;
+  }
+}

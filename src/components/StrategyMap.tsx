@@ -4,7 +4,7 @@ import { supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMa
 import { SectorDiagram, sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
-import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
+import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -2366,6 +2366,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const pillText = sb.eliminatedNote ? `${sb.label} · ${sb.eliminatedNote}` : sb.label;
                 const pillW = Math.max(54, Math.round(pillText.length * 9.2 + 14));
                 const pill = battleOffsets.get(sb.id);
+                const glyph = sb.kind==='assault' ? assaultGlyph(sb.progress,zoom) : undefined;
                 const assaultArc = sb.kind==='assault' && visibleRegions.some(r=>
                   r.arcSegments?.length && r.encircledLabel && Math.hypot(sb.x-r.x,sb.y-r.y)<1);
                 return (
@@ -2417,10 +2418,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     })()
                     : isPeace && sb.actors ? (
                       <path d="M0 -11L11 0 0 11 -11 0Z" fill="none" stroke="#79561b" strokeWidth="1.7"/>
-                    ) : assaultArc ? null : sb.kind === 'assault' ? (
-                      <g fill="none" stroke="#ac3329" strokeWidth="2.5">
-                        <circle className="assault-phase" r={16-sb.progress*6} strokeDasharray="9 5"/>
-                        <path d="M-12 -4L-8 0 -12 4 M12 -4L8 0 12 4"/>
+                    ) : assaultArc ? null : glyph ? (
+                      <g data-phase="assault" fill="none" strokeDasharray={glyph.dash} transform="rotate(-90)">
+                        <circle r={glyph.r} stroke="#ffedce" strokeWidth="4.6"/>
+                        <circle r={glyph.r} stroke="#a32923" strokeWidth="2.8"/>
                       </g>
                     ) : <>
                     <circle
@@ -2620,7 +2621,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.military && visibleUnits.some(u=>u.actionTrail) && <span>虚线与箭头 · 已走方向，流动段 · 当前机动{visibleUnits.some(u=>u.actionTrail?.milestones.length && (zoom >= 1.45 || u.unit.id === selectedUnitId)) && "　◆ 有出处的行动节点"}</span>}
         {layers.military && detail === '全国' && !layers.allUnits && !layers.unitLabels && <span>放大至 145% 查看分队</span>}
         {layers.contact && <span>紫色虚线 · 推算接触线，非实测战线</span>}
-        {layers.military && assaults.length>0 && <span>红色围弧 · 城市攻坚</span>}
+        {layers.military && assaults.length>0 && <span>红色围弧 · 攻坚时段示意</span>}
         {layers.military && visibleRegions.some(r=>r.breakoutAngle!==undefined && r.encircledLabel) && <span>缺口外箭头 · 突围方向</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='pursuit') && <span>点划线 · 追击或追堵</span>}
         {layers.military && visibleUnits.some(u=>u.actionTrail?.kind==='withdraw') && <span>短虚线 · 撤出</span>}

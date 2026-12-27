@@ -284,7 +284,7 @@ try {
     assert.equal(civicLink(item,[]),undefined)
   }
   assert.equal(civicLink(politicalStep('1949-04-16'),state('1949-04-16').activeEvents),undefined)
-  const {mapPeriod,mapDetail,routeDirections,marchCues,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
+  const {assaultGlyph,mapPeriod,mapDetail,routeDirections,marchCues,blockingSymbols,guideFrame,movementStyles,focusUnitName} = await load('engine/mapLayout')
   assert.deepEqual([1,1.449,1.45,2.499,2.5,3.999,4,7.5].map(mapDetail),
     ['全国','全国','区域','区域','战区','战区','战术','战术'])
   for (const [date,arc] of [['1948-12-01','sdj_south_block'],['1948-10-12','ls_tashan_block']]) {
@@ -317,6 +317,18 @@ try {
   assert.deepEqual(marchCues(25,'pursuit'),[])
   assert.deepEqual(marchCues(104,'pursuit'),[0,76])
   assert.equal(marchCues(600,'withdraw').length,4)
+  const yangshan = day=>state('1947-07-'+day).activeStageBattles.find(b=>b.stageId==='stage_lxn_yangshan')
+  for(const z of [1,1.45,2.5,4]) {
+    const frames=Array.from({length:15},(_,i)=>assaultGlyph(yangshan(i+14).progress,z))
+    assert.ok(frames.every((f,i)=>!i || f.r<frames[i-1].r))
+    for(let i=14;i>=0;i--) {
+      const battle=yangshan(i+14)
+      assert.deepEqual(assaultGlyph(battle.progress,z),frames[i])
+      assert.equal(!!battle.eliminatedNote,i===14)
+    }
+  }
+  assert.equal(yangshan(13),undefined)
+  assert.equal(yangshan(29),undefined)
   const legs=[{x:0,y:0},{x:0,y:5},{x:-60,y:5}]
   assert.deepEqual(routeDirections(legs,1),[{x:-30,y:5,angle:180}])
   assert.deepEqual(routeDirections(legs,2),[])

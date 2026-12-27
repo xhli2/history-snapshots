@@ -41,6 +41,16 @@ export function labelSpace(scale: number) {
   return { reserve, place };
 }
 
+// Symbol size encodes elapsed stage time, never a measured siege perimeter.
+export function assaultGlyph(progress:number,zoom:number) {
+  const elapsed=Math.max(0,Math.min(1,progress));
+  const compact=zoom<2.5;
+  const r=(compact?12:17)-(compact?2:4)*elapsed;
+  const segment=2*Math.PI*r/(compact?3:4);
+  const ink=segment*(.45+.38*elapsed);
+  return {r,dash:ink+' '+(segment-ink)};
+}
+
 export function mapPeriod(start:string,end:string|undefined,today:string,monthly=false) {
   const first=monthly ? start.slice(0,7) : start;
   if (!end || end===start) return first;

@@ -35,6 +35,41 @@ try{
    factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,geoJson1947:chinaGeoJson1947,historicalProvinces,railways:dataset.railways,terrain:dataset.terrain,placeNameMode:'historical',
    layers:{policy,military:true,zones:true,transport:true,terrain:true,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
  }
+ const {GUIDES}=await server.ssrLoadModule('/src/engine/guide.ts')
+ const {shareURL,initialDestination}=await server.ssrLoadModule('/src/engine/navigation.ts')
+ const {mapDetail}=await server.ssrLoadModule('/src/engine/mapLayout.ts')
+ const {projectStory}=await server.ssrLoadModule('/src/engine/locks.mjs')
+ const {stories}=await server.ssrLoadModule('/src/components/Story.tsx')
+ const tiers=[[1,'全国'],[1.69,'区域'],[2.8,'战区'],[4.2,'战术']]
+ let frames=0
+ for(const {eventId,stops} of GUIDES){
+   const event=dataset.events.find(e=>e.id===eventId)
+   const story=stories[eventId]
+   assert.ok(event && story,eventId)
+   for(const [i,stop] of stops.entries()){
+     const {date}=stop
+     const dest={kind:'event',id:eventId,date,stop:i+1}
+     const url=new URL(shareURL('https://example.org/history-snapshots/',dest))
+     assert.deepEqual(initialDestination(url.search,null),dest)
+     const read=(review=false)=>projectStory(event,story,dataset.events,date,review)
+     const locked=read()
+     assert.equal(Boolean(locked.result),date>=event.endDate,eventId+date)
+     assert.ok(locked.turns.every(t=>t.date<=date))
+     assert.ok(locked.links.every(l=>l.date<=date && l.unlock<=date))
+     assert.ok(read(true).result)
+     assert.deepEqual(read(),locked)
+     for(const [scale,level] of tiers){
+       const html=draw(date,scale,true,eventId)
+       const label=level+' · '+Math.round(scale*100)+'%'
+       assert.equal(mapDetail(scale),level)
+       assert.ok(html.includes('map-camera-group') && html.includes('scale('+scale+')') && html.includes(label),eventId+date+label)
+       assert.doesNotMatch(html,/(?:NaN|Infinity)(?:px|[ ,)"])/)
+       frames++
+     }
+   }
+ }
+ assert.equal(frames,156)
+ console.log('六场导览 · 39 站链接与回顾重锁 · 156 个地图缩放场景通过')
  const west=draw('1948-11-06',2.8,true,null)
  assert.ok(west.includes('data-city-name="xining"') && west.includes('data-garrison="xining"'))
  assert.ok(!draw('1949-09-05',2.8,true,null).includes('data-garrison="xining"'))

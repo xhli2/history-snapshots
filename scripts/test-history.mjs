@@ -558,6 +558,29 @@ try {
     daysChecked++
   }
   console.log('逐日检查从属、标记时段、坐标与动画进度：'+daysChecked+' 天')
+  // Check the same active markers across sub-day samples and midnight.
+  let segments=0
+  for(const {stops} of GUIDES){
+    for(const {date} of stops){
+      const samples=[0,.25,.5,.75,.999].map(f=>computeWorldState(date,dataset,start,undefined,f))
+      samples.push(state(addDays(date,1)))
+      for(const [i,frame] of samples.entries()){
+        for(const u of frame.units.filter(u=>u.active)){
+          assert.ok(Number.isFinite(u.x)&&Number.isFinite(u.y),date+' '+u.unit.id)
+        }
+        if(!i) continue
+        for(const marker of frame.activeStageBattles){
+          const prior=samples[i-1].activeStageBattles.find(b=>b.id===marker.id)
+          if(!prior) continue
+          assert.ok(marker.progress>=prior.progress && marker.progress<=1,date+' '+marker.id)
+          if(i===5) assert.ok(marker.progress-prior.progress<.002,date+' 跨日跳帧 '+marker.id)
+          segments++
+        }
+      }
+    }
+  }
+  assert.ok(segments>0)
+  console.log('导览日内及跨日动画进度检查',segments,'段')
   // A seek back to the same fractional day must recover positions and progress.
   for (const {stops} of GUIDES) {
     const frameAt = date => {

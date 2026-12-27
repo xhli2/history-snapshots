@@ -43,6 +43,23 @@ for(const event of events) {
     children.length?'原阶段显示':event.patches.regionUpdates?.length?'城点变化':'事件资料'
   rows.push('| '+[event.date,escape(event.title),event.id,state,children.filter(st=>groups.has(event.id+'/'+st.id)).length+'/'+children.length,event.sources?.length??0].join(' | ')+' |')
 }
+const citations = read('src/data/routeEvidence.json')
+const routes = []
+const matched = new Set()
+for (const plan of plans) {
+  const event = events.find(e=>e.id===plan.eventId)
+  const stage = event.childStages?.find(s=>s.id===plan.stageId)
+  for (const a of plan.actions) {
+    if (!['march','pursuit','withdraw'].includes(a.template)) continue
+    const from = a.from ?? stage?.date ?? event.date
+    const to = a.to ?? stage?.endDate ?? event.endDate ?? from
+    const links = citations.filter(c=>a.units.includes(c.unitId) && c.date>=(a.trailFrom??from) && c.date<=to)
+    links.forEach(c=>matched.add(c))
+    routes.push('| '+[from+' 至 '+to,escape(event.title),label([a]),event.sources?.length??0,
+      links.map(c=>'['+c.date+' '+escape(c.label)+']('+c.url+')').join('、') || '待补节点出处'].join(' | ')+' |')
+  }
+}
+assert.equal(matched.size,citations.length,'有路线出处未对应行动时间与部队')
 const coveredEvents = new Set(plans.map(p=>p.eventId)).size
 const coveredStages = plans.filter(p=>p.stageId).length
 const summary = '共 '+events.length+' 个事件、'+stages.length+' 个阶段。'+coveredEvents+' 个事件接入至少一组模板，'+coveredStages+' 个阶段直接配置模板，其中 '+pointOnly.length+' 个阶段仅标地点。'
@@ -72,6 +89,9 @@ const report = [
   '## 待核清单','',
   '地点已知，暂无参战部队绑定，保留原标记类型：'+(pointOnly.join('、')||'无')+'。','',
   '已有战斗标记、尚未直接配置行动模板的阶段（'+uncovered.length+'）：'+(uncovered.join('、')||'无')+'。','',
+  '## 机动路线出处','',
+  '仅列本段部队与时间匹配的节点。转接路线的前段出处在前一行动下列出。事件来源数量不能证明沿途每日位置，箭头仅按示意坐标表示方向。','',
+  '| 行动时段 | 事件 | 模板 | 事件来源数 | 节点出处 |','| --- | --- | --- | --- | --- |',...routes,'',
   '## 事件','', '| 开始 | 事件 | ID | 显示方式 | 阶段覆盖 | 来源数 |','| --- | --- | --- | --- | --- | --- |',...rows,'',
   '## 阶段','', '| 开始 | 阶段 | ID | 直接配置 | 地点依据 | 行程线索 |','| --- | --- | --- | --- | --- | --- |',...stages,''
 ].join('\n')

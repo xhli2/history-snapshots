@@ -293,6 +293,8 @@ try {
   assert.deepEqual(routeDirections(legs,1),[{x:-30,y:5,angle:180}])
   assert.deepEqual(routeDirections(legs,2),[])
   assert.equal(routeDirections(legs,.08).length,2)
+  assert.equal(routeDirections(mainTrail('1947-08-27'),1.1).length,1)
+  assert.deepEqual(routeDirections([{x:0,y:0},{x:20,y:0},{x:30,y:0}],1),[])
   assert.equal(new Set(Object.values(movementStyles).map(m=>m.dash.join())).size,3)
   const suxianMain = unit('1948-11-16','hu_huaihai_zhongye')
   assert.equal(suxianMain.introLabelOpacity,0)

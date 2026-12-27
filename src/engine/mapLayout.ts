@@ -78,11 +78,18 @@ export function guideFrame(points:Point[], fallback:Point, center:Point, zoom:nu
 
 // One cue per long, completed leg. Keep clear of both endpoint counters.
 export function routeDirections(points:Point[], scale:number) {
-  return points.slice(1).flatMap((p,i)=>{
-    const a=points[i], dx=p.x-a.x, dy=p.y-a.y;
-    if (Math.hypot(dx,dy)<52*scale) return [];
-    return [{x:a.x+dx/2,y:a.y+dy/2,angle:Math.atan2(dy,dx)*180/Math.PI}];
-  });
+  const cues: (Point & {angle:number})[] = [];
+  let fallback, longest = 14*scale;
+  for (let i=1;i<points.length;i++) {
+    const a=points[i-1], p=points[i], dx=p.x-a.x, dy=p.y-a.y;
+    const length=Math.hypot(dx,dy);
+    const cue={x:a.x+dx/2,y:a.y+dy/2,angle:Math.atan2(dy,dx)*180/Math.PI};
+    if ([points[0],points[points.length-1],...cues].some(q=>Math.hypot(q.x-cue.x,q.y-cue.y)<23*scale)) continue;
+    if (length>=52*scale) cues.push(cue);
+    // A long march can consist entirely of short recorded legs.
+    else if (length>longest) { longest=length; fallback=cue; }
+  }
+  return cues.length || !fallback ? cues : [fallback];
 }
 
 export const movementStyles = {

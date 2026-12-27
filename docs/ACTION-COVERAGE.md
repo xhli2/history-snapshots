@@ -18,6 +18,25 @@
 
 已有战斗标记、尚未直接配置行动模板的阶段（52）：stage_sd_siege、stage_sd_win、stage_hd_uprising、stage_hd_win、stage_cc1、stage_cc_fall、stage_jl_fall、stage_dt_siege、stage_jn_battle、stage_dt_dayanghu、stage_zjk、stage_sb_fengshan、stage_sx_1、stage_sx_2、stage_sx_3、stage_sb_4、stage_lw_encircle、stage_ya_evacuate、stage_lxn_yangshan、stage_jd_laiyang、stage_ly_first、stage_ly_withdraw、stage_ly_retake、stage_jl_lib_1948、stage_wx_win、stage_yd_suiqi、stage_xf_win、stage_ls_changchun_liaoxi、stage_ls_shenyang、stage_pj_xinbaoan、stage_pj_zhangjiakou、stage_dj_chongming_baozhen、stage_dj_chongming_qiaozhen、stage_fm_infil、stage_fm_block、stage_fm_win、stage_nw_lanzhou、stage_cg_hengbao、stage_gz_lib、stage_sw_chuanqian、stage_gx_advance、stage_gx_pursuit、stage_km_def_fight、stage_km_def_end、stage_hn_haikou、stage_hn_end、stage_xc_win、stage_tb_talks、stage_tb_17、stage_tb_return、stage_tb_telegram、stage_tb_entry。
 
+## 机动路线出处
+
+仅列本段部队与时间匹配的节点。转接路线的前段出处在前一行动下列出。事件来源数量不能证明沿途每日位置，箭头仅按示意坐标表示方向。
+
+| 行动时段 | 事件 | 模板 | 事件来源数 | 节点出处 |
+| --- | --- | --- | --- | --- |
+| 1947-06-30 至 1947-07-28 | 鲁西南战役 | 机动 | 2 | [1947-06-30 强渡黄河](https://cpc.people.com.cn/GB/64162/64164/4416005.html) |
+| 1947-07-29 至 1947-08-27 | 千里跃进大别山 | 机动 | 5 | [1947-08-07 从鲁西南分三路南进](https://www.81.cn/js_208592/jdt_208593/16242129.html)、[1947-08-27 渡过淮河，进入大别山区](https://www.81.cn/js_208592/9890996.html) |
+| 1947-08-07 至 1947-08-27 | 千里跃进大别山 | 追击 | 5 | 待补节点出处 |
+| 1949-01-16 至 1949-01-17 | 平津战役 | 撤退 | 5 | 待补节点出处 |
+| 1948-11-12 至 1948-12-06 | 淮海战役 | 机动 | 6 | 待补节点出处 |
+| 1946-05-19 至 1946-05-19 | 二战四平（四平保卫战） | 撤退 | 1 | 待补节点出处 |
+| 1947-06-28 至 1947-06-30 | 三战四平（四平攻坚战） | 撤退 | 1 | 待补节点出处 |
+| 1947-03-19 至 1947-05-04 | 主动撤离延安与陕北转战 | 机动 | 3 | 待补节点出处 |
+| 1947-05-13 至 1947-05-15 | 孟良崮战役 | 机动 | 5 | [1947-05-15 抢占垛庄](https://www.81.cn/js_208592/10075081.html) |
+| 1946-06-26 至 1946-08-05 | 中原突围（全面内战爆发） | 机动 | 3 | 待补节点出处 |
+| 1946-07-09 至 1946-08-08 | 中原突围（全面内战爆发） | 追击 | 3 | 待补节点出处 |
+| 1947-08-22 至 1947-10-10 | 陈谢兵团挺进豫西与“品字形”战略反攻 | 机动 | 1 | 待补节点出处 |
+
 ## 事件
 
 | 开始 | 事件 | ID | 显示方式 | 阶段覆盖 | 来源数 |

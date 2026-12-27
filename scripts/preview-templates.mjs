@@ -42,7 +42,11 @@ for (const {eventId,stageId,actions} of plans) {
   console.log(key)
   for (const action of actions) {
     for (const name of Object.keys(action)) {
-      assert.ok(['template','unitAnchor','siteKind','from','to','label','review','units','targets','region','points','railway','previousUnit','trailFrom'].includes(name),'未知字段 '+name)
+      assert.ok(['template','context','unitAnchor','siteKind','from','to','label','review','units','targets','region','points','railway','previousUnit','trailFrom'].includes(name),'未知字段 '+name)
+    }
+    if (action.context) {
+      assert.ok(['march','pursuit','withdraw'].includes(action.template) && action.to &&
+        action.context.note?.trim() && new URL(action.context.url).protocol==='https:', '路线背景需注明来源和解锁日期')
     }
     if (action.unitAnchor!==undefined) {
       assert.ok(action.unitAnchor===true && ['sail','landing'].includes(action.template) &&

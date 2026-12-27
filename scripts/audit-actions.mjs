@@ -56,7 +56,7 @@ for (const plan of plans) {
     const links = citations.filter(c=>a.units.includes(c.unitId) && c.date>=(a.trailFrom??from) && c.date<=to)
     links.forEach(c=>matched.add(c))
     routes.push('| '+[from+' 至 '+to,escape(event.title),label([a]),event.sources?.length??0,
-      links.map(c=>'['+c.date+' '+escape(c.label)+']('+c.url+')').join('、') || '待补节点出处'].join(' | ')+' |')
+      links.map(c=>'['+c.date+' '+escape(c.label)+']('+c.url+')').join('、') || (a.context ? '[行动背景]('+a.context.url+') · 待补节点出处' : '待补节点出处')].join(' | ')+' |')
   }
 }
 assert.equal(matched.size,citations.length,'有路线出处未对应行动时间与部队')

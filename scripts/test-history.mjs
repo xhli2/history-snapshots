@@ -178,6 +178,12 @@ try {
     assert.ok(reached(m.date),m.label)
     assert.equal(reached(addDays(m.date,-1)),false,m.label)
   }
+  for(const [id,end] of [['unit_kmt_central','1947-08-27'],['hu_huaihai_kmt_li','1948-12-06'],['zy_kmt_north','1946-08-08']]) {
+    const trail=unit(end,id).actionTrail
+    assert.ok(trail.context.url.startsWith('https://'))
+    assert.deepEqual(trail.milestones,[])
+    assert.equal(unit(addDays(end,-1),id).actionTrail.context,undefined)
+  }
   const milestones = d => unit(d,'unit_liu_deng').actionTrail.milestones.map(m=>m.date)
   assert.deepEqual(milestones('1947-08-27'),['1947-06-30','1947-08-07','1947-08-27'])
   assert.deepEqual(milestones('1947-08-06'),['1947-06-30'])

@@ -369,6 +369,16 @@ try {
     daysChecked++
   }
   console.log('逐日检查从属、标记时段、坐标与动画进度：'+daysChecked+' 天')
+  // A seek back to the same fractional day must recover positions and progress.
+  for (const {stops} of GUIDES) {
+    const frameAt = date => {
+      const frame = computeWorldState(date,dataset,start,undefined,0.375)
+      return [frame.units.filter(u=>u.active).map(u=>[u.unit.id,u.x,u.y,u.currentFactionId]),
+        frame.activeStageBattles.map(b=>[b.id,b.progress,b.eliminatedNote])]
+    }
+    const snapshots = stops.map(s=>frameAt(s.date))
+    for (let i=stops.length-1;i>=0;i--) assert.deepEqual(frameAt(stops[i].date),snapshots[i],stops[i].date)
+  }
   const visited = new Set()
   for (let d = start; d < end;) {
     const next = index.next(d, addDays(d,8))

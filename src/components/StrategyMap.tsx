@@ -274,6 +274,22 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const [hoveredRailwayId, setHoveredRailwayId] = useState<string | null>(null);
   const [hoveredUnitId, setHoveredUnitId] = useState<string | null>(null);
   const [hoveredArc, setHoveredArc] = useState<EncirclementArcSegment | null>(null);
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const [bannerBox,setBannerBox] = useState<{x:number;y:number;w:number;h:number}>();
+  React.useLayoutEffect(()=>{
+    const banner=bannerRef.current, svg=mapSvg.current;
+    if (!banner || !svg) { setBannerBox(undefined); return; }
+    const measure=()=>{
+      const matrix=svg.getScreenCTM();
+      if (!matrix) return;
+      const rect=banner.getBoundingClientRect();
+      const center=new DOMPoint(rect.left+rect.width/2,rect.top+rect.height/2).matrixTransform(matrix.inverse());
+      setBannerBox({x:center.x,y:center.y,w:(rect.width/2+5)/matrix.a,h:(rect.height/2+5)/matrix.d});
+    };
+    const observer=new ResizeObserver(measure);
+    observer.observe(svg); observer.observe(banner); measure();
+    return ()=>observer.disconnect();
+  },[focusedCampaign?.id,!!guide]);
   const mapSvg = useRef<SVGSVGElement>(null);
   useEffect(() => {
     const svg = mapSvg.current;
@@ -719,8 +735,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
+  const { outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
     const { reserve, place } = labelSpace(labelScale);
+    if (bannerBox) reserve({x:cxView+(bannerBox.x-cxView-pan.x)/zoom,y:cyView+(bannerBox.y-cyView-pan.y)/zoom},
+      bannerBox.w/(zoom*labelScale),bannerBox.h/(zoom*labelScale));
     if (!compactMap && tactical && tactical.id !== collapsedSector) {
       const left = tactical.x > 2*cxView*0.58 ? 36 : 2*cxView-350;
       const top = Math.max(135,Math.min(2*cyView-300,tactical.y-155));
@@ -752,9 +770,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         }
       }
     }
+    const outcomeOffsets = new Map<string,number[]>();
     for (const u of counters) {
-      reserve(u, 14, 14);
-      if (u.inResolutionWindow && u.unit.outcomeLabel) reserve(u, Math.max(22, u.unit.outcomeLabel.length * 4), 8, 0, -19);
+      const radius=Math.max(15,Math.ceil(14*(u.strengthScale ?? 1))+3);
+      reserve(u,radius,radius);
+    }
+    for (const u of counters) {
+      if (!u.inResolutionWindow || !u.unit.outcomeLabel) continue;
+      const w=Math.max(23,u.unit.outcomeLabel.length*4+5);
+      const pos=place(u,w,9,[[0,-29],[0,29],[w+22,0],[-w-22,0],[w+22,-24],[-w-22,-24],[0,-46],[0,46], ...[39,52,65,78].flatMap(r=>Array.from({length:16},(_,i)=>[r*Math.cos(i*Math.PI/8),r*Math.sin(i*Math.PI/8)]))]);
+      if (pos) outcomeOffsets.set(u.unit.id,pos);
     }
     if (layers.military && zoom >= 1.8) for (const r of visibleRegions) {
       if (!r.encircledLabel || (r.encirclementStage ?? 2) < 2 || (overview && sectors.includes(r))) continue;
@@ -884,8 +909,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         if (offset) shortcutOffsets.set(camp.id,offset);
       }
     }
-    return { cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, compactMap, tactical, collapsedSector, pan, worldState.activeCrossings, projectedRailLines]);
+    return { outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, worldState.activeStageBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, compactMap, tactical, collapsedSector, pan, worldState.activeCrossings, projectedRailLines,bannerBox]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -1741,7 +1766,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 const isEliminating = Boolean(us.inResolutionWindow && us.unit.outcome === 'eliminated' && !isSurrendered && !isPeacefulTr);
                 const isRippleOutcome = Boolean(isUprising && us.inResolutionWindow);
                 const outcome = us.inResolutionWindow ? us.unit.outcomeLabel : undefined;
-                const badgeWidth = Math.max(44, (outcome?.length ?? 0) * 7 + 8);
+                const badgeWidth = Math.max(44, (outcome?.length ?? 0) * 8 + 8);
+                const badgePos=outcomeOffsets.get(us.unit.id);
                 const resP = us.resolutionProgress ?? 0;
                 const isEnclosedTarget =
                   !isEliminating &&
@@ -1966,8 +1992,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                         />
                       )}
 
-                      {outcome && (
-                        <g transform={`translate(0, ${-counterSize * 0.85 - 7})`} style={{ pointerEvents: 'none' }}>
+                      {outcome && badgePos && (
+                        <g transform={`translate(${badgePos.join(",")})`} style={{ pointerEvents: 'none' }}>
+                          <line x2={-badgePos[0]} y2={-badgePos[1]} stroke="#583329" strokeWidth={1} />
                           <rect
                             x={-badgeWidth / 2}
                             y={-6.5}
@@ -1983,7 +2010,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                             y={2}
                             textAnchor="middle"
                             fill={isRippleOutcome ? '#ffe082' : '#f1ede4'}
-                            fontSize="8"
+                            fontSize="9"
                             fontWeight="700"
                           >
                             {outcome}
@@ -2533,7 +2560,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
       {guide && <CampaignGuide {...guide} />}
       {focusedCampaign && !guide && (
-        <div className="campaign-focus-banner">
+        <div ref={bannerRef} className="campaign-focus-banner">
           <span>🎯 战区视角：{focusedCampaign.theaterLabel || focusedCampaign.title}</span>
           <button type="button" className="pixel-btn active" onClick={onExitCampaign}>
             返回全国视角

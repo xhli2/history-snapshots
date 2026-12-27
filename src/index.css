@@ -1537,3 +1537,6 @@ select {
 
 .stage-head { gap:5px; flex-wrap:wrap }
 .stage-head > span:last-child, .stage-head em { white-space:nowrap; flex-shrink:0 }
+
+.timeline-controls .stage-toast time {display:block;text-align:center;font:10px/15px monospace;white-space:nowrap}
+.timeline-bar .timeline-controls .stage-toast {padding-inline:2px !important;max-width:none !important}

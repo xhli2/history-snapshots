@@ -232,7 +232,7 @@
       "warModifier": 2
     },
     "importance": "capital",
-    "note": "华北政治文化中心，连接平绥、平汉、北宁线。1949年9月改名北京。",
+    "note": "华北政治文化中心，连接平绥、平汉、北宁线。",
     "confidence": "estimated",
     "confidenceNote": "华北驻军人数为教学估算；1949年9月改名北京，本图沿用北平历史地名。",
     "sources": [
@@ -244,8 +244,18 @@
         "title": "中国共产党大事记·1949年",
         "type": "chronicle",
         "url": "https://cpc.people.com.cn/GB/64162/64164/4416007.html"
+      },
+      {
+        "title": "1949年9月27日国都决议",
+        "url": "https://www.hmo.gov.cn/2026/08/21/ARTIgGB90K33hesApsVlrXNO260821.shtml",
+        "type": "reference"
       }
-    ]
+    ],
+    "rename": {
+      "date": "1949-09-27",
+      "short": "北京",
+      "full": "北京市"
+    }
   },
   {
     "id": "tianjin",
@@ -2068,9 +2078,9 @@
   {
     "id": "shijiazhuang",
     "name": "石家庄",
-    "historicalName": "石门市（石家庄）",
+    "historicalName": "石门市",
     "modernName": "河北省石家庄市",
-    "historicalShortName": "石家庄",
+    "historicalShortName": "石门",
     "modernShortName": "石家庄",
     "province": "河北",
     "historicalProvince": "河北省",
@@ -2111,8 +2121,18 @@
         "title": "解放战争史",
         "type": "monograph",
         "note": "石家庄战役（夺取大城市之创例）"
+      },
+      {
+        "title": "小灰楼旧址史料 · 1947年12月26日石门改名",
+        "url": "https://jrj.wuhan.gov.cn/ynzx_57/whhsh/202105/t20210528_1707261.shtml",
+        "type": "reference"
       }
-    ]
+    ],
+    "rename": {
+      "date": "1947-12-26",
+      "short": "石家庄",
+      "full": "石家庄市"
+    }
   },
   {
     "id": "rugao",

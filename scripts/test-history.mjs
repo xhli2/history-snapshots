@@ -134,6 +134,15 @@ try {
     assert.equal(formationParent(f,dataset.formations,addDays(f.validUntil,1)),undefined)
   }
   const state = date => computeWorldState(date, dataset, start)
+  for(const [id,day,before,after] of [
+    ['shijiazhuang','1947-12-26','石门','石家庄'],['beiping','1949-09-27','北平','北京']
+  ]) {
+    for(const delta of [-1,0,1,-1]){
+      const r=state(addDays(day,delta)).regions[id]
+      assert.equal(r.pointOwner,'cpc')
+      assert.equal(r.region.historicalShortName,delta<0?before:after)
+    }
+  }
   const index = buildPlaybackIndex(dataset.events, dataset.units)
   const flips = [
     ['changchun','1946-05-23','cpc','kmt'],

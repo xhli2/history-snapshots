@@ -232,7 +232,8 @@ export function computeWorldState(
     const pt = projectLonLat(r.lonLat, projection);
     const breakdown: EconomyBreakdown = { ...r.economyBreakdown };
     regions[r.id] = {
-      region: r,
+      region: r.rename && targetDate >= r.rename.date
+        ? {...r, historicalShortName:r.rename.short, historicalName:r.rename.full} : r,
       pointOwner: r.initialPointOwner,
       surfaceOwner: r.initialSurfaceOwner,
       troopsWan: r.initialTroopsWan,

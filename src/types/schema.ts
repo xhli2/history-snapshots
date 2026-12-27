@@ -73,6 +73,7 @@ export interface Region {
   historicalName: string;
   modernName: string;
   historicalShortName: string;
+  rename?: { date: string; short: string; full: string };
   modernShortName: string;
   province: string;
   historicalProvince: string;

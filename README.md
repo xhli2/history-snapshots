@@ -144,6 +144,13 @@ git tag --sort=-version:refname
 
 查证前先用 `npm run history -- 检索词` 搜本地。联网补查后可运行 `npm run history -- --save "标题" "https://example.org/source" "关键词" "查证摘要"`，写入 `history-local/research/`。只保存明确录入的资料，不读取浏览器历史。重新生成项目索引不会改动 research、notes。
 
+## v0.52.3 时间锁与战役切换
+
+- [淮海首日](https://xhli2.github.io/history-snapshots/?event=huaihai&date=1948-11-06)的贾汪守军到 11 月 8 日才显示起义。部队详情按日期列出已开始的战役阶段。点击关联战役或底部里程碑后，可返回上一个视角。
+- [海南岛渡海](https://xhli2.github.io/history-snapshots/?event=evt_1950_hainan&date=1950-04-16)按东、西两段区分 4 月 16 日渡海和 17 日登陆。标记使用既有日期坐标，不代表实际航线。
+- [长沙](https://xhli2.github.io/history-snapshots/?event=evt_1949_changsha_peace&date=1949-08-04)可逐日对照 8 月 4 日通电与 5 日接管。部队身份变化和城点归属各按自己的日期更新。
+- 战前战后对比用金色描边和深色外缘区分变化区域。各事件解锁规则见下文。
+
 ## v0.51.5 分时叙事与战前战后对比
 
 | 入口 | 可以试看的内容 |
@@ -153,7 +160,7 @@ git tag --sort=-version:refname
 | [千里跃进大别山 · 8 月 23 日](https://xhli2.github.io/history-snapshots/?event=evt_1947_dabieshan_leap&date=1947-08-23) | 通过背景链接前往鲁西南，使用返回按钮恢复原日期、镜头和图层。 |
 | [华东野战军 · 11 月 16 日](https://xhli2.github.io/history-snapshots/?unit=hu_huaihai_huanye&date=1948-11-16) | 在部队详情展开当日建制、指挥与配属，查看淮海战役总前委记录。 |
 
-三场样板使用 [叙事索引](src/data/narratives.json)。历史关联分别标注背景、承接或对照，战法对照不表示因果。完整回顾只解锁所选卡片，专题目录和搜索仍可用于主动查阅其他历史时期。对比只改变临时地图，退出后保持暂停，不改写分享地址或保存日期。同期城点变化不能直接归因于某场战役。
+辽沈、淮海、平津、渡江与上述三场样板共用 [叙事索引](src/data/narratives.json)。历史关联分别标注背景、承接或对照，战法对照不表示因果。完整回顾只解锁所选卡片，专题目录和搜索仍可用于主动查阅其他历史时期。对比只改变临时地图，退出后保持暂停，不改写分享地址或保存日期。同期城点变化不能直接归因于某场战役。
 
 ## v0.50.4 行军路线与局部战场
 

@@ -58,3 +58,15 @@ export function lineage(unit: MilitaryUnit) {
   }
   return [...links.values()].sort((a,b)=>a.unit.activeFrom.localeCompare(b.unit.activeFrom));
 }
+
+// Filter before counting: a later posting must not leak even through a badge.
+export function campaignsAt(unitId:string,date:string) {
+  const record=records.get(unitId);
+  if (!record || date<record.unit.activeFrom) return [];
+  return record.campaigns.flatMap(({event,stages,orders})=>{
+    if (event.date>date) return [];
+    const started=stages.filter(s=>s.date<=date);
+    if (stages.length && !started.length) return [];
+    return [{event,stages:started,orders:date>=(event.endDate??event.date) ? orders : []}];
+  });
+}

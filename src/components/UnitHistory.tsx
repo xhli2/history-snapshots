@@ -1,5 +1,5 @@
 import type { Destination } from '../engine/navigation';
-import { displayDate, lineage, linkedRecords, records } from '../engine/unitHistory';
+import { campaignsAt, displayDate, lineage, linkedRecords, records } from '../engine/unitHistory';
 import type { MilitaryUnit, UnitState } from '../types/schema';
 
 type Props = { date:string; navigate:(dest:Destination)=>void };
@@ -9,12 +9,13 @@ export function PersonUnits({id,date,navigate}: Props & {id:string}) {
   if (!links.length) return null;
   return <div className="record-links">
     <h4>关联部队 · 按地图记录排序</h4>
-    {links.map(({unit,people,campaigns})=>{
+    {links.map(({unit,people})=>{
+      const campaigns=campaignsAt(unit.id,date);
       const day = displayDate(unit,date);
       return <button key={unit.id} onClick={()=>navigate({kind:'unit',id:unit.id,date:day})}>
         <small>{day===date ? '当日显示 · ' : ''}{unit.activeFrom} · {people.find(p=>p.person.id===id)?.listed ? '指挥名单' : '人物关联'}</small>
         {unit.shortLabel}
-        {!!campaigns.length && <small>{campaigns.filter(c=>c.event.date<=date).map(c=>c.event.title).join('、')}</small>}
+        {!!campaigns.length && <small>{campaigns.map(c=>c.event.title).join('、')}</small>}
       </button>;
     })}
   </div>;
@@ -25,7 +26,7 @@ export function UnitHistory({state,date,navigate}: Props & {state:UnitState}) {
   const record = records.get(unit.id);
   if (!record) return null;
   const links = lineage(unit).filter(l=>l.unit.activeFrom<=date);
-  const campaigns=record.campaigns.filter(c=>c.event.date<=date && (!c.stages.length || c.stages.some(st=>st.date<=date)));
+  const campaigns=campaignsAt(unit.id,date);
   function jump(other:MilitaryUnit) {
     navigate({kind:'unit',id:other.id,date:displayDate(other,date)});
   }
@@ -49,9 +50,9 @@ export function UnitHistory({state,date,navigate}: Props & {state:UnitState}) {
         <button className={active?'record-active':''} onClick={()=>navigate({kind:'event',id:event.id,date:active?date:start})}>
           <small>{event.date} · {active?'战役进行中':'查看战役'}</small>
           {event.title}
-          {date>=(event.endDate??event.date) && orders.length>0 && <small>战斗序列 · {[...new Set(orders.map(o=>o.role))].join('、')}</small>}
+          {orders.length>0 && <small>战斗序列 · {[...new Set(orders.map(o=>o.role))].join('、')}</small>}
         </button>
-        {stages.filter(stage=>stage.date<=date).map(stage=><button className="stage-link" key={stage.id}
+        {stages.map(stage=><button className="stage-link" key={stage.id}
           onClick={()=>navigate({kind:'event',id:event.id,date:stage.date})}>
           {stage.date}　{date>=(stage.resultDate??stage.endDate??stage.date) ? stage.title : stage.actionLabel ?? '行动进行中'}
         </button>)}

@@ -42,7 +42,12 @@ try {
     assert.equal(url.pathname,'/history-snapshots/')
     assert.deepEqual(initialDestination(url.search,end),{kind,id,date})
   }
-  const {records, linkedRecords, lineage, displayDate} = await load('engine/unitHistory')
+  const {records, linkedRecords, lineage, displayDate,campaignsAt} = await load('engine/unitHistory')
+  const phasesAt = date=>campaignsAt('hu_huaihai_huanye',date).flatMap(c=>c.stages.map(s=>s.id))
+  assert.deepEqual(phasesAt('1948-11-06'),['stage_hh_nian_zhuang'])
+  assert.ok(phasesAt('1949-01-10').some(id=>id.includes('chenguanzhuang')))
+  assert.deepEqual(phasesAt('1948-11-06'),['stage_hh_nian_zhuang'])
+  assert.ok(campaignsAt('hu_huaihai_huanye','1948-11-06').every(c=>!c.orders.length))
   const army = records.get('hn_40_main')
   assert.equal(army.people.find(p=>p.person.id==='han_xianchu').listed,true)
   assert.equal(army.people.find(p=>p.person.id==='deng_hua').listed,false)

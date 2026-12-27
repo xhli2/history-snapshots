@@ -21,6 +21,21 @@ try {
   dates(d.formations,'validFrom','validUntil')
   dates([...d.garrisons,...d.characters.flatMap(c=>c.roles??[]),...d.hqTimelines.flatMap(h=>h.stages)],'from','to')
   dates([...routes,...d.campaignSnapshots,...d.forceBalance],'date','date')
+  for(const person of d.characters){
+    const roles=person.roles??[]
+    for(let i=1;i<roles.length;i++) assert.ok(roles[i-1].to<roles[i].from,person.name+' 当日职务重叠')
+  }
+  for(const f of d.formations){
+    const seen=new Set()
+    let current=f
+    while(current){
+      assert.ok(!seen.has(current.id),f.id+' 上级编制循环')
+      seen.add(current.id)
+      if(!current.parentFormationId) break
+      current=d.formations.find(x=>x.id===current.parentFormationId)
+      assert.ok(current && current.factionId===f.factionId,f.id+' 上级编制缺失或跨阵营')
+    }
+  }
   for(const r of routes){
     const u=d.units.find(x=>x.id===r.unitId)
     assert.ok(u?.keyframes?.some(k=>k.date===r.date),r.label+' 缺少同日行动节点')
@@ -48,6 +63,16 @@ try {
     lines.push([key,rows.length,rows.filter(x=>!refs(x).length).length,rows.filter(linked).length].join(' | '))
   }
   lines.push('','待补地点出处 · '+d.regions.filter(x=>!refs(x).length).map(x=>x.name).join('、'))
+  lines.push('','## 行动节点依据','','仅核对记录日期和部队节点。相邻节点之间为动画插值，不作逐日行军路线考证。','')
+  for(const r of [...routes].sort((a,b)=>a.date.localeCompare(b.date))){
+    const unit=d.units.find(u=>u.id===r.unitId)
+    lines.push('- '+r.date+' · '+unit.shortLabel+' · '+r.label+' ['+r.source+']('+r.url+')')
+  }
+  lines.push('','## 兵力复核待办','')
+  for(const s of d.campaignSnapshots.filter(s=>s.phase==='post' && !s.comparison)){
+    const event=d.events.find(e=>e.id===s.eventId)
+    lines.push('- '+event.title+' · '+(s.cpc.engagedWan && s.kmt.engagedWan?'双方统计范围仍需比对':'待补同一范围的双方参战数')+'。现有口径为'+s.strengthBasis.replaceAll(' null',''))
+  }
   for(let y=Number(start.slice(0,4));y<=Number(end.slice(0,4));y++){
     lines.push('','## '+y+' 年','','日期 | 事件 | 置信度 | 来源数 | 阶段数 | 城市控制变更（点 / 面）','---|---|---|---:|---:|---')
     for(const e of d.events.filter(x=>x.date.startsWith(String(y)))){

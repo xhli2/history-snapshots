@@ -26,7 +26,7 @@ export function eventReading(event: HistoricalEvent, date: string, battles:Activ
   const stop = GUIDES.find(g=>g.eventId===event.id)?.stops.find(s=>s.date===date);
   const activity = battles.length ? dayActions(event,date,battles).join(' · ') : '';
   const fallback = event.category === 'policy' ? '政策已公布，查看下方的相关地点与出处。'
-    : active.length ? '本阶段正在进行，已进入时间轴的行动列在下方。'
+    : active.length ? ''
     : '事件进行中。完整回顾包含后续进展。';
   return { unfolding, stages, text: !unfolding ? event.summary :
     stop?.text || activity || summary || current || fallback };

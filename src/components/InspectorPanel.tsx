@@ -803,14 +803,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       <div className="event-meta">
                         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                           <span className="event-type-tag">{EVENT_TYPE_LABELS[evt.type]}</span>
-                          <span className={`conf-badge ${CONFIDENCE_META[evt.confidence].className}`}>
-                            {CONFIDENCE_META[evt.confidence].label}
-                          </span>
+
                         </div>
                         <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
                       <div className="event-title">{evt.title}</div>
-                      <div className="event-summary">{text}</div>
+                      {text && <div className="event-summary">{guiding && evt.id===tour.eventId ? tour.stops.find(s=>s.date===worldState.date)?.text ?? text : text}</div>}
                       {unfolding && !inTour && <details className="life-notes" key={evt.id}>
                         <summary>完整历史回顾（含后续结果）</summary>
                         <p>{evt.summary}</p>

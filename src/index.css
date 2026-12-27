@@ -1519,3 +1519,21 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .map-svg .battle-emphasis, .map-svg polyline { animation: none !important; }
 }
+
+.event-meta { flex-wrap:wrap; gap:4px }
+.event-meta > span, .count-badge, .conf-badge, .demo-jump-date, .campaign-guide small { white-space:nowrap; flex-shrink:0 }
+.event-period { word-break:normal; }
+@media(min-width:721px) {
+  .timeline-bar .timeline-controls {
+    display:grid; flex:0 0 258px; grid-template-columns:52px 52px 56px 80px;
+    grid-template-rows:28px 23px; gap:4px; align-items:center;
+  }
+  .timeline-controls > * { min-width:0; white-space:nowrap }
+  .timeline-controls .pacing-status { grid-row:2; grid-column:1 / 3 }
+  .timeline-controls .stage-toast { grid-row:2; grid-column:3 / 5; max-width:100% !important }
+  .timeline-zoomed-hint .timeline-controls .pacing-status { grid-column:2 / 4 }
+  .timeline-zoomed-hint .timeline-controls .stage-toast { grid-column:4 }
+}
+
+.stage-head { gap:5px; flex-wrap:wrap }
+.stage-head > span:last-child, .stage-head em { white-space:nowrap; flex-shrink:0 }

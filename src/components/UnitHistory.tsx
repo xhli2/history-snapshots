@@ -34,7 +34,7 @@ export function UnitHistory({state,date,navigate}: Props & {state:UnitState}) {
     {record.people.map(({person,listed})=>{
       const role = person.roles?.find(r=>r.from<=date && date<=r.to);
       return <button key={person.id} onClick={()=>navigate({kind:'person',id:person.id,date})}>
-        {person.name} · {listed ? '见部队指挥名单' : '其他关联人物'}
+        {person.name}{!listed && ' · 其他关联人物'}
         {role && <small>当日职务 · {role.title}</small>}
       </button>;
     })}

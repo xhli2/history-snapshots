@@ -504,22 +504,27 @@
     "date": "1948-09-15",
     "label": "战前态势（1948-09-15）",
     "cpc": {
-      "engagedWan": 32.0,
+      "engagedWan": 32,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": null,
       "reorganizedWan": null
     },
     "kmt": {
-      "engagedWan": 10.4,
+      "engagedWan": 11,
       "casualtiesWan": null,
       "capturedWan": null,
       "uprisingWan": null,
       "reorganizedWan": null
     },
-    "strengthBasis": "华野攻城14万+打援18万=32万；国军守军约10–11万",
-    "confidence": "confirmed",
+    "strengthBasis": "华野攻城约14万、阻援打援约18万。战前济南守军11万余人，含吴化文部，不含徐州方向待援兵力。双方任务范围不同，不折算比例。",
+    "confidence": "estimated",
     "sources": [
+      {
+        "title": "中国军网 · 济南战役（攻城、打援与守军分列）",
+        "url": "https://www.81.cn/yljnt_208627/lsda_208656/16489430.html",
+        "type": "reference"
+      },
       {
         "title": "济南战役（中国共产党新闻网）",
         "type": "reference",

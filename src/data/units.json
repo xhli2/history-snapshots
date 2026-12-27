@@ -3425,8 +3425,8 @@
     "fullName": "国民革命军第2绥靖区（王耀武济南守军）",
     "factionId": "kmt",
     "initialRegionId": "jinan",
-    "initialTroopsWan": 10.4,
-    "troopsDisplay": "约 10.4 万人",
+    "initialTroopsWan": 11,
+    "troopsDisplay": "11 万余人",
     "initialSpotted": true,
     "activeFrom": "1948-09-14",
     "activeUntil": "1948-10-01",
@@ -3442,9 +3442,14 @@
     "resolvedAt": "1948-09-24",
     "outcomeLabel": "全歼",
     "commander": "王耀武（第2绥靖区司令）",
-    "mission": "固守鲁省首府济南，8昼夜激战后全军覆没",
-    "confidence": "confirmed",
+    "mission": "固守济南城防",
+    "confidence": "estimated",
     "sources": [
+      {
+        "title": "中国军网 · 济南战役（攻城、打援与守军分列）",
+        "url": "https://www.81.cn/yljnt_208627/lsda_208656/16489430.html",
+        "type": "reference"
+      },
       {
         "title": "中国人民解放军第三野战军战史",
         "type": "monograph",
@@ -3469,7 +3474,8 @@
         "mission": "济南城破，守军覆灭",
         "encircled": true
       }
-    ]
+    ],
+    "troopsScope": "战前济南守军11万余人，含吴化文部，不含徐州方向待援兵力。"
   },
   {
     "id": "jn_wuhuawen_defection",

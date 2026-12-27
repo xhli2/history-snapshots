@@ -619,10 +619,15 @@
     "displayName": "王耀武守军（第二绥靖区）",
     "commander": "王耀武",
     "role": "城市守备",
-    "strengthWan": 10.4,
-    "strengthBasis": "全役全歼守敌10.4万余人（含起义部队）",
-    "confidence": "confirmed",
+    "strengthWan": 11,
+    "strengthBasis": "战前济南守军11万余人，含吴化文部，不含徐州方向待援兵力。",
+    "confidence": "estimated",
     "sources": [
+      {
+        "title": "中国军网 · 济南战役（攻城、打援与守军分列）",
+        "url": "https://www.81.cn/yljnt_208627/lsda_208656/16489430.html",
+        "type": "reference"
+      },
       {
         "title": "济南战役（中国共产党新闻网）",
         "type": "reference",

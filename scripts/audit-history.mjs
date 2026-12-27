@@ -23,6 +23,7 @@ try {
   dates([...routes,...d.campaignSnapshots,...d.forceBalance],'date','date')
   for(const r of routes){
     const u=d.units.find(x=>x.id===r.unitId)
+    assert.ok(u?.keyframes?.some(k=>k.date===r.date),r.label+' 缺少同日行动节点')
     assert.ok(u && (!u.activeFrom||r.date>=u.activeFrom) && (!u.activeUntil||r.date<=u.activeUntil) && r.source && /^https?:/.test(r.url),r.label)
   }
   for(const s of d.campaignSnapshots){

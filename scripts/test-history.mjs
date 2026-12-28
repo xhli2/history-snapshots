@@ -684,6 +684,33 @@ try {
   }
   const railNoon = computeWorldState('1949-04-28', dataset, start, undefined, 0.5).units.find(u => u.unit.id === 'dj_4ye')
   const railDawn = computeWorldState('1949-04-28', dataset, start, undefined, 0).units.find(u => u.unit.id === 'dj_4ye')
+  const {railLeg}=await load('engine/railNetwork')
+  const route=(start,end,date,lines=dataset.railways)=>railLeg(lines,'rail_jinpu',start,end,date)
+  const north=[116.96,33.64],south=[118.8,32.06],bridge=[117.39,32.92]
+  for(const date of ['1949-03-24','1949-05-17','1949-06-30','1949-07-01','1949-05-17']){
+    const path=route(north,south,date)
+    assert.equal(!!path,date==='1949-07-01',date)
+    assert.equal(!!route(south,north,date),!!path)
+    assert.deepEqual(route(north,bridge,date).segments,['jp_suxian_bengbu'])
+  }
+  assert.deepEqual(route(south,north,'1949-07-01').coords,route(north,south,'1949-07-01').coords.reverse())
+  const partial=structuredClone(jp)
+  partial.segments[0].service=[{from:'1949-08-01'}]
+  assert.ok(route(north,south,'1949-07-01',[partial]))
+  assert.ok(!route([117.2,39.08],north,'1949-07-01',[partial]))
+  assert.ok(!route([85,33],south,'1949-07-01'))
+  assert.ok(!railLeg(dataset.railways,'rail_zhengtai',[112.55,37.87],[114.49,36.61],'1949-07-01'))
+  for(const date of ['1949-04-28','1949-05-10','1949-04-28']){
+    const unit=state(date).units.find(u=>u.unit.id==='dj_4ye')
+    assert.equal(unit.railMovement.id,'rail_pinghan')
+    for(const pts of [unit.trailPoints,unit.pathPoints]){
+      assert.ok(pts.every(p=>p.y<=unit.y+0.00001))
+      assert.ok(Math.hypot(pts.at(-1).x-unit.x,pts.at(-1).y-unit.y)<0.00001)
+    }
+  }
+  const shortLeg=railLeg(dataset.railways,'rail_longhai',[113.62,34.75],[114.35,34.79],'1948-10-18')
+  assert.deepEqual(shortLeg.segments,['lh_zhengzhou_xuzhou'])
+  assert.ok(shortLeg.coords.every(([lon])=>lon<115))
   assert.ok(railDawn?.moving && railNoon?.moving)
   assert.ok(Math.hypot((railNoon.x - railDawn.x), (railNoon.y - railDawn.y)) > 0.05)
   assert.equal(computeWorldState('1948-03-14', dataset, start, undefined, 0.8).regions.luoyang.pointOwner, 'cpc')

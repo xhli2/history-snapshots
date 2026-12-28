@@ -32,9 +32,9 @@ try{
  const {StrategyMap}=await server.ssrLoadModule('/src/components/StrategyMap.tsx')
  const {SupportFlow,SupportRecord}=await server.ssrLoadModule('/src/components/SupportFlow.tsx')
  const {supportFor}=await server.ssrLoadModule('/src/engine/life.ts')
- const draw=(date,zoom,policy=true,focus='evt_1948_huaihai_stub',terrain=true)=>{
+ const draw=(date,zoom,policy=true,focus='evt_1948_huaihai_stub',terrain=true,selectedRailwayId=null)=>{
   const worldState=computeWorldState(date,dataset,TIMELINE_START)
-  return renderToStaticMarkup(createElement(StrategyMap,{worldState,camera:{current:null},restoredCamera:{zoom,pan:{x:0,y:0}},destination:{kind:'date',id:'',date},
+  return renderToStaticMarkup(createElement(StrategyMap,{worldState,selectedRailwayId,camera:{current:null},restoredCamera:{zoom,pan:{x:0,y:0}},destination:{kind:'date',id:'',date},
    factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,sheets:historicalSheets,historicalProvinces,railways:dataset.railways,terrain:dataset.terrain,placeNameMode:'historical',
    layers:{policy,military:true,zones:true,transport:true,terrain,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
  }
@@ -57,6 +57,15 @@ try{
  assert.match(draw('1947-08-27',3,true,'evt_1947_dabieshan_leap'),/data-ridge-focus="mtn_dabieshan"/)
  assert.match(draw('1948-10-12',2.8,true,'evt_1948_liaoshen'),/辽西走廊/)
  assert.doesNotMatch(draw('1948-12-01',2.8,true,'evt_1948_huaihai_stub'),/辽西走廊/)
+ const railway=date=>draw(date,2.8,true,'',true,'rail_jinpu')
+ for(const [date,count,state] of [['1949-03-24',4,'pending'],['1949-05-17',5,'pending'],['1949-07-01',5,'open'],['1949-05-17',5,'pending']]){
+   const card=railway(date).split('class="rail-segments"')[1].split('</nav>')[0]
+   assert.equal(card.split('data-state="repair"').length-1,count)
+   assert.ok(card.includes('data-bridge="'+state+'"'))
+   assert.equal(card.includes('1949-07-01'),state==='open')
+ }
+ assert.match(railway('1948-11-16'),/data-state="cut"/)
+ assert.doesNotMatch(railway('1948-11-15'),/data-bridge=|data-state="cut"/)
  const beforeReform=draw('1949-04-20',2.8,true,'')
  const afterReform=draw('1949-04-21',2.8,true,'')
  for(const name of ['安东','合江','嫩江','辽北','松江']){

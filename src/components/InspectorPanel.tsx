@@ -1402,6 +1402,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <UnitHistory state={selectedUnit} date={worldState.date} navigate={navigate} />
 
                 <div className="unit-meta-block">
+                  {selectedUnit.railMovement && !selectedUnit.actionTrail && <p className="event-period">
+                    沿{selectedUnit.railMovement.name}方向机动 · 轨迹按线路估算，不能据此判断是否全程乘车。
+                  </p>}
                   {selectedUnit.actionTrail && <p className="event-period">
                     {selectedUnit.actionTrail.label ?? '行军'}{selectedUnit.actionTrail.targets.map(id=>worldState.units.find(u=>u.unit.id===id)?.currentName).join('、')}
                     · 主力方向示意，途中位置按日期估算。

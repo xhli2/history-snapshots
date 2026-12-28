@@ -25,7 +25,8 @@ import {
   type ProjectionConfig,
 } from './geoProjection';
 
-import { placeAt,canTraceRail,institutionAt } from './historicalContext';
+import {railLeg} from './railNetwork';
+import { placeAt,institutionAt } from './historicalContext';
 import { chronological } from './chronology';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -81,50 +82,7 @@ function calcEconomyTotal(b: EconomyBreakdown): number {
 }
 
 
-function flattenRailwayCoords(railId: string, railways: HistoryDataset['railways']): LonLat[] {
-  const line = railways.find((r) => r.id === railId);
-  if (!line) return [];
-  const pts: LonLat[] = [];
-  for (const seg of line.segments) {
-    for (const c of seg.coords) {
-      const prev = pts[pts.length - 1];
-      if (!prev || Math.hypot(prev[0] - c[0], prev[1] - c[1]) > 1e-4) {
-        pts.push(c);
-      }
-    }
-  }
-  return pts;
-}
-
-function closestVertexIndex(pts: LonLat[], target: LonLat): number {
-  let best = 0;
-  let bestDist = Infinity;
-  for (let i = 0; i < pts.length; i++) {
-    const d = Math.hypot(pts[i][0] - target[0], pts[i][1] - target[1]);
-    if (d < bestDist) {
-      bestDist = d;
-      best = i;
-    }
-  }
-  return best;
-}
-
-function extractRailPath(
-  railId: string,
-  railways: HistoryDataset['railways'],
-  start: LonLat,
-  end: LonLat
-): LonLat[] | null {
-  const all = flattenRailwayCoords(railId, railways);
-  if (all.length < 2) return null;
-  const ia = closestVertexIndex(all, start);
-  const ib = closestVertexIndex(all, end);
-  if (ia === ib) return null;
-  const slice = ia < ib ? all.slice(ia, ib + 1) : all.slice(ib, ia + 1).reverse();
-  return [start, ...slice, end];
-}
-
-function interpolatePolylineLonLat(coords: LonLat[], t: number): LonLat {
+function interpolatePolylineLonLat(coords: LonLat[], t: number, reached?:LonLat[]): LonLat {
   const clamped = Math.max(0, Math.min(1, t));
   if (coords.length === 0) return [110, 35];
   if (coords.length === 1) return coords[0];
@@ -145,7 +103,9 @@ function interpolatePolylineLonLat(coords: LonLat[], t: number): LonLat {
   for (let i = 0; i < lengths.length; i++) {
     if (dist <= lengths[i] || i === lengths.length - 1) {
       const segT = lengths[i] === 0 ? 1 : dist / lengths[i];
-      return interpolateLonLat(coords[i], coords[i + 1], segT);
+      const here=interpolateLonLat(coords[i],coords[i+1],segT);
+      reached?.push(...coords.slice(0,i+1),here);
+      return here;
     }
     dist -= lengths[i];
   }
@@ -307,6 +267,7 @@ export function computeWorldState(
     let trailPoints: Point[] | undefined;
     let pathPoints: Point[] | undefined;
     let transferMode = undefined as UnitState['transferMode'];
+    let railMovement:UnitState['railMovement'];
     let curvedSvgPt: Point | undefined;
 
     // Smooth multi-leg keyframe interpolation when scrubbing timeline
@@ -315,11 +276,27 @@ export function computeWorldState(
       const firstMs = parseDateUTC(sortedKf[0].date);
       const lastMs = parseDateUTC(sortedKf[sortedKf.length - 1].date);
 
-      trailPoints = sortedKf
-        .filter((kf) => parseDateUTC(kf.date) <= targetMs)
-        .map((kf) => resolveKeyframeLonLat(kf, regions))
-        .filter((ll): ll is LonLat => Boolean(ll))
-        .map((ll) => projectLonLat(ll, projection));
+      // Reconstruct completed legs at their arrival dates. Later repairs must not
+      // move an earlier trail, and reaching a keyframe must not erase its bends.
+      trailPoints=[];
+      for(let k=0;k<sortedKf.length;k++){
+        const frame=sortedKf[k];
+        if(parseDateUTC(frame.date)>targetMs)break;
+        const end=resolveKeyframeLonLat(frame,regions);
+        if(!end)continue;
+        const prior=sortedKf[k-1];
+        const mode=prior?.transferMode??frame.transferMode;
+        const id=prior?.railRouteId??frame.railRouteId;
+        const start=prior && mode && resolveKeyframeLonLat(prior,regions);
+        if(start && mode==='rail' && id){
+          const path=railLeg(data.railways,id,start,end,frame.date);
+          for(const p of path?.coords.slice(1,-1)??[])trailPoints.push(projectLonLat(p,projection));
+        }else if(start && (mode==='air'||mode==='sea')){
+          const a=projectLonLat(start,projection),b=projectLonLat(end,projection);
+          for(let j=1;j<12;j++)trailPoints.push(evaluateCurvedArcPoint(a,b,mode,j/12));
+        }
+        trailPoints.push(projectLonLat(end,projection));
+      }
 
       if (clockMs <= firstMs) {
         if (targetMs === firstMs || !u.initialLonLat) {
@@ -344,7 +321,7 @@ export function computeWorldState(
           const b = sortedKf[i + 1];
           const aMs = parseDateUTC(a.date);
           const bMs = parseDateUTC(b.date);
-          if (clockMs >= aMs && clockMs <= bMs) {
+          if (clockMs >= aMs && clockMs < bMs) {
             const span = Math.max(1, bMs - aMs);
             const t = (clockMs - aMs) / span;
             const llA = resolveKeyframeLonLat(a, regions);
@@ -353,9 +330,11 @@ export function computeWorldState(
             let verifiedRail=false;
             if (llA && llB) {
               const rId = a.railRouteId ?? b.railRouteId;
-              const railPath = rId && canTraceRail(data.railways,rId,targetDate) ? extractRailPath(rId, data.railways, llA, llB) : null;
+              const leg=segMode==='rail' && rId ? railLeg(data.railways,rId,llA,llB,targetDate) : undefined;
+              const railPath=leg?.coords;
+              const reached:LonLat[]=[];
               curLonLat = railPath
-                ? interpolatePolylineLonLat(railPath, t)
+                ? interpolatePolylineLonLat(railPath,t,reached)
                 : interpolateLonLat(llA, llB, t);
               const pA = projectLonLat(llA, projection);
               const pB = projectLonLat(llB, projection);
@@ -365,12 +344,13 @@ export function computeWorldState(
               fromPoint = pA;
               toPoint = pB;
               moving = Math.hypot(llB[0] - llA[0], llB[1] - llA[1]) > 0.04;
-              if (railPath) {
+              if (leg && rId) {
                 verifiedRail=true;
-                pathPoints = railPath.map((ll) => projectLonLat(ll, projection));
+                railMovement={id:rId,name:leg.line};
+                pathPoints = reached.map((ll) => projectLonLat(ll, projection));
               } else if (segMode === 'sea' || segMode === 'air') {
                 pathPoints = Array.from({ length: 13 }, (_, i) =>
-                  evaluateCurvedArcPoint(pA, pB, segMode, i / 12)
+                  evaluateCurvedArcPoint(pA, pB, segMode, t*i / 12)
                 );
               } else if (moving) {
                 pathPoints = [pA, pB];
@@ -463,12 +443,7 @@ export function computeWorldState(
         : `野外机动（距${nearestName}约${distKmRounded}\u00a0km）`;
     // Straight legs already have their reached keyframes. Never append an unreached endpoint.
     if (pathPoints && pathPoints.length > 1 && moving && (transferMode === 'rail' || transferMode === 'air' || transferMode === 'sea')) {
-      const travelled: Point[] = [];
-      for (const p of pathPoints) {
-        travelled.push(p);
-        if (Math.hypot(p.x - pt.x, p.y - pt.y) <= 1.5) break;
-      }
-      trailPoints = [...(trailPoints ?? []).slice(0, Math.max(0, (trailPoints?.length ?? 1) - 1)), ...travelled];
+      trailPoints = [...(trailPoints ?? []).slice(0,-1), ...pathPoints];
     }
     if (trailPoints && trailPoints.length > 0) {
       const lastTrail = trailPoints[trailPoints.length - 1];
@@ -490,6 +465,7 @@ export function computeWorldState(
       toPoint,
       trailPoints,
       pathPoints,
+      railMovement,
       transferMode,
       progress: 1,
       encircled,

@@ -6,6 +6,7 @@ import { sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
 import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, cityLabelMetrics, zoomPresets, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
+import {RailSegments} from './RailSegments';
 import {campaignGeography} from '../engine/campaignGeography';
 import {fitLand, sheetAt, divisionsAt, type Sheet} from '../engine/atlas';
 import {railsAt,provinceVisible,railwayEvidence,corridor,evidence} from '../engine/historicalContext';
@@ -30,7 +31,6 @@ import {
   DEFAULT_CHINA_PROJECTION,
   geoJsonGeometryToPath,
   lineToSvgPath,
-  buildCurvedArcPath,
   projectLonLat,
 } from '../engine/geoProjection';
 import { computeVoronoiCells, contactLayers } from '../engine/voronoi';
@@ -524,8 +524,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       return a && b && a !== b;
     }).length;
     const firstCity = worldState.regions[found.segments[0]?.fromRegionId]?.region.historicalShortName;
-    const lastCity =
-      worldState.regions[found.segments[found.segments.length - 1]?.toRegionId]?.region.historicalShortName;
+    const terminal=found.segments[found.segments.length - 1]?.toRegionId;
+    const lastCity=found.line.id==='rail_jinpu' && terminal==='nanjing'
+      ? '浦口（南京）' : worldState.regions[terminal]?.region.historicalShortName;
     return {
       line: found.line,
       mixedCount,
@@ -1393,9 +1394,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       const toOwner = worldState.regions[seg.toRegionId]?.pointOwner;
                       const repaired = isLineHighlighted && activeRailwayInfo?.progress.segments.has(seg.id);
                       const marked = seg.disruption?.date === worldState.date;
+                      const direction=corridor(seg.id);
                       const mixed = fromOwner && toOwner && fromOwner !== toOwner;
                       return (
-                        <g key={seg.id}>
+                        <g key={seg.id} data-corridor={direction||undefined}>
                           <path
                             d={seg.d}
                             fill="none"
@@ -1412,6 +1414,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                                 ? '#995c26'
                                 : '#2a241d'
                             }
+                            strokeDasharray={direction?"6 5":undefined}
                             strokeWidth={(isLineHighlighted || marked ? 3.6 : mixed ? 1.85 : 1.55) / Math.sqrt(zoom)}
                             strokeLinecap="round"
                             opacity={isLineHighlighted ? 0.96 : marked ? 1 : mixed ? 0.68 : 0.51}
@@ -1419,6 +1422,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                           <path
                             d={seg.d}
                             fill="none"
+                            display={direction?'none':undefined}
                             stroke={marked ? '#fff0ca' : repaired ? '#97ffe0' : isLineHighlighted ? '#11161c' : mixed ? '#fde68a' : '#f1e8d2'}
                             strokeWidth={0.95 / Math.sqrt(zoom)}
                             strokeDasharray={mixed ? '4 4' : '2.5 3.5'}
@@ -2040,13 +2044,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       const ty = us.toPoint.y;
                       const isSea = us.transferMode === 'sea';
                       const isAir = us.transferMode === 'air';
-                      const curveD = buildCurvedArcPath(us.fromPoint, us.toPoint, us.transferMode);
+                      const curveD=(isSea||isAir) && us.pathPoints?.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');
 
                       if (isSea || isAir) {
                         return (
                           <g>
                             <path
-                              d={curveD}
+                              d={curveD || undefined}
                               fill="none"
                               stroke={isSea ? 'rgba(114, 213, 255, 0.88)' : 'rgba(247, 227, 161, 0.86)'}
                               strokeWidth={(isSea ? 2.0 : 1.7) / Math.sqrt(zoom)}
@@ -2819,25 +2823,22 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               {activeRailwayInfo.mixedCount > 0 ? '跨阵营路段 ' + activeRailwayInfo.mixedCount : '未见跨阵营路段'}
             </span>
           </div>
-          <div className="floating-card-sub">{activeRailwayInfo.endpoints}</div>
+          <div className="floating-card-sub">{activeRailwayInfo.endpoints}{!selectedRailwayId && ' · 点击分段查看'}</div>
           {activeRailwayInfo.line.segments.some(s=>corridor(s.id)) && <p>含方向示意段，不能据此判断两地间有直达铁路。</p>}
           {(() => {
             const record=railwayEvidence(activeRailwayInfo.line.id);
-            if(!record) return <p>分段通车时间待核，仅展示本时期线路。</p>;
+            if(!record) return activeRailwayInfo.progress.bridge ? null : <p>初次通车时间待核。</p>;
             const [title,url]=evidence(record.source);
             return <p>全线通车 · {record.opened}（各段通行状态另计） <a href={url} target="_blank" rel="noreferrer">{title} ↗</a> {record.note} {record.alternate && <a href={evidence(record.alternate)[1]} target="_blank" rel="noreferrer">对照出处 ↗</a>}</p>;
           })()}
-          <div className="floating-card-body">{activeRailwayInfo.line.strategicNote}</div>
-          {activeRailwayInfo.progress.bridge && <div className="rail-history">
-            <strong style={{color:'#97ffe0'}}>青绿色 · 截至当日已有修通记录</strong>
-            <div>蚌埠淮河大桥 · {activeRailwayInfo.progress.bridge === 'open' ? '已通车' : '尚未接通，列车无法直通南北'}</div>
-          </div>}
+          {selectedRailwayId && <RailSegments line={activeRailwayInfo.line} world={worldState}
+            progress={activeRailwayInfo.progress} visit={onLifeEntry}/>}
           {activeRailwayInfo.record && <div className="rail-history">
             <strong>{activeRailwayInfo.record.date} · {activeRailwayInfo.record.title}</strong>
             <div>{activeRailwayInfo.record.text}</div>
             {selectedRailwayId && <a href={activeRailwayInfo.record.source} target="_blank" rel="noreferrer">查阅记录 ↗</a>}
           </div>}
-          <div className="floating-card-sub">线色仅表示两端城点阵营。记录反映所列日期的情况。</div>
+          <div className="floating-card-sub">两端驻控不代表通行能力。修通记录不代表每日车次。</div>
           {selectedRailwayId && <button className="related-btn" onClick={()=>onSelectRailway(null)}>关闭铁路详情</button>}
         </div>
       )}
@@ -2880,6 +2881,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           )}
           <div className="floating-card-body">
             {hoveredUnit.mission || hoveredUnit.unit.mission}
+            {hoveredUnit.railMovement && !hoveredUnit.actionTrail && <div>沿{hoveredUnit.railMovement.name}方向机动 · 乘车情况待核</div>}
           </div>
         </div>
       )}

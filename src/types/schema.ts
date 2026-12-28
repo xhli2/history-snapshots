@@ -538,6 +538,7 @@ export interface UnitState {
   trailPoints?: Point[];
   actionTrail?: {eventId:string; context?:{note:string;url:string}; milestones:(Point & {unitId:string; date:string; label:string; source:string; url:string})[]; kind:'march'|'pursuit'|'withdraw'; points:Point[]; label?:string; targets:string[]};
   pathPoints?: Point[];
+  railMovement?: {id:string;name:string};
   progress: number;
   routeLabel?: string;
   transferMode?: TransferMode;

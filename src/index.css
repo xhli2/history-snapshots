@@ -1637,3 +1637,13 @@ select {
 .rail-segments button:hover {border-color:#ffda84}
 
 .year-loading {display:grid;place-items:center;height:100vh;background:#192a39;color:#ffd985;font-size:15px}
+
+.control-key,.control-key span,.control-summary>div {display:inline-flex;align-items:center;gap:5px}
+.control-key {gap:10px;flex-wrap:wrap}
+.control-key i,.control-summary i {width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px #ffffff70}
+.control-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:5px;margin:0 0 7px}
+.control-summary>div {background:#172331;border:1px solid #435363;border-radius:3px;padding:6px;font-size:11px;color:#bbcad5;white-space:nowrap}
+.control-summary b {color:#fff}
+.control-record,.control-guide {font-size:12px;color:#d2dce2;line-height:1.6;margin:6px 0}
+.control-record strong {color:#ffda8f}
+.control-record a {color:#98dcff;white-space:nowrap}

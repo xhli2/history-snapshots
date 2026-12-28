@@ -34,7 +34,9 @@ import {
   projectLonLat,
 } from '../engine/geoProjection';
 import { computeVoronoiCells, contactLayers } from '../engine/voronoi';
-import { formatTroopsWan } from '../engine/timelineEngine';
+import {TIMELINE_START} from '../data';
+import {hasFootprint,hasInfluence,sideName,controlRecord,governmentSeats,contactsOn} from '../engine/control';
+import { addDays,formatTroopsWan } from '../engine/timelineEngine';
 
 function cpcHqStarPose(worldState: WorldState, labelScale: number) {
   const cpcHq = worldState.activeHqs?.find((h) => h.timeline.id === 'hq_cpc');
@@ -138,7 +140,8 @@ const MAX_ZOOM = 7.5;
 
 const LAYER_BUTTONS: { key: keyof LayerVisibility; label: string }[] = [
   { key: 'contact', label: '推算接触线' },
-  { key: 'voronoi', label: '控制面' },
+  { key: 'voronoi', label: '影响范围' },
+  { key: 'governmentSeats', label: '政府中枢' },
   { key: 'terrain', label: '山川地形' },
   { key: 'zones', label: '城市点' },
   { key: 'cityStats', label: '城市数值' },
@@ -458,7 +461,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         y: rs.y,
         maxRadius: rs.region.maxInfluenceRadius,
       }));
-    return computeVoronoiCells(sites, DEFAULT_CHINA_PROJECTION.width, DEFAULT_CHINA_PROJECTION.height);
+    return computeVoronoiCells(sites, DEFAULT_CHINA_PROJECTION.width, DEFAULT_CHINA_PROJECTION.height)
+      .filter(cell=>hasFootprint(worldState.regions[cell.id]));
     // Region coordinates stay fixed; ownership changes should not rebuild Voronoi geometry.
   }, [voronoiSiteKey]);
 
@@ -511,8 +515,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     [sheet,historicalProvinces,worldState.date]
   );
 
-  const contact = useMemo(() => layers.contact ? contactLayers(voronoiCells, worldState.regions) : null,
-    [layers.contact, voronoiCells, worldState.regions]);
+  const contact = useMemo(() => layers.contact ? contactLayers(voronoiCells, worldState.regions,contactsOn(worldState.date),contactsOn(worldState.date===TIMELINE_START ? worldState.date : addDays(worldState.date,-1))) : null,
+    [layers.contact, voronoiCells, worldState.regions,worldState.date]);
+  const seats=useMemo(()=>layers.governmentSeats ? governmentSeats(worldState) : [],[layers.governmentSeats,worldState]);
   const activeRailwayId = layers.transport ? selectedRailwayId || hoveredRailwayId : null;
   const activeRailwayInfo = useMemo(() => {
     if (!activeRailwayId) return null;
@@ -808,7 +813,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { passLabel, crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
+  const { seatLabels,passLabel, crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
     // SVG uses xMidYMid meet. Convert the actual clip rectangle to label units.
     const { reserve, place } = labelSpace(labelScale,viewport && {
       left:(cxView+(-viewport.w-pan.x)/zoom)/labelScale,
@@ -1022,6 +1027,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (unitOffsets.has(u.unit.id) && !allow(u,mapUnitName(u))) unitOffsets.delete(u.unit.id);
     }
     const rearLabels=routes.map(({point})=>place(point,22,9,[[0,-18],[0,18],[32,0],[-32,0],[24,-18],[-24,18]]));
+    const seatLabels=seats.flatMap(seat=>{
+      const half=seat.label.length*5+10;
+      const dx=half+20;
+      const pos=place(seat.city,half,11,[[dx,-25],[-dx,-25],[dx,26],[-dx,26],[0,-45],[0,45],[dx+19,-49],[-dx-19,49],[-dx-19,-49],[dx+19,49],[0,-68],[0,68],[dx,-72],[-dx,-72]]);
+      return pos?[{...seat,pos,half}]:[];
+    });
     // Background names are optional. Do not displace action or city labels.
     const terrainLabels=new Set<string>();
     {
@@ -1040,8 +1051,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       }
     }
     const passLabel=geography?.pass && zoom>=1.45 && place(geography.pass,24,8,[[0,-16],[0,16],[32,0],[-32,0],[-32,-24],[32,24],[-36,22],[36,-22],[0,40],[-48,-14]]);
-    return { passLabel, crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,overlayBoxes,viewport,routes,projectedTerrain,projectedHistProvinces,geography]);
+    return { seatLabels,passLabel, crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,overlayBoxes,viewport,routes,projectedTerrain,projectedHistProvinces,geography,seats]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -1068,10 +1079,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           <pattern id="landBase" width="8" height="8" patternUnits="userSpaceOnUse">
             <rect width="8" height="8" fill="#dfd5be" />
             <rect width="2" height="2" fill="rgba(120,108,85,0.06)" />
-          </pattern>
-          <pattern id="disputedHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="8" height="8" fill="rgba(176,162,130,0.22)" />
-            <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(120,106,78,0.28)" strokeWidth="2.4" />
           </pattern>
           <clipPath id="chinaMainlandClip">
             {baseGeo.clipPaths.map((d, i) => (
@@ -1168,16 +1175,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             <g className="layer-voronoi" clipPath="url(#chinaMainlandClip)">
               {voronoiCells.map((cell) => {
                 const rs = worldState.regions[cell.id];
-                if (!rs || !cell.pathD) return null;
-
-                const faction = factionMap.get(rs.surfaceOwner);
-                const fill =
-                  rs.surfaceOwner === 'neutral'
-                    ? 'url(#disputedHatch)'
-                    : faction?.surfaceColor ?? 'rgba(176,162,130,0.22)';
+                if (!rs || !cell.pathD || !hasInfluence(rs)) return null;
+                const fill=factionMap.get(rs.surfaceOwner)?.surfaceColor;
+                if(!fill)return null;
                 return (
                   <path
-                    key={cell.id}
+                    key={cell.id} data-influence={cell.id}
                     d={cell.pathD}
                     fill={fill}
                     stroke="rgba(60,52,40,0.12)"
@@ -1705,7 +1708,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   ? isHovered || (isSelected && layers.cityStats)
                   : isHovered || layers.cityStats;
                 const showLabel = cityOffsets.has(region.id) || isHovered || isSelected || showDetailPill;
-                const isSplit = rs.pointOwner !== rs.surfaceOwner;
+                const isSplit = !isMinorNode && hasInfluence(rs) && rs.pointOwner !== rs.surfaceOwner && rs.pointOwner!=='neutral';
+                const record=controlRecord(rs,worldState.date);
+                const unknown=rs.pointOwner==='neutral' && !record;
+                const ringColor=isSplit ? factionMap.get(rs.surfaceOwner)?.color : undefined;
                 const garrisonMismatch = rs.activeGarrisons.find((g) => g.factionId !== rs.pointOwner);
                 const cityName=getCityShortLabel(rs);
                 const metrics=cityLabelMetrics(cityName.length,!!isMinorNode,isMajor,isFrontier,!!garrisonMismatch);
@@ -1715,7 +1721,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
                 return (
                   <g
-                    key={region.id} data-city={region.id}
+                    key={region.id} data-city={region.id} data-control={record?.kind} data-split={isSplit||undefined}
                     onClick={(e) => {
                       e.stopPropagation();
                       onSelectRegion(region.id);
@@ -1767,21 +1773,24 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       </>
                     ) : (
                       <>
-                        {(isMajor || isSelected || isSplit) && (
+                        {isSelected && <circle cx={rs.x} cy={rs.y} r={dotR+5*labelScale}
+                          fill="none" stroke="#f6bf35" strokeWidth={1.8*labelScale}/>}
+                        {(isMajor || isSplit || !!record || unknown) && (
                           <circle
                             cx={rs.x}
                             cy={rs.y}
                             r={dotR + 2.2 * labelScale}
                             fill="none"
-                            stroke={isSelected ? '#e6b84c' : isSplit ? '#f4c95d' : '#11161c'}
-                            strokeWidth={(isSelected ? 2 : 1.2) * labelScale}
+                            stroke={ringColor??(unknown?'#6e6453':'#11161c')}
+                            strokeDasharray={record?.kind==='contested'||record?.kind==='occupation' ? '3 2' : undefined}
+                            strokeWidth={(isSplit ? 2.2 : 1.2) * labelScale}
                           />
                         )}
                         <circle
                           cx={rs.x}
                           cy={rs.y}
                           r={dotR}
-                          fill={pointFaction?.color ?? '#8f856d'}
+                          fill={unknown?'#faf2da':record?.kind==='administration'?'#17756e':pointFaction?.color??'#faf2da'}
                           stroke="#11161c"
                           strokeWidth={1.2 * labelScale}
                         />
@@ -2707,6 +2716,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             );
           })}
 
+          {seatLabels.map(({id,name,city,label,accent,half,pos:[x,y]})=>(
+            <g key={id} data-government={id} transform={`translate(${city.x} ${city.y}) scale(${labelScale})`}
+              style={{cursor:'pointer'}} onMouseDown={e=>e.stopPropagation()} onClick={()=>onSelectRegion(city.region.id)}>
+              <title>{name} · {city.region.historicalShortName}</title>
+              <line x2={x} y2={y} stroke="#343a41" strokeWidth={1} pointerEvents="none"/>
+              <rect x={x-half} y={y-9} width={2*half} height={18} fill="#142433" stroke={accent} rx={3}/>
+              <text x={x} y={y+3.4} fontSize={10} fontWeight={700} fill={accent} textAnchor="middle">{label}</text>
+            </g>
+          ))}
           {railPoint && railNote && railOffset && (
             <g transform={`translate(${railPoint.x} ${railPoint.y}) scale(${labelScale})`} pointerEvents="none" data-rail-record={railNote.date}>
               <line x2={railOffset[0]} y2={railOffset[1]} stroke="#533d22" strokeWidth={1.2}/>
@@ -2750,6 +2768,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {!atFull && !zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {guide?.follow ? "跟随" : "当前"} {Math.round(zoom*100)}%</option>}
           {zoomPresets.map(z=><option key={z} value={z}>{z===6?'战术细看':mapDetail(z)} · {Math.round(z*100)}%</option>)}
         </select> · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        {layers.zones && <span className="control-key">
+          {factions.filter(f=>f.id!=='neutral' && visibleRegions.some(r=>!r.region.theaterOnly && r.pointOwner===f.id)).map(f=>
+            <span key={f.id}><i style={{background:f.color}}/>{sideName(f.id)}</span>)}
+          {visibleRegions.some(r=>controlRecord(r,worldState.date)?.kind==='administration') && <span>青色 · 军管</span>}
+          {visibleRegions.some(r=>r.pointOwner==='neutral' && !r.region.theaterOnly && !controlRecord(r,worldState.date)) && <span>空心 · 待核</span>}
+        </span>}
+        {layers.governmentSeats && seats.map(s=><button className="support-key" key={s.id}
+          onClick={()=>onSelectRegion(s.city.region.id)}>{s.name} · {s.city.region.historicalShortName}</button>)}
         {geography && <a className="support-key" href={geography.source} target="_blank" rel="noreferrer"
           title="打开相关地理或战史资料">{geography.note}{geography.banks?.length?' · 渡口示意':''} ↗</a>}
         <span className="sheet-caption">{historical ? sheet ? sheet.title+' · 部分省界示意 · '+sheet.reference : '本期底图待核' : '现代政区对照'}</span>

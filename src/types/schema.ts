@@ -42,6 +42,7 @@ export type PlaceNameMode = 'historical' | 'modern';
 export interface LayerVisibility {
   voronoi: boolean;
   contact: boolean;
+  governmentSeats: boolean;
   terrain: boolean;
   zones: boolean;
   cityStats: boolean;

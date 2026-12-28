@@ -95,6 +95,7 @@ export const App: React.FC = () => {
   const [layers, setLayers] = useState<LayerVisibility>({
     voronoi: true,
     contact: false,
+    governmentSeats: false,
     terrain: true,
     zones: true,
     cityStats: false,
@@ -386,6 +387,7 @@ export const App: React.FC = () => {
   }, [address, isPlaying, comparison, guided]);
 
   const handleSelectRegion = (regionId: string) => {
+    setSelectedUnitId(null);
     setSelectedRegionId(regionId);
     setSelectedRailwayId(null);
     setInspectorTab('region');

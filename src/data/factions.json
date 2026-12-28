@@ -24,18 +24,18 @@
   {
     "id": "local",
     "name": "地方实力派（西北/西南/边疆）",
-    "shortName": "地方派",
+    "shortName": "地方势力",
     "color": "#7c6a92",
     "surfaceColor": "rgba(124, 106, 146, 0.22)",
     "covertColor": "rgba(124, 106, 146, 0.32)",
     "borderColor": "#4c3e5e",
     "textColor": "#ffffff",
-    "description": "名义上隶属国民政府，但在西北（马家军等）、西南及边疆保有高度地方自主性的实力集团。"
+    "description": "不同地区的地方力量合用一种颜色。相同颜色不代表统一隶属关系。"
   },
   {
     "id": "neutral",
-    "name": "暂管 / 争议区",
-    "shortName": "争议区",
+    "name": "控制情况未定或待核",
+    "shortName": "待核",
     "color": "#8f856d",
     "surfaceColor": "rgba(176, 162, 130, 0.24)",
     "covertColor": "rgba(143, 133, 109, 0.35)",

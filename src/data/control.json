@@ -1,0 +1,101 @@
+{
+  "sides": {
+    "cpc": "中共方面",
+    "kmt": "国民党方面",
+    "local": "地方势力",
+    "neutral": "待核"
+  },
+  "contacts": [
+    {
+      "from": "1945-08-01",
+      "until": "1951-11-01",
+      "a": "cpc",
+      "b": "kmt"
+    }
+  ],
+  "seats": [
+    {
+      "id": "roc",
+      "timeline": "hq_kmt",
+      "accent": "#9fd3ff"
+    },
+    {
+      "id": "prc",
+      "region": "beiping",
+      "label": "中央人民政府",
+      "accent": "#ffac96"
+    }
+  ],
+  "records": [
+    {
+      "region": "harbin",
+      "from": "1945-09-01",
+      "until": "1945-12-31",
+      "point": "neutral",
+      "kind": "administration",
+      "label": "苏军军管",
+      "note": "苏军在哈尔滨实行军事管制，民政机关继续运转。军管仅标在城点，外围控制范围待核。",
+      "source": "https://faxueyanjiu.ajcass.com/Admin/UploadFile/publish_article/2009/2/20090214.pdf#page=10"
+    },
+    {
+      "region": "harbin",
+      "from": "1946-04-28",
+      "until": "1946-04-28",
+      "point": "cpc",
+      "kind": "handover",
+      "label": "部队进驻",
+      "note": "东北民主联军进驻哈尔滨。城点按当日记录更新。",
+      "source": "https://www.hrbdag.org.cn/hbfm/hbsh/2015/02/13257.html"
+    },
+    {
+      "region": "yanan",
+      "from": "1945-08-01",
+      "until": "1947-03-17",
+      "point": "cpc",
+      "kind": "base",
+      "label": "根据地中枢",
+      "note": "延安是陕甘宁边区的中心，也是这一时期中共中央所在地。色块只示意周边影响。",
+      "source": "https://qinfeng.gov.cn/info/2256/73132.htm"
+    },
+    {
+      "region": "yanan",
+      "from": "1947-03-19",
+      "until": "1948-04-21",
+      "point": "kmt",
+      "kind": "occupation",
+      "label": "军事占领",
+      "note": "胡宗南部占领延安城。城内驻军变化不能说明陕甘宁边区整体易手。",
+      "source": "https://www.mem.gov.cn/xw/ztzl/2021/dsxxjy/xxfd/202103/t20210329_382259.shtml"
+    },
+    {
+      "region": "yanan",
+      "from": "1948-04-22",
+      "until": "1948-04-22",
+      "point": "cpc",
+      "kind": "handover",
+      "label": "收复延安",
+      "note": "解放军收复延安，城点驻控恢复为中共方面。",
+      "source": "https://cpc.people.com.cn/BIG5/64162/64165/78561/79769/5601025.html"
+    },
+    {
+      "region": "jinan",
+      "from": "1948-09-16",
+      "until": "1948-09-23",
+      "point": "kmt",
+      "kind": "contested",
+      "label": "攻守争夺",
+      "note": "华东野战军进攻济南。城内守军与城外进攻部队分属两方，两种颜色分别说明城点与外围态势。",
+      "source": "https://www.81.cn/yw_208727/16252653.html"
+    },
+    {
+      "region": "jinan",
+      "from": "1948-09-24",
+      "until": "1948-09-24",
+      "point": "cpc",
+      "kind": "handover",
+      "label": "城点易手",
+      "note": "华东野战军攻克济南，城内驻控与外围影响转为同一方。",
+      "source": "https://www.81.cn/yw_208727/16252653.html"
+    }
+  ]
+}

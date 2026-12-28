@@ -130,45 +130,49 @@ export function computeVoronoiCells(
 
 // Only draw shared edges. Radius caps may leave a gap or shorten one side.
 type Ownership = Record<string, {surfaceOwner:string;surfaceAtDawn?:string}>;
-export function contactLayers(cells:VoronoiCell[],owners:Ownership) {
+type Opposition={a:string;b:string};
+const defaults:Opposition[]=[{a:'cpc',b:'kmt'}];
+export function contactLayers(cells:VoronoiCell[],owners:Ownership,pairs=defaults,previous=pairs) {
   const prior:Ownership={};
-  let changed=false;
+  let changed=previous.length!==pairs.length || pairs.some((p,i)=>p.a!==previous[i]?.a || p.b!==previous[i]?.b);
   for(const [id,r] of Object.entries(owners)) {
     const before=r.surfaceAtDawn ?? r.surfaceOwner;
     if(before!==r.surfaceOwner) changed=true;
     prior[id]={surfaceOwner:before};
   }
-  const separated=(table:Ownership)=>(a:string,b:string)=>{
-    const x=table[a].surfaceOwner, y=table[b].surfaceOwner;
-    return !((x==='cpc' && y==='kmt') || (y==='cpc' && x==='kmt'));
+  const separated=(table:Ownership,list:Opposition[])=>(a:string,b:string)=>{
+    const x=table[a]?.surfaceOwner, y=table[b]?.surfaceOwner;
+    return !list.some(p=>(p.a===x && p.b===y)||(p.b===x && p.a===y));
   };
   return {
-    current:contactPath(cells,owners),
-    added:changed ? contactPath(cells,owners,separated(prior)) : '',
-    removed:changed ? contactPath(cells,prior,separated(owners)) : ''
+    current:contactPath(cells,owners,undefined,pairs),
+    added:changed ? contactPath(cells,owners,separated(prior,previous),pairs) : '',
+    removed:changed ? contactPath(cells,prior,separated(owners,pairs),previous) : ''
   };
 }
 
-export function contactPath(cells: VoronoiCell[], owners: Ownership, include?:(a:string,b:string)=>boolean) {
+export function contactPath(cells: VoronoiCell[], owners: Ownership, include?: (a:string,b:string)=>boolean, pairs=defaults) {
   const paths: string[] = [];
-  const blue = cells.filter(c => owners[c.id]?.surfaceOwner === 'kmt');
-  for (const cell of cells) {
-    if (owners[cell.id]?.surfaceOwner !== 'cpc') continue;
-    cell.polygon.forEach((a, i, poly) => {
-      const b = poly[(i + 1) % poly.length];
-      const dx = b.x - a.x, dy = b.y - a.y;
-      const len = Math.hypot(dx, dy);
-      if (len < 0.01) return;
-      const onLine = (p: Point) => Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) < 1e-6 * len;
-      const t = (p: Point) => ((p.x - a.x) * dx + (p.y - a.y) * dy) / (len * len);
-      for (const other of blue) {
-        if (include && !include(cell.id,other.id)) continue;
-        const hits = other.polygon.filter(onLine).map(t);
-        if (hits.length < 2) continue;
-        const lo = Math.max(0, Math.min(...hits)), hi = Math.min(1, Math.max(...hits));
-        if (hi > lo) paths.push('M' + (a.x + dx*lo) + ',' + (a.y + dy*lo) + 'L' + (a.x + dx*hi) + ',' + (a.y + dy*hi));
-      }
-    });
+  for(const pair of pairs){
+    const opposite = cells.filter(c => owners[c.id]?.surfaceOwner === pair.b);
+    for (const cell of cells) {
+      if (owners[cell.id]?.surfaceOwner !== pair.a) continue;
+      cell.polygon.forEach((a, i, poly) => {
+        const b = poly[(i + 1) % poly.length];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len = Math.hypot(dx, dy);
+        if (len < 0.01) return;
+        const onLine = (p: Point) => Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) < 1e-6 * len;
+        const t = (p: Point) => ((p.x - a.x) * dx + (p.y - a.y) * dy) / (len * len);
+        for (const other of opposite) {
+          if (include && !include(cell.id,other.id)) continue;
+          const hits = other.polygon.filter(onLine).map(t);
+          if (hits.length < 2) continue;
+          const lo = Math.max(0, Math.min(...hits)), hi = Math.min(1, Math.max(...hits));
+          if (hi > lo) paths.push('M' + (a.x + dx*lo) + ',' + (a.y + dy*lo) + 'L' + (a.x + dx*hi) + ',' + (a.y + dy*hi));
+        }
+      });
+    }
   }
   return paths.join(' ');
 }

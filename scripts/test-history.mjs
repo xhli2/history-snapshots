@@ -126,6 +126,10 @@ try {
   const sites = [{ id:'a', x:20, y:50 }, { id:'b', x:80, y:50 }]
   const owners = { a:{surfaceOwner:'cpc'}, b:{surfaceOwner:'kmt'} }
   const cells = computeVoronoiCells(sites,100,100)
+  const otherSides={a:{surfaceOwner:'alpha'},b:{surfaceOwner:'beta'}}
+  assert.equal(contactLayers(cells,otherSides).current,'')
+  const custom=contactLayers(cells,otherSides,[{a:'alpha',b:'beta'}],[])
+  assert.ok(custom.current && custom.added===custom.current)
   const fresh=contactLayers(cells,{...owners,b:{surfaceOwner:'kmt',surfaceAtDawn:'cpc'}})
   assert.ok(fresh.added && fresh.added===fresh.current && !fresh.removed)
   const gone=contactLayers(cells,{...owners,b:{surfaceOwner:'cpc',surfaceAtDawn:'kmt'}})
@@ -164,6 +168,19 @@ try {
     assert.equal(formationParent(f,dataset.formations,addDays(f.validUntil,1)),undefined)
   }
   const state = date => computeWorldState(date, dataset, start)
+  const {controlRecord,hasInfluence,governmentSeats}=await load('engine/control')
+  const kindAt=(id,date)=>controlRecord(state(date).regions[id],date)?.kind
+  assert.equal(kindAt('yanan','1947-03-18'),undefined)
+  assert.equal(kindAt('yanan','1947-03-19'),'occupation')
+  assert.equal(kindAt('yanan','1948-04-22'),'handover')
+  assert.equal(kindAt('harbin','1945-09-01'),'administration')
+  assert.equal(kindAt('harbin','1946-01-01'),undefined)
+  assert.equal(kindAt('jinan','1948-09-24'),'handover')
+  assert.equal(kindAt('jinan','1948-09-23'),'contested')
+  assert.equal(governmentSeats(state('1949-09-30')).length,1)
+  const october=state('1949-10-01')
+  assert.deepEqual(governmentSeats(october).map(s=>s.city.region.id),['guangzhou','beiping'])
+  for(const id of ['lasa','changdu','jilin','siping','datong'])assert.equal(hasInfluence(october.regions[id]),false,id)
   const baseline={...dataset,events:[...dataset.events]}
   for(const year of [1948,1949,1950,1951,1947,1946,1945,1949]){
     for(const day of ['11-16','01-01','04-21','09-25','12-31','01-01']){

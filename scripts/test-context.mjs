@@ -9,6 +9,27 @@ try {
   const {default:c}=await load('data/historicalContext.json')
   const {placeAt,provinceVisible,governmentsAt,armyLabel,predecessors,railsAt,canTraceRail,segmentVisible}=await load('engine/historicalContext.ts')
   const {computeWorldState,addDays}=await load('engine/timelineEngine.ts')
+  const {default:controlRules}=await load('data/control.json')
+  const {controlRecord}=await load('engine/control.ts')
+  for(const [i,row] of controlRules.records.entries()){
+    assert.ok(start<=row.from && row.from<=row.until && row.until<=end)
+    assert.ok(d.factions.some(f=>f.id===row.point))
+    assert.equal(new URL(row.source).protocol,'https:')
+    assert.ok(!controlRules.records.slice(0,i).some(other=>other.region===row.region && other.from<=row.until && other.until>=row.from))
+    for(const date of [row.from,row.until]){
+      const city=computeWorldState(date,d,start).regions[row.region]
+      assert.equal(controlRecord(city,date)?.label,row.label,row.region+' '+date)
+    }
+  }
+  for(const seat of controlRules.seats){
+    assert.ok(c.polities.some(p=>p.id===seat.id))
+    assert.ok(!!seat.timeline!==!!seat.region)
+    if(seat.region)assert.ok(d.regions.some(r=>r.id===seat.region))
+  }
+  for(const {a,b,from,until} of controlRules.contacts){
+    assert.ok(a!==b && a in controlRules.sides && b in controlRules.sides)
+    assert.ok(start<=from && from<=until && until<=end)
+  }
   assert.deepEqual(c.coverage,{from:start,until:end})
   const {historicalSheets:sheets}=await load('data/index.ts')
   const {fitLand,sheetAt,divisionsAt}=await load('engine/atlas.ts')

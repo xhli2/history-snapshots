@@ -1,6 +1,7 @@
 import { CampaignStrength } from './CampaignStrength';
 import {sheetAt} from '../engine/atlas';
 import {historicalSheets} from '../data';
+import {hasInfluence,sideName,controlRecord,governmentSeats} from '../engine/control';
 import {armyLabel,provinceRecord,evidence,governmentsAt,predecessors} from '../engine/historicalContext';
 import { version } from '../../package.json';
 import { stories, StoryCard } from './Story';
@@ -229,6 +230,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     }
     return idx;
   }, [cityChronicle, worldState.date]);
+  const control=selectedRegion && controlRecord(selectedRegion,worldState.date);
+  const localSeat=selectedRegion && governmentSeats(worldState).filter(s=>s.city.region.id===selectedRegion.region.id);
   const pointFaction = selectedRegion ? factionMap.get(selectedRegion.pointOwner) : undefined;
   const surfaceFaction = selectedRegion ? factionMap.get(selectedRegion.surfaceOwner) : undefined;
 
@@ -328,24 +331,22 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <div>
                   <div className="region-title-row">
                     <div className="region-name">{selectedRegion.region.historicalShortName}</div>
-                    <div style={{ display: 'flex', gap: 4 }}>
-                      <span
-                        className="owner-chip"
-                        style={{ backgroundColor: pointFaction?.color ?? '#8f856d' }}
-                        title="城点归属"
-                      >
-                        点:{pointFaction?.shortName ?? selectedRegion.pointOwner}
-                      </span>
-                      <span
-                        className="owner-chip"
-                        style={{ backgroundColor: surfaceFaction?.color ?? '#8f856d' }}
-                        title="外围面归属"
-                      >
-                        面:{surfaceFaction?.shortName ?? selectedRegion.surfaceOwner}
-                      </span>
-                    </div>
                   </div>
-
+                  <div className="control-summary">
+                    <div><i style={{background:control?.kind==='administration'?'#17756e':pointFaction?.color}}/>
+                      城点驻控 <b>{control?.kind==='administration'?control.label:sideName(selectedRegion.pointOwner)}</b></div>
+                    <div><i style={{background:hasInfluence(selectedRegion)?surfaceFaction?.color:'transparent'}}/>
+                      外围影响 <b>{hasInfluence(selectedRegion)?sideName(selectedRegion.surfaceOwner):'范围待核'}</b></div>
+                  </div>
+                  {localSeat?.map(seat=><div className="control-record" key={seat.id}>
+                    <strong style={{color:seat.accent}}>{seat.name} · {seat.label}</strong>
+                    <div>此处为当日中枢位置参考，行政隶属与实际驻控分别记录。</div>
+                  </div>)}
+                  {control && <div className="control-record">
+                    <strong>{control.label}</strong>　{control.note} <a href={control.source} target="_blank" rel="noreferrer">依据 ↗</a>
+                  </div>}
+                  {hasInfluence(selectedRegion) && selectedRegion.pointOwner!=='neutral' && selectedRegion.pointOwner!==selectedRegion.surfaceOwner &&
+                    <div className="dual-label-note">城内与外围分属两方。内点表示城内驻控，外圈表示周边影响。</div>}
                   <div className="toponym-box">
                     <div>
                       <span className="toponym-label">历史地名 / 今名</span>
@@ -369,7 +370,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       {record && <a href={evidence(record.source)[1]} target="_blank" rel="noreferrer">区划依据 ↗</a>}
                     </div>;
                   })()}
-                  {selectedRegion.region.note && (
+                  {!control && selectedRegion.region.note && (
                     <div style={{ fontSize: 11, color: '#cfd6df', lineHeight: 1.4, marginBottom: 6 }}>
                       {selectedRegion.region.note}
                     </div>
@@ -381,7 +382,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     const garrisonFaction = factions.find((f) => f.id === mismatch.factionId);
                     return (
                       <div className="dual-label-note">
-                        城点表示驻控口径（{pointFaction?.shortName ?? selectedRegion.pointOwner}），
+                        城点表示驻控口径（{control?.kind==='administration'?control.label:sideName(selectedRegion.pointOwner)}），
                         驻军表示当时番号（{garrisonFaction?.shortName ?? mismatch.factionId} · {mismatch.unitName}）。
                         两种颜色并存，分别表示驻控口径和当时番号。
                       </div>
@@ -600,14 +601,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               <div className="panel-card-header">
                 <span>阵营、番号与战争迷雾图例</span>
               </div>
-              {factions.map((f) => (
+              {factions.filter(f=>f.id!=='neutral').map((f) => (
                 <div className="legend-row" key={f.id}>
                   <span className="legend-swatch" style={{ background: f.color }} />
                   <span>
-                    <strong>{f.shortName}</strong> · {f.name}
+                    <strong>{sideName(f.id)}</strong> · {f.id==='local'?'各地力量分别建制':f.name}
                   </span>
                 </div>
               ))}
+              <p className="control-guide">空心点表示驻控待核，青绿色点表示军管。异色外圈表示城内外分属两方，虚线外圈提示占领或攻守争夺。无底色表示未绘制影响范围。</p>
               <div className="symbol-legend-row">
                 {[['■','fm_cpc_3ye'],['◆','fm_cpc_2ye'],['▲','fm_cpc_4ye']].map(([symbol,id])=>{
                   const label=armyLabel(id,worldState.date,formations);

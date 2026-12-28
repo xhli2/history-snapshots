@@ -32,14 +32,20 @@ try{
  const {StrategyMap}=await server.ssrLoadModule('/src/components/StrategyMap.tsx')
  const {SupportFlow,SupportRecord}=await server.ssrLoadModule('/src/components/SupportFlow.tsx')
  const {supportFor}=await server.ssrLoadModule('/src/engine/life.ts')
- const draw=(date,zoom,policy=true,focus='evt_1948_huaihai_stub',terrain=true,selectedRailwayId=null)=>{
+ const draw=(date,zoom,policy=true,focus='evt_1948_huaihai_stub',terrain=true,selectedRailwayId=null,governmentSeats=false)=>{
   const worldState=computeWorldState(date,dataset,TIMELINE_START)
   return renderToStaticMarkup(createElement(StrategyMap,{worldState,selectedRailwayId,camera:{current:null},restoredCamera:{zoom,pan:{x:0,y:0}},destination:{kind:'date',id:'',date},
    factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,sheets:historicalSheets,historicalProvinces,railways:dataset.railways,terrain:dataset.terrain,placeNameMode:'historical',
-   layers:{policy,military:true,zones:true,transport:true,terrain,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
+   layers:{policy,governmentSeats,military:true,zones:true,transport:true,terrain,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
  }
  assert.match(draw('1947-01-06',2.8,true,''),/“江南”指松花江以南/)
  assert.doesNotMatch(draw('1949-04-21',1,true,''),/“江南”指松花江以南/)
+ const splitCity=draw('1948-09-23',1,true,'')
+ assert.match(splitCity,/data-city="jinan" data-control="contested" data-split="true"/)
+ assert.doesNotMatch(splitCity,/data-influence="(lasa|changdu|jilin|siping|datong)"|data-government=/)
+ assert.match(draw('1948-09-24',1,true,''),/data-city="jinan" data-control="handover"/)
+ assert.match(draw('1945-10-01',1,true,''),/data-city="harbin" data-control="administration"/)
+ assert.match(draw('1949-10-01',1,true,'',true,null,true),/中央人民政府|中华人民共和国 · 北京/)
  const hetao=draw('1947-01-06',6,true,'')
  for(const id of ['river_yellow','river_yangtze']){
    assert.equal(hetao.split('data-river="'+id+'"').length,2)

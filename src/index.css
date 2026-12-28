@@ -1616,3 +1616,10 @@ select {
     overflow:auto; scrollbar-gutter:stable; pointer-events:auto;
   }
 }
+
+.time-range{display:flex;gap:2px;align-items:center;flex:none}
+.time-range button,.time-range select{background:#1b2a38;color:#efdfb6;border:1px solid #536779;font-size:11px;line-height:16px;padding:1px 4px;cursor:pointer}
+.time-range button:disabled{color:#718293;cursor:default}
+.scrubber-ticks span{flex:1;text-align:center}
+.scrubber-ticks span:first-child{text-align:left;flex:.5}
+.scrubber-ticks span:last-child{text-align:right;flex:.5}

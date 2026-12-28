@@ -1,4 +1,5 @@
 import { chronological } from '../engine/chronology';
+import { timelineWindow,ticks,type RangeMode } from '../engine/timelineWindow';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { EventCategory, ForceBalancePoint, HistoricalEvent } from '../types/schema';
 import { addDays, daysBetween, parseDateUTC } from '../engine/timelineEngine';
@@ -162,8 +163,10 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
   stageToast,
 }) => {
   const [hoverBalance, setHoverBalance] = useState(false);
-  const totalDays = Math.max(1, daysBetween(startDate, endDate));
-  const currentDay = Math.max(0, Math.min(totalDays, daysBetween(startDate, currentDate)));
+  const [range,setRange]=useState<RangeMode>('all');
+  const {from,to}=timelineWindow(startDate,endDate,currentDate,range);
+  const totalDays = Math.max(0, daysBetween(from,to));
+  const currentDay = Math.max(0, Math.min(totalDays, daysBetween(from, currentDate)));
 
   const fb = useMemo(
     () => interpolateForceBalance(currentDate, forceBalance),
@@ -186,10 +189,11 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
 
   const layoutMilestones = useMemo(() => {
     const minGapPx = trackWidth < 520 ? 105 : trackWidth < 900 ? 86 : 72;
-    const items = milestones
+    const visible=milestones.filter(m=>m.date>=from && m.date<=to);
+    const items = visible
       .map((m) => {
-        const d = Math.max(0, Math.min(totalDays, daysBetween(startDate, m.date)));
-        const pct = (d / totalDays) * 100;
+        const d = Math.max(0, Math.min(totalDays, daysBetween(from, m.date)));
+        const pct = (d / Math.max(1,totalDays)) * 100;
         const px = (pct / 100) * trackWidth;
         const prio = CORE_MILESTONE_IDS.has(m.id) ? 1 : 0;
         return { m, pct, px, prio };
@@ -204,12 +208,12 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
         occupied.push(it.px);
       }
     }
-    return milestones.map((m) => {
-      const d = Math.max(0, Math.min(totalDays, daysBetween(startDate, m.date)));
-      const pct = (d / totalDays) * 100;
+    return visible.map((m) => {
+      const d = Math.max(0, Math.min(totalDays, daysBetween(from, m.date)));
+      const pct = (d / Math.max(1,totalDays)) * 100;
       return { m, pct, showLabel: showSet.has(m.id) };
     });
-  }, [milestones, startDate, totalDays, trackWidth]);
+  }, [milestones, from, to, totalDays, trackWidth]);
 
   return (
     <footer className={`timeline-bar ${focusedCampaign ? 'timeline-zoomed-hint' : ''}`}>
@@ -259,7 +263,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
         )}
         {stageToast && (
           <span className="stage-toast" title={stageToast} style={{ maxWidth: "38vw", overflow: "hidden", textOverflow: "ellipsis", fontSize: 10, color: '#f4c95d', background: 'rgba(17,22,28,0.9)', border: '1px solid #e6b84c', borderRadius: 3, padding: '1px 6px', whiteSpace: 'nowrap' }}>
-            <time>节点始于 {stageToast.slice(0,10)}</time>
+            <span>节点 · {stageToast.slice(13)}</span>
           </span>
         )}
         {focusedCampaign && (
@@ -281,6 +285,15 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
           onMouseLeave={() => setHoverBalance(false)}
           aria-label="全国兵力态势（估算口径）"
         >
+          <div className="time-range" onMouseEnter={()=>setHoverBalance(false)}>
+            <button disabled={from===startDate} aria-label="上一时段" onClick={()=>onChangeDate(addDays(from,-1))}>‹</button>
+            <select value={range} aria-label="时间轴范围" onChange={e=>setRange(e.target.value as RangeMode)}>
+              <option value="all">全程</option>
+              <option value="year">当年</option>
+              <option value="month">当月</option>
+            </select>
+            <button disabled={to===endDate} aria-label="下一时段" onClick={()=>onChangeDate(addDays(to,1))}>›</button>
+          </div>
           <span className="fb-label">全国兵力态势</span>
           <div className="fb-track">
             <div className="fb-fill-cpc" style={{ width: `${fb.cpcPct}%` }} />
@@ -345,10 +358,10 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
           })}
         </div>
 
-        <Scrubber startDate={startDate} day={currentDay} max={totalDays} onPreview={onPreview} onPause={onPause} onChangeDate={onChangeDate}/>
+        <Scrubber startDate={from} day={currentDay} max={totalDays} onPreview={onPreview} onPause={onPause} onChangeDate={onChangeDate}/>
 
         <div className="scrubber-ticks">
-          {[0,1,2,3,4].map(i=><span key={i}>{addDays(startDate,Math.round(totalDays*i/4)).slice(0,7)}</span>)}
+          {ticks(from,to).map(day=><span key={day}>{range==='month'?day.slice(5):day.slice(0,7)}</span>)}
         </div>
       </div>
     </footer>

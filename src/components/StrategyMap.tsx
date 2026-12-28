@@ -802,8 +802,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     if (layers.zones) for (const r of visibleRegions) reserve(r, 9, 9);
     const hqStar = cpcHqStarPose(worldState, labelScale);
     if (hqStar) reserve(hqStar, 10, 10);
-    const hqLabel = hqStar && !focusedCampaign && (detail==='全国' || hqStar.label==='西柏坡')
-      ? place(hqStar,25,8,[[-42,-15],[-42,15],[42,-15],[42,15],[-42,0],[0,-25],[0,25]]) : undefined;
+    const hqLabel = hqStar && !focusedCampaign && (detail==='全国' || hqStar.regionId==='xibaipo')
+      ? place(hqStar,25,8,[[-42,-15],[-42,15],[42,-15],[42,15],[-42,0],[0,-25],[0,25],[48,32],[-48,32],[48,-32],[-48,-32],[0,48],[0,-48]]) : undefined;
     if (layers.military) for (const u of visibleUnits) {
       const pts = u.actionTrail?.points;
       if (!pts || pts.length < 2) continue;
@@ -931,7 +931,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     }
     const shortcutOffsets = new Map<string,number[]>();
     const priority = (r: RegionState) => stop?.region===r.region.id || stop?.compareRegions?.includes(r.region.id) ? 6 : r.region.id === selectedRegionId ? 5 :
-      r.region.id==='guangzhou' ? 4.5 : r.region.importance === 'capital' ? 4 : r.isHighlighted ? 3 : r.region.importance === 'major' ? 2 : 1;
+      ['guangzhou','shanghai'].includes(r.region.id) ? 4.5 : r.region.importance === 'capital' ? 4 : r.isHighlighted ? 3 : r.region.importance === 'major' ? 2 : 1;
     if (layers.zones) for (const r of [...visibleRegions].sort((a,b) => priority(b)-priority(a))) {
       const minor = r.region.theaterOnly || r.region.isMinor || r.region.importance === 'battlefield';
       if (minor && focusedCampaign && zoom < 5.5 && !r.isHighlighted && r.region.campaignId !== focusedCampaign.id &&
@@ -945,8 +945,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const offset = place(r,w+2,10,[r.region.labelOffset ?? [0,-15],[0,-15],[0,15],[w+8,0],[-w-8,0],
         [17,-16],[-17,-16],[17,16],[-17,16],[0,-24],[0,24],[-31,-13],[31,-13],[-31,13],[31,13],
         [0,-32],[0,32],[40,0],[-40,0],[28,-20],[-28,-20],[28,20],[-28,20],...(local || r.isHighlighted || (stop && zoom>=2.5) ? [[0,-44],[0,44],[48,24],[-48,24],[48,-24],[-48,-24],[-54,0],[54,0],[36,44],[-36,44],[36,-44],[-36,-44],[0,60],[0,-60],[-66,18],[66,18],[-66,-18],[66,-18]] : [])]);
-      const fallback = !offset && zoom>=2.5 && (dual || r.region.id===selectedRegionId ||
-        (stop && (local || r.isHighlighted || r.region.campaignId===focusedCampaign?.id)))
+      const fallback = !offset && (priority(r)===4.5 || zoom>=2.5 && (dual || r.region.id===selectedRegionId ||
+        (stop && (local || r.isHighlighted || r.region.campaignId===focusedCampaign?.id))))
         ? place(r,w+2,10,[48,60,72,84].flatMap(radius=>Array.from({length:16},(_,i)=>
           [Math.round(radius*Math.cos(i*Math.PI/8)),Math.round(radius*Math.sin(i*Math.PI/8))])))
         : undefined;
@@ -1007,7 +1007,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         terrainLabels.add(key);
         names.add(name);
       }
-      if(layers.historicalProvinces && zoom>=1.45) for(const p of projectedHistProvinces) {
+      if(layers.historicalProvinces) for(const p of projectedHistProvinces) {
         if(p.priority!=='secondary'||zoom>=2.5) keep('province:'+p.id,p.name,p.pt,0);
       }
       if(layers.terrain) {
@@ -1296,7 +1296,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           )}
 
           {/* Historical Province Labels */}
-          {layers.historicalProvinces && zoom >= 1.45 && !focusedCampaign && (
+          {layers.historicalProvinces && !focusedCampaign && (
             <g className="layer-historical-provinces" style={{ pointerEvents: 'none' }}>
               {projectedHistProvinces.map((hp) => {
                 if (!terrainLabels.has('province:'+hp.id)) return null;
@@ -2235,7 +2235,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   <line x2={hqLabel[0]} y2={hqLabel[1]} stroke="#85372d"/>
                   <g transform={`translate(${hqLabel.join(' ')})`}>
                     <rect x="-24" y="-7" width="48" height="14" rx="2" fill="#56231f" stroke="#f9d387"/>
-                    <text textAnchor="middle" y="3" fontSize="9" fontWeight="bold" fill="#ffedc9">{detail!=='全国' && hqStar.label==='西柏坡' ? '西柏坡' : '中共中央'}</text>
+                    <text textAnchor="middle" y="3" fontSize="9" fontWeight="bold" fill="#ffedc9">{hqStar.regionId==='xibaipo' ? '西柏坡' : '中共中央'}</text>
                   </g>
                 </g>}
                 {trail.length>1 && <polyline data-seat-trail="cpc" pointerEvents="none"
@@ -2765,9 +2765,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       {focusedCampaign && !guide && (
         <div className="campaign-focus-banner">
           <span>🎯 战区视角：{focusedCampaign.theaterLabel || focusedCampaign.title}</span>
-          <button type="button" className="pixel-btn active" onClick={onExitCampaign}>
-            返回全国视角
-          </button>
+
         </div>
       )}
 

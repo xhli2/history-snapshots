@@ -9,6 +9,11 @@ const server = await createServer({
 try {
   const load = path => server.ssrLoadModule('/src/' + path + '.ts')
   const { dataset, TIMELINE_START: start, TIMELINE_END: end } = await load('data/index')
+  const {timelineWindow,ticks}=await load('engine/timelineWindow')
+  assert.deepEqual(timelineWindow(start,end,'1948-02-19','month'),{from:'1948-02-01',to:'1948-02-29'})
+  assert.equal(timelineWindow(start,end,start,'year').from,start)
+  assert.equal(timelineWindow(start,end,end,'month').to,end)
+  assert.deepEqual(ticks(end,end),[end])
   const { computeWorldState, addDays } = await load('engine/timelineEngine')
   const { buildCityChronicle } = await load('engine/cityChronicle')
   const { buildPlaybackIndex, stagePacing, selectTurn } = await load('engine/playback')

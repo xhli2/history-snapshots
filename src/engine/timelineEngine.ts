@@ -227,7 +227,15 @@ export function getUnitStrengthTier(troopsWan: number | null | undefined): {
 // Cache persistent city fields only. Unit movements and active campaigns still
 // run through the normal date-dependent logic, including on backward seeks.
 type CitySnapshot=Pick<RegionState,'pointOwner'|'surfaceOwner'|'troopsWan'|'economyBreakdown'|'economyTotal'>;
-type YearIndex={cities:Map<string,CitySnapshot>; events:HistoricalEvent[]};
+type YearIndex={before:number;cities:Map<string,CitySnapshot>; events:HistoricalEvent[]};
+const idIndex=new WeakMap<HistoricalEvent[],string[]>();
+function eventIds(events:HistoricalEvent[]){
+  const ids=idIndex.get(events);
+  if(ids) return ids;
+  const values=events.map(e=>e.id);
+  if(Object.isFrozen(events)) idIndex.set(events,values);
+  return values;
+}
 const annual=new WeakMap<HistoryDataset,Map<string,YearIndex>>();
 function indexYear(data:HistoryDataset,events:HistoricalEvent[],year:string){
   const key=year+'-01-01';
@@ -240,7 +248,8 @@ function indexYear(data:HistoryDataset,events:HistoricalEvent[],year:string){
       p.regionUpdates?.some(d=>(d.effectiveDate??event.date)>=key) ||
       p.policy?.regionDeltas.some(d=>(d.effectiveDate??event.date)>=key)) live.push(event);
   }
-  const value:YearIndex={cities:new Map(),events:live};
+  const before=events.findIndex(e=>e.date>=key);
+  const value:YearIndex={before:before<0?events.length:before,cities:new Map(),events:live};
   let years=annual.get(data);
   if(!years){years=new Map();annual.set(data,years);}
   if(years.size>=4) years.delete(years.keys().next().value!);
@@ -530,11 +539,10 @@ export function computeWorldState(
   const pending: { date: string; delta: RegionDeltaPatch }[] = [];
   const year=targetDate.slice(0,4);
   const cached=Object.isFrozen(data.events)?annual.get(data)?.get(year):undefined;
-  const appliedEventIds:string[]=[];
-  for(const evt of sortedEvents){
-    if(evt.date>targetDate) break;
-    appliedEventIds.push(evt.id);
-  }
+  const ids=eventIds(sortedEvents);
+  let until=cached?.before??0;
+  while(until<sortedEvents.length && sortedEvents[until].date<=targetDate) until++;
+  const appliedEventIds=ids.slice(0,until);
   for (const evt of cached?.events ?? sortedEvents) {
     if (evt.date > targetDate) break;
 

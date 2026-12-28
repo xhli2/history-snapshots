@@ -1,4 +1,5 @@
 import { CampaignStrength } from './CampaignStrength';
+import { version } from '../../package.json';
 import { stories, StoryCard } from './Story';
 import { commandAt, activeParent, formationName, formationPaths } from '../engine/command';
 import { eventReading } from '../engine/reading';
@@ -195,7 +196,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
 }) => {
   const factionMap = new Map(factions.map((f) => [f.id, f]));
-  const eventMap = new Map(allEvents.map((e) => [e.id, e]));
+  const eventMap = useMemo(()=>new Map(allEvents.map((e) => [e.id, e])),[allEvents]);
 
   const selectedRegion = selectedRegionId ? worldState.regions[selectedRegionId] : null;
   const [chronicleOpen, setChronicleOpen] = useState<boolean>(true);
@@ -621,7 +622,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {activeTab === 'event' && (
           <>
             <details className="panel-card">
-              <summary>地图图例与数据说明 · v1.1.0</summary>
+              <summary>地图图例与数据说明 · v{version}</summary>
               <p>红色表示解放军，蓝色表示国民党军。军标大小表示兵力档位，虚线框表示兵力待核。小黄点标记时间节点，带标题的标记用于快速定位。</p>
               <p>部队人数与战役总投入分开统计，估算范围见兵力快照。经济分取工业、商贸铁路、农业与战争政策修正之和，四舍五入后限于 0 至 100。分项缺少依据时不展示拆分。</p>
               <p>边界、影响范围及行军轨迹仅供教学示意。历史省名按选定资料标注，不代表完整的逐年行政区划。</p>

@@ -11,7 +11,8 @@ export default defineConfig({
           if (id.includes('.geojson?raw')) return 'boundaries';
           if (id.includes('/node_modules/')) return 'vendor';
           if (id.includes('/src/data/') && id.endsWith('.json')) {
-            return id.includes('/events/') ? 'events' : 'atlas';
+            const year=id.match(/\/events\/(\d{4})\//)?.[1];
+            return year ? 'events-'+year : 'atlas';
           }
         },
       },

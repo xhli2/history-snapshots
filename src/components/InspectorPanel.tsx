@@ -132,6 +132,7 @@ const SourcesBlock: React.FC<{
               <li key={idx} className="source-item">
                 {s.type && <span className="source-type-tag">{SOURCE_TYPE_LABELS[s.type]}</span>}
                 {s.url ? (<a href={s.url} target="_blank" rel="noreferrer" style={{ color: '#8fd3ff', textDecoration: 'underline' }}><strong>《{s.title}》</strong></a>) : (<strong>《{s.title}》</strong>)}
+                {s.date && <span> · {s.date}</span>}
                 {s.author && <span className="source-author"> · {s.author}</span>}
                 {s.note && <div className="source-note">{s.note}</div>}
               </li>
@@ -191,7 +192,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onSelectRegion,
   focusedCampaignId,
   onEnterCampaign,
-  onExitCampaign,
+
 }) => {
   const factionMap = new Map(factions.map((f) => [f.id, f]));
   const eventMap = new Map(allEvents.map((e) => [e.id, e]));
@@ -213,9 +214,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const cityChronicle = useMemo(
     () =>
       selectedRegionId
-        ? buildCityChronicle(selectedRegionId, allEvents, garrisons, hqTimelines)
+        ? buildCityChronicle(selectedRegionId, allEvents, garrisons, hqTimelines).filter(e=>e.date<=worldState.date)
         : [],
-    [selectedRegionId, allEvents, garrisons, hqTimelines]
+    [selectedRegionId, allEvents, garrisons, hqTimelines, worldState.date]
   );
   const nearestPastIndex = useMemo(() => {
     let idx = -1;
@@ -348,12 +349,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         {selectedRegion.region.historicalName} / {selectedRegion.region.modernName}
                       </div>
                     </div>
-                    <div style={{ marginTop: 3 }}>
+                    {selectedRegion.region.historicalProvince!==selectedRegion.region.modernProvince && <div style={{ marginTop: 3 }}>
                       <span className="toponym-label">历史政区 / 现政区</span>
                       <div className="toponym-value">
                         {selectedRegion.region.historicalProvince} / {selectedRegion.region.modernProvince}
                       </div>
-                    </div>
+                    </div>}
                   </div>
 
                   {selectedRegion.region.note && (
@@ -378,7 +379,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   <div className="stat-grid">
                     <div className="stat-box">
                       <div className="stat-label">守备兵力（估）</div>
-                      <div className="stat-val" style={{ color: '#ffcf70', fontSize: 14 }}>
+                      <div className="stat-val" style={{ color: '#ffcf70', fontSize: 13, whiteSpace:'nowrap' }}>
                         约 {formatTroopsWan(selectedRegion.troopsWan)}人
                       </div>
                       {selectedRegion.region.troopsScope && (
@@ -393,17 +394,17 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         {selectedRegion.economyTotal} / 100
                       </div>
                       <div style={{ fontSize: 9.2, color: '#9aa8b8', marginTop: 1 }}>
-                        四项拆解合计（钳制 0–100）
+                        综合示意分（0–100），分项为模型估值
                       </div>
                     </div>
                   </div>
 
-                  <div className="econ-breakdown">
+                  {selectedRegion.economyBreakdown.industrial===selectedRegion.economyBreakdown.commerceRail && selectedRegion.economyBreakdown.industrial===selectedRegion.economyBreakdown.agriculture ? <small>缺少独立分项依据，仅供综合比较。</small> : <div className="econ-breakdown">
                     <EconomyBar label="工业基础" value={selectedRegion.economyBreakdown.industrial} color="#68a0d4" />
                     <EconomyBar label="商贸铁路" value={selectedRegion.economyBreakdown.commerceRail} color="#7dd3a8" />
                     <EconomyBar label="农业腹地" value={selectedRegion.economyBreakdown.agriculture} color="#e6b84c" />
                     <EconomyBar label="战争/政策" value={selectedRegion.economyBreakdown.warModifier} max={35} color="#a78bfa" signed />
-                  </div>
+                  </div>}
 
                   {selectedRegion.activeGarrisons && selectedRegion.activeGarrisons.length > 0 && (
                     <div style={{ marginTop: 8, padding: '7px 9px', borderRadius: 6, background: 'rgba(20,26,34,0.85)', border: '1px solid rgba(154,168,184,0.22)' }}>
@@ -468,7 +469,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                           cursor: 'pointer',
                         }}
                       >
-                        <span>该城大事记 (1945–1951) · {cityChronicle.length} 条</span>
+                        <span>该城大事记（截至当日） · {cityChronicle.length} 条</span>
                         <span style={{ color: '#9aa8b8', fontSize: 10 }}>
                           {chronicleOpen ? '▾ 收起' : '▸ 展开'}
                         </span>
@@ -596,9 +597,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 </div>
               ))}
               <div className="symbol-legend-row">
-                <span>■ 华野</span>
-                <span>◆ 中野</span>
-                <span>▲ 东野</span>
+                <span>■ {worldState.date<'1949-02-09'?'华野':'三野'}</span>
+                <span>◆ {worldState.date<'1949-02-05'?'中野':'二野'}</span>
+                <span>▲ {worldState.date<'1949-03-11'?'东野':'四野'}</span>
                 <span>● 国军主力</span>
                 <span>× 阻援线</span>
               </div>
@@ -619,6 +620,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* TAB 2: 事件 */}
         {activeTab === 'event' && (
           <>
+            <details className="panel-card">
+              <summary>地图图例与数据说明 · v1.1.0</summary>
+              <p>红色表示解放军，蓝色表示国民党军。军标大小表示兵力档位，虚线框表示兵力待核。小黄点标记时间节点，带标题的标记用于快速定位。</p>
+              <p>部队人数与战役总投入分开统计，估算范围见兵力快照。经济分取工业、商贸铁路、农业与战争政策修正之和，四舍五入后限于 0 至 100。分项缺少依据时不展示拆分。</p>
+              <p>边界、影响范围及行军轨迹仅供教学示意。历史省名按选定资料标注，不代表完整的逐年行政区划。</p>
+            </details>
             {person && <section className="panel-card person-result">
               <strong>{person.name}</strong>
               <p>{person.roles?.find(r=>r.from<=worldState.date && r.to>=worldState.date)?.title ?? (person.roles?.length ? '当日职务待考' : person.title)}</p>
@@ -685,7 +692,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   aria-expanded={demoJumpOpen}
                   onClick={() => setDemoJumpOpen((prev) => !prev)}
                 >
-                  <span>试点演示跳转</span>
+                  <span>历史节点导航</span>
                   <span className="collapsible-meta">
                     <span className="count-badge">节点 ({filteredMilestones.length + ((categoryFilter === 'all' || categoryFilter === 'campaign') ? 6 : 0)})</span>
                     <span>{demoJumpOpen ? '▾' : '▸'}</span>
@@ -861,16 +868,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                       {isTheaterCapable && (
                         <div style={{ marginTop: 6 }}>
-                          {isFocused ? (
-                            <button
-                              type="button"
-                              className="pixel-btn active"
-                              onClick={onExitCampaign}
-                              style={{ width: '100%', justifyContent: 'center' }}
-                            >
-                              ↩ 返回全国视角
-                            </button>
-                          ) : (
+                          {!isFocused && (
                             <button
                               type="button"
                               className="pixel-btn primary"
@@ -1294,7 +1292,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                 <div className="lifecycle-line">
                   <span>
-                    活跃周期：<code>{selectedUnit.unit.activeFrom}</code> ~{' '}
+                    地图展示期（非改编日期） <code>{selectedUnit.unit.activeFrom}</code> ~{' '}
                     <code>{selectedUnit.unit.activeUntil<=worldState.date?selectedUnit.unit.activeUntil:'当前'}</code>
                   </span>
                   <span style={{ color: selectedUnit.active ? '#7dd3a8' : '#f08a7e', fontWeight: 700 }}>
@@ -1363,7 +1361,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       onClick={() => selectedUnit.currentRegionId && onSelectRegion(selectedUnit.currentRegionId)}
                     >
                       <span className="unit-location">{unitRegionName}</span>
-                      {selectedUnit.moving ? '（机动）' : ''}
+
                     </div>
                     {selectedUnit.unit.initialRegionId !== selectedUnit.currentRegionId && (
                       <div style={{ fontSize: 10.5, color: '#9fb0c3', marginTop: 2 }}>

@@ -1961,6 +1961,12 @@
     "confidenceNote": "先遣兵团抵达武汉日期与南下主力分批推进。",
     "sources": [
       {
+        "title": "第四野战军沿革（中国军网）",
+        "type": "reference",
+        "url": "https://www.81.cn/2018byzt/2018-07/31/content_8100034.htm",
+        "note": "1949年3月11日改称第四野战军。4月10日为本图南下记录起点。"
+      },
+      {
         "title": "中国人民解放军第四野战军战史",
         "type": "monograph",
         "note": "先遣南下与武汉解放"
@@ -5335,7 +5341,7 @@
   },
   {
     "id": "sh_kmt_retreat",
-    "shortLabel": "汤恩伯海撤部",
+    "shortLabel": "汤恩伯部（海上撤离）",
     "fullName": "京沪杭警备总司令部海上撤离部队（汤恩伯部）",
     "factionId": "kmt",
     "initialRegionId": "wusongkou",

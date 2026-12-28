@@ -224,6 +224,30 @@ export function getUnitStrengthTier(troopsWan: number | null | undefined): {
   return { tier: 'huge', scale: 1.38 };
 }
 
+// Cache persistent city fields only. Unit movements and active campaigns still
+// run through the normal date-dependent logic, including on backward seeks.
+type CitySnapshot=Pick<RegionState,'pointOwner'|'surfaceOwner'|'troopsWan'|'economyBreakdown'|'economyTotal'>;
+type YearIndex={cities:Map<string,CitySnapshot>; events:HistoricalEvent[]};
+const annual=new WeakMap<HistoryDataset,Map<string,YearIndex>>();
+function indexYear(data:HistoryDataset,events:HistoricalEvent[],year:string){
+  const key=year+'-01-01';
+  const limit=year+'-12-31';
+  const live:HistoricalEvent[]=[];
+  for(const event of events){
+    if(event.date>limit) break;
+    const p=event.patches;
+    if((event.endDate??event.date)>=key || p.militaryMove ||
+      p.regionUpdates?.some(d=>(d.effectiveDate??event.date)>=key) ||
+      p.policy?.regionDeltas.some(d=>(d.effectiveDate??event.date)>=key)) live.push(event);
+  }
+  const value:YearIndex={cities:new Map(),events:live};
+  let years=annual.get(data);
+  if(!years){years=new Map();annual.set(data,years);}
+  if(years.size>=4) years.delete(years.keys().next().value!);
+  years.set(year,value);
+  return value;
+}
+
 export function computeWorldState(
   targetDate: string,
   data: HistoryDataset,
@@ -495,7 +519,7 @@ export function computeWorldState(
   const charDefMap = new Map(data.characters.map((c) => [c.id, c]));
   const characters: CharacterState[] = [];
   const activeEvents: HistoricalEvent[] = [];
-  const appliedEventIds: string[] = [];
+
   const activeCrossings: ActiveCrossingPoint[] = [];
   const activeStageBattles: ActiveStageBattle[] = [];
   const activeBlockadeLines: ActiveBlockadeLine[] = [];
@@ -504,10 +528,16 @@ export function computeWorldState(
 
   // A campaign can span independent changes in the same city.
   const pending: { date: string; delta: RegionDeltaPatch }[] = [];
-  for (const evt of sortedEvents) {
+  const year=targetDate.slice(0,4);
+  const cached=Object.isFrozen(data.events)?annual.get(data)?.get(year):undefined;
+  const appliedEventIds:string[]=[];
+  for(const evt of sortedEvents){
+    if(evt.date>targetDate) break;
+    appliedEventIds.push(evt.id);
+  }
+  for (const evt of cached?.events ?? sortedEvents) {
     if (evt.date > targetDate) break;
 
-    appliedEventIds.push(evt.id);
     const hasEnded = targetDate > (evt.endDate ?? evt.date);
     const isActive = !hasEnded;
 
@@ -732,12 +762,22 @@ export function computeWorldState(
     }
   }
 
+  const firstDay=year+'-01-01';
+  if(cached) {
+    for(const [id,city] of cached.cities)
+      Object.assign(regions[id],city,{economyBreakdown:{...city.economyBreakdown}});
+  }
+  const building=!cached && Object.isFrozen(data.events)?indexYear(data,sortedEvents,year):undefined;
   for (const { date, delta } of pending.sort((a, b) => a.date.localeCompare(b.date))) {
     const region = regions[delta.regionId];
-    if (!region || date > targetDate) continue;
+    if (!region || date > targetDate || (cached && date<firstDay)) continue;
     // Capture the first value only, even if several patches land on one day.
     if (date===targetDate && (delta.owner || delta.surfaceOwner)) region.surfaceAtDawn ??= region.surfaceOwner;
     applyRegionDelta(region, delta);
+    if(building && date<firstDay){
+      const {pointOwner,surfaceOwner,troopsWan,economyTotal,economyBreakdown}=region;
+      building.cities.set(delta.regionId,{pointOwner,surfaceOwner,troopsWan,economyTotal,economyBreakdown:{...economyBreakdown}});
+    }
     if (date === targetDate && delta.label) {
       region.recentDeltaText = delta.label;
       region.isHighlighted = true;

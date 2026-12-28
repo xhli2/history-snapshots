@@ -158,6 +158,13 @@ try {
     assert.equal(formationParent(f,dataset.formations,addDays(f.validUntil,1)),undefined)
   }
   const state = date => computeWorldState(date, dataset, start)
+  const baseline={...dataset,events:[...dataset.events]}
+  for(const year of [1948,1949,1950,1951,1947,1946,1945,1949]){
+    for(const day of ['11-16','01-01','04-21','09-25','12-31','01-01']){
+      const date=year+'-'+day
+      if(date>=start && date<=end) assert.deepEqual(state(date),computeWorldState(date,baseline,start),date)
+    }
+  }
   for(const [id,day,before,after] of [
     ['shijiazhuang','1947-12-26','石门','石家庄'],['beiping','1949-09-27','北平','北京']
   ]) {

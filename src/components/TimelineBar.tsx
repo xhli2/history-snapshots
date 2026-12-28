@@ -259,7 +259,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
         )}
         {stageToast && (
           <span className="stage-toast" title={stageToast} style={{ maxWidth: "38vw", overflow: "hidden", textOverflow: "ellipsis", fontSize: 10, color: '#f4c95d', background: 'rgba(17,22,28,0.9)', border: '1px solid #e6b84c', borderRadius: 3, padding: '1px 6px', whiteSpace: 'nowrap' }}>
-            <time>{stageToast.slice(0,10)}</time>
+            <time>节点始于 {stageToast.slice(0,10)}</time>
           </span>
         )}
         {focusedCampaign && (
@@ -348,11 +348,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
         <Scrubber startDate={startDate} day={currentDay} max={totalDays} onPreview={onPreview} onPause={onPause} onChangeDate={onChangeDate}/>
 
         <div className="scrubber-ticks">
-          <span>1945-08</span>
-          <span>1947-01</span>
-          <span>1948-06</span>
-          <span>1949-11</span>
-          <span>1951-11</span>
+          {[0,1,2,3,4].map(i=><span key={i}>{addDays(startDate,Math.round(totalDays*i/4)).slice(0,7)}</span>)}
         </div>
       </div>
     </footer>

@@ -7,8 +7,8 @@ interface HeaderProps {
   currentDate: string;
   placeNameMode: PlaceNameMode;
   onChangePlaceNameMode: (mode: PlaceNameMode) => void;
-  showPatchPreview: boolean;
-  onTogglePatchPreview: () => void;
+
+
   inspectorOpen: boolean;
   onToggleInspector: () => void;
   activeHqs?: ActiveHqState[];
@@ -20,8 +20,8 @@ export const Header: React.FC<HeaderProps> = ({
   currentDate,
   placeNameMode,
   onChangePlaceNameMode,
-  showPatchPreview,
-  onTogglePatchPreview,
+
+
   inspectorOpen,
   onToggleInspector,
   activeHqs = [],
@@ -62,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
                     backgroundColor: hq.timeline.factionId === 'cpc' ? '#d94d45' : '#5b8ec4',
                   }}
                 />
-                {hq.timeline.shortLabel}：{hq.currentStage.locationLabel}
+                {hq.timeline.shortLabel}：{hq.currentStage.locationLabel==='北平 / 北京' ? (currentDate<'1949-09-27'?'北平':'北京') : hq.currentStage.locationLabel}
               </button>
             ))}
           </div>
@@ -90,14 +90,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </div>
 
-        <button
-          type="button"
-          className={`pixel-btn ${showPatchPreview ? 'active' : ''}`}
-          onClick={onTogglePatchPreview}
-          title="预览当前日期生效的 JSON 补丁"
-        >
-          {showPatchPreview ? '☑' : '☐'} 补丁
-        </button>
+
 
         <button
           type="button"

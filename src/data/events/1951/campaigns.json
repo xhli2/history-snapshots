@@ -11,6 +11,9 @@
       "beiping",
       "lasa"
     ],
+    "theaterCenterLonLat": [94.2, 30.6],
+    "theaterZoom": 2.8,
+    "theaterLabel": "拉萨与昌都",
     "milestone": true,
     "milestoneLabel": "西藏和平解放",
     "factionId": "cpc",

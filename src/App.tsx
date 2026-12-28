@@ -77,7 +77,7 @@ export const App: React.FC = () => {
   const smoothedSpeedRef = useRef<number>(1);
   const currentDateRef = useRef<string>(currentDate);
   currentDateRef.current = currentDate;
-  const [showPatchPreview, setShowPatchPreview] = useState<boolean>(false);
+
   const [highlightedUnitIds, setHighlightedUnitIds] = useState<string[] | null>(null);
   const [inspectorOpen, setInspectorOpen] = useState<boolean>(true);
   const [placeNameMode, setPlaceNameMode] = useState<PlaceNameMode>('historical');
@@ -270,7 +270,7 @@ export const App: React.FC = () => {
   function snapshot(kind:'link'|'compare') {
     return {kind,currentDate,dayFraction,destination,reviewId,layers,inspectorTab,inspectorOpen,
       focusedCampaignId,selectedUnitId,selectedRegionId,selectedRailwayId,categoryFilter,
-      guideCampaignId,guided,follow,highlightedUnitIds,placeNameMode,showPatchPreview,
+      guideCampaignId,guided,follow,highlightedUnitIds,placeNameMode,
       camera:camera.current,url:location.href,sync:syncAddress.current};
   }
   const [historyStack,setStack]=useState<ReturnType<typeof snapshot>[]>([]);
@@ -302,7 +302,7 @@ export const App: React.FC = () => {
     setReviewId(frame.reviewId);
     setLayers(frame.layers);
     setPlaceNameMode(frame.placeNameMode);
-    setShowPatchPreview(frame.showPatchPreview);
+
     setInspectorTab(frame.inspectorTab);
     setInspectorOpen(frame.inspectorOpen);
     setSelectedUnitId(frame.selectedUnitId);
@@ -466,8 +466,8 @@ export const App: React.FC = () => {
         currentDate={currentDate}
         placeNameMode={placeNameMode}
         onChangePlaceNameMode={handlePlaceNameModeChange}
-        showPatchPreview={showPatchPreview}
-        onTogglePatchPreview={() => setShowPatchPreview((v) => !v)}
+
+
         inspectorOpen={inspectorOpen}
         onToggleInspector={() => setInspectorOpen((v) => !v)}
         activeHqs={worldState.activeHqs}
@@ -510,7 +510,7 @@ export const App: React.FC = () => {
           focusedCampaign={focusedCampaign}
           onEnterCampaign={handleEnterCampaign}
           onExitCampaign={handleExitCampaign}
-          showPatchPreview={showPatchPreview}
+
           highlightedUnitIds={guided ? stops[guideIndex].units : highlightedUnitIds}
         />
 

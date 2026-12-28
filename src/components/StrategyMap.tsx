@@ -126,7 +126,7 @@ interface StrategyMapProps {
   focusedCampaign: HistoricalEvent | null;
   onEnterCampaign: (campaignId: string) => void;
   onExitCampaign: () => void;
-  showPatchPreview: boolean;
+
   highlightedUnitIds?: string[] | null;
 }
 
@@ -273,7 +273,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   focusedCampaign,
   onEnterCampaign,
   onExitCampaign,
-  showPatchPreview,
+
   highlightedUnitIds,
 }) => {
   const [zoom, setZoom] = useState(restoredCamera?.zoom ?? 1);
@@ -480,7 +480,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return {
       rivers: terrain.rivers.map((r) => ({
         ...r,
-        d: lineToSvgPath(r.coords, DEFAULT_CHINA_PROJECTION),
+        d: r.coords.map(c=>projectLonLat(c,DEFAULT_CHINA_PROJECTION)).map((point,i,pts)=>{
+          const prev=pts[i-1],next=pts[i+1];
+          if(!prev || !next) return (i?'L':'M')+point.x+' '+point.y;
+          // Round only the inner fifth of each adjacent segment.
+          const near=(p:typeof point)=>[point.x*.8+p.x*.2,point.y*.8+p.y*.2].join(' ');
+          return 'L'+near(prev)+' Q'+point.x+' '+point.y+' '+near(next);
+        }).join(' '),
         mid: projectLonLat(r.coords[Math.floor(r.coords.length / 2)], DEFAULT_CHINA_PROJECTION),
       })),
       mountains: terrain.mountains.map((m) => ({
@@ -494,11 +500,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
   const projectedHistProvinces = useMemo(
     () =>
-      historicalProvinces.map((hp) => ({
+      historicalProvinces.filter(hp=>worldState.date<'1949-04-21'||!['hp_liaobei','hp_andong'].includes(hp.id)).map((hp) => ({
         ...hp,
         pt: projectLonLat(hp.lonLat, DEFAULT_CHINA_PROJECTION),
       })),
-    [historicalProvinces]
+    [historicalProvinces,worldState.date]
   );
 
   const contact = useMemo(() => layers.contact ? contactLayers(voronoiCells, worldState.regions) : null,
@@ -778,7 +784,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
+  const { crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
     // SVG uses xMidYMid meet. Convert the actual clip rectangle to label units.
     const { reserve, place } = labelSpace(labelScale,viewport && {
       left:(cxView+(-viewport.w-pan.x)/zoom)/labelScale,
@@ -788,10 +794,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     });
     for (const bannerBox of overlayBoxes) reserve({x:cxView+(bannerBox.x-cxView-pan.x)/zoom,y:cyView+(bannerBox.y-cyView-pan.y)/zoom},
       bannerBox.w/(zoom*labelScale),bannerBox.h/(zoom*labelScale));
-    if (layers.military) for (const cp of worldState.activeCrossings) {
-      reserve(cp,14,14);
-      if (zoom>=2) reserve(cp,cp.label.length*4+4,7,0,-14);
-    }
+
     const cityOffsets = new Map<string, number[]>();
     const battleOffsets = new Map<string, number[]>();
     const unitOffsets = new Map<string, number[]>();
@@ -813,10 +816,22 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         }
       }
     }
+    const crossingOffsets=new Map<string,number[]>();
     const outcomeOffsets = new Map<string,number[]>();
     for (const u of counters) {
       const radius=Math.max(15,Math.ceil(14*(u.strengthScale ?? 1))+3);
       reserve(u,radius,radius);
+    }
+    if(layers.military) for(const cp of worldState.activeCrossings){
+      const offset=place(cp,11,11,[[0,0],[0,-32],[0,32],[32,0],[-32,0],[32,28],[-32,-28],[32,-28],[-32,28]]);
+      if(!offset) continue;
+      crossingOffsets.set(cp.id,offset);
+      if(zoom>=2){
+        const w=cp.label.length*4+4;
+        const [x,y]=offset;
+        const label=place(cp,w,7,[[x,y-21],[x,y+21],[x+w+15,y],[x-w-15,y]]);
+        if(label) crossingOffsets.set(cp.id+'-text',label);
+      }
     }
     for (const u of counters) {
       if (!u.inResolutionWindow || !u.unit.outcomeLabel) continue;
@@ -916,7 +931,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     }
     const shortcutOffsets = new Map<string,number[]>();
     const priority = (r: RegionState) => stop?.region===r.region.id || stop?.compareRegions?.includes(r.region.id) ? 6 : r.region.id === selectedRegionId ? 5 :
-      r.region.importance === 'capital' ? 4 : r.isHighlighted ? 3 : r.region.importance === 'major' ? 2 : 1;
+      r.region.id==='guangzhou' ? 4.5 : r.region.importance === 'capital' ? 4 : r.isHighlighted ? 3 : r.region.importance === 'major' ? 2 : 1;
     if (layers.zones) for (const r of [...visibleRegions].sort((a,b) => priority(b)-priority(a))) {
       const minor = r.region.theaterOnly || r.region.isMinor || r.region.importance === 'battlefield';
       if (minor && focusedCampaign && zoom < 5.5 && !r.isHighlighted && r.region.campaignId !== focusedCampaign.id &&
@@ -1000,7 +1015,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         for(const m of projectedTerrain.mountains) keep('mountain:'+m.id,m.name,m.mid,7);
       }
     }
-    return { blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
+    return { crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
   }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,overlayBoxes,viewport,routes,projectedTerrain,projectedHistProvinces]);
 
   const getCityShortLabel = (rs: RegionState) =>
@@ -2582,14 +2597,18 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {/* Subtle Yangtze / Yellow / Ru River Crossing Ripples */}
           {layers.military && worldState.activeCrossings.length > 0 && (
             <g className="layer-river-crossings" style={{ pointerEvents: 'none' }}>
-              {worldState.activeCrossings.map((cp) => (
+              {worldState.activeCrossings.map((cp) => {
+                const [x,y]=crossingOffsets.get(cp.id)??[0,0];
+                const label=crossingOffsets.get(cp.id+"-text");
+                return (
                 <g key={cp.id} transform={`translate(${cp.x}, ${cp.y}) scale(${labelScale})`}>
-                  <circle cx={0} cy={0} r={9} fill="none" stroke="#8fd3ff" strokeWidth={1.3} opacity={0.78} className="crossing-ripple" />
-                  <circle cx={0} cy={0} r={4.5} fill="rgba(200,62,55,0.68)" stroke="#fff" strokeWidth={0.9} />
-                  {zoom >= 2.0 && (
+                  {(x!==0||y!==0) && <line x2={x} y2={y} stroke="#225570" strokeWidth="1.2"/>}
+                  <circle cx={x} cy={y} r={9} fill="none" stroke="#8fd3ff" strokeWidth={1.3} opacity={0.78} className="crossing-ripple" />
+                  <circle cx={x} cy={y} r={4.5} fill="rgba(200,62,55,0.68)" stroke="#fff" strokeWidth={0.9} />
+                  {label && (
                     <text
-                      x={0}
-                      y={-11}
+                      x={label[0]}
+                      y={label[1]+2}
                       textAnchor="middle"
                       fill="#d6efff"
                       fontSize="6.6"
@@ -2600,7 +2619,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     </text>
                   )}
                 </g>
-              ))}
+              );})}
             </g>
           )}
 
@@ -2700,8 +2719,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         open={supportOpen} setOpen={setSupportOpen} visit={()=>{setSupportOpen(false);onLifeEntry(railwayEntry)}}/>}
       <div className="map-key" onWheel={e=>e.stopPropagation()}>
         <span><select className="zoom-choice" aria-label="地图缩放档位" value={zoom} onChange={e=>adjustZoom(Number(e.target.value)/zoom)}>
-          {!zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {Math.round(zoom*100)}%</option>}
-          {zoomPresets.map(z=><option key={z} value={z}>{mapDetail(z)} · {Math.round(z*100)}%</option>)}
+          {!zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {guide?.follow ? "跟随" : "当前"} {Math.round(zoom*100)}%</option>}
+          {zoomPresets.map(z=><option key={z} value={z}>{z===6?'战术细看':mapDetail(z)} · {Math.round(z*100)}%</option>)}
         </select> · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
         {layers.zones && visibleRegions.some(r=>(r.region.id===hoveredRegionId || r.region.id===selectedRegionId) && r.activeGarrisons.some(g=>g.factionId!==r.pointOwner)) && <span>驻 · 城点驻控与驻军所属不同</span>}
         {layers.military && localBattle && <span className="map-action-date">{localBattle.label} · {mapPeriod(localBattle.date,localBattle.endDate,worldState.date)}</span>}
@@ -2888,18 +2907,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         </div>
       )}
 
-      {showPatchPreview && (
-        <div className="hud-patch-drawer">
-          <div style={{ color: '#e6b84c', fontWeight: 700 }}>
-            当前生效事件补丁 ({worldState.activeEvents.length} 项)
-          </div>
-          <pre>
-            {worldState.activeEvents.length > 0
-              ? JSON.stringify(worldState.activeEvents, null, 2)
-              : '// 当前日期无处于活跃期内的事件补丁。'}
-          </pre>
-        </div>
-      )}
+
     </div>
   );
 };

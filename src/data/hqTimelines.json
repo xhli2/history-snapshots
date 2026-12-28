@@ -136,7 +136,8 @@
         "from": "1949-03-25",
         "to": "1951-11-01",
         "regionId": "beiping",
-        "locationLabel": "北平 / 北京",
+        "locationLabel": "北平",
+        "useRegionName": true,
         "leaderLabel": "毛泽东（主席）、周恩来（总理）",
         "note": "进驻香山/中南海；1949年10月1日开国大典，定都北京。",
         "waypoints": [

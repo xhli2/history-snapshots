@@ -1,3 +1,4 @@
+import {placeAt} from './historicalContext';
 import { GUIDES } from './guide';
 import { dataset, TIMELINE_START, TIMELINE_END } from '../data';
 
@@ -11,7 +12,7 @@ const people = new Map(dataset.characters.map(c=>[c.id,c]));
 function describe(e:Entry,date:string){
   const r=e.kind==='region' && places.get(e.id);
   if(r){
-    const title=r.rename && date>=r.rename.date ? r.rename.short : r.historicalShortName;
+    const title=placeAt(r,date).historicalShortName;
     return {title,hint:title===r.modernShortName ? r.modernName : '今 '+r.modernShortName};
   }
   const person=e.kind==='person' && people.get(e.id);
@@ -23,7 +24,7 @@ function describe(e:Entry,date:string){
 }
 const entries: Entry[] = [
   ...dataset.events.map(e => ({kind:'event' as const,id:e.id,title:e.title,terms:e.milestoneLabel ?? '',from:e.date,until:e.endDate ?? e.date})),
-  ...dataset.regions.map(r => ({kind:'region' as const,id:r.id,title:r.name,terms:[r.historicalName,r.modernName,r.modernShortName,r.historicalShortName,r.rename?.short,r.rename?.full].join(' ')})),
+  ...dataset.regions.map(r => ({kind:'region' as const,id:r.id,title:r.name,terms:[r.historicalName,r.modernName,r.modernShortName,r.historicalShortName,...(r.names??[]).flatMap(n=>[n.short,n.full])].join(' ')})),
   ...dataset.characters.map(c => ({kind:'person' as const,id:c.id,title:c.name,terms:c.title})),
   ...dataset.units.map(u => ({kind:'unit' as const,id:u.id,title:u.fullName,terms:[u.shortLabel,u.commander,...(u.nameTransitions ?? []).map(t=>t.name)].join(' '),from:u.activeFrom,until:u.activeUntil})),
 ];

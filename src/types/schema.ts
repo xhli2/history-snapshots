@@ -74,7 +74,7 @@ export interface Region {
   historicalName: string;
   modernName: string;
   historicalShortName: string;
-  rename?: { date: string; short: string; full: string };
+  names?: { date: string; short: string; full: string; source: string }[];
   modernShortName: string;
   province: string;
   historicalProvince: string;
@@ -254,6 +254,7 @@ export interface MilitaryUnit {
 }
 
 export interface RailwaySegment {
+  service?: { from:string; until:string; source:string }[];
   disruption?: { date: string; label: string; source: string };
   id: string;
   fromRegionId: string;
@@ -612,6 +613,7 @@ export interface HqWaypoint {
 }
 
 export interface HqStage {
+  useRegionName?: boolean;
   from: string;
   to: string;
   regionId: string;

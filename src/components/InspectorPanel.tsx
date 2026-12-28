@@ -1,4 +1,5 @@
 import { CampaignStrength } from './CampaignStrength';
+import {armyLabel,provinceRecord,evidence,governmentsAt,predecessors} from '../engine/historicalContext';
 import { version } from '../../package.json';
 import { stories, StoryCard } from './Story';
 import { commandAt, activeParent, formationName, formationPaths } from '../engine/command';
@@ -358,6 +359,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     </div>}
                   </div>
 
+                  {(() => {
+                    const record=provinceRecord(selectedRegion.region.id,worldState.date);
+                    const name=selectedRegion.region.names?.filter(n=>n.date<=worldState.date).pop();
+                    return <div className="source-list">
+                      {name && <a href={name.source} target="_blank" rel="noreferrer">{name.date} 更名依据 ↗ </a>}
+                      {record && <a href={evidence(record.source)[1]} target="_blank" rel="noreferrer">区划依据 ↗</a>}
+                    </div>;
+                  })()}
                   {selectedRegion.region.note && (
                     <div style={{ fontSize: 11, color: '#cfd6df', lineHeight: 1.4, marginBottom: 6 }}>
                       {selectedRegion.region.note}
@@ -598,9 +607,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 </div>
               ))}
               <div className="symbol-legend-row">
-                <span>■ {worldState.date<'1949-02-09'?'华野':'三野'}</span>
-                <span>◆ {worldState.date<'1949-02-05'?'中野':'二野'}</span>
-                <span>▲ {worldState.date<'1949-03-11'?'东野':'四野'}</span>
+                {[['■','fm_cpc_3ye'],['◆','fm_cpc_2ye'],['▲','fm_cpc_4ye']].map(([symbol,id])=>{
+                  const label=armyLabel(id,worldState.date,formations);
+                  return label ? <span key={id}>{symbol} {label}</span> : null;
+                })}
                 <span>● 国军主力</span>
                 <span>× 阻援线</span>
               </div>
@@ -623,6 +633,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <>
             <details className="panel-card">
               <summary>地图图例与数据说明 · v{version}</summary>
+              <h4>当日政权背景</h4>
+              {governmentsAt(worldState.date).map(g=>{
+                const [title,url]=evidence(g.source);
+                return <p key={g.id}><strong>{g.name}</strong> · {g.note} <a href={url} target="_blank" rel="noreferrer">{title} ↗</a></p>;
+              })}
+              <p>政权、军队阵营、地方行政隶属与实际驻控分别记录。此处只列已收录的政权。</p>
               <p>红色表示解放军，蓝色表示国民党军。军标大小表示兵力档位，虚线框表示兵力待核。小黄点标记时间节点，带标题的标记用于快速定位。</p>
               <p>部队人数与战役总投入分开统计，估算范围见兵力快照。经济分取工业、商贸铁路、农业与战争政策修正之和，四舍五入后限于 0 至 100。分项缺少依据时不展示拆分。</p>
               <p>边界、影响范围及行军轨迹仅供教学示意。历史省名按选定资料标注，不代表完整的逐年行政区划。</p>
@@ -1513,6 +1529,8 @@ function FormationTree({ formations, date, eventId }: {
                     </strong>
                     <span style={{ color: '#8ea1b5', whiteSpace: 'nowrap', fontSize: 8.6 }}>{node.validFrom}{formationHistory || date>=node.validUntil ? '–'+node.validUntil : ' 起'}</span>
                   </div>
+                  {predecessors(node.id,date,formations).map(prior=>
+                    <div key={prior.id}>前身 · {formationName(prior,prior.validUntil)}　<a target="_blank" rel="noreferrer" href={evidence('army')[1]}>改编依据 ↗</a></div>)}
                   {node.note && (formationHistory || date >= node.validUntil || node.note.includes('待考')) && <div style={{ color: '#cfd8e3', marginTop: 1, fontSize: 8.9 }}>{formationHistory || date >= node.validUntil ? node.note : '当期建制上级待考'}</div>}
                 </div>
                 {kids.map((k, idx) => renderNode(k, depth + 1, idx === kids.length - 1))}

@@ -62,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
                     backgroundColor: hq.timeline.factionId === 'cpc' ? '#d94d45' : '#5b8ec4',
                   }}
                 />
-                {hq.timeline.shortLabel}：{hq.currentStage.locationLabel==='北平 / 北京' ? (currentDate<'1949-09-27'?'北平':'北京') : hq.currentStage.locationLabel}
+                {hq.timeline.shortLabel}：{hq.currentStage.locationLabel}
               </button>
             ))}
           </div>

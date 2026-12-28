@@ -25,6 +25,7 @@ import {
   type ProjectionConfig,
 } from './geoProjection';
 
+import { placeAt,canTraceRail,institutionAt } from './historicalContext';
 import { chronological } from './chronology';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -274,8 +275,7 @@ export function computeWorldState(
     const pt = projectLonLat(r.lonLat, projection);
     const breakdown: EconomyBreakdown = { ...r.economyBreakdown };
     regions[r.id] = {
-      region: r.rename && targetDate >= r.rename.date
-        ? {...r, historicalShortName:r.rename.short, historicalName:r.rename.full} : r,
+      region: placeAt(r,targetDate),
       pointOwner: r.initialPointOwner,
       surfaceOwner: r.initialSurfaceOwner,
       troopsWan: r.initialTroopsWan,
@@ -350,9 +350,10 @@ export function computeWorldState(
             const llA = resolveKeyframeLonLat(a, regions);
             const llB = resolveKeyframeLonLat(b, regions);
             const segMode = a.transferMode ?? b.transferMode;
+            let verifiedRail=false;
             if (llA && llB) {
               const rId = a.railRouteId ?? b.railRouteId;
-              const railPath = rId ? extractRailPath(rId, data.railways, llA, llB) : null;
+              const railPath = rId && canTraceRail(data.railways,rId,targetDate) ? extractRailPath(rId, data.railways, llA, llB) : null;
               curLonLat = railPath
                 ? interpolatePolylineLonLat(railPath, t)
                 : interpolateLonLat(llA, llB, t);
@@ -365,6 +366,7 @@ export function computeWorldState(
               toPoint = pB;
               moving = Math.hypot(llB[0] - llA[0], llB[1] - llA[1]) > 0.04;
               if (railPath) {
+                verifiedRail=true;
                 pathPoints = railPath.map((ll) => projectLonLat(ll, projection));
               } else if (segMode === 'sea' || segMode === 'air') {
                 pathPoints = Array.from({ length: 13 }, (_, i) =>
@@ -376,7 +378,7 @@ export function computeWorldState(
             }
             mission = a.mission ?? sortedKf.filter(k=>k.date<=targetDate && k.mission).pop()?.mission;
             encircled = Boolean(t < 1 ? a.encircled : b.encircled);
-            transferMode = a.transferMode ?? b.transferMode;
+            transferMode = segMode==='rail' && !verifiedRail ? undefined : segMode;
             if (typeof a.spotted === 'boolean') spotted = a.spotted;
             if (typeof a.troopsWan === 'number' && typeof b.troopsWan === 'number') {
               troopsWan = Number((a.troopsWan + (b.troopsWan - a.troopsWan) * t).toFixed(1));
@@ -909,7 +911,9 @@ export function computeWorldState(
     for (const tl of data.hqTimelines) {
       const stage = tl.stages.find((s) => targetDate >= s.from && targetDate <= s.to);
       if (stage) {
-        activeHqs.push({ timeline: tl, currentStage: stage });
+        activeHqs.push({ timeline: {...tl,shortLabel:institutionAt(tl.id,targetDate)?.title??tl.shortLabel}, currentStage: stage.useRegionName
+          ? {...stage,locationLabel:regions[stage.regionId].region.historicalShortName}
+          : stage });
       }
     }
   }

@@ -251,11 +251,14 @@
         "type": "reference"
       }
     ],
-    "rename": {
-      "date": "1949-09-27",
-      "short": "北京",
-      "full": "北京市"
-    }
+    "names": [
+      {
+        "date": "1949-09-27",
+        "short": "北京",
+        "full": "北京市",
+        "source": "https://www.hmo.gov.cn/2026/08/21/ARTIgGB90K33hesApsVlrXNO260821.shtml"
+      }
+    ]
   },
   {
     "id": "tianjin",
@@ -2128,11 +2131,14 @@
         "type": "reference"
       }
     ],
-    "rename": {
-      "date": "1947-12-26",
-      "short": "石家庄",
-      "full": "石家庄市"
-    }
+    "names": [
+      {
+        "date": "1947-12-26",
+        "short": "石家庄",
+        "full": "石家庄市",
+        "source": "https://jrj.wuhan.gov.cn/ynzx_57/whhsh/202105/t20210528_1707261.shtml"
+      }
+    ]
   },
   {
     "id": "rugao",

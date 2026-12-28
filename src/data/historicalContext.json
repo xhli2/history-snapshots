@@ -1,0 +1,201 @@
+{
+  "sources": {
+    "roc": [
+      "中国第二历史档案馆 · 国民政府",
+      "https://www.shac.net.cn/mgdacs/mgsqjgsz/201505/t20150511_2762.html"
+    ],
+    "prc": [
+      "中华人民共和国大事记",
+      "https://www.ccdi.gov.cn/yaowen/201909/t20190927_201391.html"
+    ],
+    "ne": [
+      "全国政协 · 东北解放区",
+      "https://www.cppcc.gov.cn/2011/09/26/ARTI1317001118750285.shtml"
+    ],
+    "ln": [
+      "辽宁省人民政府 · 历史沿革",
+      "https://www.ln.gov.cn/web/sqgk/lsyg/index.shtml"
+    ],
+    "jl": [
+      "吉林省地方志 · 四平",
+      "https://dfz.jl.gov.cn/ybjl/201803/t20180326_5217171.html"
+    ],
+    "sh": [
+      "上海市民政局 · 沪宁铁路上海站沿革",
+      "https://mzj.sh.gov.cn/lnb-wsws/20220228/be5fc5a69c264683bed4d05447adc92f.html"
+    ],
+    "jj": [
+      "山东宣传网 · 百年胶济线",
+      "https://www.sdxc.gov.cn/sy/jrywsy/202303/t20230324_11599343.htm"
+    ],
+    "yh": [
+      "岳阳市档案馆 · 抗日战争中的岳阳铁路运输",
+      "https://daj.yueyang.gov.cn/6658/6667/content_2240762.html"
+    ],
+    "army": [
+      "解放战争时期人民军队的统一整编",
+      "https://cpc.people.com.cn/n1/2023/0109/c443712-32602393.html"
+    ],
+    "jz": [
+      "辽宁省政府 · 锦州",
+      "https://www.ln.gov.cn/web/sqgk/csmp/2025101310551514417/index.shtml"
+    ],
+    "constitution": [
+      "行宪后历任总统 · 任期",
+      "https://www.president.gov.tw/Page/83"
+    ],
+    "yh2": [
+      "岳阳市档案馆 · 粤汉铁路湘鄂线修筑略记",
+      "https://daj.yueyang.gov.cn/6658/6667/content_370337.html"
+    ]
+  },
+  "polities": [
+    {
+      "id": "roc",
+      "name": "中华民国",
+      "from": "1945-08-01",
+      "until": "1951-11-01",
+      "source": "roc",
+      "note": "本图从抗战胜利前后开始记录。政府机构与驻地另按时段展示。"
+    },
+    {
+      "id": "prc",
+      "name": "中华人民共和国",
+      "from": "1949-10-01",
+      "until": "1951-11-01",
+      "source": "prc",
+      "note": "中央人民政府成立。城市驻控按各地实际记录变化。"
+    }
+  ],
+  "provinceLabels": [
+    {
+      "id": "hp_liaobei",
+      "until": "1949-04-20",
+      "source": "ne"
+    },
+    {
+      "id": "hp_andong",
+      "until": "1949-04-20",
+      "source": "ne"
+    },
+    {
+      "id": "hp_hejiang",
+      "until": "1949-04-20",
+      "source": "ne"
+    },
+    {
+      "id": "hp_nenjiang",
+      "until": "1949-04-20",
+      "source": "ne"
+    }
+  ],
+  "administration": [
+    {
+      "region": "shenyang",
+      "name": "东北行政区直辖市",
+      "from": "1949-04-21",
+      "source": "ln"
+    },
+    {
+      "region": "siping",
+      "name": "辽西省",
+      "from": "1949-04-21",
+      "source": "jl"
+    },
+    {
+      "region": "jinzhou",
+      "name": "辽西省",
+      "from": "1949-02-01",
+      "source": "jz",
+      "note": "资料只给出1949年1月，次月起显示"
+    },
+    {
+      "region": "linjiang",
+      "name": "东北区划调整后归属待核",
+      "from": "1949-04-21",
+      "source": "ne"
+    }
+  ],
+  "successions": [
+    {
+      "fromId": "fm_cpc_ne_early",
+      "toId": "fm_cpc_dongye",
+      "source": "army",
+      "before": "东北民主联军",
+      "after": "东野"
+    },
+    {
+      "fromId": "fm_cpc_dongye",
+      "toId": "fm_cpc_4ye",
+      "source": "army",
+      "before": "东野",
+      "after": "四野"
+    },
+    {
+      "fromId": "fm_cpc_huanye",
+      "toId": "fm_cpc_3ye",
+      "source": "army",
+      "before": "华野",
+      "after": "三野"
+    },
+    {
+      "fromId": "fm_cpc_zhongye",
+      "toId": "fm_cpc_2ye",
+      "source": "army",
+      "before": "中野",
+      "after": "二野"
+    },
+    {
+      "fromId": "fm_cpc_xibei",
+      "toId": "fm_cpc_1ye",
+      "source": "army",
+      "before": "西野",
+      "after": "一野"
+    }
+  ],
+  "railwayEvidence": [
+    {
+      "line": "rail_huning",
+      "opened": "1908-03",
+      "source": "sh"
+    },
+    {
+      "line": "rail_yuehan",
+      "opened": "1936",
+      "source": "yh",
+      "alternate": "yh2",
+      "note": "全线通车月份有不同记载，保留到年。"
+    },
+    {
+      "line": "rail_jiaoji",
+      "opened": "1904-06-01",
+      "source": "jj"
+    }
+  ],
+  "corridors": [
+    "zt_taiyuan_handan",
+    "tp_taiyuan_xian"
+  ],
+  "coverage": {
+    "from": "1945-08-01",
+    "until": "1951-11-01"
+  },
+  "institutions": [
+    {
+      "id": "hq_kmt",
+      "polity": "roc",
+      "from": "1945-08-01",
+      "until": "1948-05-19",
+      "title": "国民政府",
+      "source": "roc"
+    },
+    {
+      "id": "hq_kmt",
+      "polity": "roc",
+      "from": "1948-05-20",
+      "until": "1951-11-01",
+      "title": "民国政府中枢",
+      "source": "constitution"
+    }
+  ]
+}

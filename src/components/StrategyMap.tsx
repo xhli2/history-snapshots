@@ -6,6 +6,7 @@ import { sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
 import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, cityLabelMetrics, zoomPresets, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
+import {railsAt,provinceVisible,railwayEvidence,corridor,evidence} from '../engine/historicalContext';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -466,7 +467,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   }, [voronoiSiteKey]);
 
   const projectedRailLines = useMemo(() => {
-    return railways.map((line) => ({
+    return railsAt(railways,worldState.date).map((line) => ({
       line,
       segments: line.segments.map((seg) => ({
         ...seg,
@@ -474,7 +475,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         d: lineToSvgPath(seg.coords, DEFAULT_CHINA_PROJECTION),
       })),
     }));
-  }, [railways]);
+  }, [railways,worldState.date]);
 
   const projectedTerrain = useMemo(() => {
     return {
@@ -500,7 +501,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
   const projectedHistProvinces = useMemo(
     () =>
-      historicalProvinces.filter(hp=>worldState.date<'1949-04-21'||!['hp_liaobei','hp_andong'].includes(hp.id)).map((hp) => ({
+      historicalProvinces.filter(hp=>provinceVisible(hp.id,worldState.date)).map((hp) => ({
         ...hp,
         pt: projectLonLat(hp.lonLat, DEFAULT_CHINA_PROJECTION),
       })),
@@ -2793,6 +2794,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             </span>
           </div>
           <div className="floating-card-sub">{activeRailwayInfo.endpoints}</div>
+          {activeRailwayInfo.line.segments.some(s=>corridor(s.id)) && <p>含方向示意段，不能据此判断两地间有直达铁路。</p>}
+          {(() => {
+            const record=railwayEvidence(activeRailwayInfo.line.id);
+            if(!record) return <p>分段通车时间待核，仅展示本时期线路。</p>;
+            const [title,url]=evidence(record.source);
+            return <p>全线通车 · {record.opened}（各段通行状态另计） <a href={url} target="_blank" rel="noreferrer">{title} ↗</a> {record.note} {record.alternate && <a href={evidence(record.alternate)[1]} target="_blank" rel="noreferrer">对照出处 ↗</a>}</p>;
+          })()}
           <div className="floating-card-body">{activeRailwayInfo.line.strategicNote}</div>
           {activeRailwayInfo.progress.bridge && <div className="rail-history">
             <strong style={{color:'#97ffe0'}}>青绿色 · 截至当日已有修通记录</strong>

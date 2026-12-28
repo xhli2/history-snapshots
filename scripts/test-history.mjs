@@ -1,3 +1,4 @@
+import {splitEvents} from './event-packs.mjs'
 import assert from 'node:assert/strict'
 import { createServer } from 'vite'
 
@@ -552,8 +553,47 @@ try {
     assert.equal(city.pointOwner,control)
     assert.deepEqual(city.activeGarrisons.map(g=>g.id),[garrison])
   }
+  const {yearStore,YearLoadError}=await load('engine/yearStore')
+  const {prepare}=await load('engine/chronology')
+  const {catalog,years}=splitEvents(dataset.events)
+  const json=x=>JSON.parse(JSON.stringify(x))
+  const base={...dataset,events:prepare(json(catalog),(a,b)=>a.id.localeCompare(b.id))}
+  const requests=[]
+  const loaders=Object.fromEntries([...years].map(([year,rows])=>[year,async()=>{
+    requests.push(year)
+    return {default:json(rows)}
+  }]))
+  const store=yearStore(base,loaders)
+  const cold=store.load('1949-01-01')
+  assert.equal(store.load('1949-12-31'),cold)
+  await cold
+  assert.deepEqual(requests,[1949])
+  const splitFrame=date=>computeWorldState(date,store.read(date),start)
+  assert.deepEqual(splitFrame('1949-01-01'),state('1949-01-01'))
+  const failed=yearStore(base,{1948:async()=>{throw Error('offline')}})
+  await failed.load('1948-01-01')
+  assert.throws(()=>failed.read('1948-01-01'),YearLoadError)
+  const partialYear=yearStore(base,{1948:async()=>({default:{}})})
+  await partialYear.load('1948-01-01')
+  assert.throws(()=>partialYear.read('1948-01-01'),YearLoadError)
+  let release
+  const race=yearStore(base,{...loaders,1948:()=>new Promise(resolve=>{release=()=>resolve({default:years.get(1948)})})})
+  const old=race.load('1948-01-01')
+  await race.load('1949-01-01')
+  const latest=race.read('1949-01-01')
+  release()
+  await old
+  assert.equal(race.read('1949-01-01'),latest)
+  const slimPlayback=buildPlaybackIndex(base.events,base.units)
+  const fullPlayback=buildPlaybackIndex(dataset.events,dataset.units)
   for (let date=start; date<=end; date=addDays(date,1)) {
     const frame = state(date)
+    if(!store.has(date))await store.load(date)
+    assert.deepEqual(splitFrame(date),frame,date+' 分年状态差异')
+    assert.equal(stagePacing(slimPlayback.nearby(date),date),stagePacing(dataset.events,date))
+    const within=e=>e.date<=addDays(date,4) && (e.endDate??e.date)>=addDays(date,-4)
+    assert.deepEqual(slimPlayback.nearby(date).filter(within).map(e=>e.id),dataset.events.filter(within).map(e=>e.id))
+    assert.equal(slimPlayback.message(date),fullPlayback.message(date))
     for (const region of Object.values(frame.regions)) {
       for (const g of region.activeGarrisons) {
         if(region.pointOwner==='local' && localCommands.has(g.id) && g.factionId==='kmt') continue
@@ -581,6 +621,10 @@ try {
     }
     daysChecked++
   }
+  assert.equal(store.has(start),false)
+  await store.load(start)
+  assert.deepEqual(splitFrame(start),state(start))
+  console.log('年度资料、跨年战役、慢放边界与全量基准逐日一致')
   console.log('逐日检查从属、标记时段、坐标与动画进度：'+daysChecked+' 天')
   // Check the same active markers across sub-day samples and midnight.
   let segments=0

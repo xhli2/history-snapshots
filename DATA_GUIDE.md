@@ -6,7 +6,7 @@
 
 ## 1. 事件目录规范（强制嵌套）
 
-`src/data/index.ts` 通过 `import.meta.glob('./events/**/*.json')` 自动加载全部嵌套文件：
+[事件分包脚本](scripts/event-packs.mjs)扫描下列目录，生成常驻目录和年度详情。只维护一份事件 JSON，按开始年存放。分包依据事件的 date 与 endDate，跨年事件无需复制。离线测试通过 src/data/eventSource.ts 读取全量原件，npm test 会逐日比较两个版本的结果。
 
 ```
 src/data/events/

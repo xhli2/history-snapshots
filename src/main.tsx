@@ -7,7 +7,9 @@ import './index.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ErrorBoundary>
-      <App />
+      <React.Suspense fallback={<div className="year-loading" role="status">正在载入当年史料与地图…</div>}>
+        <App />
+      </React.Suspense>
     </ErrorBoundary>
   </React.StrictMode>
 );

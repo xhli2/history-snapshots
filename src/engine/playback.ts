@@ -33,9 +33,27 @@ export function buildPlaybackIndex(events: HistoricalEvent[], units: MilitaryUni
     for (const t of u.factionTransitions ?? []) mark(t.date);
   }
   const dates = [...messages.keys()].sort();
+  let cachedYear='',windowEvents:HistoricalEvent[]=[];
+
   return {
+    // Include four days on either side for smart pacing across New Year.
+    nearby(date:string){
+      const year=date.slice(0,4);
+      if(cachedYear!==year){
+        cachedYear=year;
+        const first=(Number(year)-1)+'-12-28',last=(Number(year)+1)+'-01-04';
+        windowEvents=events.filter(e=>e.date<=last && (e.endDate??e.date)>=first);
+      }
+      return windowEvents;
+    },
     next(from: string, proposed: string) {
-      return dates.find(date => from < date && date <= proposed) ?? proposed;
+      let low=0,high=dates.length;
+      while(low<high){
+        const mid=Math.floor((low+high)/2);
+        if(dates[mid]<=from)low=mid+1;
+        else high=mid;
+      }
+      return low<dates.length && dates[low]<=proposed ? dates[low] : proposed;
     },
     message(date: string) {
       return [...(messages.get(date) ?? [])].join(' ／ ');

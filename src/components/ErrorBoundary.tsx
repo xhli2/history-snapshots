@@ -1,4 +1,5 @@
 import React from 'react';
+import {YearLoadError} from '../engine/yearStore';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -8,6 +9,7 @@ interface ErrorBoundaryState {
   hasError: boolean;
   errorMessage: string;
   errorStack: string;
+  yearDate?: string;
 }
 
 export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
@@ -23,6 +25,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return {
       hasError: true,
+      yearDate:error instanceof YearLoadError?error.date:undefined,
       errorMessage: error?.message || String(error),
       errorStack: error?.stack || '',
     };
@@ -59,10 +62,10 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
             }}
           >
             <h2 style={{ margin: '0 0 8px', fontSize: '18px', color: '#f4c95d' }}>
-              页面渲染发生异常
+              {this.state.yearDate?'年度资料加载失败':'页面渲染发生异常'}
             </h2>
             <p style={{ margin: '0 0 12px', fontSize: '13px', color: '#b7c4d1' }}>
-              可能是某条历史数据字段缺失或时间线计算出错。请检查上方报错信息后刷新重试。
+              {this.state.yearDate?'地图已暂停，重新加载可再次请求该年度资料。':'请检查上方报错信息后刷新重试。'}
             </p>
             <pre
               style={{
@@ -80,7 +83,12 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
             </pre>
             <button
               type="button"
-              onClick={() => window.location.reload()}
+              onClick={() => {
+                const date=this.state.yearDate;
+                const query=new URLSearchParams(location.search);
+                if(!date || query.get('date')===date || (query.has('event') && query.has('stop')))window.location.reload();
+                else location.assign('?date='+date);
+              }}
               style={{
                 backgroundColor: '#2f6aa3',
                 color: '#fff',

@@ -11,6 +11,7 @@ import {
   historicalSheets,
   chinaGeoJsonModern,
   dataset,
+  eventYears,
   historicalProvinces,
   TIMELINE_END,
   TIMELINE_START,
@@ -30,11 +31,20 @@ const playback = buildPlaybackIndex(dataset.events, dataset.units);
 const PreviewMap = React.forwardRef<(date:string|null)=>void,React.ComponentProps<typeof StrategyMap>>(
   function PreviewMap(props,ref){
     const [date,setDate]=useState<string|null>(null);
+    const timer=useRef<number>();
+    const latest=useRef<string|null>(null);
+    useEffect(()=>()=>{latest.current=null;window.clearTimeout(timer.current)},[]);
     React.useImperativeHandle(ref,()=>value=>{
+      latest.current=value;
+      window.clearTimeout(timer.current);
       if(value===null) setDate(null);
-      else React.startTransition(()=>setDate(value));
+      else if(eventYears.has(value)) React.startTransition(()=>setDate(value));
+      else timer.current=window.setTimeout(async()=>{
+        await eventYears.load(value);
+        if(latest.current===value && eventYears.has(value))React.startTransition(()=>setDate(value));
+      },120);
     },[]);
-    const frame=useMemo(()=>date ? computeWorldState(date,dataset,TIMELINE_START) : null,[date]);
+    const frame=useMemo(()=>date ? computeWorldState(date,eventYears.read(date),TIMELINE_START) : null,[date]);
     return <StrategyMap {...props} worldState={frame??props.worldState}/>;
   }
 );
@@ -96,9 +106,13 @@ export const App: React.FC = () => {
     historicalProvinces: true,
   });
 
+  const yearData=eventYears.read(currentDate);
+  useEffect(()=>{
+    if(isPlaying && currentDate.slice(5)>='12-25')eventYears.load(addDays(currentDate,7));
+  },[isPlaying,currentDate]);
   const worldState = useMemo(
-    () => computeWorldState(currentDate, dataset, TIMELINE_START, undefined, dayFraction),
-    [currentDate, dayFraction]
+    () => computeWorldState(currentDate, yearData, TIMELINE_START, undefined, dayFraction),
+    [currentDate, dayFraction, yearData]
   );
 
   const resetDayFraction = () => {
@@ -118,8 +132,8 @@ export const App: React.FC = () => {
 
   const milestones = useMemo(() => dataset.events.filter((e) => e.milestone), []);
   const focusedCampaign = useMemo(
-    () => dataset.events.find((e) => e.id === focusedCampaignId) ?? null,
-    [focusedCampaignId]
+    () => yearData.events.find((e) => e.id === focusedCampaignId) ?? null,
+    [focusedCampaignId,yearData]
   );
 
   const KEY_CAMPAIGN_IDS = useMemo(
@@ -169,10 +183,11 @@ export const App: React.FC = () => {
           const d = currentDateRef.current;
           if (d !== paceDay) {
             paceDay = d;
-            const pacing = stagePacing(dataset.events, d);
+            const nearby=playback.nearby(d);
+            const pacing = stagePacing(nearby, d);
             let inBattle = pacing !== null;
             let nearEvent = false;
-            for (const evt of dataset.events) {
+            for (const evt of nearby) {
               const s = evt.date;
               const e = evt.endDate || evt.date;
               if (d >= s && d <= e) {
@@ -215,6 +230,7 @@ export const App: React.FC = () => {
           const capped = proposed > TIMELINE_END ? TIMELINE_END : proposed;
           const boundary = playback.next(prev, capped);
           const next = guided ? guideNext(prev, boundary, stops) : boundary;
+          if(eventYears.load(next)){frac=0.999;break;}
           date = next;
           frac = next === capped ? frac - 1 : 0;
           if (guided && stops.some((stop) => stop.date === next)) frac = 0;
@@ -277,8 +293,8 @@ export const App: React.FC = () => {
   const [comparison,setComparison]=useState<HistoricalEvent>();
   const [compareMode,chooseMode]=useState<CompareMode>('changes');
   const pair=useMemo(()=>comparison && ({
-    before:computeWorldState(addDays(comparison.date,-1),dataset,TIMELINE_START),
-    after:computeWorldState(comparison.endDate ?? comparison.date,dataset,TIMELINE_START)
+    before:computeWorldState(addDays(comparison.date,-1),eventYears.read(addDays(comparison.date,-1)),TIMELINE_START),
+    after:computeWorldState(comparison.endDate ?? comparison.date,eventYears.read(comparison.endDate??comparison.date),TIMELINE_START)
   }),[comparison]);
   function compare(event:HistoricalEvent) {
     if (currentDate<(event.endDate??event.date)) return;
@@ -528,7 +544,7 @@ export const App: React.FC = () => {
             activeTab={inspectorTab}
             onChangeTab={setInspectorTab}
             worldState={worldState}
-            allEvents={dataset.events}
+            allEvents={yearData.events}
             factions={dataset.factions}
             garrisons={dataset.garrisons}
             hqTimelines={dataset.hqTimelines}

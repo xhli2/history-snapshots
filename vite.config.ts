@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
+import {eventPacks} from './scripts/event-packs.mjs';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [eventPacks(),react()],
   base: './',
   build: {
     rollupOptions: {

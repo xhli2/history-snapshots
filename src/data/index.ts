@@ -25,7 +25,6 @@ import type {
   CampaignSnapshot,
   FormationRecord,
   GeoJsonFeatureCollection,
-  HistoricalEvent,
   HistoricalProvinceLabel,
   HistoryDataset,
   MilitaryUnit,
@@ -34,27 +33,9 @@ import type {
   TerrainData,
 } from '../types/schema';
 
-/**
- * Automatically loads and merges every JSON file placed inside `src/data/events/**`.
- * Splitting events by year/type (e.g. `1947/campaigns.json`, `1948/policies.json`)
- * keeps the dataset scalable with zero code changes.
- */
-const eventModules = import.meta.glob('./events/**/*.json', {
-  eager: true,
-}) as Record<string, { default: HistoricalEvent[] } | HistoricalEvent[]>;
-
-import { prepare } from '../engine/chronology';
-
-function loadMergedEvents(): HistoricalEvent[] {
-  const merged: HistoricalEvent[] = [];
-  for (const mod of Object.values(eventModules)) {
-    const list = Array.isArray(mod) ? mod : mod?.default;
-    if (Array.isArray(list)) {
-      merged.push(...list);
-    }
-  }
-  return prepare(merged,(a,b)=>a.id.localeCompare(b.id));
-}
+import {prepare} from '../engine/chronology';
+import {catalog,loaders} from './eventSource';
+import {yearStore} from '../engine/yearStore';
 
 export const dataset: HistoryDataset = {
   factions: factionsJson as Faction[],
@@ -68,7 +49,7 @@ export const dataset: HistoryDataset = {
   characters: charactersJson as CharacterDef[],
   railways: railwaysJson as RailwayLine[],
   terrain: terrainJson as TerrainData,
-  events: loadMergedEvents(),
+  events: prepare(catalog,(a,b)=>a.id.localeCompare(b.id)),
   forceBalance: prepare(forceBalanceJson as ForceBalancePoint[]),
   garrisons: garrisonsJson as GarrisonRecord[],
   hqTimelines: hqTimelinesJson as HqTimeline[],
@@ -76,6 +57,8 @@ export const dataset: HistoryDataset = {
   campaignSnapshots: campaignSnapshotsJson as CampaignSnapshot[],
   formations: formationsJson as FormationRecord[],
 };
+
+export const eventYears=yearStore(dataset,loaders);
 
 export const historicalProvinces = historicalProvincesJson as HistoricalProvinceLabel[];
 const landMask=JSON.parse(landMaskRaw) as GeoJsonFeatureCollection;

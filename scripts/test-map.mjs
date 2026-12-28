@@ -32,14 +32,31 @@ try{
  const {StrategyMap}=await server.ssrLoadModule('/src/components/StrategyMap.tsx')
  const {SupportFlow,SupportRecord}=await server.ssrLoadModule('/src/components/SupportFlow.tsx')
  const {supportFor}=await server.ssrLoadModule('/src/engine/life.ts')
- const draw=(date,zoom,policy=true,focus='evt_1948_huaihai_stub')=>{
+ const draw=(date,zoom,policy=true,focus='evt_1948_huaihai_stub',terrain=true)=>{
   const worldState=computeWorldState(date,dataset,TIMELINE_START)
   return renderToStaticMarkup(createElement(StrategyMap,{worldState,camera:{current:null},restoredCamera:{zoom,pan:{x:0,y:0}},destination:{kind:'date',id:'',date},
    factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,sheets:historicalSheets,historicalProvinces,railways:dataset.railways,terrain:dataset.terrain,placeNameMode:'historical',
-   layers:{policy,military:true,zones:true,transport:true,terrain:true,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
+   layers:{policy,military:true,zones:true,transport:true,terrain,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
  }
  assert.match(draw('1947-01-06',2.8,true,''),/“江南”指松花江以南/)
  assert.doesNotMatch(draw('1949-04-21',1,true,''),/“江南”指松花江以南/)
+ const hetao=draw('1947-01-06',6,true,'')
+ for(const id of ['river_yellow','river_yangtze']){
+   assert.equal(hetao.split('data-river="'+id+'"').length,2)
+ }
+ assert.doesNotMatch(hetao,/stroke="#6895b4"|stroke="#5382a6"/)
+ assert.doesNotMatch(draw('1947-01-06',6,true,'',false),/data-river=|data-river-focus|“江南”指/)
+ const riverDay=(day,terrain=true)=>draw('1949-04-'+day,4.2,true,'evt_1949_crossing',terrain)
+ assert.match(riverDay(20),/中路从芜湖附近渡过长江/)
+ assert.doesNotMatch(riverDay(20),/安庆、芜湖、江阴三段/)
+ assert.match(riverDay(21),/安庆、芜湖、江阴三段/)
+ assert.match(riverDay(21),/data-river-focus="river_yangtze"/)
+ assert.doesNotMatch(riverDay(21,false),/data-river-focus|安庆、芜湖、江阴三段/)
+ assert.doesNotMatch(riverDay(25),/data-river-focus/)
+ assert.doesNotMatch(draw('1947-03-30',2.8,true,''),/data-river-focus/)
+ assert.match(draw('1947-08-27',3,true,'evt_1947_dabieshan_leap'),/data-ridge-focus="mtn_dabieshan"/)
+ assert.match(draw('1948-10-12',2.8,true,'evt_1948_liaoshen'),/辽西走廊/)
+ assert.doesNotMatch(draw('1948-12-01',2.8,true,'evt_1948_huaihai_stub'),/辽西走廊/)
  const beforeReform=draw('1949-04-20',2.8,true,'')
  const afterReform=draw('1949-04-21',2.8,true,'')
  for(const name of ['安东','合江','嫩江','辽北','松江']){

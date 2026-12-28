@@ -49,6 +49,12 @@ try {
     assert.equal(cell.polygon.length,24)
     for(const p of cell.polygon)assert.ok(Math.abs(Math.hypot(p.x-site.x,p.y-site.y)-site.maxRadius)<1e-6)
   }
+  for(const sheet of sheets){
+    assert.equal(sheet.land.features.length,1)
+    const [mask]=sheet.land.features
+    assert.equal(mask.properties.layer,'outline')
+    assert.ok(mask.geometry.coordinates.every(poly=>poly.length===1),'合并轮廓有内部拼缝')
+  }
   checkFit(sheets[0].land)
   // Synthetic extent beyond the current SVG on all four sides, not a historical claim.
   checkFit({features:[{geometry:{type:'Polygon',coordinates:[[[52,63],[150,63],[150,0],[52,0],[52,63]]]}}]})

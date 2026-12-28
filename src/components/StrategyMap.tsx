@@ -6,6 +6,7 @@ import { sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
 import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, cityLabelMetrics, zoomPresets, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
+import {campaignGeography} from '../engine/campaignGeography';
 import {fitLand, sheetAt, divisionsAt, type Sheet} from '../engine/atlas';
 import {railsAt,provinceVisible,railwayEvidence,corridor,evidence} from '../engine/historicalContext';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -397,17 +398,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     const outlines: { key: string; d: string; name: string }[] = [];
     const provinces: { key: string; d: string; name: string }[] = [];
     const hints: { key: string; d: string }[] = [];
-    const rivers: { key: string; d: string; name: string }[] = [];
 
     land.features.forEach((feat, idx) => {
       const layer = String(feat.properties?.layer ?? '');
+      if(layer==='river')return;
       const name = String(feat.properties?.name ?? `f_${idx}`);
       const d = geoJsonGeometryToPath(feat.geometry, DEFAULT_CHINA_PROJECTION);
       if (!d) return;
 
-      if (layer === 'river') {
-        rivers.push({ key: `mr-${idx}`, d, name });
-      } else if (layer === 'province_hint') {
+      if (layer === 'province_hint') {
         hints.push({ key: `mh-${idx}`, d });
       } else if (layer === 'outline') {
         outlines.push({ key: `mo-${idx}`, d, name });
@@ -419,34 +418,31 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     const clipPaths =
       outlines.length > 0 ? outlines.map((o) => o.d) : provinces.map((p) => p.d);
 
-    return { outlines, provinces, hints, rivers, clipPaths };
+    return { outlines, provinces, hints, clipPaths };
   }, [land]);
 
   const innerHistoricalGeo = useMemo(() => {
     const dividers: { key: string; d: string; name: string; isHist: boolean }[] = [];
     const hints: { key: string; d: string }[] = [];
-    const rivers: { key: string; d: string; name: string }[] = [];
 
     // Reuse projected paths across frames within each administrative period.
     const features=sheet ? divisionsAt(sheet,sheet.from) : [];
     features.forEach((feat, idx) => {
       const layer = String(feat.properties?.layer ?? '');
       const name = String(feat.properties?.name ?? `h_${idx}`);
-      if (layer === 'outline') return;
+      if (layer === 'outline' || layer === 'river') return;
 
       const d = geoJsonGeometryToPath(feat.geometry, DEFAULT_CHINA_PROJECTION);
       if (!d) return;
 
-      if (layer === 'river') {
-        rivers.push({ key: `hr-${idx}`, d, name });
-      } else if (layer === 'province_hint') {
+      if (layer === 'province_hint') {
         hints.push({ key: `hh-${idx}`, d });
       } else if (feat.geometry.type === 'Polygon' || feat.geometry.type === 'MultiPolygon') {
         dividers.push({ key: `hp-${idx}`, d, name, isHist: layer === 'province_hist' });
       }
     });
 
-    return { dividers, hints, rivers };
+    return { dividers, hints };
   }, [sheet]);
 
   const voronoiSiteKey = Object.values(worldState.regions)
@@ -477,6 +473,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     }));
   }, [railways,worldState.date]);
 
+  const cue=useMemo(()=>layers.terrain && layers.military
+    ? campaignGeography(worldState,focusedCampaign?.id) : undefined,[layers.terrain,layers.military,worldState,focusedCampaign?.id]);
+  const geography=!viewport || cue?.anchors.some(p=>p &&
+    Math.abs(pan.x+(p.x-cxView)*zoom)<viewport.w &&
+    Math.abs(pan.y+(p.y-cyView)*zoom)<viewport.h) ? cue : undefined;
   const projectedTerrain = useMemo(() => {
     return {
       rivers: terrain.rivers.map((r) => ({
@@ -484,8 +485,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         d: r.coords.map(c=>projectLonLat(c,DEFAULT_CHINA_PROJECTION)).map((point,i,pts)=>{
           const prev=pts[i-1],next=pts[i+1];
           if(!prev || !next) return (i?'L':'M')+point.x+' '+point.y;
-          // Round only the inner fifth of each adjacent segment.
-          const near=(p:typeof point)=>[point.x*.8+p.x*.2,point.y*.8+p.y*.2].join(' ');
+          // Ease schematic corners without moving the underlying geographic anchors.
+          const length=Math.min(Math.hypot(prev.x-point.x,prev.y-point.y),Math.hypot(next.x-point.x,next.y-point.y));
+          const weight=Math.min(.34,Math.max(.2,length/100));
+          const near=(p:typeof point)=>[point.x+(p.x-point.x)*weight,point.y+(p.y-point.y)*weight].join(' ');
           return 'L'+near(prev)+' Q'+point.x+' '+point.y+' '+near(next);
         }).join(' '),
         mid: projectLonLat(r.coords[Math.floor(r.coords.length / 2)], DEFAULT_CHINA_PROJECTION),
@@ -804,7 +807,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const snapshotPoint = snapshot && worldState.regions[snapshot.region];
   const railNote = selectedRailwayId ? activeRailwayInfo?.record : undefined;
   const railPoint = railNote && worldState.regions[railNote.region];
-  const { crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
+  const { passLabel, crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels } = useMemo(() => {
     // SVG uses xMidYMid meet. Convert the actual clip rectangle to label units.
     const { reserve, place } = labelSpace(labelScale,viewport && {
       left:(cxView+(-viewport.w-pan.x)/zoom)/labelScale,
@@ -1020,23 +1023,24 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     const rearLabels=routes.map(({point})=>place(point,22,9,[[0,-18],[0,18],[32,0],[-32,0],[24,-18],[-24,18]]));
     // Background names are optional. Do not displace action or city labels.
     const terrainLabels=new Set<string>();
-    if (!focusedCampaign) {
+    {
       const names=new Set(visibleRegions.filter(r=>cityOffsets.has(r.region.id)).map(r=>r.region.historicalShortName));
       function keep(key:string,name:string,pt:Point,dy:number) {
         if (names.has(name) || !place(pt,name.length*5.6+3,7,[[0,dy]])) return;
         terrainLabels.add(key);
         names.add(name);
       }
-      if(layers.historicalProvinces) for(const p of projectedHistProvinces) {
+      if(!focusedCampaign && layers.historicalProvinces) for(const p of projectedHistProvinces) {
         if(p.priority!=='secondary'||zoom>=2.5) keep('province:'+p.id,p.name,p.pt,0);
       }
       if(layers.terrain) {
-        if(zoom>=1.3) for(const river of projectedTerrain.rivers) keep('river:'+river.id,river.name,river.mid,-6);
-        for(const m of projectedTerrain.mountains) keep('mountain:'+m.id,m.name,m.mid,7);
+        if(zoom>=1.3) for(const river of projectedTerrain.rivers) if(!focusedCampaign || geography?.river===river.id) keep('river:'+river.id,river.name,river.mid,-6);
+        for(const m of projectedTerrain.mountains) if(!focusedCampaign || geography?.mountain===m.id) keep('mountain:'+m.id,m.name,m.mid,7);
       }
     }
-    return { crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
-  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,overlayBoxes,viewport,routes,projectedTerrain,projectedHistProvinces]);
+    const passLabel=geography?.pass && zoom>=1.45 && place(geography.pass,24,8,[[0,-16],[0,16],[32,0],[-32,0],[-32,-24],[32,24],[-36,22],[36,-22],[0,40],[-48,-14]]);
+    return { passLabel, crossingOffsets, blockingOffsets, terrainLabels, rearLabels, supportOffset, pocketLabels, outcomeOffsets, cityOffsets, battleOffsets, unitOffsets, blockadeOffsets, shortcutOffsets, railOffset, snapshotOffset, civicPins, hqLabel, supplyTags, arcLabels };
+  }, [visibleRegions, visibleUnits, labelScale, layers, selectedUnitId, selectedRegionId, unitArcMorphMap, mapBattles, worldState.activeHqs, worldState.dayFraction, detail, zoom, focusedCampaign, showCivic, stop, overview, sectors, snapshot, snapshotPoint, worldState.activeEvents, worldState.date, worldState.regions, railPoint, worldState.activeBlockadeLines, activeTheaterCampaigns, tactical, pan, worldState.activeCrossings, projectedRailLines,overlayBoxes,viewport,routes,projectedTerrain,projectedHistProvinces,geography]);
 
   const getCityShortLabel = (rs: RegionState) =>
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
@@ -1214,17 +1218,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     strokeDasharray="4 4"
                   />
                 ))}
-                {innerHistoricalGeo.rivers.map((r) => (
-                  <path
-                    key={r.key}
-                    d={r.d}
-                    fill="none"
-                    stroke={r.name === '黄河' ? '#6895b4' : '#5382a6'}
-                    strokeWidth={(r.name === '黄河' ? 1.9 : 2.3) / Math.sqrt(zoom)}
-                    strokeLinecap="round"
-                    opacity={0.74}
-                  />
-                ))}
               </>
             ) : (
               <>
@@ -1238,17 +1231,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     strokeDasharray="4 4"
                   />
                 ))}
-                {baseGeo.rivers.map((r) => (
-                  <path
-                    key={r.key}
-                    d={r.d}
-                    fill="none"
-                    stroke={r.name === '黄河' ? '#6895b4' : '#5382a6'}
-                    strokeWidth={(r.name === '黄河' ? 1.9 : 2.3) / Math.sqrt(zoom)}
-                    strokeLinecap="round"
-                    opacity={0.74}
-                  />
-                ))}
               </>
             )}
           </g>
@@ -1257,16 +1239,23 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {layers.terrain && (
             <g className="layer-terrain" style={{ pointerEvents: 'none' }}>
               {projectedTerrain.rivers.map((r) => (
-                <g key={r.id}>
+                <g key={r.id} data-river={r.id}>
                   <path
                     d={r.d}
                     fill="none"
-                    stroke={r.id==='river_songhua_upper' && worldState.activeEvents.some(e=>e.id==='evt_1947_sanxia_sibao')
-                      ? '#336c91' : 'rgba(78, 128, 164, 0.44)'}
+                    stroke={r.id==='river_yellow'||r.id==='river_yangtze'?'rgba(73,125,161,0.8)':'rgba(78,128,164,0.49)'}
                     strokeWidth={(r.name === '长江' || r.name === '黄河' ? 2.1 : 1.4) / Math.sqrt(zoom)}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
+                  {geography?.river===r.id && <>
+                    {!!geography.banks?.length && <clipPath id="active-bank-area">
+                      {geography.banks.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={17}/>)}
+                    </clipPath>}
+                    <path data-river-focus={r.id} d={r.d} fill="none" stroke="#266989"
+                      strokeWidth={2.7/Math.sqrt(zoom)} strokeLinecap="round"
+                      clipPath={geography.banks?.length?'url(#active-bank-area)':undefined}/>
+                  </>}
                   {terrainLabels.has('river:'+r.id) && (
                     <text
                       x={r.mid.x}
@@ -1287,7 +1276,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   <path
                     d={m.d}
                     fill="none"
-                    stroke="rgba(105, 86, 62, 0.28)"
+                    stroke={geography?.mountain===m.id?'#82522c':'rgba(105, 86, 62, 0.28)'}
+                    data-ridge-focus={geography?.mountain===m.id?m.id:undefined}
                     strokeWidth={1.5 / Math.sqrt(zoom)}
                     strokeDasharray="3 4"
                   />
@@ -1314,6 +1304,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   )}
                 </g>
               ))}
+            </g>
+          )}
+
+          {geography?.pass && passLabel && (
+            <g transform={`translate(${geography.pass.x} ${geography.pass.y}) scale(${labelScale})`} pointerEvents="none">
+              <line x2={passLabel[0]} y2={passLabel[1]} stroke="#68482c" strokeWidth="0.9"/>
+              <path transform={`translate(${passLabel[0]-17} ${passLabel[1]})`}
+                d="M-5 4 V-4 H-2 V4 Z M2 4 V-4 H5 V4 Z" fill="#67401f" stroke="#ffebbd" strokeWidth="1"/>
+              <text x={passLabel[0]+6} y={passLabel[1]+3} textAnchor="middle" fontSize="10" fontWeight="bold"
+                fill="#4f321e" style={{paintOrder:'stroke',stroke:'#fff1d0',strokeWidth:2.5}}>{geography.pass.name}</text>
             </g>
           )}
 
@@ -2746,8 +2746,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {!atFull && !zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {guide?.follow ? "跟随" : "当前"} {Math.round(zoom*100)}%</option>}
           {zoomPresets.map(z=><option key={z} value={z}>{z===6?'战术细看':mapDetail(z)} · {Math.round(z*100)}%</option>)}
         </select> · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
-        {worldState.activeEvents.some(e=>e.id==='evt_1947_sanxia_sibao') &&
-          <span>“江南”指松花江以南 · 德惠、九台附近为第二松花江 · 渡江位置示意</span>}
+        {geography && <a className="support-key" href={geography.source} target="_blank" rel="noreferrer"
+          title="打开相关地理或战史资料">{geography.note}{geography.banks?.length?' · 渡口示意':''} ↗</a>}
         <span className="sheet-caption">{historical ? sheet ? sheet.title+' · 部分省界示意 · '+sheet.reference : '本期底图待核' : '现代政区对照'}</span>
         {layers.zones && visibleRegions.some(r=>(r.region.id===hoveredRegionId || r.region.id===selectedRegionId) && r.activeGarrisons.some(g=>g.factionId!==r.pointOwner)) && <span>驻 · 城点驻控与驻军所属不同</span>}
         {layers.military && localBattle && <span className="map-action-date">{localBattle.label} · {mapPeriod(localBattle.date,localBattle.endDate,worldState.date)}</span>}

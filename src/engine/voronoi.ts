@@ -76,11 +76,19 @@ export function computeVoronoiCells(
   width: number,
   height: number
 ): VoronoiCell[] {
+  // The initial camera is not the edge of the world. Extend only for documented sites.
+  // Coastline geometry on its own gives no evidence of additional control.
+  let left=0,top=0,right=width,bottom=height;
+  for(const site of sites){
+    const margin=site.maxRadius && site.maxRadius>0 ? site.maxRadius : 1;
+    if(site.x<0)left=Math.min(left,site.x-margin);
+    if(site.x>width)right=Math.max(right,site.x+margin);
+    if(site.y<0)top=Math.min(top,site.y-margin);
+    if(site.y>height)bottom=Math.max(bottom,site.y+margin);
+  }
   const box: Point[] = [
-    { x: 0, y: 0 },
-    { x: width, y: 0 },
-    { x: width, y: height },
-    { x: 0, y: height },
+    { x:left, y:top }, { x:right, y:top },
+    { x:right, y:bottom }, { x:left, y:bottom },
   ];
 
   return sites.map((site) => {
@@ -88,10 +96,10 @@ export function computeVoronoiCells(
     if (typeof site.maxRadius === 'number' && site.maxRadius > 0) {
       poly = buildRadiusDisk(site.x, site.y, site.maxRadius, 24);
       // Also clamp within bounding box half-planes
-      poly = clipPolygonByHalfPlane(poly, 0, 0, -1, 0);
-      poly = clipPolygonByHalfPlane(poly, width, 0, 1, 0);
-      poly = clipPolygonByHalfPlane(poly, 0, 0, 0, -1);
-      poly = clipPolygonByHalfPlane(poly, 0, height, 0, 1);
+      poly = clipPolygonByHalfPlane(poly, left, 0, -1, 0);
+      poly = clipPolygonByHalfPlane(poly, right, 0, 1, 0);
+      poly = clipPolygonByHalfPlane(poly, 0, top, 0, -1);
+      poly = clipPolygonByHalfPlane(poly, 0, bottom, 0, 1);
     }
 
     for (const other of sites) {

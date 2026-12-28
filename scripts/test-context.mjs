@@ -10,6 +10,48 @@ try {
   const {placeAt,provinceVisible,governmentsAt,armyLabel,predecessors,railsAt,canTraceRail,segmentVisible}=await load('engine/historicalContext.ts')
   const {computeWorldState,addDays}=await load('engine/timelineEngine.ts')
   assert.deepEqual(c.coverage,{from:start,until:end})
+  const {historicalSheets:sheets}=await load('data/index.ts')
+  const {fitLand,sheetAt,divisionsAt}=await load('engine/atlas.ts')
+  const {projectLonLat,DEFAULT_CHINA_PROJECTION:view}=await load('engine/geoProjection.ts')
+  assert.equal(sheetAt(sheets,'1840-01-01'),undefined)
+  assert.equal(sheets[0].from,start)
+  assert.equal(sheets.at(-1).until,end)
+  for(const [i,sheet] of sheets.entries()){
+    if(i)assert.equal(sheet.from,addDays(sheets[i-1].until,1))
+    assert.equal(sheetAt(sheets,sheet.until),sheet)
+    for(const id of sheet.sources)assert.ok(c.sources[id],id)
+    const ids=sheet.divisions.features.filter(f=>f.properties.layer==='province_hist').map(f=>f.properties.divisionId)
+    for(const id of ids)assert.ok(historicalProvinces.some(h=>h.id===id),id)
+    for(const id of sheet.retire)assert.ok(ids.includes(id),id)
+    // Geometry can be cached for one sheet only when all date gates agree.
+    for(const row of c.provinceLabels){
+      for(const date of [row.from,row.until && addDays(row.until,1)]){
+        if(date && date>sheet.from && date<=sheet.until)
+          assert.deepEqual(divisionsAt(sheet,date),divisionsAt(sheet,sheet.from),'需在边界变化日拆分底图')
+      }
+    }
+  }
+  const checkFit=land=>{
+    const {zoom,pan}=fitLand(land)
+    assert.ok(zoom>0 && zoom<=1)
+    function check(p){
+      if(typeof p[0]!=='number')return p.forEach(check)
+      const pt=projectLonLat(p)
+      assert.ok(Math.abs((pt.x-view.width/2)*zoom+pan.x)<=view.width/2-19)
+      assert.ok(Math.abs((pt.y-view.height/2)*zoom+pan.y)<=view.height/2-19)
+    }
+    for(const f of land.features)if(f.geometry.type.endsWith('Polygon'))check(f.geometry.coordinates)
+  }
+  const {computeVoronoiCells}=await load('engine/voronoi.ts')
+  const outer=[{id:'nw',x:-70,y:-30,maxRadius:15},{id:'se',x:1200,y:910,maxRadius:20}]
+  for(const cell of computeVoronoiCells(outer,view.width,view.height)){
+    const site=outer.find(s=>s.id===cell.id)
+    assert.equal(cell.polygon.length,24)
+    for(const p of cell.polygon)assert.ok(Math.abs(Math.hypot(p.x-site.x,p.y-site.y)-site.maxRadius)<1e-6)
+  }
+  checkFit(sheets[0].land)
+  // Synthetic extent beyond the current SVG on all four sides, not a historical claim.
+  checkFit({features:[{geometry:{type:'Polygon',coordinates:[[[52,63],[150,63],[150,0],[52,0],[52,63]]]}}]})
   const valid=value=>assert.equal(new Date(value).toISOString().slice(0,10),value)
   const unique=rows=>assert.equal(new Set(rows).size,rows.length,rows.join(','))
   const groups=[c.polities,c.institutions,c.provinceLabels,c.administration]
@@ -33,8 +75,10 @@ try {
   for(const r of c.administration)assert.ok(d.regions.some(x=>x.id===r.region))
   for(const x of c.provinceLabels){
     assert.ok(historicalProvinces.some(p=>p.id===x.id))
-    assert.ok(provinceVisible(x.id,x.until))
-    assert.ok(!provinceVisible(x.id,addDays(x.until,1)))
+    assert.ok(provinceVisible(x.id,x.from??start))
+    assert.ok(provinceVisible(x.id,x.until??end))
+    if(x.from)assert.ok(!provinceVisible(x.id,addDays(x.from,-1)))
+    if(x.until)assert.ok(!provinceVisible(x.id,addDays(x.until,1)))
   }
   for(const r of d.regions){
     let prior=''

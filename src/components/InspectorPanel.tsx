@@ -1,4 +1,6 @@
 import { CampaignStrength } from './CampaignStrength';
+import {sheetAt} from '../engine/atlas';
+import {historicalSheets} from '../data';
 import {armyLabel,provinceRecord,evidence,governmentsAt,predecessors} from '../engine/historicalContext';
 import { version } from '../../package.json';
 import { stories, StoryCard } from './Story';
@@ -641,6 +643,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               <p>政权、军队阵营、地方行政隶属与实际驻控分别记录。此处只列已收录的政权。</p>
               <p>红色表示解放军，蓝色表示国民党军。军标大小表示兵力档位，虚线框表示兵力待核。小黄点标记时间节点，带标题的标记用于快速定位。</p>
               <p>部队人数与战役总投入分开统计，估算范围见兵力快照。经济分取工业、商贸铁路、农业与战争政策修正之和，四舍五入后限于 0 至 100。分项缺少依据时不展示拆分。</p>
+              {(() => {
+                const sheet=sheetAt(historicalSheets,worldState.date);
+                return sheet && <>
+                  <h4>历史政区 · {sheet.title}</h4>
+                  <p>{sheet.note}</p>
+                  <div className="source-list">{sheet.sources.map(id=>
+                    <a key={id} href={evidence(id)[1]} target="_blank" rel="noreferrer">{evidence(id)[0]} ↗</a>)}</div>
+                </>;
+              })()}
               <p>边界、影响范围及行军轨迹仅供教学示意。历史省名按选定资料标注，不代表完整的逐年行政区划。</p>
             </details>
             {person && <section className="panel-card person-result">

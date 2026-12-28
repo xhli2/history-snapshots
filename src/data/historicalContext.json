@@ -47,6 +47,10 @@
     "yh2": [
       "岳阳市档案馆 · 粤汉铁路湘鄂线修筑略记",
       "https://daj.yueyang.gov.cn/6658/6667/content_370337.html"
+    ],
+    "hlj": [
+      "黑龙江省人民政府 · 历史沿革",
+      "https://www.hlj.gov.cn/hlj/c108496/list_left_tt.shtml"
     ]
   },
   "polities": [
@@ -87,6 +91,21 @@
       "id": "hp_nenjiang",
       "until": "1949-04-20",
       "source": "ne"
+    },
+    {
+      "id": "hp_liaodong",
+      "from": "1949-04-21",
+      "source": "ln"
+    },
+    {
+      "id": "hp_liaoxi",
+      "from": "1949-04-21",
+      "source": "ln"
+    },
+    {
+      "id": "hp_heilongjiang",
+      "from": "1949-04-21",
+      "source": "hlj"
     }
   ],
   "administration": [
@@ -114,6 +133,12 @@
       "name": "东北区划调整后归属待核",
       "from": "1949-04-21",
       "source": "ne"
+    },
+    {
+      "region": "harbin",
+      "name": "松江省",
+      "from": "1949-04-21",
+      "source": "hlj"
     }
   ],
   "successions": [

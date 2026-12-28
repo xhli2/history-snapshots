@@ -76,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             className={`pixel-btn ${placeNameMode === 'historical' ? 'active' : ''}`}
             onClick={() => onChangePlaceNameMode('historical')}
-            title="切换为 历史示意 民国政区边界与历史地名"
+            title="按日期显示历史地名与有资料的部分政区示意线"
           >
             历史政区
           </button>

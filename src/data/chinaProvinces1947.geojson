@@ -30,7 +30,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "热河省（1945–1949简化边界）", "layer": "province_hist" },
+      "properties": { "name": "热河省（1945–1949简化边界）", "layer": "province_hist", "divisionId": "hp_rehe" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
@@ -40,7 +40,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "察哈尔省（1945–1949简化边界）", "layer": "province_hist" },
+      "properties": { "name": "察哈尔省（1945–1949简化边界）", "layer": "province_hist", "divisionId": "hp_chahar" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
@@ -50,7 +50,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "绥远省（1945–1949简化边界）", "layer": "province_hist" },
+      "properties": { "name": "绥远省（1945–1949简化边界）", "layer": "province_hist", "divisionId": "hp_suiyuan" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
@@ -60,7 +60,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "西康省（1945–1949简化边界）", "layer": "province_hist" },
+      "properties": { "name": "西康省（1945–1949简化边界）", "layer": "province_hist", "divisionId": "hp_xikang" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
@@ -70,7 +70,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "松江省（东北九省简化边界）", "layer": "province_hist" },
+      "properties": { "name": "松江省（东北九省简化边界）", "layer": "province_hist", "divisionId": "hp_songjiang" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
@@ -80,7 +80,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "合江省（东北九省简化边界）", "layer": "province_hist" },
+      "properties": { "name": "合江省（东北九省简化边界）", "layer": "province_hist", "divisionId": "hp_hejiang" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
@@ -90,7 +90,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "嫩江省（东北九省简化边界）", "layer": "province_hist" },
+      "properties": { "name": "嫩江省（东北九省简化边界）", "layer": "province_hist", "divisionId": "hp_nenjiang" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
@@ -100,7 +100,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "辽北省（东北九省简化边界）", "layer": "province_hist" },
+      "properties": { "name": "辽北省（东北九省简化边界）", "layer": "province_hist", "divisionId": "hp_liaobei" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
@@ -110,7 +110,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "安东省（东北九省简化边界）", "layer": "province_hist" },
+      "properties": { "name": "安东省（东北九省简化边界）", "layer": "province_hist", "divisionId": "hp_andong" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[

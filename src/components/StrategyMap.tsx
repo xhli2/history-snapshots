@@ -6,6 +6,7 @@ import { sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
 import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, cityLabelMetrics, zoomPresets, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
+import {fitLand, sheetAt, divisionsAt, type Sheet} from '../engine/atlas';
 import {railsAt,provinceVisible,railwayEvidence,corridor,evidence} from '../engine/historicalContext';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
@@ -107,7 +108,7 @@ interface StrategyMapProps {
   worldState: WorldState;
   factions: Faction[];
   geoJsonModern: GeoJsonFeatureCollection;
-  geoJson1947: GeoJsonFeatureCollection;
+  sheets: Sheet[];
   historicalProvinces: HistoricalProvinceLabel[];
   railways: RailwayLine[];
   terrain: TerrainData;
@@ -131,7 +132,7 @@ interface StrategyMapProps {
   highlightedUnitIds?: string[] | null;
 }
 
-const MIN_ZOOM = 0.85;
+const emptyGeo:GeoJsonFeatureCollection={type:"FeatureCollection",features:[]};
 const MAX_ZOOM = 7.5;
 
 const LAYER_BUTTONS: { key: keyof LayerVisibility; label: string }[] = [
@@ -257,7 +258,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   worldState,
   factions,
   geoJsonModern,
-  geoJson1947,
+  sheets,
   historicalProvinces,
   railways,
   terrain,
@@ -277,6 +278,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
   highlightedUnitIds,
 }) => {
+  const historical=placeNameMode==='historical';
+  const sheet=historical ? sheetAt(sheets,worldState.date) : undefined;
+  const land=historical ? sheet?.land??emptyGeo : geoJsonModern;
+  const full=useMemo(()=>land.features.length ? fitLand(land) : {zoom:1,pan:{x:0,y:0}},[land]);
   const [zoom, setZoom] = useState(restoredCamera?.zoom ?? 1);
   const [pan, setPan] = useState(restoredCamera?.pan ?? { x: 0, y: 0 });
   const [hoveredRegionId, setHoveredRegionId] = useState<string | null>(null);
@@ -387,21 +392,14 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return m;
   }, [factions]);
 
-  /**
-   * PURE SINGLE-BORDER ARCHITECTURE (v6):
-   * - `modernBaseGeo` provides the high-res China landmass, Voronoi <clipPath>, and outer coastline silhouette.
-   * - In MODERN mode: render `modernBaseGeo.provinces` with internal borders stroked.
-   * - In HISTORICAL (1945–1949) mode: render `modernBaseGeo.provinces` via a two-pass silhouette
-   *   (Pass 1 outer dark halo, Pass 2 fill="url(#landBase)" stroke="none") so ZERO modern internal
-   *   province lines show — then overlay ONLY `innerHistoricalGeo` from chinaProvinces1947.geojson!
-   */
-  const modernBaseGeo = useMemo(() => {
+  // Land and influence clipping must always use the same sheet.
+  const baseGeo = useMemo(() => {
     const outlines: { key: string; d: string; name: string }[] = [];
     const provinces: { key: string; d: string; name: string }[] = [];
     const hints: { key: string; d: string }[] = [];
     const rivers: { key: string; d: string; name: string }[] = [];
 
-    geoJsonModern.features.forEach((feat, idx) => {
+    land.features.forEach((feat, idx) => {
       const layer = String(feat.properties?.layer ?? '');
       const name = String(feat.properties?.name ?? `f_${idx}`);
       const d = geoJsonGeometryToPath(feat.geometry, DEFAULT_CHINA_PROJECTION);
@@ -422,14 +420,16 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       outlines.length > 0 ? outlines.map((o) => o.d) : provinces.map((p) => p.d);
 
     return { outlines, provinces, hints, rivers, clipPaths };
-  }, [geoJsonModern]);
+  }, [land]);
 
   const innerHistoricalGeo = useMemo(() => {
     const dividers: { key: string; d: string; name: string; isHist: boolean }[] = [];
     const hints: { key: string; d: string }[] = [];
     const rivers: { key: string; d: string; name: string }[] = [];
 
-    geoJson1947.features.forEach((feat, idx) => {
+    // Reuse projected paths across frames within each administrative period.
+    const features=sheet ? divisionsAt(sheet,sheet.from) : [];
+    features.forEach((feat, idx) => {
       const layer = String(feat.properties?.layer ?? '');
       const name = String(feat.properties?.name ?? `h_${idx}`);
       if (layer === 'outline') return;
@@ -447,7 +447,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     });
 
     return { dividers, hints, rivers };
-  }, [geoJson1947]);
+  }, [sheet]);
 
   const voronoiSiteKey = Object.values(worldState.regions)
     .filter((rs) => !rs.region.theaterOnly)
@@ -501,11 +501,11 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
   const projectedHistProvinces = useMemo(
     () =>
-      historicalProvinces.filter(hp=>provinceVisible(hp.id,worldState.date)).map((hp) => ({
+      (sheet ? historicalProvinces : []).filter(hp=>provinceVisible(hp.id,worldState.date)).map((hp) => ({
         ...hp,
         pt: projectLonLat(hp.lonLat, DEFAULT_CHINA_PROJECTION),
       })),
-    [historicalProvinces,worldState.date]
+    [sheet,historicalProvinces,worldState.date]
   );
 
   const contact = useMemo(() => layers.contact ? contactLayers(voronoiCells, worldState.regions) : null,
@@ -684,12 +684,31 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     .flatMap(r=>r.siegeTargets ?? [])), [worldState.regions]);
 
   const adjustZoom = (factor: number, anchor = { x: 0, y: 0 }) => {
-    const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number((zoom * factor).toFixed(2))));
+    const next = Math.max(Math.min(0.85,full.zoom), Math.min(MAX_ZOOM, Number((zoom * factor).toFixed(2))));
     if (next === zoom) return;
     if (guide?.follow) guide.onFollow(false);
     setPan(prev => anchoredPan(prev, anchor, next / zoom));
     setZoom(next);
   };
+
+  const atFull=zoom===full.zoom && pan.x===full.pan.x && pan.y===full.pan.y;
+  const area=!focusedCampaign && sheet?.focus;
+  const areaPoint=area && projectLonLat(area.center);
+  const atArea=area && areaPoint && zoom===area.zoom &&
+    pan.x===(cxView-areaPoint.x)*zoom && pan.y===(cyView-areaPoint.y)*zoom;
+  function chooseZoom(value:string){
+    if(value==='area' && area && areaPoint){
+      if(guide?.follow)guide.onFollow(false);
+      const pt=areaPoint;
+      setZoom(area.zoom);
+      setPan({x:(cxView-pt.x)*area.zoom,y:(cyView-pt.y)*area.zoom});
+      return;
+    }
+    if(value!=='full' && value!=='1')return adjustZoom(Number(value)/zoom);
+    if (guide?.follow) guide.onFollow(false);
+    setZoom(value==='full'?full.zoom:1);
+    setPan(value==='full'?full.pan:{x:0,y:0});
+  }
 
   const resetView = () => {
     if (focusedCampaign) {
@@ -1050,7 +1069,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(120,106,78,0.28)" strokeWidth="2.4" />
           </pattern>
           <clipPath id="chinaMainlandClip">
-            {modernBaseGeo.clipPaths.map((d, i) => (
+            {baseGeo.clipPaths.map((d, i) => (
               <path key={`clip-${i}`} d={d} />
             ))}
           </clipPath>
@@ -1083,9 +1102,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             transformOrigin: '0px 0px',
           }}
         >
-          {/* Base Land Layer: ALWAYS high-res silhouette from chinaProvinces.geojson */}
+          {/* Base Land Layer: selected geographic reference */}
           <g className="layer-geography-base">
-            {modernBaseGeo.outlines.map((o) => (
+            {baseGeo.outlines.map((o) => (
               <g key={o.key}>
                 <path d={o.d} fill="#1b2631" transform="translate(3, 4)" opacity={0.35} />
                 <path
@@ -1099,10 +1118,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               </g>
             ))}
 
-            {modernBaseGeo.outlines.length === 0 && placeNameMode === 'historical' && (
+            {baseGeo.outlines.length === 0 && placeNameMode === 'historical' && (
               <>
                 {/* Pass 1: Outer silhouette stroke only */}
-                {modernBaseGeo.provinces.map((p) => (
+                {baseGeo.provinces.map((p) => (
                   <path
                     key={`sil-${p.key}`}
                     d={p.d}
@@ -1113,7 +1132,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   />
                 ))}
                 {/* Pass 2: Seamless landmass fill with stroke="none" — ZERO modern internal borders! */}
-                {modernBaseGeo.provinces.map((p) => (
+                {baseGeo.provinces.map((p) => (
                   <path
                     key={`fill-${p.key}`}
                     d={p.d}
@@ -1124,8 +1143,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               </>
             )}
 
-            {modernBaseGeo.outlines.length === 0 && placeNameMode === 'modern' &&
-              modernBaseGeo.provinces.map((p) => (
+            {baseGeo.outlines.length === 0 && placeNameMode === 'modern' &&
+              baseGeo.provinces.map((p) => (
                 <path
                   key={`base-${p.key}`}
                   d={p.d}
@@ -1139,7 +1158,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               ))}
           </g>
 
-          {/* Radius-Clamped Voronoi Territory Layer clipped strictly to high-res modern coastline */}
+          {/* Radius-Clamped Voronoi Territory Layer clipped to the selected land mask */}
           {layers.voronoi && (
             <g className="layer-voronoi" clipPath="url(#chinaMainlandClip)">
               {voronoiCells.map((cell) => {
@@ -1176,6 +1195,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                 {innerHistoricalGeo.dividers.map((p) => (
                   <path
                     key={p.key}
+                    data-division={p.name}
                     d={p.d}
                     fill="none"
                     stroke="rgba(92, 58, 28, 0.54)"
@@ -1208,7 +1228,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               </>
             ) : (
               <>
-                {modernBaseGeo.hints.map((h) => (
+                {baseGeo.hints.map((h) => (
                   <path
                     key={h.key}
                     d={h.d}
@@ -1218,7 +1238,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     strokeDasharray="4 4"
                   />
                 ))}
-                {modernBaseGeo.rivers.map((r) => (
+                {baseGeo.rivers.map((r) => (
                   <path
                     key={r.key}
                     d={r.d}
@@ -1241,7 +1261,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                   <path
                     d={r.d}
                     fill="none"
-                    stroke="rgba(78, 128, 164, 0.44)"
+                    stroke={r.id==='river_songhua_upper' && worldState.activeEvents.some(e=>e.id==='evt_1947_sanxia_sibao')
+                      ? '#336c91' : 'rgba(78, 128, 164, 0.44)'}
                     strokeWidth={(r.name === '长江' || r.name === '黄河' ? 2.1 : 1.4) / Math.sqrt(zoom)}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -2719,10 +2740,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       {supportPlan && supportVisible && <SupportFlow plan={supportPlan} playing={isPlaying} date={worldState.date}
         open={supportOpen} setOpen={setSupportOpen} visit={()=>{setSupportOpen(false);onLifeEntry(railwayEntry)}}/>}
       <div className="map-key" onWheel={e=>e.stopPropagation()}>
-        <span><select className="zoom-choice" aria-label="地图缩放档位" value={zoom} onChange={e=>adjustZoom(Number(e.target.value)/zoom)}>
-          {!zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {guide?.follow ? "跟随" : "当前"} {Math.round(zoom*100)}%</option>}
+        <span><select className="zoom-choice" aria-label="地图缩放档位" value={atFull?"full":atArea?"area":zoom} onChange={e=>chooseZoom(e.target.value)}>
+          <option value="full">全图 · {Math.round(full.zoom*100)}%</option>
+          {area && <option value="area">{area.label} · {Math.round(area.zoom*100)}%</option>}
+          {!atFull && !zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {guide?.follow ? "跟随" : "当前"} {Math.round(zoom*100)}%</option>}
           {zoomPresets.map(z=><option key={z} value={z}>{z===6?'战术细看':mapDetail(z)} · {Math.round(z*100)}%</option>)}
         </select> · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        {worldState.activeEvents.some(e=>e.id==='evt_1947_sanxia_sibao') &&
+          <span>“江南”指松花江以南 · 德惠、九台附近为第二松花江 · 渡江位置示意</span>}
+        <span className="sheet-caption">{historical ? sheet ? sheet.title+' · 部分省界示意 · '+sheet.reference : '本期底图待核' : '现代政区对照'}</span>
         {layers.zones && visibleRegions.some(r=>(r.region.id===hoveredRegionId || r.region.id===selectedRegionId) && r.activeGarrisons.some(g=>g.factionId!==r.pointOwner)) && <span>驻 · 城点驻控与驻军所属不同</span>}
         {layers.military && localBattle && <span className="map-action-date">{localBattle.label} · {mapPeriod(localBattle.date,localBattle.endDate,worldState.date)}</span>}
         {routes.length>0 && <button type="button" className="support-key" aria-expanded={supportOpen}

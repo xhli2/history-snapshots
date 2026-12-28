@@ -5,7 +5,7 @@ const {renderToStaticMarkup}=await import('react-dom/server')
 import assert from 'node:assert/strict'
 const server=await createServer({server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom',configFile:false,logLevel:'error'})
 try{
- const {dataset,TIMELINE_START,chinaGeoJson1947,chinaGeoJsonModern,historicalProvinces}=await server.ssrLoadModule('/src/data/index.ts')
+ const {dataset,TIMELINE_START,historicalSheets,chinaGeoJsonModern,historicalProvinces}=await server.ssrLoadModule('/src/data/index.ts')
  const {CampaignStrength}=await server.ssrLoadModule('/src/components/CampaignStrength.tsx')
  const {Reading}=await server.ssrLoadModule('/src/components/Story.tsx')
  const strength=(id,date,reviewId='',snapshots=dataset.campaignSnapshots)=>{
@@ -35,9 +35,20 @@ try{
  const draw=(date,zoom,policy=true,focus='evt_1948_huaihai_stub')=>{
   const worldState=computeWorldState(date,dataset,TIMELINE_START)
   return renderToStaticMarkup(createElement(StrategyMap,{worldState,camera:{current:null},restoredCamera:{zoom,pan:{x:0,y:0}},destination:{kind:'date',id:'',date},
-   factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,geoJson1947:chinaGeoJson1947,historicalProvinces,railways:dataset.railways,terrain:dataset.terrain,placeNameMode:'historical',
+   factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,sheets:historicalSheets,historicalProvinces,railways:dataset.railways,terrain:dataset.terrain,placeNameMode:'historical',
    layers:{policy,military:true,zones:true,transport:true,terrain:true,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
  }
+ assert.match(draw('1947-01-06',2.8,true,''),/“江南”指松花江以南/)
+ assert.doesNotMatch(draw('1949-04-21',1,true,''),/“江南”指松花江以南/)
+ const beforeReform=draw('1949-04-20',2.8,true,'')
+ const afterReform=draw('1949-04-21',2.8,true,'')
+ for(const name of ['安东','合江','嫩江','辽北','松江']){
+   assert.ok(beforeReform.includes('data-division="'+name+'省'))
+   assert.ok(!afterReform.includes('data-division="'+name+'省'))
+ }
+ assert.ok(afterReform.includes('data-division="西康省'))
+ assert.ok(afterReform.includes('全图 ·'))
+ assert.equal(draw('1949-04-20',2.8,true,''),beforeReform)
  const {GUIDES}=await server.ssrLoadModule('/src/engine/guide.ts')
  const {shareURL,initialDestination}=await server.ssrLoadModule('/src/engine/navigation.ts')
  const {mapDetail}=await server.ssrLoadModule('/src/engine/mapLayout.ts')

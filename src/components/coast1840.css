@@ -61,3 +61,6 @@
 .coast .years span{position:absolute;top:6px}
 .coast .years i{position:absolute;width:3px;height:4px;background:#f7c675}
 .coast .coast-zoom{color:#fff1c7;padding:7px;border:1px solid #7894a5;border-radius:4px;cursor:pointer}
+
+.coast .port-list button{display:grid;width:100%;grid-template-columns:3em 1fr auto;text-align:left;align-items:center;margin:3px 0;padding:5px 8px;font-size:13px}
+.coast .port-list time{font:12px monospace;color:#a2eddb}

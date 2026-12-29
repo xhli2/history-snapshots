@@ -1,7 +1,7 @@
 {
   "name": "history-snapshots",
   "private": true,
-  "version": "1.9.0",
+  "version": "1.9.1",
   "type": "module",
   "description": "Interactive 1945-1951 China historical animated strategy map (WGS84, radius-clamped Voronoi, terrain, clickable railways, campaign focus mode, command groups & detachments)",
   "scripts": {

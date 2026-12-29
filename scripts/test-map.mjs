@@ -7,9 +7,9 @@ const server=await createServer({server:{middlewareMode:true,hmr:false},optimize
 try{
  const {dataset,TIMELINE_START,chinaGeoJsonModern}=await server.ssrLoadModule('/src/data/index.ts')
  const {default:Coast,startIndex}=await server.ssrLoadModule('/src/components/Coast1840.tsx')
- const {coast,scenes,events:coastalEvents,ports}=await server.ssrLoadModule('/src/data/coast1840.ts')
+ const {coast,scenes,events:coastalEvents,ports,portStatus}=await server.ssrLoadModule('/src/data/coast1840.ts')
  const coastHtml=(initial,initialScale=1)=>renderToStaticMarkup(createElement(Coast,{initial,initialScale}))
- assert.equal(startIndex('?era=1840&date=1842-08-28'),scenes.length-2)
+ assert.equal(startIndex('?era=1840&date=1842-08-28'),8)
  assert.equal(startIndex('?date=1949-10-01&event=huaihai'),0)
  assert.ok(!coast.state('1842-08-28').appliedEventIds.includes('coast-1842-08-29'))
  assert.ok(!coast.state('1841-01-25').appliedEventIds.includes('coast-1841-01-26'))
@@ -22,10 +22,19 @@ try{
    assert.equal(coast.state(evt.date).regions[scene.site].troopsWan,null)
    const html=coastHtml(index)
    assert.ok(html.includes(scene.title))
+   if(scene.date<'1845-11-29')assert.doesNotMatch(html,/上海租地章程|data-template="rights"/)
+   else assert.match(html,/data-template="rights"/)
+   if(scene.trade){
+     assert.doesNotMatch(html,/此前行动|英军进攻方向/)
+     const opened=['1843-07-27','1843-11-02','1843-11-17','1844-01-01'].filter(d=>d<=evt.date)
+     assert.equal((html.match(/data-opening=/g)||[]).length,opened.length)
+     assert.equal(html.includes('data-disputed="福州"'),evt.date>='1844-07-03')
+     for(const later of scenes.slice(index+1))assert.ok(!html.includes(later.title),later.title)
+   }
    assert.doesNotMatch(html,/中共中央|津浦铁路|淮海战役|北平/)
    if(scene.date<'1841-01-26')assert.ok(!html.includes('fill="url(#hk)"'))
    if(scene.date<'1842-08-29')assert.ok(!/南京条约|条约五口|通商口岸|data-port=/.test(html))
-   else for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
+   else if(!scene.trade)for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
  }
  assert.ok(!coastHtml(0).includes('data-port='))
  for(const scale of [1,1.4,2,2.8]){
@@ -40,7 +49,11 @@ try{
  }
  assert.ok(!coastHtml(9,1.4).includes('>清朝</text>'))
  assert.ok(!coastHtml(9,2).includes('>黄　海</text>'))
- console.log('第一次鸦片战争样板 · 10 站、占领与签约时间锁、五口及倒拖通过')
+ for(const [date,count] of [['1845-05-31',3],['1845-05-30',2],['1844-10-30',1],['1844-07-02',0]]){
+   assert.equal(portStatus(date).find(p=>p.site==='福州').records.length,count)
+ }
+ assert.deepEqual(portStatus('1842-08-28'),[])
+ console.log('沿海样板 · 19 站、占领与签约时间锁、五口及倒拖通过')
  const {templates,civicAt,firstStop,smoothPath}=await server.ssrLoadModule('/src/engine/civic.ts')
  const {CivicDetails,CivicGeometry,CivicSite}=await server.ssrLoadModule('/src/components/Civic.tsx')
  const {nanjingTreaty}=await server.ssrLoadModule('/src/data/coast1840.ts')

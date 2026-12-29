@@ -6,6 +6,13 @@ import {createControl} from '../engine/control';
 import type {HistoryDataset,LonLat,Region,HistoricalEvent} from '../types/schema';
 
 const sources={
+  study:['人大清史所 · 五口开埠考证','https://iqh.ruc.edu.cn/old/qdjjsyj/jjs_ztyj/dwmy/fd35f01bd03140d2b6e4ee1792407ea2.htm'],
+  tariff:['清史研究 · 开关与税则（PDF）','https://qsyj.ruc.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=2137#page=6'],
+  fuzhou:['福州市政协 · 福州开埠','https://zx.fuzhou.gov.cn/zz/gzwh/wszlhxxxcwyh/ttyw_2213/202505/t20250514_5018624.htm'],
+  shanghai:['外交部 · 上海开埠与租地章程','https://www.fmprc.gov.cn/web/ziliao_674904/historytoday_674971/200311/t20031129_7949215.shtml'],
+  rules:['盐田区档案馆 · 五口通商章程','https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735578.html'],
+  xiamen:['福建省政府 · 厦门开市','https://fj.gov.cn/xwdt/mszx/202504/t20250418_6902042.htm'],
+  ningbo:['温州市科协 · 宁波开关','https://wzast.wenzhou.gov.cn/art/2024/5/28/art_1340939_58919699.html'],
   estuary:['镇海区 · 甬江口区位参考','https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3506/site/attach/0/217c11c1ace14f43a47cba1114fd87e7.pdf#page=4'],
   canal:['江苏省广播电视局 · 大运河江苏段','https://jsgd.jiangsu.gov.cn/art/2026/7/13/art_91546_11803208.html'],
   pearl:['广州生态环境局 · 虎门水道区位参考','https://sthjj.gz.gov.cn/mlzg/sfyb/mlxb/content/mpost_10527860.html'],
@@ -46,7 +53,15 @@ export const nanjingTreaty:CivicPlan<Site>={
     {title:'关税 · 第十条',body:'约定另订并公布进出口税则。具体税率未在本条列出。',sites:ports,effect:'focus'}
   ]
 };
+const shanghaiLease:CivicPlan<Site>={
+  kind:'rights',from:'1845-11-29',source:sources.shanghai[1],
+  fields:[
+    {title:'租地范围',body:'章程指定洋泾浜以北、李家庄以南的地段。地图只标上海城点，未复原地块边界。',sites:['上海'],effect:'badge'},
+    {title:'可以做什么？',body:'英国商人可在指定地段租地建屋、居住。租地权与香港岛的主权割让有别。',sites:['上海'],effect:'focus'}
+  ]
+};
 type Scene={
+  trade?:'rules'|'open'|'disputed'|'lease';
   civic?:CivicPlan<Site>;
   date:string; title:string; site:Site; text:string; refs:(keyof typeof sources)[];
   route?:LonLat[]; defense?:boolean; stop?:boolean;
@@ -62,12 +77,21 @@ export const scenes:Scene[]=[
   {date:'1841-10',site:'宁波',title:'战事转入浙东',text:'英军再攻定海，继而进攻镇海、宁波。由海岛进入甬江口，战场从海上门户转向内河城市。',refs:['ding','atlas','war','estuary'],route:[points.厦门,...sea.slice(3),points.定海,[122.05,29.95],[121.85,29.98],points.镇海,points.宁波]},
   {date:'1842-06-16',site:'吴淞口',title:'吴淞口防御',text:'英军进攻长江口的吴淞炮台。陈化成率军抗击，战死于西炮台。吴淞口连接黄浦江与长江。',refs:['atlas','war'],defense:true,route:[[122.8,30.5],[122.5,31.36],points.吴淞口]},
   {date:'1842-07',site:'镇江',title:'溯江攻镇江',text:'英军沿长江西进，镇江守军抵抗。这里靠近运河与长江的交汇处，战事直接威胁南粮北运。',refs:['war','palace','canal'],defense:true,route:[points.吴淞口,...river.slice(8,14).reverse()]},
-  {date:nanjingTreaty.from,civic:nanjingTreaty,site:'江宁',title:'签订《南京条约》',text:'英舰逼近江宁（今南京）。清政府代表与英国代表在江面上的英舰签约。选择下方条款，查看涉及地点。',refs:['palace','treaty'],route:[points.镇江,[119.08,32.19],points.江宁]}
+  {date:nanjingTreaty.from,civic:nanjingTreaty,site:'江宁',title:'签订《南京条约》',text:'英舰逼近江宁（今南京）。清政府代表与英国代表在江面上的英舰签约。选择下方条款，查看涉及地点。',refs:['palace','treaty'],route:[points.镇江,[119.08,32.19],points.江宁]},
+  {date:'1843-07-22',trade:'rules',site:'香港岛',title:'五口通商章程公布',text:'中英《五口通商章程》及税则在香港公布。沿海五口已在条约中列名，各地何时按新规贸易、征税，还要逐口看。',refs:['rules','study']},
+  {date:'1843-07-27',trade:'open',site:'广州',title:'广州按新例通商',text:'广州原有对外贸易。这一天的变化在于英国商船开始按新规交易、缴税。',refs:['rules','study']},
+  {date:'1843-11-02',trade:'open',site:'厦门',title:'厦门开市',text:'厦门开市。这里取开市日，阅读其他年表时要留意其采用的是开市还是海关办税日期。',refs:['xiamen','study']},
+  {date:'1843-11-17',trade:'open',site:'上海',title:'上海正式开埠',text:'上海正式对外开埠。从吴淞口沿黄浦江向内看，上海成为长江口附近的通商口岸。',refs:['study']},
+  {date:'1844-01-01',trade:'open',site:'宁波',title:'宁波开关通商',text:'宁波开关。沿甬江向海望去，镇海位于江口，宁波城在内河一侧。',refs:['ningbo','study','estuary']},
+  {date:'1844-07-03',trade:'disputed',site:'福州',title:'福州何时开埠？',text:'福州市政协刊载的地方文史资料把这一天列作开埠日。不同研究对开埠的判据有分歧，地图用虚圈标出。',refs:['fuzhou']},
+  {date:'1844-10',trade:'disputed',site:'福州',title:'福州按新税则开关',text:'若以海关实际采用新税则为准，有研究把福州开埠定在本月。开关征税与商人实际入市，还可分开考察。',refs:['tariff']},
+  {date:'1845-05',trade:'disputed',site:'福州',title:'福州通市时间考证',text:'据五月二十日奏折，当时福州尚未通市。有研究结合后续材料推测，实际通市可能在五月底，具体日期仍待考。',refs:['study']},
+  {date:shanghaiLease.from,trade:'lease',civic:shanghaiLease,site:'上海',title:'《上海租地章程》',text:'清朝地方官与英国驻上海领事巴富尔签订章程。两年前上海已开埠，这次约定的是英国商人在哪里租地。',refs:['shanghai']}
 ];
 export const provinceLabels:Record<string,LonLat>={
   直隶:[115.19,38.4],山东:[118.33,36.33],江苏:[119.65,33.98],浙江:[119.45,28.26],福建:[117.64,27.12],广东:[112.8,24.57]
 };
-const coverage={from:'1840-06-01',until:'1842-08-29'};
+const coverage={from:'1840-06-01',until:shanghaiLease.from};
 const history=createHistory({coverage,sources,administration:[],institutions:[],provinceLabels:[],successions:[],
   railwayEvidence:[],corridors:[],baselineRailways:[],polities:[{...coverage,id:'qing',name:'清朝',source:'court',note:'道光年间'}]});
 const control=createControl({sides:{qing:'清军',britain:'英军'},contacts:[],records:[],seats:[]},history);
@@ -88,9 +112,17 @@ const regions:Region[]=Object.entries(points).map(([id,lonLat])=>({
 export const events:HistoricalEvent[]=scenes.map(s=>({
   id:'coast-'+s.date,date:s.date.length===7?new Date(Date.UTC(+s.date.slice(0,4),+s.date.slice(5),0)).toISOString().slice(0,10):s.date,
   datePrecision:s.date.length===7?'month':'day',title:s.title,summary:s.text,regionIds:[s.site],
-  category:s.site==='江宁'?'conference':'campaign',type:s.site==='江宁'?'conference':'military_move',
-  confidence:'confirmed',sources:s.refs.map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
+  category:s.trade?'policy':s.site==='江宁'?'conference':'campaign',type:s.trade?'policy':s.site==='江宁'?'conference':'military_move',
+  confidence:s.trade==='disputed'?'disputed':'confirmed',sources:s.refs.map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
 }));
+// The evidence visible on this date is reconstructed on seek, including reverse seeks.
+export function portStatus(day:string){
+  if(day<nanjingTreaty.from)return [];
+  return ports.map(site=>{
+    const records=scenes.filter((s,i)=>s.site===site && events[i].date<=day && (s.trade==='open'||s.trade==='disputed'));
+    return {site,records,status:records[records.length-1]?.trade??'listed'};
+  });
+}
 const dataset:HistoryDataset={references:{history,control,sheets,provinces:Object.entries(provinceLabels).map(([name,lonLat])=>({id:name,name,lonLat,modernNote:""}))},regions,events,railways:[],units:[],characters:[],
   terrain:{rivers:waterways,mountains:[]},formations:[],factions:[],hqTimelines:[],
   forceBalance:[],garrisons:[],ordersOfBattle:[],campaignSnapshots:[]};

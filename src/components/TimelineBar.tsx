@@ -250,13 +250,13 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
             type="button"
             className={`pixel-btn ${smartPacing ? 'active' : ''}`}
             onClick={onToggleSmartPacing}
-            title="根据事件与战斗脉冲密度自动平滑调速"
+            title="重点战役与指定进程慢放，事件期间和起止前后四天常速，空档快进"
             style={{ fontSize: 10, padding: '2px 6px' }}
           >
             智能节奏
           </button>
         )}
-        {smartPacing && smartPacingLabel && (
+        {isPlaying && smartPacing && smartPacingLabel && (
           <span className="pacing-status" style={{ fontSize: 10, color: smartPacingLabel.includes('慢放') ? '#ff9e7d' : smartPacingLabel.includes('快进') ? '#8fd3ff' : '#d8c38c', whiteSpace: 'nowrap' }}>
             {smartPacingLabel}
           </span>

@@ -252,8 +252,7 @@ select {
   padding: 6px 8px;
   background: #1d2833;
   border-top: 1px solid #41505e;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
   z-index: 16;
 }
 
@@ -1647,3 +1646,9 @@ select {
 .control-record,.control-guide {font-size:12px;color:#d2dce2;line-height:1.6;margin:6px 0}
 .control-record strong {color:#ffda8f}
 .control-record a {color:#98dcff;white-space:nowrap}
+
+.inspector-panel a[href] {color:#9bdcff;text-decoration:underline;text-underline-offset:2px}
+.inspector-panel a[href]:hover {color:#ffde89}
+.stat-grid.unit-stats {grid-template-columns:minmax(0,1fr)}
+.unit-stats .stat-val {white-space:nowrap}
+.unit-selector-row .cat-chip small {font-size:10px}

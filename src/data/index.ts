@@ -35,7 +35,7 @@ import type {
 
 import {prepare} from '../engine/chronology';
 import {catalog,loaders} from './eventSource';
-import {yearStore} from '../engine/yearStore';
+import {createEra} from '../engine/era';
 
 export const dataset: HistoryDataset = {
   factions: factionsJson as Faction[],
@@ -58,7 +58,7 @@ export const dataset: HistoryDataset = {
   formations: formationsJson as FormationRecord[],
 };
 
-export const eventYears=yearStore(dataset,loaders);
+
 
 export const historicalProvinces = historicalProvincesJson as HistoricalProvinceLabel[];
 const landMask=JSON.parse(landMaskRaw) as GeoJsonFeatureCollection;
@@ -80,3 +80,6 @@ export const historicalSheets:Sheet[]=[
 
 export const TIMELINE_START = '1945-08-01';
 export const TIMELINE_END = '1951-11-01';
+
+export const currentEra=createEra({from:TIMELINE_START,until:TIMELINE_END,dataset,sheets:historicalSheets,loaders});
+export const eventYears=currentEra.years;

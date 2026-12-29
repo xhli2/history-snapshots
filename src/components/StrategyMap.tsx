@@ -141,7 +141,7 @@ const MAX_ZOOM = 7.5;
 const LAYER_BUTTONS: { key: keyof LayerVisibility; label: string }[] = [
   { key: 'contact', label: '推算接触线' },
   { key: 'voronoi', label: '影响范围' },
-  { key: 'governmentSeats', label: '政府中枢' },
+  { key: 'governmentSeats', label: '政府中枢（不含党机关）' },
   { key: 'terrain', label: '山川地形' },
   { key: 'zones', label: '城市点' },
   { key: 'cityStats', label: '城市数值' },
@@ -703,8 +703,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const atFull=zoom===full.zoom && pan.x===full.pan.x && pan.y===full.pan.y;
   const area=!focusedCampaign && sheet?.focus;
   const areaPoint=area && projectLonLat(area.center);
-  const atArea=area && areaPoint && zoom===area.zoom &&
-    pan.x===(cxView-areaPoint.x)*zoom && pan.y===(cyView-areaPoint.y)*zoom;
+
   function chooseZoom(value:string){
     if(value==='area' && area && areaPoint){
       if(guide?.follow)guide.onFollow(false);
@@ -831,7 +830,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     if (layers.zones) for (const r of visibleRegions) reserve(r, 9, 9);
     const hqStar = cpcHqStarPose(worldState, labelScale);
     if (hqStar) reserve(hqStar, 10, 10);
-    const hqLabel = hqStar && !focusedCampaign && (detail==='全国' || hqStar.regionId==='xibaipo')
+    const hqLabel = hqStar && !focusedCampaign && !mapBattles.some(b=>b.kind==='peaceful' && Math.hypot(b.x-hqStar.x,b.y-hqStar.y)<38*labelScale) && (detail==='全国' || hqStar.regionId==='xibaipo')
       ? place(hqStar,25,8,[[-42,-15],[-42,15],[42,-15],[42,15],[-42,0],[0,-25],[0,25],[48,32],[-48,32],[48,-32],[-48,-32],[0,48],[0,-48]]) : undefined;
     if (layers.military) for (const u of visibleUnits) {
       const pts = u.actionTrail?.points;
@@ -2762,12 +2761,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       {supportPlan && supportVisible && <SupportFlow plan={supportPlan} playing={isPlaying} date={worldState.date}
         open={supportOpen} setOpen={setSupportOpen} visit={()=>{setSupportOpen(false);onLifeEntry(railwayEntry)}}/>}
       <div className="map-key" onWheel={e=>e.stopPropagation()}>
-        <span><select className="zoom-choice" aria-label="地图缩放档位" value={atFull?"full":atArea?"area":zoom} onChange={e=>chooseZoom(e.target.value)}>
+        <span><select className="zoom-choice" aria-label="地图缩放档位" value={atFull?"full":zoom} onChange={e=>chooseZoom(e.target.value)}>
           <option value="full">全图 · {Math.round(full.zoom*100)}%</option>
-          {area && <option value="area">{area.label} · {Math.round(area.zoom*100)}%</option>}
+
           {!atFull && !zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {guide?.follow ? "跟随" : "当前"} {Math.round(zoom*100)}%</option>}
           {zoomPresets.map(z=><option key={z} value={z}>{z===6?'战术细看':mapDetail(z)} · {Math.round(z*100)}%</option>)}
-        </select> · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        </select> {area && <button className="support-key" onClick={()=>chooseZoom("area")}>定位{area.label}</button>} · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
         {layers.zones && <span className="control-key">
           {factions.filter(f=>f.id!=='neutral' && visibleRegions.some(r=>!r.region.theaterOnly && r.pointOwner===f.id)).map(f=>
             <span key={f.id}><i style={{background:f.color}}/>{sideName(f.id)}</span>)}

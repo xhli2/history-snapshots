@@ -34,6 +34,13 @@ try {
   const {historicalSheets:sheets}=await load('data/index.ts')
   const {fitLand,sheetAt,divisionsAt}=await load('engine/atlas.ts')
   const {projectLonLat,DEFAULT_CHINA_PROJECTION:view}=await load('engine/geoProjection.ts')
+  const {currentEra}=await load('data/index.ts')
+  const {createEra}=await load('engine/era.ts')
+  assert.throws(()=>currentEra.state('1840-01-01'),RangeError)
+  assert.throws(()=>currentEra.state(addDays(end,1)),RangeError)
+  const input={from:'1840-01-01',until:'1840-12-31',dataset:d,sheets,loaders:{}}
+  assert.throws(()=>createEra(input),/底图/)
+  assert.throws(()=>createEra({...input,sheets:[{from:input.from,until:input.until}]}),/事件或部队/)
   assert.equal(sheetAt(sheets,'1840-01-01'),undefined)
   assert.equal(sheets[0].from,start)
   assert.equal(sheets.at(-1).until,end)

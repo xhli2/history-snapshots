@@ -238,6 +238,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const selectedUnit = selectedUnitId
     ? worldState.units.find((u) => u.unit.id === selectedUnitId) ?? null
     : worldState.units.find((u) => u.active) ?? null;
+  const selectableUnits=worldState.units.filter(u=>u.unit.activeFrom<=worldState.date);
+  const nameCounts=new Map<string,number>();
+  for(const u of selectableUnits)nameCounts.set(u.currentName ?? u.unit.shortLabel,(nameCounts.get(u.currentName ?? u.unit.shortLabel)??0)+1);
   const selectedUnitFaction = selectedUnit ? factionMap.get(selectedUnit.currentFactionId ?? selectedUnit.unit.factionId) : undefined;
   const unitRegionName = selectedUnit
     ? selectedUnit.currentLocationLabel ??
@@ -609,7 +612,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   </span>
                 </div>
               ))}
-              <p className="control-guide">空心点表示驻控待核，青绿色点表示军管。异色外圈表示城内外分属两方，虚线外圈提示占领或攻守争夺。无底色表示未绘制影响范围。</p>
+              <p className="control-guide">空心点表示驻控待核，青绿色点表示军管。异色外圈表示城内外分属两方，虚线外圈提示占领或攻守争夺。留白表示依据不足或超出推算范围，不代表无人区或第三方政权。</p>
+              <p className="control-guide">时间轴按可见天数等分为最多四段。智能节奏在重点战役与指定进程慢放，普通事件期间及起止前后四天常速，空档快进。</p>
               <div className="symbol-legend-row">
                 {[['■','fm_cpc_3ye'],['◆','fm_cpc_2ye'],['▲','fm_cpc_4ye']].map(([symbol,id])=>{
                   const label=armyLabel(id,worldState.date,formations);
@@ -642,7 +646,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 const [title,url]=evidence(g.source);
                 return <p key={g.id}><strong>{g.name}</strong> · {g.note} <a href={url} target="_blank" rel="noreferrer">{title} ↗</a></p>;
               })}
-              <p>政权、军队阵营、地方行政隶属与实际驻控分别记录。此处只列已收录的政权。</p>
+              <p>政权、军队阵营、地方行政隶属与实际驻控分别记录。此处只列已收录的政权。政府中枢开关不影响中共中央标记。留白表示依据不足或超出推算范围，不代表无人区或第三方政权。</p>
               <p>红色表示解放军，蓝色表示国民党军。军标大小表示兵力档位，虚线框表示兵力待核。小黄点标记时间节点，带标题的标记用于快速定位。</p>
               <p>部队人数与战役总投入分开统计，估算范围见兵力快照。经济分取工业、商贸铁路、农业与战争政策修正之和，四舍五入后限于 0 至 100。分项缺少依据时不展示拆分。</p>
               {(() => {
@@ -1262,7 +1266,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </div>
               {unitListOpen && (
               <div className="unit-selector-row collapsible-scroll">
-                {worldState.units.filter(u=>u.unit.activeFrom<=worldState.date).map((u) => {
+                {selectableUnits.map((u) => {
                   const sym = u.unit.commandGroup
                     ? COMMAND_SYMBOL_GLYPH[u.unit.commandGroup.symbol]
                     : '';
@@ -1276,7 +1280,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       title={u.currentFullName}
                     >
                       {sym ? `${sym} ` : ''}
-                      {u.currentName}
+                      {u.currentName ?? u.unit.shortLabel}
+                      {(nameCounts.get(u.currentName ?? u.unit.shortLabel)??0)>1 && <small> · {u.unit.activeFrom} 起</small>}
                     </button>
                   );
                 })}
@@ -1351,7 +1356,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   {link.source?.url && <a href={link.source.url} target="_blank" rel="noreferrer"> 查阅出处 ↗</a>}</p>)}
                 <small>仅列当日有记录的关系。共同参战不能证明隶属。</small>
                 </details>}
-                <div className="stat-grid">
+                <div className="stat-grid unit-stats">
                   <div className="stat-box">
                     <div className="stat-label">兵力（估）</div>
                     <div className="stat-val" style={{ color: '#ffcf70', fontSize: 14 }}>

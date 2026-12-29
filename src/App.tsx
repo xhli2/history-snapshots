@@ -11,12 +11,12 @@ import {
   historicalSheets,
   chinaGeoJsonModern,
   dataset,
-  eventYears,
+  eventYears, currentEra,
   historicalProvinces,
   TIMELINE_END,
   TIMELINE_START,
 } from './data';
-import { addDays, computeWorldState, daysBetween } from './engine/timelineEngine';
+import { addDays, daysBetween } from './engine/timelineEngine';
 import type { HistoricalEvent, EventCategory, InspectorTab, LayerVisibility, PlaceNameMode } from './types/schema';
 import { Header } from './components/Header';
 import { StrategyMap } from './components/StrategyMap';
@@ -44,7 +44,7 @@ const PreviewMap = React.forwardRef<(date:string|null)=>void,React.ComponentProp
         if(latest.current===value && eventYears.has(value))React.startTransition(()=>setDate(value));
       },120);
     },[]);
-    const frame=useMemo(()=>date ? computeWorldState(date,eventYears.read(date),TIMELINE_START) : null,[date]);
+    const frame=useMemo(()=>date ? currentEra.state(date) : null,[date]);
     return <StrategyMap {...props} worldState={frame??props.worldState}/>;
   }
 );
@@ -109,10 +109,10 @@ export const App: React.FC = () => {
 
   const yearData=eventYears.read(currentDate);
   useEffect(()=>{
-    if(isPlaying && currentDate.slice(5)>='12-25')eventYears.load(addDays(currentDate,7));
+    if(isPlaying && currentDate.slice(5)>='12-25' && currentEra.covers(addDays(currentDate,7)))eventYears.load(addDays(currentDate,7));
   },[isPlaying,currentDate]);
   const worldState = useMemo(
-    () => computeWorldState(currentDate, yearData, TIMELINE_START, undefined, dayFraction),
+    () => currentEra.state(currentDate,dayFraction),
     [currentDate, dayFraction, yearData]
   );
 
@@ -294,8 +294,8 @@ export const App: React.FC = () => {
   const [comparison,setComparison]=useState<HistoricalEvent>();
   const [compareMode,chooseMode]=useState<CompareMode>('changes');
   const pair=useMemo(()=>comparison && ({
-    before:computeWorldState(addDays(comparison.date,-1),eventYears.read(addDays(comparison.date,-1)),TIMELINE_START),
-    after:computeWorldState(comparison.endDate ?? comparison.date,eventYears.read(comparison.endDate??comparison.date),TIMELINE_START)
+    before:currentEra.state(comparison.date===TIMELINE_START ? TIMELINE_START : addDays(comparison.date,-1)),
+    after:currentEra.state(comparison.endDate ?? comparison.date)
   }),[comparison]);
   function compare(event:HistoricalEvent) {
     if (currentDate<(event.endDate??event.date)) return;

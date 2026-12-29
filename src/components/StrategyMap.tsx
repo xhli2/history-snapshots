@@ -1,7 +1,9 @@
 import { activeParent } from '../engine/command';
 import { railwayEntry, supportDirections, totals } from '../engine/support';
 import { SupportFlow } from './SupportFlow';
-import { type LifeEntry, supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMarkers, civicSnapshot, lastRecord, railwayProgress } from '../engine/life';
+import {CivicMark} from './Civic';
+import {civicLabel,templates} from '../engine/civic';
+import { type LifeEntry, supportFor, economyRecord, seatTrail, politicalStep, civicLink, civicMarkers, civicRecord, civicKind, lastRecord, railwayProgress } from '../engine/life';
 import { sectorInfo } from './SectorDiagram';
 import { CampaignGuide, type GuideControls } from './CampaignGuide';
 import type { Destination } from '../engine/navigation';
@@ -791,8 +793,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   const [showEconomy, setShowEconomy] = useState(false);
   useEffect(()=>setShowEconomy(false),[layers.policy,worldState.date]);
   const diplomatic = politicalStep(worldState.date);
-  const snapshot = showCivic ? civicSnapshot(worldState.date) ??
-    (diplomatic?.kind === 'talks' && diplomatic.date >= '1949-04-15' ? diplomatic : undefined) : undefined;
+  const record=showCivic ? civicRecord(worldState.date,layers.transport) : undefined;
+  const snapshot=selectedRailwayId && record?.entry.railway===selectedRailwayId ? undefined : record?.entry;
+  const civicFrame=record?.frame;
   useEffect(()=>setOpenSnapshot(''), [worldState.date, layers.policy]);
   const linkedEvent = civicLink(snapshot,worldState.activeEvents);
   const transportSnapshot=snapshot?.topic==='logistics' && snapshot.date<totals.date && supportVisible;
@@ -902,13 +905,12 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       ? place(worldState.regions.xuzhou,49,10,[[-77,-25],[-84,22],[76,32],[75,-32],[-30,-65],[35,-66],[-106,0],[105,0],
         ...[75,92,110,128].flatMap(d=>[[d,-52],[-d,52],[-d,-52],[d,52],[d,0],[-d,0]])]) : undefined;
     const snapshotOffset = snapshotPoint && place(snapshotPoint, 53, 10,
-      [[74,-30],[-74,-30],[74,30],[-74,30],[0,-46],[0,46],[86,-58],[-86,-58]]);
+      [[74,-30],[-74,-30],[74,30],[-74,30],[0,-46],[0,46],[86,-58],[-86,-58],[86,58],[-86,58],[108,0],[-108,0]]);
     const civicPins = showCivic ? civicMarkers(worldState.activeEvents,worldState.date).flatMap(pin=>{
       const pt = worldState.regions[pin.region];
       if (!pt || (snapshotOffset && snapshot?.eventId === pin.event.id)) return [];
-      const w = pin.label.length * 4 + 7;
-      const offset = place(pt,w,8,[[w+12,-17],[-w-12,-17],[w+12,17],[-w-12,17],[0,-35],[0,35],[w+25,0],[-w-25,0]]);
-      return offset ? [{...pin,pt,dx:offset[0]-w+5,dy:offset[1]}] : [];
+      const offset=civicLabel(place,pt,pin.label);
+      return offset ? [{...pin,pt,...offset}] : [];
     }) : [];
     const railOffset = railPoint && place(railPoint, 60, 14,
       [[-82,-22],[82,-22],[-82,22],[82,22],[0,-50],[0,50]]);
@@ -1390,6 +1392,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                       const repaired = isLineHighlighted && activeRailwayInfo?.progress.segments.has(seg.id);
                       const marked = seg.disruption?.date === worldState.date;
                       const direction=corridor(seg.id);
+                      const opening=record?.entry.repair?.segments.includes(seg.id) && line.id===record.entry.railway;
                       const mixed = fromOwner && toOwner && fromOwner !== toOwner;
                       return (
                         <g key={seg.id} data-corridor={direction||undefined}>
@@ -1423,6 +1426,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                             strokeDasharray={mixed ? '4 4' : '2.5 3.5'}
                             opacity={isLineHighlighted ? 1 : 0.68}
                           />
+                          {opening && !direction && <path data-reopened={seg.id} className={isPlaying?'civic-trace':''}
+                            pathLength="1" d={seg.d} stroke={templates.transport.color} strokeWidth={2/Math.sqrt(zoom)}
+                            pointerEvents="none" fill="none" strokeLinecap="round"/>}
                         </g>
                       );
                     })}
@@ -2386,6 +2392,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {/* Civic / Conference / Policy Markers (v15.1, moved outside battle conditional in v15.2) */}
           {showCivic && <g className="layer-civic-markers">
               {civicPins.map(({event:evt,label:shortTag,pt,dx,dy})=>{
+                  const kind=civicKind(evt);
                   const stroke =
                     evt.factionId === 'kmt'
                       ? '#8cc2ff'
@@ -2409,22 +2416,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     >
                       <title>{`${evt.date}${evt.endDate && evt.endDate<=worldState.date && evt.endDate !== evt.date ? `—${evt.endDate}` : ''} · ${evt.title}`}</title>
                       <line x1={-dx} y1={-dy} stroke="#263443" strokeWidth={0.9} pointerEvents="none"/>
-                      <circle cx={0} cy={0} r={5} fill="none" stroke={stroke} strokeWidth={1.1} strokeOpacity={0.55}>
-                        <animate attributeName="r" values="5;14;5" dur="3.4s" repeatCount="indefinite" />
-                        <animate attributeName="stroke-opacity" values="0.6;0;0.6" dur="3.4s" repeatCount="indefinite" />
-                      </circle>
-                      <rect
-                        x={-3.5}
-                        y={-3.5}
-                        width={7}
-                        height={7}
-                        transform="rotate(45)"
-                        fill="rgba(16,22,29,0.88)"
-                        stroke={stroke}
-                        strokeWidth={1.3}
-                      />
+                      {kind ? <CivicMark kind={kind} animate={isPlaying && evt.date===worldState.date}/> :
+                        <rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="#10161d" stroke={stroke}/>}
                       <text
-                        x={7}
+                        x={9}
                         y={2.5}
                         fontSize={7.5}
                         fill={stroke}
@@ -2448,16 +2443,20 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
             <text textAnchor="middle" y="3" fontSize="9" fill="#bcfff9">支前 · 双向运输</text>
           </g>}
           {snapshot && snapshotPoint && snapshotOffset && (
-            <g transform={`translate(${snapshotPoint.x} ${snapshotPoint.y}) scale(${labelScale})`} data-topic={snapshot.topic ?? 'talks'}>
+            <g transform={`translate(${snapshotPoint.x} ${snapshotPoint.y}) scale(${labelScale})`} data-topic={snapshot.topic ?? civicFrame?.kind ?? 'talks'}>
               <line x2={snapshotOffset[0]} y2={snapshotOffset[1]} stroke="#154950" strokeWidth={1.3} pointerEvents="none"/>
               <g transform={`translate(${snapshotOffset.join(' ')})`} cursor="pointer" role="button" tabIndex={0}
                 aria-label={snapshot.title} aria-expanded={transportSnapshot ? supportOpen : openSnapshot === snapshot.date}
                 onMouseDown={e=>e.stopPropagation()}
                 onClick={e=>{e.stopPropagation(); toggleSnapshot()}}
                 onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggleSnapshot()}}}>
-                <title>{snapshot.title} · 点击查阅史料</title>
+                <title>{civicFrame?.style.name??'支前'} · {snapshot.title} · 点击查阅史料</title>
                 <rect x="-52" y="-9" width="104" height="18" rx="3" fill="#153137" stroke="#82ebdb"/>
-                <text textAnchor="middle" y="3" fontSize="9" fill="#abfff1">{snapshot.topic==='economy'?'经济':snapshot.topic==='logistics'?'支前':'和谈'} · {snapshot.title.split(' · ').pop()}</text>
+                {civicFrame && <g transform="translate(-43 0)"><CivicMark kind={civicFrame.kind}
+                  animate={isPlaying && snapshot.date===worldState.date}/></g>}
+                <text textAnchor="middle" x={civicFrame?6:0} y="3" fontSize="9" fill="#abfff1">
+                  {civicFrame?snapshot.title.replace(' · ','·'):'支前 · '+snapshot.title.split(' · ').pop()}
+                </text>
               </g>
             </g>
           )}
@@ -2766,6 +2765,8 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           {visibleRegions.some(r=>controlRecord(r,worldState.date)?.kind==='administration') && <span>青色 · 军管</span>}
           {visibleRegions.some(r=>r.pointOwner==='neutral' && !r.region.theaterOnly && !controlRecord(r,worldState.date)) && <span>空心 · 待核</span>}
         </span>}
+        {snapshot && !snapshotOffset && civicFrame && <button className="support-key" data-template={civicFrame.kind}
+          aria-expanded={openSnapshot===snapshot.date} onClick={toggleSnapshot}>查看 · {snapshot.title}</button>}
         {layers.governmentSeats && seats.map(s=><button className="support-key" key={s.id}
           onClick={()=>onSelectRegion(s.city.region.id)}>{s.name} · {s.city.region.historicalShortName}</button>)}
         {geography && <a className="support-key" href={geography.source} target="_blank" rel="noreferrer"

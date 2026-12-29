@@ -2,22 +2,14 @@ import {useEffect,useState,useRef} from 'react';
 import {coast,events,points,ports,scenes,type Site} from '../data/coast1840';
 import {geoJsonGeometryToPath,projectLonLat} from '../engine/geoProjection';
 import type {LonLat} from '../types/schema';
+import {civicAt,firstStop,smoothPath} from '../engine/civic';
+import {CivicDetails,CivicSite,CivicGeometry} from './Civic';
 import {addDays,daysBetween} from '../engine/timelineEngine';
 import './coast1840.css';
 
 const frame={width:720,height:620,lonMin:103,lonMax:134,latMin:20,latMax:42,padding:12};
 const land=coast.sheets[0].land.features.map(f=>geoJsonGeometryToPath(f.geometry,frame)).join(' ');
-// Interpolate through each geographic anchor and limit tangent length at tight turns.
-function curve(coords:LonLat[]){
-  const pts=coords.map(p=>projectLonLat(p,frame));
-  function handle(i:number,sign:number){
-    const p=pts[i],a=pts[i-1]??p,b=pts[i+1]??p;
-    const dx=b.x-a.x,dy=b.y-a.y;
-    const k=sign*Math.min(Math.hypot(p.x-a.x,p.y-a.y),Math.hypot(p.x-b.x,p.y-b.y))/(3*(Math.hypot(dx,dy)||1));
-    return (p.x+k*dx).toFixed(2)+' '+(p.y+k*dy).toFixed(2);
-  }
-  return pts.map((p,i)=>(i?'C'+handle(i-1,1)+' '+handle(i,-1)+' ':'M')+p.x.toFixed(2)+' '+p.y.toFixed(2)).join(' ');
-}
+const curve=(coords:LonLat[])=>smoothPath(coords.map(p=>projectLonLat(p,frame)));
 const waters=coast.dataset.terrain.rivers.map(r=>({...r,path:curve(r.coords)}));
 const routes=scenes.map(s=>s.route && curve(s.route));
 // Draw the close neighbours last so the five port highlights never hide them.
@@ -27,12 +19,10 @@ const offsets:Record<Site,[number,number]>={
   香港岛:[37,19],珠江口:[-23,32],厦门:[20,13],福州:[-21,-7],吴淞口:[35,-18],上海:[42,1],镇江:[-11,-26],江宁:[-24,-7]
 };
 const last=scenes.length-1;
-const clauses=[
-  ['通商 · 第二条','广州、厦门、福州、宁波、上海列为通商口岸，准英国派驻领事。点亮表示条约列名，各口另有实际开埠日期。'],
-  ['割地 · 第三条','清政府割让香港岛给英国。斜纹只标香港岛所在位置，不包括九龙和新界。'],
-  ['赔款 · 第四至七条','共计 2,100 万银元，包括鸦片价款 600 万、商欠 300 万和军费 1,200 万，分期支付。'],
-  ['关税 · 第十条','约定另订并公布进出口税则。具体税率未在本条列出。']
-];
+const stops=events.map((e,i)=>{
+  const plan=scenes[i].civic;
+  return {date:e.date,stop:scenes[i].stop??(plan && civicAt(plan,e.date)?.stop)};
+});
 export function startIndex(query:string){
   const date=new URLSearchParams(query).get('date')??'';
   const exact=scenes.findIndex(s=>s.date===date);
@@ -61,15 +51,16 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
   const scene=scenes[index],event=events[index];
   const world=coast.state(day);
   const stamp=day===event.date ? scene.date : day;
-  const signed=world.appliedEventIds.includes(events[last].id);
+  const civic=scene.civic && civicAt(scene.civic,day);
+  const field=civic?.fields[clause];
   const occupied=world.appliedEventIds.includes('coast-1841-01-26');
-  const treatyPorts=signed && clause===0;
+  const treatyPorts=field?.effect==='ports';
   const [selected,select]=useState<Site|null>(null);
   const focus=selected??scene.site;
   function jump(i:number,automatic=false,date=events[i].date){
     select(null);setClause(0);setPaused(false);zoom(1);panel.current?.scrollTo(0,0);
     setDay(date);
-    play(automatic && i<last && !(hold && scenes[i].stop));
+    play(automatic && i<last && !firstStop(stops,day,date,hold));
   }
   useEffect(()=>{
     document.title='历史切片 · 第一次鸦片战争 · '+stamp;
@@ -136,6 +127,7 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
               style={{offsetPath:'path("'+d+'")'}}/>
           </g>:<path key={s.date} d={d} clipPath={offshore?'url(#offshore)':undefined} stroke={offshore?'#fbd5ad':'#943e26'} fill="none" strokeDasharray="4 5" strokeWidth={1.8*symbol} opacity=".62"/>;
         })}
+        {civic && field?.geometry && <CivicGeometry kind={civic.kind} field={field} project={p=>projectLonLat(p,frame)} animate/>}
         {names.map(id=>{
           const {x,y}=projectLonLat(points[id],frame);
           if(!fits(x,y,4*symbol,4*symbol))return null;
@@ -143,16 +135,16 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
           const width=14*id.length+5;
           const room=(dx:number)=>fits(x+(dx+Math.sign(dx)*width/2)*symbol,y+dy*symbol,width*symbol/2,9*symbol);
           const dx=room(preferred)?preferred:-preferred;
-          const port=treatyPorts && ports.includes(id);
-          const active=focus===id || (signed && clause===1 && id==='香港岛');
+          const badge=field && (!field.effect || field.effect==='badge') && field.sites?.includes(id);
+          const active=focus===id || (field?.effect==='focus' && field.sites?.includes(id));
           const hk=occupied && id==='香港岛';
           function inspect(){select(id);if(playing)setPaused(true);play(false)}
           return <g key={id} transform={'translate('+x+' '+y+') scale('+symbol+')'} className="coast-site" role="button" tabIndex={0}
             aria-label={id} onClick={inspect} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect()}}}>
             {room(dx) && <line x2={dx} y2={dy} stroke="#574e43" strokeWidth="1.2"/>}
-            {active && <circle r={id==='江宁'?7:10} stroke="#ffe298" strokeWidth="3" fill="#cf8627" fillOpacity=".4"/>}
-            {port && <circle data-port={id} className="port" style={{animationDelay:ports.indexOf(id)*.52+'s'}} r="9" stroke="#193e42" strokeWidth="2" fill="#7ef3dc"/>}
-            <circle r={hk?7:scale===1 && ['上海','镇海','宁波','吴淞口'].includes(id)?2.4:3.8} fill={hk?'url(#hk)':active?'#b1392c':'#293744'} stroke="#fff9df" strokeWidth="1.4"/>
+            {focus===id && <circle r={id==='江宁'?7:10} stroke="#ffe298" strokeWidth="3" fill="#cf8627" fillOpacity=".4"/>}
+            {field && civic && <CivicSite kind={civic.kind} field={field} site={id} animate/>}
+            {!badge && <circle r={hk?7:scale===1 && ['上海','镇海','宁波','吴淞口'].includes(id)?2.4:3.8} fill={hk?'url(#hk)':active?'#b1392c':'#293744'} stroke="#fff9df" strokeWidth="1.4"/>}
             {scene.defense && scene.site===id && <path key={index} className="defend" d="M-11 -12 Q-23 0 -11 12" stroke="#106269" fill="none" strokeWidth="5"/>}
             {room(dx) && <text x={dx+(dx<0?-3:3)} y={dy+4} textAnchor={dx<0?'end':'start'} fill={active?'#992f1c':'#152b34'}>{id}</text>}
           </g>;
@@ -167,12 +159,10 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
       </div>
       <div className="coast-scroll" ref={panel}>
       <p>{scene.text}</p>
-      {signed && <div className="clauses">{clauses.map(([title,body],i)=><div key={title}>
-        <button aria-expanded={clause===i} onClick={()=>{select(null);zoom(1);setClause(i)}}>{title}　{clause===i?'−':'＋'}</button>
-        {clause===i && <p>{body}</p>}
-      </div>)}</div>}
+      {civic && <CivicDetails kind={civic.kind} fields={civic.fields} active={clause}
+        choose={i=>{select(null);if(civic.fields[i]?.sites?.length)zoom(1);setClause(i)}}/>}
       {selected && <div className="coast-read"><button onClick={()=>select(null)}>关闭</button><b>{selected}</b>
-        <p>{signed && ports.includes(selected)?'条约列名口岸。':selected==='香港岛' && occupied?'英军于 1841 年 1 月 26 日占领香港岛。':selected==='北京'?'清廷所在地。':selected==='江宁'?'今南京。':'沿海与长江沿线参考地点。'}</p>
+        <p>{civic?.fields.some(f=>f.effect==='ports' && f.sites?.includes(selected))?'条约列名口岸。':selected==='香港岛' && occupied?'英军于 1841 年 1 月 26 日占领香港岛。':selected==='北京'?'清廷所在地。':selected==='江宁'?'今南京。':'沿海与长江沿线参考地点。'}</p>
         {scenes.slice(0,index+1).map((s,i)=>s.site===selected && <button key={i} onClick={()=>jump(i)}>{s.date} · {s.title}</button>)}</div>}
       <h3>本节点依据</h3>
       {event.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a>)}

@@ -41,6 +41,45 @@ try{
  assert.ok(!coastHtml(9,1.4).includes('>清朝</text>'))
  assert.ok(!coastHtml(9,2).includes('>黄　海</text>'))
  console.log('第一次鸦片战争样板 · 10 站、占领与签约时间锁、五口及倒拖通过')
+ const {templates,civicAt,firstStop,smoothPath}=await server.ssrLoadModule('/src/engine/civic.ts')
+ const {CivicDetails,CivicGeometry,CivicSite}=await server.ssrLoadModule('/src/components/Civic.tsx')
+ const {nanjingTreaty}=await server.ssrLoadModule('/src/data/coast1840.ts')
+ const render=(type,props)=>renderToStaticMarkup(createElement(type,props))
+ const kinds=Object.keys(templates)
+ assert.equal(kinds.length,7)
+ for(const kind of kinds){
+   const plan={kind,from:'1900-02-01',until:'1900-02-04',source:'test',fields:[
+     {title:'甲',body:'当日记录',sites:['a'],until:'1900-02-03'},
+     {title:'乙',body:'后续影响',sites:['b'],from:'1900-02-03'}
+   ]}
+   assert.equal(civicAt(plan,'1900-01-31'),undefined)
+   assert.equal(civicAt(plan,'1900-02-05'),undefined)
+   assert.equal(civicAt({...plan,source:''},plan.from),undefined)
+   assert.equal(civicAt(plan,'1900-02-03').fields.length,2)
+   assert.equal(civicAt(plan,'1900-02-04').fields[0].title,'乙')
+   const frame=civicAt(plan,plan.from)
+   assert.equal(frame.stop,kind==='treaty'||kind==='transition')
+   const field=frame.fields[0]
+   assert.ok(!render(CivicDetails,{...frame,active:0}).includes('乙'))
+   assert.equal(render(CivicSite,{kind,field,site:'b'}),'')
+   const badge=render(CivicSite,{kind,field,site:'a',animate:true})
+   assert.ok(badge.includes('data-template="'+kind+'"') && badge.includes('civic-flash'))
+ }
+ const rows=['1900-02-05','1900-02-02','1900-02-01'].map(date=>({date,stop:true}))
+ assert.equal(firstStop(rows,'1900-02-01','1900-02-09',true),rows[1])
+ assert.equal(firstStop(rows,'1900-02-01','1900-02-09',false),undefined)
+ assert.equal(firstStop(rows,'1900-02-09','1900-02-01',true),undefined)
+ const geometry=(type,source)=>render(CivicGeometry,{kind:'rights',field:{geometry:{coords:[[1,1],[1,4],[2,4]],type,source}},project:([x,y])=>({x,y}),animate:true})
+ assert.equal(geometry('boundary',''),'')
+ assert.match(geometry('boundary','test'),/<pattern/)
+ assert.match(geometry('flow','test'),/marker-end/)
+ assert.match(geometry('cut','test'),/stroke-dasharray/)
+ assert.doesNotMatch(smoothPath([{x:1,y:1},{x:1,y:1},{x:2,y:4}]),/NaN/)
+ const treaty=civicAt(nanjingTreaty,'1842-08-29')
+ assert.equal(treaty.fields.length,4)
+ assert.deepEqual(treaty.fields.find(f=>f.effect==='ports').sites,ports)
+ assert.equal(treaty.fields.find(f=>f.title.includes('赔款')).sites,undefined)
+ console.log('七类非军事模板 · 字段日期、倒拖、证据缺失与自动停靠通过')
  const {CampaignStrength}=await server.ssrLoadModule('/src/components/CampaignStrength.tsx')
  const {Reading}=await server.ssrLoadModule('/src/components/Story.tsx')
  const strength=(id,date,reviewId='',snapshots=dataset.campaignSnapshots)=>{
@@ -98,6 +137,16 @@ try{
  assert.match(draw('1947-08-27',3,true,'evt_1947_dabieshan_leap'),/data-ridge-focus="mtn_dabieshan"/)
  assert.match(draw('1948-10-12',2.8,true,'evt_1948_liaoshen'),/辽西走廊/)
  assert.doesNotMatch(draw('1948-12-01',2.8,true,'evt_1948_huaihai_stub'),/辽西走廊/)
+ for(const [date,kind] of [['1945-08-28','meeting'],['1948-08-19','finance'],['1949-01-31','transition'],['1949-03-24','transport']]){
+   assert.ok(draw(date,1,true,'').includes('data-template="'+kind+'"'),date+' '+kind)
+   assert.ok(!draw(date,1,false,'').includes('data-template='))
+ }
+ const repairs=(date,policy=true,focus='')=>(draw(date,1,policy,focus).match(/data-reopened=/g)??[]).length
+ assert.equal(repairs('1949-03-24'),4)
+ assert.equal(repairs('1949-03-24',false),0)
+ assert.equal(repairs('1949-03-24',true,hh),0)
+ assert.equal(repairs('1949-05-17'),1)
+ assert.equal(repairs('1949-03-23'),0)
  const railway=date=>draw(date,2.8,true,'',true,'rail_jinpu')
  for(const [date,count,state] of [['1949-03-24',4,'pending'],['1949-05-17',5,'pending'],['1949-07-01',5,'open'],['1949-05-17',5,'pending']]){
    const card=railway(date).split('class="rail-segments"')[1].split('</nav>')[0]

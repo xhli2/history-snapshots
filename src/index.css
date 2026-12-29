@@ -1653,3 +1653,16 @@ select {
 .stat-grid.unit-stats {grid-template-columns:minmax(0,1fr)}
 .unit-stats .stat-val {white-space:nowrap}
 .unit-selector-row .cat-chip small {font-size:10px}
+
+@media(prefers-reduced-motion:no-preference){
+  .civic-flash{animation:civic-flash 1.4s ease-out both;transform-box:fill-box;transform-origin:center}
+  .civic-trace{stroke-dasharray:1;animation:civic-trace 1.8s ease-out both}
+}
+.civic-flash{opacity:0}
+@keyframes civic-flash{from{opacity:.95;transform:scale(.8)}to{opacity:0;transform:scale(2.2)}}
+@keyframes civic-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+@media(prefers-reduced-motion:no-preference){
+  .civic-port{animation:civic-light .75s both}
+}
+@keyframes civic-light{from{opacity:0}to{opacity:1}}

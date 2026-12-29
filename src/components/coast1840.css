@@ -36,12 +36,10 @@
 @media(prefers-reduced-motion:no-preference){
  .coast .advance{stroke-dasharray:1;animation:coast-trace 2.3s ease-in-out both}
  .coast .defend{animation:coast-pulse .85s 1s 3}
- .coast .port{animation:coast-light .75s both}
  .coast.frozen svg *{animation-play-state:paused}
 }
 @keyframes coast-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes coast-pulse{50%{stroke-width:9;stroke:#37b9a2}}
-@keyframes coast-light{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){
  .coast{display:flex;flex-direction:column;overflow:auto}
  .coast header,.coast footer{gap:6px;font-size:12px;flex-wrap:wrap;padding:8px}

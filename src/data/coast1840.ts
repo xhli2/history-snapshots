@@ -1,3 +1,4 @@
+import type {CivicPlan} from '../engine/civic';
 import raw from './landMask.geojson?raw';
 import {createEra} from '../engine/era';
 import {createHistory} from '../engine/historicalContext';
@@ -36,7 +37,17 @@ const waterways=[
   {id:'yong',name:'甬江',coords:[points.宁波,[121.63,29.9],points.镇海,[121.82,29.97]]}
 ] satisfies {id:string;name:string;coords:LonLat[]}[];
 const sea:LonLat[]=[points.珠江口,[114.55,21.78],[117.58,22.94],[119.05,24.58],[121.5,27.05],[122.65,28.72],[122.78,29.54],[122.42,29.76],[122.14,29.92]];
+export const nanjingTreaty:CivicPlan<Site>={
+  kind:'treaty',from:'1842-08-29',source:sources.treaty[1],
+  fields:[
+    {title:'通商 · 第二条',body:'广州、厦门、福州、宁波、上海列为通商口岸，准英国派驻领事。点亮表示条约列名，各口另有实际开埠日期。',sites:ports,effect:'ports'},
+    {title:'割地 · 第三条',body:'清政府割让香港岛给英国。斜纹只标香港岛所在位置，不包括九龙和新界。',sites:['香港岛'],effect:'focus'},
+    {title:'赔款 · 第四至七条',body:'共计 2,100 万银元，包括鸦片价款 600 万、商欠 300 万和军费 1,200 万，分期支付。'},
+    {title:'关税 · 第十条',body:'约定另订并公布进出口税则。具体税率未在本条列出。',sites:ports,effect:'focus'}
+  ]
+};
 type Scene={
+  civic?:CivicPlan<Site>;
   date:string; title:string; site:Site; text:string; refs:(keyof typeof sources)[];
   route?:LonLat[]; defense?:boolean; stop?:boolean;
 };
@@ -51,7 +62,7 @@ export const scenes:Scene[]=[
   {date:'1841-10',site:'宁波',title:'战事转入浙东',text:'英军再攻定海，继而进攻镇海、宁波。由海岛进入甬江口，战场从海上门户转向内河城市。',refs:['ding','atlas','war','estuary'],route:[points.厦门,...sea.slice(3),points.定海,[122.05,29.95],[121.85,29.98],points.镇海,points.宁波]},
   {date:'1842-06-16',site:'吴淞口',title:'吴淞口防御',text:'英军进攻长江口的吴淞炮台。陈化成率军抗击，战死于西炮台。吴淞口连接黄浦江与长江。',refs:['atlas','war'],defense:true,route:[[122.8,30.5],[122.5,31.36],points.吴淞口]},
   {date:'1842-07',site:'镇江',title:'溯江攻镇江',text:'英军沿长江西进，镇江守军抵抗。这里靠近运河与长江的交汇处，战事直接威胁南粮北运。',refs:['war','palace','canal'],defense:true,route:[points.吴淞口,...river.slice(8,14).reverse()]},
-  {date:'1842-08-29',site:'江宁',title:'签订《南京条约》',text:'英舰逼近江宁（今南京）。清政府代表与英国代表在江面上的英舰签约。选择下方条款，查看涉及地点。',refs:['palace','treaty'],stop:true,route:[points.镇江,[119.08,32.19],points.江宁]}
+  {date:nanjingTreaty.from,civic:nanjingTreaty,site:'江宁',title:'签订《南京条约》',text:'英舰逼近江宁（今南京）。清政府代表与英国代表在江面上的英舰签约。选择下方条款，查看涉及地点。',refs:['palace','treaty'],route:[points.镇江,[119.08,32.19],points.江宁]}
 ];
 export const provinceLabels:Record<string,LonLat>={
   直隶:[115.19,38.4],山东:[118.33,36.33],江苏:[119.65,33.98],浙江:[119.45,28.26],福建:[117.64,27.12],广东:[112.8,24.57]

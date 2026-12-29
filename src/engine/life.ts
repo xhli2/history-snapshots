@@ -1,3 +1,4 @@
+import {civicAt,type CivicKind,type CivicPlan} from './civic';
 import type { HistoricalEvent, HqTimeline } from '../types/schema';
 const repairs = 'https://www.zgjtqx.org.cn/detail/27224.html';
 const support = 'https://military.people.com.cn/n1/2023/1119/c1011-40121378.html';
@@ -56,6 +57,28 @@ export function railwayProgress(date: string, railway: string) {
     bridge = entry.repair.bridge;
   }
   return {segments, bridge};
+}
+
+// Use the same source and visibility window as the underlying narrative.
+export function lifePlan(entry:LifeEntry|PoliticalStep):CivicPlan|undefined{
+  const kind='kind' in entry ? entry.kind==='handover'?'transition':'meeting'
+    : entry.topic==='economy'?'finance':entry.repair?'transport':undefined;
+  if(!kind)return;
+  return {from:entry.date,until:'until' in entry?entry.until:entry.date,kind,source:entry.source,stop:false,
+    fields:[{title:entry.title,body:entry.text,sites:[entry.region],effect:'badge'}]};
+}
+export function civicKind(event:HistoricalEvent):CivicKind|undefined{
+  if(event.id==='evt_1948_gold_yuan_reform')return 'finance';
+  if(['evt_1949_prc_foundation','evt_1949_kunming_uprising','evt_1949_chiang_retire'].includes(event.id))return 'transition';
+  if(event.category==='conference')return 'meeting';
+}
+export function civicRecord(day:string,transport:boolean){
+  const step=politicalStep(day);
+  const entry=civicSnapshot(day) ?? (step?.kind==='handover'||(step?.kind==='talks'&&step.date>='1949-04-15') ? step : undefined)
+    ?? (transport ? lifeEntries.find(e=>e.date===day && e.repair) : undefined);
+  if(!entry)return;
+  const plan=lifePlan(entry);
+  return {entry,frame:plan && civicAt(plan,day)};
 }
 
 // A dated account is a snapshot, not evidence of a continuing flow.

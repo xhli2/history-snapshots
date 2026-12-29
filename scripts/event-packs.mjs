@@ -12,8 +12,8 @@ export function splitEvents(events){
       if(!years.has(year))years.set(year,{})
       years.get(year)[event.id]=details
     }
-    const stages=childStages?.map(({id,date,endDate,resultDate,title,regionId,actionLabel,battleMarker})=>
-      ({id,date,endDate,resultDate,title,regionId,actionLabel,battleMarker,summary:''}))
+    const stages=childStages?.map(({id,date,endDate,resultDate,title,regionId,actionLabel,battleMarker,unitIds,targetUnitIds})=>
+      ({id,date,endDate,resultDate,title,regionId,actionLabel,battleMarker,unitIds,targetUnitIds,summary:''}))
     return {...entry,childStages:stages,sources:[]}
   })
   return {catalog,years}

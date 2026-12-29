@@ -1,6 +1,11 @@
+import {dataset} from '../data';
 import type { Destination } from '../engine/navigation';
 import { campaignsAt, displayDate, lineage, nameAt, unitTimeline, linkedRecords, records } from '../engine/unitHistory';
 import type { MilitaryUnit, UnitState } from '../types/schema';
+
+function eventLabel(event:{id:string;title:string},day:string){
+  return event.id==='evt_1951_tibet_peace' && day<'1951-05-23'?'在京谈判':event.title;
+}
 
 type Props = { date:string; navigate:(dest:Destination)=>void };
 
@@ -15,7 +20,7 @@ export function PersonUnits({id,date,navigate}: Props & {id:string}) {
       return <button key={unit.id} onClick={()=>navigate({kind:'unit',id:unit.id,date:day})}>
         <small>{day===date ? '当日显示 · ' : ''}{unit.activeFrom} · {people.find(p=>p.person.id===id)?.listed ? '指挥名单' : '人物关联'}</small>
         {nameAt(unit,day)}
-        {!!campaigns.length && <small>{campaigns.map(c=>c.event.title).join('、')}</small>}
+        {!!campaigns.length && <small>{campaigns.map(c=>eventLabel(c.event,date)).join('、')}</small>}
       </button>;
     })}
   </div>;
@@ -28,6 +33,9 @@ export function UnitHistory({state,date,navigate}: Props & {state:UnitState}) {
   const timeline=unitTimeline(unit,date);
   const links = lineage(unit).filter(l=>l.unit.activeFrom<=date);
   const campaigns=campaignsAt(unit.id,date);
+  const context=unit.id==='tb_cpc_18jun'?dataset.events.filter(e=>
+    e.date<=date && !campaigns.some(c=>c.event.id===e.id) && ['evt_1950_tibet_prep','evt_1950_chamdo','evt_1951_tibet_peace'].includes(e.id)
+  ):[];
   function jump(other:MilitaryUnit) {
     navigate({kind:'unit',id:other.id,date:displayDate(other,date)});
   }
@@ -49,15 +57,22 @@ export function UnitHistory({state,date,navigate}: Props & {state:UnitState}) {
       </button>;
     })}
     {!state.active && <button onClick={()=>jump(unit)}>返回这支部队的展示期</button>}
-    <h4>关联战役 · {campaigns.length}</h4>
-    {!campaigns.length && <p>尚无明确绑定的战役记录。</p>}
+    {context.length>0 && <>
+      <h4>进藏相关事件</h4>
+      <p>按历史进程关联，谈判与签约不表示部队参会。</p>
+      {context.map(e=><button key={e.id} onClick={()=>navigate({kind:'event',id:e.id,date:e.date})}>
+        {e.date} · {eventLabel(e,date)}
+      </button>)}
+    </>}
+    {(campaigns.length>0 || !context.length) && <h4>{unit.id==='tb_cpc_18jun'?'关联进程':'关联战役'} · {campaigns.length}</h4>}
+    {!campaigns.length && !context.length && <p>尚无明确绑定的战役记录。</p>}
     {campaigns.map(({event,stages,orders})=>{
       const start = stages[0]?.date ?? event.date;
       const active = date>=event.date && date<=(event.endDate ?? event.date);
       return <div key={event.id}>
         <button className={active?'record-active':''} onClick={()=>navigate({kind:'event',id:event.id,date:active?date:start})}>
-          <small>{event.date} · {active?'战役进行中':'查看战役'}</small>
-          {event.title}
+          <small>{event.date} · {event.id==='evt_1951_tibet_peace'?'查看和平进程':active?'战役进行中':'查看战役'}</small>
+          {eventLabel(event,date)}
           {orders.length>0 && <small>战斗序列 · {[...new Set(orders.map(o=>o.role))].join('、')}</small>}
         </button>
         {stages.map(stage=><button className="stage-link" key={stage.id}

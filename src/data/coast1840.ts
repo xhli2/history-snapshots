@@ -94,7 +94,7 @@ export const scenes:Scene[]=[
   {date:'1843-11-02',trade:'open',site:'厦门',title:'厦门开市',text:'厦门开市。这里取开市日，阅读其他年表时要留意其采用的是开市还是海关办税日期。',refs:['xiamen','study']},
   {date:'1843-11-17',trade:'open',site:'上海',title:'上海正式开埠',text:'上海正式对外开埠。从吴淞口沿黄浦江向内看，上海成为长江口附近的通商口岸。',refs:['study']},
   {date:'1844-01-01',trade:'open',site:'宁波',title:'宁波开关通商',text:'宁波开关。沿甬江向海望去，镇海位于江口，宁波城在内河一侧。',refs:['ningbo','study','estuary']},
-  {date:'1844-07-03',trade:'disputed',site:'福州',title:'福州何时开埠？',text:'福州市政协刊载的地方文史资料把这一天列作开埠日。不同研究对开埠的判据有分歧，地图用虚圈标出。',refs:['fuzhou']},
+  {date:'1844-07-03',trade:'disputed',site:'福州',title:'福州何时开埠？',text:'福州市政协刊载的地方文史资料把这一天列作开埠日。还可从海关按新税则征税、商人实际通市两方面考察。虚线圈表示日期有异说。',refs:['fuzhou']},
   {date:'1844-10',trade:'disputed',site:'福州',title:'福州按新税则开关',text:'若以海关实际采用新税则为准，有研究把福州开埠定在本月。开关征税与商人实际入市，还可分开考察。',refs:['tariff']},
   {date:'1845-05',trade:'disputed',site:'福州',title:'福州通市时间考证',text:'公历 1845 年 5 月 20 日（农历道光二十五年四月十五日），清廷仍称福州尚未通市。研究者结合后续奏折推测，实际通市可能在公历 5 月底，确日待考。',refs:['study']},
   {date:shanghaiLease.from,trade:'lease',civic:shanghaiLease,site:'上海',title:'《上海租地章程》',text:'清朝地方官与英国驻上海领事巴富尔签订章程。两年前上海已开埠，这次约定的是英国商人在哪里租地。',refs:['shanghai']},

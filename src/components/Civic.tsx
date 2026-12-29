@@ -4,7 +4,7 @@ import {smoothPath,templates,type CivicKind,type CivicField} from '../engine/civ
 
 const shapes:Record<CivicKind,string>={
   treaty:'M-3 -4H3V4H-3Z M-1 -1H1M-1 1H1',
-  rights:'M-4 1L1 -4M-2 4L4 -2M1 4L4 1',
+  rights:'M-4 0L0 -4L4 0M-3 -1V4H3V-1M0 4V1',
   institution:'M-4 -1L0 -4L4 -1Z M-3 0V3M0 0V3M3 0V3M-4 4H4',
   finance:'M-4 0A4 4 0 1 0 4 0A4 4 0 1 0 -4 0M-1 -1H1V1H-1Z',
   transport:'M-2 -4V4M2 -4V4M-4 -2H4M-4 2H4',

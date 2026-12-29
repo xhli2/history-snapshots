@@ -647,6 +647,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 return <p key={g.id}><strong>{g.name}</strong> · {g.note} <a href={url} target="_blank" rel="noreferrer">{title} ↗</a></p>;
               })}
               <p>政权、军队阵营、地方行政隶属与实际驻控分别记录。此处只列已收录的政权。政府中枢开关不影响中共中央标记。留白表示依据不足或超出推算范围，不代表无人区或第三方政权。</p>
+              <p>主线覆盖 1945-08-01 至 1951-11-01，末月仅收录至 11 月 1 日。</p>
               <p>红色表示解放军，蓝色表示国民党军。军标大小表示兵力档位，虚线框表示兵力待核。小黄点标记时间节点，带标题的标记用于快速定位。</p>
               <p>部队人数与战役总投入分开统计，估算范围见兵力快照。经济分取工业、商贸铁路、农业与战争政策修正之和，四舍五入后限于 0 至 100。分项缺少依据时不展示拆分。</p>
               {(() => {
@@ -1366,7 +1367,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     </div>
                     {selectedUnit.unit.troopsScope && (
                       <div style={{ fontSize: 9, color: '#9aa8b8', marginTop: 1 }}>
-                        {selectedUnit.unit.troopsScope}
+                        {selectedUnit.unit.troopsScope==='campaign'?'战役期间估计，非当日实数':selectedUnit.unit.troopsScope}
                       </div>
                     )}
                     <div style={{ fontSize: 8.5, color: '#7f8ea3', marginTop: 2 }}>

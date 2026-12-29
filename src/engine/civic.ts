@@ -11,6 +11,24 @@ export const templates={
   meeting:{name:'会议与运动',color:'#b8d5ff',stop:false},
   transition:{name:'政权变化',color:'#ffc1ac',stop:true}
 };
+export type Facility='school'|'factory'|'customs';
+export type InstitutionChange={
+  id:string; name:string; facility:Facility;
+  phase:'筹设'|'开办'|'施工'|'迁址'|'建成'|'停办'|'成果';
+  location:string;
+};
+// Replace prior site/status as a unit. A closed institution stays in the event log.
+export function institutionsAt<T extends {date:string;change?:InstitutionChange}>(rows:readonly T[],day:string){
+  const current=new Map<string,T & {change:InstitutionChange}>();
+  for(const row of rows){
+    const change=row.change;
+    if(row.date>day || !change)continue;
+    if(change.phase==='停办')current.delete(change.id);
+    else current.set(change.id,{...row,change});
+  }
+  return Array.from(current.values());
+}
+
 export type CivicKind=keyof typeof templates;
 export interface CivicField<Id extends string=string>{
   title:string;
@@ -19,7 +37,7 @@ export interface CivicField<Id extends string=string>{
   until?:string;
   sites?:readonly Id[];
   effect?:'ports'|'focus'|'badge';
-  facility?:'school'|'factory'|'customs';
+  facility?:Facility;
   // Geometry must come from evidence, never from the order of the site list.
   geometry?:{type:'boundary'|'flow'|'line'|'cut';coords:LonLat[];source:string};
 }

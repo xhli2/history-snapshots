@@ -1,9 +1,9 @@
 import {useEffect,useState,useRef} from 'react';
-import {coast,events,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
+import {coast,events,institutionStart,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
 import {geoJsonGeometryToPath,projectLonLat} from '../engine/geoProjection';
 import type {LonLat} from '../types/schema';
-import {civicAt,firstStop,smoothPath} from '../engine/civic';
-import {CivicDetails,CivicSite,CivicGeometry} from './Civic';
+import {institutionsAt,civicAt,firstStop,smoothPath} from '../engine/civic';
+import {CivicMark,CivicDetails,CivicSite,CivicGeometry} from './Civic';
 import {addDays,daysBetween} from '../engine/timelineEngine';
 import './coast1840.css';
 
@@ -30,22 +30,23 @@ export function startIndex(query:string){
   if(!coast.covers(date))return 0;
   return Math.max(0,events.filter(e=>e.date<=date).length-1);
 }
-const start=events[0].date;
-const duration=daysBetween(start,coast.until);
-const percent=(date:string)=>100*daysBetween(start,date)/duration+'%';
+const tradeEnd=events[institutionStart-1].date;
+const buildStart=events[institutionStart].date;
 
 export default function Coast1840({initial,initialScale=1}:{initial?:number;initialScale?:number}){
   const [day,setDay]=useState(()=>{
     if(initial!=null)return events[initial].date;
     const query=window.location.search;
     const date=new URLSearchParams(query).get('date')??'';
-    return coast.covers(date) && date>=start?date:events[startIndex(query)].date;
+    return coast.covers(date) && date>=events[0].date && (date<=tradeEnd || date>=buildStart)?date:events[startIndex(query)].date;
   });
   const index=events.filter(e=>e.date<=day).length-1;
   const panel=useRef<HTMLDivElement>(null);
+  const [showInstitutions,setShowInstitutions]=useState(true);
   const [scale,zoom]=useState(initialScale);
   const [playing,play]=useState(false);
   const [hold,setHold]=useState(true);
+  const [manualClause,setManualClause]=useState(false);
   const [clause,setClause]=useState(0);
   const [paused,setPaused]=useState(false);
   const scene=scenes[index],event=events[index];
@@ -53,11 +54,17 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
   const stamp=day===event.date ? scene.date : day;
   const civic=scene.civic && civicAt(scene.civic,day);
   const field=civic?.fields[clause];
-  const chapter=scene.trade?'五口通商':'第一次鸦片战争';
+  const building=!!scene.change;
+  const institutions=institutionsAt(milestones,day);
+  const start=building?buildStart:events[0].date;
+  const duration=daysBetween(start,building?coast.until:tradeEnd);
+  const percent=(date:string)=>100*daysBetween(start,date)/duration+'%';
+  const chapter=building?'海关与船政':scene.trade?'五口通商':'第一次鸦片战争';
   const ledger=scene.trade?portStatus(day):[];
   const occupied=world.appliedEventIds.includes('coast-1841-01-26');
   const treatyPorts=field?.effect==='ports';
   const [selected,select]=useState<Site|null>(null);
+  const hasGroup=scale<2 && new Set(institutions.map(row=>row.site)).size<institutions.length;
   const selectedPort=ledger.find(p=>p.site===selected);
   const detail=useRef<HTMLDivElement>(null);
   useEffect(()=>{
@@ -70,7 +77,7 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
   }
   const focus=selected??scene.site;
   function jump(i:number,automatic=false,date=events[i].date){
-    select(null);setClause(0);setPaused(false);zoom(1);panel.current?.scrollTo(0,0);
+    select(null);setManualClause(false);setClause(0);setPaused(false);zoom(1);panel.current?.scrollTo(0,0);
     setDay(date);
     play(automatic && i<last && !firstStop(stops,day,date,hold));
   }
@@ -95,7 +102,7 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
   const fits=(x:number,y:number,w:number,h=10)=>x-w>=left && x+w<=left+2*halfW && y-h>=top && y+h<=top+2*halfH;
   const symbol=1/Math.pow(scale,.78);
   return <main className={'coast'+(paused?' frozen':'')}>
-    <header><a href="?" title="切换至原有年代">← 1945–1951</a><b>历史切片　/　{chapter}</b><span>道光年间　·　{stamp}</span></header>
+    <header><a href="?" title="切换至原有年代">← 1945–1951</a><b>历史切片　/　{chapter}</b><button className="chapter-switch" onClick={()=>jump(building?0:institutionStart)}>{building?'1840–45 沿海与通商':'1854–69 机构建设'} →</button><span>公历　·　{stamp}</span></header>
     <section className="sea">
       <select className="coast-zoom" aria-label="沿海地图缩放" value={scale} onChange={e=>zoom(+e.target.value)}>
         <option value="1">沿海全览 · 100%</option><option value="1.4">区域 · 140%</option>
@@ -113,9 +120,10 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
         {waters.map(r=><path key={r.id} data-water={r.id} d={r.path} fill="none" stroke={r.id==='canal'?'#226b70':'#4988a6'}
           strokeWidth={(r.id==='yangtze'?3.6:2)*symbol} strokeDasharray={r.id==='canal'?'4 2':undefined} strokeLinecap="round"/>)}
         <g className="water" textAnchor="middle">
-          {([[540,180,'黄　海'],[532,395,'东　海'],[397,599,'南　海']] as const).map(([x,y,label])=>
+          {([[439,226,'黄　海'],[532,395,'东　海'],[397,599,'南　海']] as const).map(([x,y,label])=>
             fits(x,y,26) && <text key={label} x={x} y={y}>{label}</text>)}
         </g>
+        {scale===1 && <text x="572" y="151" fill="#685e4a" fontSize="12" textAnchor="middle" transform="rotate(68 572 151)">朝鲜半岛</text>}
         {scale===1 && <text x="91" y="204" fill="#79674b" fontSize="30" letterSpacing="16">{govt.name}</text>}
         {fits(272,330,18) && <text x="272" y="334" fontSize={13*symbol} textAnchor="middle" fill="#225777">长江</text>}
         {fits(268,496,18) && <text x="268" y="496" fill="#225777" textAnchor="middle" fontSize={11*symbol}>珠江</text>}
@@ -126,7 +134,7 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
           if(!fits(x,y,19))return null;
           return <text key={p.id} x={x} y={y} textAnchor="middle" fontSize={12*symbol} fill="#725c43" letterSpacing="3">{p.name}</text>;
         })}
-        {!scene.trade && scenes.slice(0,index+1).map((s,i)=>{
+        {!building && !scene.trade && scenes.slice(0,index+1).map((s,i)=>{
           if(!s.route)return null;
           const d=routes[i];
           const offshore=!(['江宁','镇江','虎门'].includes(s.site));
@@ -143,7 +151,12 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
         {names.map(id=>{
           const {x,y}=projectLonLat(points[id],frame);
           if(!fits(x,y,4*symbol,4*symbol))return null;
-          const [preferred,dy]=offsets[id];
+          if(building && !['上海','吴淞口','福州','宁波','厦门','广州','北京'].includes(id))return null;
+          const marks=showInstitutions?institutions.filter(row=>row.site===id):[];
+          const grouped=marks.length>1 && scale<2 && selected!==id;
+          const visibleMarks=grouped?[marks.find(m=>m.date===event.date)??marks[0]]:marks;
+          const markRoom=visibleMarks.length*18+6;
+          const [preferred,dy]=building && id==='福州'?[-Math.max(34,markRoom+8),-7]:offsets[id];
           const width=14*id.length+5;
           const room=(dx:number)=>fits(x+(dx+Math.sign(dx)*width/2)*symbol,y+dy*symbol,width*symbol/2,9*symbol);
           const dx=room(preferred)?preferred:-preferred;
@@ -152,20 +165,33 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
           const port=ledger.find(p=>p.site===id);
           const hk=occupied && id==='香港岛';
           // Keep the city at its coordinates. Use its leader for symbols near the estuary.
-          const inset=port && room(dx) && (id==='上海'||id==='宁波');
+          const inset=(port || marks.length>0) && room(dx) && (id==='上海'||id==='宁波');
           const offset=inset?Math.sign(dx)*16:0;
           return <g key={id} transform={'translate('+x+' '+y+') scale('+symbol+')'} className="coast-site" role="button" tabIndex={0}
             aria-label={id} onClick={()=>inspect(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(id)}}}>
             {room(dx) && <line x2={dx} y2={dy} stroke="#574e43" strokeWidth="1.2"/>}
             <g transform={'translate('+offset+' '+(inset?dy*16/Math.abs(dx):0)+')'}>
-            {focus===id && <circle r={id==='江宁'?7:10} stroke="#ffe298" strokeWidth="3" fill="#cf8627" fillOpacity=".4"/>}
+            {focus===id && !marks.length && <circle r={id==='江宁'?7:10} stroke="#ffe298" strokeWidth="3" fill="#cf8627" fillOpacity=".4"/>}
+            {room(dx) && visibleMarks.map(({change,date},i)=><g key={date} data-phase={change.phase}
+              transform={'translate('+Math.sign(dx)*(16+18*i-offset)+' 0)'}>
+              <title>{grouped?marks.map(m=>m.change.name).join('、'):change.name+' · '+change.phase}</title>
+              {date===event.date && <circle className={date===day?'institution-ring':undefined} r="9" fill="none" pathLength="1" stroke="#ffe080" strokeWidth="2.4"/>}
+              <g className={date===day?'institution-arrival':undefined}>
+                <CivicMark kind="institution" facility={change.facility} animate={date===day} delay={0}/>
+              </g>
+              {grouped && <g data-institution-count={marks.length} transform="translate(7 -8)">
+                <circle r="7" fill="#ffd37e" stroke="#192c38"/>
+                <text textAnchor="middle" y="3.6" fontSize="11" style={{stroke:'none',fill:'#132431'}}>{marks.length}</text>
+              </g>}
+              {['筹设','施工'].includes(change.phase) && <rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#ffcf70" strokeDasharray="3 2"/>}
+            </g>)}
             {port && <circle key={port.status} r="7" data-opening={port.status==='open'?id:undefined}
               data-disputed={port.status==='disputed'?id:undefined}
               className={port.status==='open' && scene.trade==='open' && scene.site===id?'civic-port':undefined}
               stroke={port.status==='disputed'?'#ffbf54':port.status==='listed'?'#fff9df':'#153442'} strokeWidth="2"
               strokeDasharray={port.status==='disputed'?'3 2':undefined}
               fill={port.status==='open'?'#50ebcf':'#253a4a'}/>}
-            {field && civic && <CivicSite kind={civic.kind} field={field} site={id} animate/>}
+            {field && civic && <CivicSite kind={civic.kind} field={field} site={id} animate={!manualClause}/>}
             </g>
             {(inset || (!badge && !port)) && <circle r={hk?7:scale===1 && ['上海','镇海','宁波','吴淞口'].includes(id)?2.4:3.8} fill={hk?'url(#hk)':active?'#b1392c':'#293744'} stroke="#fff9df" strokeWidth="1.4"/>}
             {scene.defense && scene.site===id && <path key={index} className="defend" d="M-11 -12 Q-23 0 -11 12" stroke="#106269" fill="none" strokeWidth="5"/>}
@@ -173,7 +199,9 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
           </g>;
         })}
       </svg>
-      <div className="coast-key">{scene.trade?<><span>● 按新例通商</span>　○ 条约列名
+      <a className="coast-credit" href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/" target="_blank" rel="noreferrer">陆地同色 · 未绘国界　Natural Earth ↗</a>
+      <div className="coast-key">{building?<><label><input type="checkbox" checked={showInstitutions} onChange={e=>setShowInstitutions(e.target.checked)}/> 机构建设</label>
+        {showInstitutions && <span>　虚框 筹建中　金圈 本站{hasGroup?'　数字 同城机构数':''}</span>}</>:scene.trade?<><span>● 按新例通商</span>　○ 条约列名
         {ledger.some(p=>p.status==='disputed')?'　◌ 日期有异说':''}　▨ 香港岛{field?.effect==='badge'?'　▧ 租地':''}</>:<><b>➜ 英军进攻方向</b>　<span>◖ 清军抵抗</span>　┄ 此前行动 {occupied?'　▨ 香港岛':''}{treatyPorts?'　● 条约五口':''}</>}</div>
     </section>
     <aside>
@@ -184,7 +212,23 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
       <div className="coast-scroll" ref={panel}>
       <p>{scene.text}</p>
       {civic && <CivicDetails kind={civic.kind} fields={civic.fields} active={clause}
-        choose={i=>{select(null);if(civic.fields[i]?.sites?.length)zoom(1);setClause(i)}}/>}
+        choose={i=>{setManualClause(true);select(null);if(civic.fields[i]?.sites?.length)zoom(1);setClause(i)}}/>}
+      {building && <section className="port-list institutions">
+        <h3>{scene.change?.name} · 已发生</h3>
+        <nav aria-label="本机构历程">
+          {milestones.filter(m=>m.change && m.change.id===scene.change?.id && m.date<=day).map(m=>
+            <button key={m.date} aria-current={m.index===index?'step':undefined} onClick={()=>jump(m.index)}>
+              {m.change?.phase}<small>{scenes[m.index].date}</small>
+            </button>)}
+        </nav>
+        <h3>各机构最近记录</h3>
+        {institutions.map(({change,index:i})=><button key={change.id} aria-pressed={index===i}
+          onClick={()=>jump(i)}>
+          <svg viewBox="-9 -9 18 18" width="22" height="22" aria-hidden="true"><CivicMark kind="institution" facility={change.facility} delay={0}/></svg>
+          <span>{change.name} · {change.phase}<small>{change.location}　{scenes[i].date}</small></span>
+        </button>)}
+        <p className="note">点选城市或放大到 200% 可分看同城机构。专题选取部分节点，空档期沿用最近记录。图标标在城市旁，未复原厂区或校舍边界。</p>
+      </section>}
       {scene.trade && <section className="port-list">
         <h3>五口进展 · 点选查看沿革</h3>
         {ledger.map(({site,status,records})=><button key={site} aria-pressed={focus===site}
@@ -194,24 +238,24 @@ export default function Coast1840({initial,initialScale=1}:{initial?:number;init
         </button>)}
       </section>}
       {selected && <div className="coast-read" ref={detail}><button onClick={()=>select(null)}>关闭</button><b>{selected}</b>
-        <p>{selectedPort?selectedPort.status==='listed'?'目前只显示条约列名。':'选择下方记录回看当时的依据。':civic?.fields.some(f=>f.effect==='ports' && f.sites?.includes(selected))?'条约列名口岸。':selected==='香港岛' && occupied?'英军于 1841 年 1 月 26 日占领香港岛。':selected==='北京'?'清廷所在地。':selected==='江宁'?'今南京。':'沿海与长江沿线参考地点。'}</p>
-        {scenes.slice(0,index+1).map((s,i)=>s.site===selected && <button className="log-entry" key={i} onClick={()=>jump(i)}>{s.date} · {s.title}</button>)}</div>}
+        <p>{building && institutions.some(row=>row.site===selected)?'点选本站已知的机构记录。':selectedPort?selectedPort.status==='listed'?'目前只显示条约列名。':'选择下方记录回看当时的依据。':civic?.fields.some(f=>f.effect==='ports' && f.sites?.includes(selected))?'条约列名口岸。':selected==='香港岛' && occupied?'英军于 1841 年 1 月 26 日占领香港岛。':selected==='北京'?'清廷所在地。':selected==='江宁'?'今南京。':'沿海与长江沿线参考地点。'}</p>
+        {scenes.slice(0,index+1).map((s,i)=>s.site===selected && (!building || s.change) && <button className="log-entry" key={i} onClick={()=>jump(i)}>{s.date} · {s.title}</button>)}</div>}
       <h3>本节点依据</h3>
-      {event.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a>)}
+      {event.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.title.slice(0,-2)}<span className="source-end">{s.title.slice(-2)} ↗</span></a>)}
       {index>0 && <h3>此前节点 · 点击回看</h3>}
       {scenes.slice(0,index).map((s,i)=><button className="log-entry" key={s.date} onClick={()=>jump(i)}>{s.date}　{s.title}</button>).reverse()}
-      <p className="note">海岸采用现代轮廓参考。城点、河道与航线均为示意，未复原省界、每日船位或实际占领范围。只知月份的节点在月末显示，月末不代表实际发生日。</p>
+      <p className="note">海岸采用现代自然地理数据作定位参考。陆地同色，不表示政权管辖范围。城点、河道与航线均为示意，未复原省界、每日船位或实际占领范围。只知年、月的记录在年末、月末显示，不代表实际发生日。</p>
       </div>
     </aside>
     <footer>
       <button disabled={!index} onClick={()=>jump(index-1)}>上一站</button>
-      <button className="primary" onClick={()=>{if(index===last){jump(0);play(true)}else{setPaused(playing);play(!playing)}}}>{index===last?'重播':playing?'暂停':index?'继续':'播放'}</button>
-      <button disabled={index===last} onClick={()=>jump(index+1)}>下一站</button>
+      <button className="primary" onClick={()=>{if(index===last){jump(institutionStart);play(true)}else{setPaused(playing);play(!playing)}}}>{index===last?'重播':playing?'暂停':index?'继续':'播放'}</button>
+      <button disabled={index===last} onClick={()=>jump(index+1)}>{index===institutionStart-1?'下一专题':'下一站'}</button>
       <div className="coast-days" title="按日拖动，播放按节点前进。只有月份的记录在月末显示。">
         <input type="range" aria-label="推演日期" aria-valuetext={stamp} min="0" max={duration} value={daysBetween(start,day)}
           onChange={e=>jump(0,false,addDays(start,+e.target.value))}/>
-        <div className="years">{events.map(e=><i key={e.id} style={{left:percent(e.date)}}/>)}
-          <span>1840</span>{[1841,1842,1843,1844,1845].map(year=><span key={year} style={{left:percent(year+'-01-01')}}>{year}</span>)}
+        <div className="years">{events.filter(e=>building?e.date>=buildStart:e.date<=tradeEnd).map(e=><i key={e.id} style={{left:percent(e.date)}}/>)}
+          <span>{start.slice(0,4)}</span>{(building?[1857,1860,1863,1866,1869]:[1841,1842,1843,1844,1845]).map(year=><span key={year} style={{left:percent(year+'-01-01')}}>{year}</span>)}
         </div>
       </div>
       <label><input type="checkbox" checked={hold} onChange={e=>setHold(e.target.checked)}/> 重大节点停靠</label>

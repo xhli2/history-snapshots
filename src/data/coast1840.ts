@@ -1,11 +1,18 @@
-import type {CivicPlan} from '../engine/civic';
-import raw from './landMask.geojson?raw';
+import type {CivicPlan,InstitutionChange} from '../engine/civic';
+import raw from './coastLand.geojson?raw';
 import {createEra} from '../engine/era';
 import {createHistory} from '../engine/historicalContext';
 import {createControl} from '../engine/control';
 import type {HistoryDataset,LonLat,Region,HistoricalEvent} from '../types/schema';
 
 const sources={
+  land:['Natural Earth · 自然陆地轮廓','https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/'],
+  customs:['上海口岸 · 近代上海海关','https://kab.sww.sh.gov.cn/xxgk/003006/003006004/20180813/b97efec8-1862-4836-b676-68fa6cee4ad1.html'],
+  office:['鹿城方志 · 江海关办公（PDF）','https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2634/site/attach/0/838470b32ce04a7ebf088b5c6f41dfea.pdf#page=103'],
+  yard:['福州市方志委 · 船政创办经过','https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201809/t20180928_2624963.htm'],
+  school:['马尾区政府 · 学堂校址','https://www.mawei.gov.cn/xjwz/zjmw/rwls/202508/t20250806_5058367.htm'],
+  launch:['福州档案 · 福建水师与船政轮船','https://daj.fuzhou.gov.cn/zz/wszt/tslm/shqw/202306/t20230621_4624716.htm'],
+  classes:['中国边疆通史 · 学堂开学（PDF）','https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2476/site/attach/0/%E4%B8%AD%E5%9B%BD%E8%BE%B9%E7%96%86%E9%80%9A%E5%8F%B2%E4%B8%9B%E4%B9%A6%C2%B7%E4%B8%AD%E5%9B%BD%E6%B5%B7%E7%96%86%E9%80%9A%E5%8F%B2.pdf#page=498'],
   study:['人大清史所 · 五口开埠考证','https://iqh.ruc.edu.cn/old/qdjjsyj/jjs_ztyj/dwmy/fd35f01bd03140d2b6e4ee1792407ea2.htm'],
   tariff:['清史研究 · 开关与税则（PDF）','https://qsyj.ruc.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=2137#page=6'],
   fuzhou:['福州市政协 · 福州开埠','https://zx.fuzhou.gov.cn/zz/gzwh/wszlhxxxcwyh/ttyw_2213/202505/t20250514_5018624.htm'],
@@ -60,7 +67,11 @@ const shanghaiLease:CivicPlan<Site>={
     {title:'可以做什么？',body:'英国商人可在指定地段租地建屋、居住。租地权与香港岛的主权割让有别。',sites:['上海'],effect:'focus'}
   ]
 };
+const customs={id:'sh-customs',name:'江海关新制',facility:'customs',location:'上海'} as const;
+const yard={id:'shipyard',name:'船政造船厂',facility:'factory',location:'福州·马尾'} as const;
+const school={id:'academy',name:'求是堂艺局',facility:'school',location:'福州城内等地'} as const;
 type Scene={
+  change?:InstitutionChange;
   trade?:'rules'|'open'|'disputed'|'lease';
   civic?:CivicPlan<Site>;
   date:string; title:string; site:Site; text:string; refs:(keyof typeof sources)[];
@@ -85,36 +96,40 @@ export const scenes:Scene[]=[
   {date:'1844-01-01',trade:'open',site:'宁波',title:'宁波开关通商',text:'宁波开关。沿甬江向海望去，镇海位于江口，宁波城在内河一侧。',refs:['ningbo','study','estuary']},
   {date:'1844-07-03',trade:'disputed',site:'福州',title:'福州何时开埠？',text:'福州市政协刊载的地方文史资料把这一天列作开埠日。不同研究对开埠的判据有分歧，地图用虚圈标出。',refs:['fuzhou']},
   {date:'1844-10',trade:'disputed',site:'福州',title:'福州按新税则开关',text:'若以海关实际采用新税则为准，有研究把福州开埠定在本月。开关征税与商人实际入市，还可分开考察。',refs:['tariff']},
-  {date:'1845-05',trade:'disputed',site:'福州',title:'福州通市时间考证',text:'据五月二十日奏折，当时福州尚未通市。有研究结合后续材料推测，实际通市可能在五月底，具体日期仍待考。',refs:['study']},
-  {date:shanghaiLease.from,trade:'lease',civic:shanghaiLease,site:'上海',title:'《上海租地章程》',text:'清朝地方官与英国驻上海领事巴富尔签订章程。两年前上海已开埠，这次约定的是英国商人在哪里租地。',refs:['shanghai']}
+  {date:'1845-05',trade:'disputed',site:'福州',title:'福州通市时间考证',text:'公历 1845 年 5 月 20 日（农历道光二十五年四月十五日），清廷仍称福州尚未通市。研究者结合后续奏折推测，实际通市可能在公历 5 月底，确日待考。',refs:['study']},
+  {date:shanghaiLease.from,trade:'lease',civic:shanghaiLease,site:'上海',title:'《上海租地章程》',text:'清朝地方官与英国驻上海领事巴富尔签订章程。两年前上海已开埠，这次约定的是英国商人在哪里租地。',refs:['shanghai']},
+  {date:'1854-06-29',site:'上海',change:{...customs,phase:'筹设'},title:'江海关征税协议',text:'上海道吴健彰与英、美、法三国领事达成协议，由三国人员组成关税管理委员会。这里追踪征税制度的变化，江海关本身早已存在。',refs:['customs']},
+  {date:'1854-07',site:'上海',change:{...customs,phase:'开办',location:'上海·苏州河北岸'},title:'新江海关挂牌办公',text:'新江海关在苏州河北岸挂牌办公。外籍人员由此直接参与关税征收管理。',refs:['customs','office']},
+  {date:'1866-07-14',site:'福州',change:{...yard,phase:'筹设',location:'福州'},title:'清廷批准试造轮船',text:'左宗棠提出引进机器和技术试造轮船，清廷批复。筹办需要选址、筹款和聘人，厂房尚待建设。',refs:['yard']},
+  {date:'1866-12-23',site:'福州',change:{...yard,phase:'施工'},title:'马尾船政工程动工',text:'船政工程在马尾动工。造船需要船台与机器，也需要能够读懂图纸、操作设备的人。',refs:['yard']},
+  {date:'1867-01',site:'福州',change:{...school,phase:'开办'},title:'求是堂艺局开学',text:'学生先借用福州定光寺、仙塔街等处上课。此时马尾的工程仍在进行，造船与培养人才同步展开。',refs:['yard','classes']},
+  {date:'1867',site:'福州',change:{...school,name:'船政学堂',phase:'迁址',location:'福州·马尾'},title:'学堂迁往马尾',text:'求是堂艺局迁入马尾，改称船政学堂。前学堂侧重制造，后学堂侧重驾驶。地方资料对迁校月份记载不一，这里只标年份。',refs:['yard','school']},
+  {date:'1869-06-10',site:'福州',change:{...yard,phase:'成果'},title:'“万年清”号下水',text:'马尾船政建造的首艘轮船“万年清”号下水。这个节点记录一艘船的下水，船厂其他工程仍在推进。',refs:['launch','yard']}
 ];
 export const provinceLabels:Record<string,LonLat>={
   直隶:[115.19,38.4],山东:[118.33,36.33],江苏:[119.65,33.98],浙江:[119.45,28.26],福建:[117.64,27.12],广东:[112.8,24.57]
 };
-const coverage={from:'1840-06-01',until:shanghaiLease.from};
+const coverage={from:'1840-06-01',until:scenes[scenes.length-1].date};
 const history=createHistory({coverage,sources,administration:[],institutions:[],provinceLabels:[],successions:[],
-  railwayEvidence:[],corridors:[],baselineRailways:[],polities:[{...coverage,id:'qing',name:'清朝',source:'court',note:'道光年间'}]});
+  railwayEvidence:[],corridors:[],baselineRailways:[],polities:[{...coverage,id:'qing',name:'清朝',source:'court',note:'清代沿海专题'}]});
 const control=createControl({sides:{qing:'清军',britain:'英军'},contacts:[],records:[],seats:[]},history);
-// The reference mask encodes modern maritime dashes as thin polygons.
-// Exclude the two inside this historical viewport without altering the shared file.
+// Only geographic land and water. Never use administrative polygons as coastlines.
 const land=JSON.parse(raw);
-const shapes:LonLat[][][]=land.features[0].geometry.coordinates;
-land.features[0].geometry.coordinates=shapes.filter(([[[x,y]]])=>
-  !((Math.abs(x-121.15668216)<1e-6 && Math.abs(y-20.81828744)<1e-6) ||
-    (Math.abs(x-122.49925737)<1e-6 && Math.abs(y-23.46566424)<1e-6)));
-const sheets=[{...coverage,title:'清代东部沿海',reference:'现代海岸轮廓参考',note:'未复原历史省界和岸线',
-  land,divisions:{type:'FeatureCollection' as const,features:[]},retire:[],sources:['atlas']}];
+const sheets=[{...coverage,title:'清代东部沿海',reference:'Natural Earth 1:50m',note:'陆地同色，不表示国界或政权范围',
+  land,divisions:{type:'FeatureCollection' as const,features:[]},retire:[],sources:['land','atlas']}];
 const regions:Region[]=Object.entries(points).map(([id,lonLat])=>({
   id,lonLat,name:id,historicalName:id,historicalShortName:id,modernName:id==='江宁'?'南京':id,modernShortName:id==='江宁'?'南京':id,
   province:'',historicalProvince:'',modernProvince:'',neighbors:[],radius:4,initialPointOwner:'neutral',initialSurfaceOwner:'neutral',
   initialTroopsWan:null,economyBreakdown:{industrial:0,commerceRail:0,agriculture:0,warModifier:0}
 }));
 export const events:HistoricalEvent[]=scenes.map(s=>({
-  id:'coast-'+s.date,date:s.date.length===7?new Date(Date.UTC(+s.date.slice(0,4),+s.date.slice(5),0)).toISOString().slice(0,10):s.date,
-  datePrecision:s.date.length===7?'month':'day',title:s.title,summary:s.text,regionIds:[s.site],
-  category:s.trade?'policy':s.site==='江宁'?'conference':'campaign',type:s.trade?'policy':s.site==='江宁'?'conference':'military_move',
+  id:'coast-'+s.date,date:s.date.length===4?s.date+'-12-31':s.date.length===7?new Date(Date.UTC(+s.date.slice(0,4),+s.date.slice(5),0)).toISOString().slice(0,10):s.date,
+  datePrecision:s.date.length===4?'year':s.date.length===7?'month':'day',title:s.title,summary:s.text,regionIds:[s.site],
+  category:s.trade||s.change?'policy':s.site==='江宁'?'conference':'campaign',type:s.trade||s.change?'policy':s.site==='江宁'?'conference':'military_move',
   confidence:s.trade==='disputed'?'disputed':'confirmed',sources:s.refs.map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
 }));
+export const milestones=scenes.map((scene,index)=>({...scene,index,date:events[index].date}));
+export const institutionStart=scenes.findIndex(s=>s.change);
 // The evidence visible on this date is reconstructed on seek, including reverse seeks.
 export function portStatus(day:string){
   if(day<nanjingTreaty.from)return [];

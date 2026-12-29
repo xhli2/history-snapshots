@@ -64,3 +64,25 @@
 
 .coast .port-list button{display:grid;width:100%;grid-template-columns:3em 1fr auto;text-align:left;align-items:center;margin:3px 0;padding:5px 8px;font-size:13px}
 .coast .port-list time{font:12px monospace;color:#a2eddb}
+
+.coast .source-end{display:inline-block;white-space:nowrap}
+.coast .chapter-switch{font-size:13px;padding:4px 10px;color:#a2eddb}
+.coast .institutions button{grid-template-columns:32px 1fr;line-height:1.6}
+.coast .institutions small{display:block;letter-spacing:0;color:#b7ccd7}
+@media(min-width:821px){
+ .sea{display:grid;grid-template-rows:auto minmax(0,1fr)}
+ .coast-key{position:static;grid-row:1;justify-self:start;margin:10px 156px 0 10px}
+ .sea>svg{grid-row:2}
+}
+
+.coast .institutions nav{display:flex;gap:5px}
+.coast .institutions nav button{display:block;text-align:center;padding:5px 1px;flex:1}
+.coast .institutions nav button[aria-current]{color:#ffda8d;border-color:#ffcf70}
+@media(prefers-reduced-motion:no-preference){
+ .institution-arrival{animation:coast-arrival .95s ease-out both}
+ @keyframes coast-arrival{from{transform:scale(.65)}40%{transform:scale(1.25)}to{transform:scale(1)}}
+ .institution-ring{stroke-dasharray:1;animation:coast-trace 1.2s ease-out both}
+}
+
+.coast-credit{position:absolute;bottom:5px;right:6px;background:#122a39e0;color:#dae9ef;font-size:11px;padding:4px 7px;border-radius:3px;text-decoration:none}
+@media(max-width:820px){.coast-credit{bottom:26px;font-size:10px}}

@@ -17,13 +17,25 @@ try{
    const evt=coastalEvents[index]
    assert.equal(startIndex('?date='+scene.date),index)
    assert.ok(evt.sources.length && evt.sources.every(s=>s.url.startsWith('https://')))
-   assert.equal(evt.datePrecision,scene.date.length===7?'month':'day')
+   assert.equal(evt.datePrecision,scene.date.length===4?'year':scene.date.length===7?'month':'day')
    assert.equal(coast.state(evt.date).activeEvents[0].id,evt.id)
    assert.equal(coast.state(evt.date).regions[scene.site].troopsWan,null)
    const html=coastHtml(index)
    assert.ok(html.includes(scene.title))
    if(scene.date<'1845-11-29')assert.doesNotMatch(html,/上海租地章程|data-template="rights"/)
-   else assert.match(html,/data-template="rights"/)
+   else if(!scene.change)assert.match(html,/data-template="rights"/)
+   if(!scene.change)assert.doesNotMatch(html,/江海关新制|船政学堂|万年清|data-phase=/)
+   else {
+     assert.doesNotMatch(html,/此前行动|英军进攻方向|data-opening=|data-port=/)
+     const schoolVisible=evt.date>='1867-01-31'
+     assert.equal(html.includes('data-institution-count="2"'),schoolVisible)
+     const expanded=coastHtml(index,2)
+     assert.equal((expanded.match(/data-phase=/g)||[]).length,1+Number(evt.date>='1866-07-14')+Number(schoolVisible))
+     assert.ok(!expanded.includes('data-institution-count'))
+     assert.ok(html.includes('data-phase="'+scene.change.phase+'"'))
+     if(evt.date<'1867-12-31')assert.doesNotMatch(html,/学堂迁往马尾|船政学堂/)
+     if(evt.date<'1869-06-10')assert.doesNotMatch(html,/万年清/)
+   }
    if(scene.trade){
      assert.doesNotMatch(html,/此前行动|英军进攻方向/)
      const opened=['1843-07-27','1843-11-02','1843-11-17','1844-01-01'].filter(d=>d<=evt.date)
@@ -34,9 +46,12 @@ try{
    assert.doesNotMatch(html,/中共中央|津浦铁路|淮海战役|北平/)
    if(scene.date<'1841-01-26')assert.ok(!html.includes('fill="url(#hk)"'))
    if(scene.date<'1842-08-29')assert.ok(!/南京条约|条约五口|通商口岸|data-port=/.test(html))
-   else if(!scene.trade)for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
+   else if(!scene.trade && !scene.change)for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
  }
  assert.ok(!coastHtml(0).includes('data-port='))
+ assert.ok(coastHtml(0).includes('朝鲜半岛'))
+ assert.ok(coastHtml(0).includes('未绘国界'))
+ assert.equal(coast.sheets[0].land.features[0].properties.layer,'physical')
  for(const scale of [1,1.4,2,2.8]){
    const end=coastHtml(9,scale)
    for(const name of ['上海','吴淞口','江宁','镇江'])assert.ok(end.includes('>'+name+'</text>'),name+scale)
@@ -48,12 +63,25 @@ try{
    assert.ok(!end.includes('NaN'))
  }
  assert.ok(!coastHtml(9,1.4).includes('>清朝</text>'))
- assert.ok(!coastHtml(9,2).includes('>黄　海</text>'))
+ // The physical coastline puts this label west of the fleet, inside the 200% view.
+ const local=coastHtml(9,2)
+ const [left,top,width,height]=local.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number)
+ const [,x,y]=local.match(/<text x="([\d.]+)" y="([\d.]+)">黄　海<\/text>/).map(Number)
+ assert.ok(x-26>=left && x+26<=left+width && y-10>=top && y+10<=top+height)
  for(const [date,count] of [['1845-05-31',3],['1845-05-30',2],['1844-10-30',1],['1844-07-02',0]]){
    assert.equal(portStatus(date).find(p=>p.site==='福州').records.length,count)
  }
  assert.deepEqual(portStatus('1842-08-28'),[])
- console.log('沿海样板 · 19 站、占领与签约时间锁、五口及倒拖通过')
+ const {institutionsAt}=await server.ssrLoadModule('/src/engine/civic.ts')
+ const {milestones}=await server.ssrLoadModule('/src/data/coast1840.ts')
+ const schoolAt=day=>institutionsAt(milestones,day).find(r=>r.change.facility==='school')
+ assert.equal(schoolAt('1867-12-31').change.location,'福州·马尾')
+ assert.equal(schoolAt('1867-12-30').change.name,'求是堂艺局')
+ assert.equal(schoolAt('1867-01-30'),undefined)
+ const closed={date:'1870-01-01',change:{...schoolAt('1867-12-31').change,phase:'停办'}}
+ assert.equal(institutionsAt([...milestones,closed],closed.date).length,2)
+ assert.ok(coastHtml(17).includes('四月十五日'))
+ console.log('沿海样板 · 26 站、占领与签约时间锁、五口及倒拖通过')
  const {templates,civicAt,firstStop,smoothPath}=await server.ssrLoadModule('/src/engine/civic.ts')
  const {CivicDetails,CivicGeometry,CivicSite}=await server.ssrLoadModule('/src/components/Civic.tsx')
  const {nanjingTreaty}=await server.ssrLoadModule('/src/data/coast1840.ts')

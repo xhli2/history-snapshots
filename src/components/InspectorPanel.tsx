@@ -396,7 +396,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     <div className="stat-box">
                       <div className="stat-label">守备兵力（估）</div>
                       <div className="stat-val" style={{ color: '#ffcf70', fontSize: 13, whiteSpace:'nowrap' }}>
-                        约 {formatTroopsWan(selectedRegion.troopsWan)}人
+                        {selectedRegion.troopsWan==null?'待核':'约 '+formatTroopsWan(selectedRegion.troopsWan)+'人'}
                       </div>
                       {selectedRegion.region.troopsScope && (
                         <div style={{ fontSize: 9.2, color: '#9aa8b8', marginTop: 1 }}>

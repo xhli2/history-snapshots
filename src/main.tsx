@@ -1,8 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
+
+const App=new URLSearchParams(window.location.search).get('era')==='1840'
+  ? React.lazy(()=>import('./components/Coast1840')) : React.lazy(()=>import('./App'));
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

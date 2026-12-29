@@ -1,0 +1,76 @@
+import raw from './landMask.geojson?raw';
+import {createEra} from '../engine/era';
+import {createHistory} from '../engine/historicalContext';
+import {createControl} from '../engine/control';
+import type {HistoryDataset,LonLat,Region,HistoricalEvent} from '../types/schema';
+
+const sources={
+  war:['上海师范大学 · 战争进程与吴淞防御','https://renwen.shnu.edu.cn/_t745/04/21/c26193a721953/page.htm'],
+  ding:['浙江 · 定海保卫战简介','https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2785/site/attach/0/cb01e2b07d574bd7968d99024e031045.pdf'],
+  north:['山东地方志 · 加强海防','https://shandong-chorography.org/database/a/section/12/article/227/'],
+  hk:['外交部 · 香港岛被占','https://www.fmprc.gov.cn/ziliao_674904/historytoday_674971/200301/t20030126_7948978.shtml'],
+  hu:['外交部 · 关天培殉国','https://www.fmprc.gov.cn/ziliao_674904/historytoday_674971/200302/t20030226_7948999.shtml'],
+  atlas:['世界历史地图集 · 鸦片战争形势','https://icc.swu.edu.cn/__local/D/A4/EA/A6EFF6C7DDF8165F65724232E1F_DC1B13A0_1D74646.pdf?e=.pdf#page=111'],
+  town:['人民网 · 镇江抗英保卫战','https://dangshi.people.com.cn/n1/2021/1227/c436975-32317607.html'],
+  palace:['故宫博物院 · 签约经过','https://www.dpm.org.cn/court/event/157696.html'],
+  treaty:['南加州大学 · 条约英文本','https://china.usc.edu/node/20462'],
+  court:['故宫博物院 · 道光帝年表','https://www.dpm.org.cn/court/lineage/226239.html']
+};
+export const points={
+  北京:[116.4,39.91],大沽口:[117.72,38.97],定海:[122.1,30.02],宁波:[121.55,29.87],
+  广州:[113.26,23.13],虎门:[113.62,22.78],香港岛:[114.18,22.27],厦门:[118.08,24.46],
+  福州:[119.3,26.08],吴淞口:[121.5,31.39],上海:[121.49,31.23],镇江:[119.45,32.21],江宁:[118.78,32.06],
+  珠江口:[113.76,22.05]
+} satisfies Record<string,LonLat>;
+export type Site=keyof typeof points;
+export const ports:Site[]=['广州','厦门','福州','宁波','上海'];
+export const river:LonLat[]=[[115.99,29.72],[116.55,29.91],[117.05,30.52],[117.53,30.66],[118.36,31.36],[118.49,31.69],[118.72,32.1],[119.08,32.19],points.镇江,[119.83,32.33],[120.26,31.96],[120.62,32.02],[120.91,31.98],[121.25,31.7],[121.5,31.5],[122.1,31.37]];
+const sea:LonLat[]=[points.珠江口,[114.55,21.78],[117.58,22.94],[119.05,24.58],[121.53,27.32],[122.68,29.83]];
+type Scene={
+  date:string; title:string; site:Site; text:string; refs:(keyof typeof sources)[];
+  route?:LonLat[]; defense?:boolean; stop?:boolean;
+};
+// Month-only scenes use the last day as a conservative visibility threshold.
+export const scenes:Scene[]=[
+  {date:'1840-06',site:'珠江口',title:'珠江口封锁',text:'英国远征军封锁珠江口。沿海各处的防务分散，舰队可以绕过一地的炮台，转往另一处海口。',refs:['war','atlas'],route:[[115.8,21.1],[114.6,21.5],points.珠江口]},
+  {date:'1840-07-05',site:'定海',title:'北上攻定海',text:'英舰沿海北上，在舟山进攻定海。张朝发等率军抵抗。留意岛屿与宁波之间的海面，定海扼守浙东海上门户。',refs:['ding','war'],route:[...sea,points.定海],defense:true},
+  {date:'1840-08',site:'大沽口',title:'舰队抵近京畿',text:'英舰绕过山东半岛，抵达天津大沽口外。清廷派琦善交涉。海上压力从广东转向京畿门户。',refs:['north','war'],route:[points.定海,[123.49,30.4],[123.63,35.5],[123.27,37.8],[120.7,38.3],points.大沽口]},
+  {date:'1841-01-26',site:'香港岛',title:'英军占领香港岛',text:'英舰南返后，交涉与武力威胁并行。英军在香港岛登陆并占领该岛。斜纹只标军事占领地点。',refs:['hk'],stop:true,route:[[115.5,21.5],points.香港岛]},
+  {date:'1841-02-26',site:'虎门',title:'虎门炮台之战',text:'虎门是沿珠江进入广州的水道要口。广东水师提督关天培率部守卫炮台，在战斗中殉国。',refs:['hu'],defense:true,route:[points.珠江口,points.虎门]},
+  {date:'1841-08',site:'厦门',title:'再度北上',text:'英军再次沿海北上，进攻厦门。航路从珠江口向福建沿海延伸。',refs:['war'],route:[...sea.slice(0,4),points.厦门]},
+  {date:'1841-10',site:'宁波',title:'战事转入浙东',text:'英军再攻定海，继而进攻镇海、宁波。由海岛进入甬江口，战场从海上门户转向内河城市。',refs:['ding','atlas','war'],route:[points.厦门,...sea.slice(3),points.定海,points.宁波]},
+  {date:'1842-06-16',site:'吴淞口',title:'吴淞口防御',text:'英军进攻长江口的吴淞炮台。陈化成率军抗击，战死于西炮台。吴淞口连接黄浦江与长江。',refs:['atlas','war'],defense:true,route:[[122.8,30.5],[122.5,31.36],points.吴淞口]},
+  {date:'1842-07',site:'镇江',title:'溯江攻镇江',text:'英军沿长江西进，镇江守军抵抗。这里靠近运河与长江的交汇处，战事直接威胁南粮北运。',refs:['town','palace'],defense:true,route:[points.吴淞口,...river.slice(8,14).reverse()]},
+  {date:'1842-08-29',site:'江宁',title:'签订《南京条约》',text:'英舰逼近江宁（今南京）。清政府代表与英国代表在江面上的英舰签约。选择下方条款，查看涉及地点。',refs:['palace','treaty'],stop:true,route:[points.镇江,[119.08,32.19],points.江宁]}
+];
+export const provinceLabels:Record<string,LonLat>={
+  直隶:[115.19,38.4],山东:[118.33,36.33],江苏:[119.65,33.98],浙江:[119.45,28.26],福建:[117.64,27.12],广东:[112.8,24.57]
+};
+const coverage={from:'1840-06-01',until:'1842-08-29'};
+const history=createHistory({coverage,sources,administration:[],institutions:[],provinceLabels:[],successions:[],
+  railwayEvidence:[],corridors:[],baselineRailways:[],polities:[{...coverage,id:'qing',name:'清朝',source:'court',note:'道光年间'}]});
+const control=createControl({sides:{qing:'清军',britain:'英军'},contacts:[],records:[],seats:[]},history);
+// The reference mask encodes modern maritime dashes as thin polygons.
+// Exclude the two inside this historical viewport without altering the shared file.
+const land=JSON.parse(raw);
+const shapes:LonLat[][][]=land.features[0].geometry.coordinates;
+land.features[0].geometry.coordinates=shapes.filter(([[[x,y]]])=>
+  !((Math.abs(x-121.15668216)<1e-6 && Math.abs(y-20.81828744)<1e-6) ||
+    (Math.abs(x-122.49925737)<1e-6 && Math.abs(y-23.46566424)<1e-6)));
+const sheets=[{...coverage,title:'清代东部沿海',reference:'现代海岸轮廓参考',note:'未复原历史省界和岸线',
+  land,divisions:{type:'FeatureCollection' as const,features:[]},retire:[],sources:['atlas']}];
+const regions:Region[]=Object.entries(points).map(([id,lonLat])=>({
+  id,lonLat,name:id,historicalName:id,historicalShortName:id,modernName:id==='江宁'?'南京':id,modernShortName:id==='江宁'?'南京':id,
+  province:'',historicalProvince:'',modernProvince:'',neighbors:[],radius:4,initialPointOwner:'neutral',initialSurfaceOwner:'neutral',
+  initialTroopsWan:null,economyBreakdown:{industrial:0,commerceRail:0,agriculture:0,warModifier:0}
+}));
+export const events:HistoricalEvent[]=scenes.map(s=>({
+  id:'coast-'+s.date,date:s.date.length===7?new Date(Date.UTC(+s.date.slice(0,4),+s.date.slice(5),0)).toISOString().slice(0,10):s.date,
+  datePrecision:s.date.length===7?'month':'day',title:s.title,summary:s.text,regionIds:[s.site],
+  category:s.site==='江宁'?'conference':'campaign',type:s.site==='江宁'?'conference':'military_move',
+  confidence:'confirmed',sources:s.refs.map(key=>({title:sources[key][0],url:sources[key][1]})),patches:{}
+}));
+const dataset:HistoryDataset={references:{history,control,sheets,provinces:Object.entries(provinceLabels).map(([name,lonLat])=>({id:name,name,lonLat,modernNote:""}))},regions,events,railways:[],units:[],characters:[],
+  terrain:{rivers:[{name:'长江',id:'yangtze',coords:river}],mountains:[]},formations:[],factions:[],hqTimelines:[],
+  forceBalance:[],garrisons:[],ordersOfBattle:[],campaignSnapshots:[]};
+export const coast=createEra({...coverage,dataset,sheets,loaders:{}});

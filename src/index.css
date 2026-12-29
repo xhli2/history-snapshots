@@ -71,6 +71,7 @@ select {
 }
 
 .brand-badge {
+  text-decoration: none;
   background: var(--accent-cpc);
   color: #fff;
   font-family: var(--font-mono);

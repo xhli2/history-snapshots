@@ -6,6 +6,29 @@ import assert from 'node:assert/strict'
 const server=await createServer({server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom',configFile:false,logLevel:'error'})
 try{
  const {dataset,TIMELINE_START,chinaGeoJsonModern}=await server.ssrLoadModule('/src/data/index.ts')
+ const {default:Coast,startIndex}=await server.ssrLoadModule('/src/components/Coast1840.tsx')
+ const {coast,scenes,events:coastalEvents,ports}=await server.ssrLoadModule('/src/data/coast1840.ts')
+ const coastHtml=initial=>renderToStaticMarkup(createElement(Coast,{initial}))
+ assert.equal(startIndex('?era=1840&date=1842-08-28'),scenes.length-2)
+ assert.equal(startIndex('?date=1949-10-01&event=huaihai'),0)
+ assert.ok(!coast.state('1842-08-28').appliedEventIds.includes('coast-1842-08-29'))
+ assert.ok(!coast.state('1841-01-25').appliedEventIds.includes('coast-1841-01-26'))
+ for(const [index,scene] of scenes.entries()){
+   const evt=coastalEvents[index]
+   assert.equal(startIndex('?date='+scene.date),index)
+   assert.ok(evt.sources.length && evt.sources.every(s=>s.url.startsWith('https://')))
+   assert.equal(evt.datePrecision,scene.date.length===7?'month':'day')
+   assert.equal(coast.state(evt.date).activeEvents[0].id,evt.id)
+   assert.equal(coast.state(evt.date).regions[scene.site].troopsWan,null)
+   const html=coastHtml(index)
+   assert.ok(html.includes(scene.title))
+   assert.doesNotMatch(html,/中共中央|津浦铁路|淮海战役|北平/)
+   if(scene.date<'1841-01-26')assert.ok(!html.includes('fill="url(#hk)"'))
+   if(scene.date<'1842-08-29')assert.ok(!/南京条约|条约五口|通商口岸|data-port=/.test(html))
+   else for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
+ }
+ assert.ok(!coastHtml(0).includes('data-port='))
+ console.log('第一次鸦片战争样板 · 10 站、占领与签约时间锁、五口及倒拖通过')
  const {CampaignStrength}=await server.ssrLoadModule('/src/components/CampaignStrength.tsx')
  const {Reading}=await server.ssrLoadModule('/src/components/Story.tsx')
  const strength=(id,date,reviewId='',snapshots=dataset.campaignSnapshots)=>{

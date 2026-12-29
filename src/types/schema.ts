@@ -95,7 +95,7 @@ export interface Region {
   neighbors: string[];
   initialPointOwner: FactionId;
   initialSurfaceOwner: FactionId;
-  initialTroopsWan: number;
+  initialTroopsWan: number | null;
   troopsDisplay?: string;
   troopsScope?: string;
   economyBreakdown: EconomyBreakdown;
@@ -501,7 +501,7 @@ export interface RegionState {
   pointOwner: FactionId;
   surfaceOwner: FactionId;
   surfaceAtDawn?: FactionId;
-  troopsWan: number;
+  troopsWan: number | null;
   economyBreakdown: EconomyBreakdown;
   economyTotal: number;
   activePolicies: ActivePolicyBadge[];

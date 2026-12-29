@@ -8,11 +8,9 @@ import { initialDestination, progressKey, shareURL, type Destination } from './e
 import { selectTurn, type TurningPoint, buildPlaybackIndex, stagePacing } from './engine/playback';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  historicalSheets,
   chinaGeoJsonModern,
   dataset,
   eventYears, currentEra,
-  historicalProvinces,
   TIMELINE_END,
   TIMELINE_START,
 } from './data';
@@ -508,9 +506,6 @@ export const App: React.FC = () => {
           worldState={pair ? compareMode==='before' ? pair.before : pair.after : worldState}
           factions={dataset.factions}
           geoJsonModern={chinaGeoJsonModern}
-          sheets={historicalSheets}
-          historicalProvinces={historicalProvinces}
-          railways={dataset.railways}
           terrain={dataset.terrain}
           placeNameMode={placeNameMode}
           layers={pair ? {...layers,voronoi:true,zones:true,military:false,policy:false,transport:false,cityStats:false,contact:false} : guided ? {...layers, military:true, zones:true, transport:true} : layers}

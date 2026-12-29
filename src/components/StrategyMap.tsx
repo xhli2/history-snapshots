@@ -8,8 +8,7 @@ import type { Destination } from '../engine/navigation';
 import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, cityLabelMetrics, zoomPresets, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
 import {RailSegments} from './RailSegments';
 import {campaignGeography} from '../engine/campaignGeography';
-import {fitLand, sheetAt, divisionsAt, type Sheet} from '../engine/atlas';
-import {railsAt,provinceVisible,railwayEvidence,corridor,evidence} from '../engine/historicalContext';
+import {fitLand, sheetAt, divisionsAt} from '../engine/atlas';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -17,11 +16,9 @@ import type {
   Faction,
   GeoJsonFeatureCollection,
   HistoricalEvent,
-  HistoricalProvinceLabel,
   LayerVisibility,
   PlaceNameMode,
   Point,
-  RailwayLine,
   RegionState,
   TerrainData,
   UnitState,
@@ -34,8 +31,6 @@ import {
   projectLonLat,
 } from '../engine/geoProjection';
 import { computeVoronoiCells, contactLayers } from '../engine/voronoi';
-import {TIMELINE_START} from '../data';
-import {hasFootprint,hasInfluence,sideName,controlRecord,governmentSeats,contactsOn} from '../engine/control';
 import { addDays,formatTroopsWan } from '../engine/timelineEngine';
 
 function cpcHqStarPose(worldState: WorldState, labelScale: number) {
@@ -111,9 +106,6 @@ interface StrategyMapProps {
   worldState: WorldState;
   factions: Faction[];
   geoJsonModern: GeoJsonFeatureCollection;
-  sheets: Sheet[];
-  historicalProvinces: HistoricalProvinceLabel[];
-  railways: RailwayLine[];
   terrain: TerrainData;
   placeNameMode: PlaceNameMode;
   layers: LayerVisibility;
@@ -262,9 +254,6 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
   worldState,
   factions,
   geoJsonModern,
-  sheets,
-  historicalProvinces,
-  railways,
   terrain,
   placeNameMode,
   layers,
@@ -282,6 +271,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
   highlightedUnitIds,
 }) => {
+  const {railways,references:{history,control,sheets,provinces:historicalProvinces}}=worldState;
+  const {railsAt,provinceVisible,railwayEvidence,corridor,evidence}=history;
+  const {hasFootprint,hasInfluence,sideName,controlRecord,governmentSeats,contactsOn}=control;
   const historical=placeNameMode==='historical';
   const sheet=historical ? sheetAt(sheets,worldState.date) : undefined;
   const land=historical ? sheet?.land??emptyGeo : geoJsonModern;
@@ -424,12 +416,13 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return { outlines, provinces, hints, clipPaths };
   }, [land]);
 
+  const divisionDate=history.divisionDate(worldState.date);
   const innerHistoricalGeo = useMemo(() => {
     const dividers: { key: string; d: string; name: string; isHist: boolean }[] = [];
     const hints: { key: string; d: string }[] = [];
 
     // Reuse projected paths across frames within each administrative period.
-    const features=sheet ? divisionsAt(sheet,sheet.from) : [];
+    const features=sheet ? divisionsAt(sheet,divisionDate,provinceVisible) : [];
     features.forEach((feat, idx) => {
       const layer = String(feat.properties?.layer ?? '');
       const name = String(feat.properties?.name ?? `h_${idx}`);
@@ -446,7 +439,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     });
 
     return { dividers, hints };
-  }, [sheet]);
+  }, [sheet,divisionDate,provinceVisible]);
 
   const voronoiSiteKey = Object.values(worldState.regions)
     .filter((rs) => !rs.region.theaterOnly)
@@ -475,7 +468,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         d: lineToSvgPath(seg.coords, DEFAULT_CHINA_PROJECTION),
       })),
     }));
-  }, [railways,worldState.date]);
+  }, [railways,worldState.date,railsAt]);
 
   const cue=useMemo(()=>layers.terrain && layers.military
     ? campaignGeography(worldState,focusedCampaign?.id) : undefined,[layers.terrain,layers.military,worldState,focusedCampaign?.id]);
@@ -512,10 +505,10 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         ...hp,
         pt: projectLonLat(hp.lonLat, DEFAULT_CHINA_PROJECTION),
       })),
-    [sheet,historicalProvinces,worldState.date]
+    [sheet,historicalProvinces,worldState.date,provinceVisible]
   );
 
-  const contact = useMemo(() => layers.contact ? contactLayers(voronoiCells, worldState.regions,contactsOn(worldState.date),contactsOn(worldState.date===TIMELINE_START ? worldState.date : addDays(worldState.date,-1))) : null,
+  const contact = useMemo(() => layers.contact ? contactLayers(voronoiCells, worldState.regions,contactsOn(worldState.date),contactsOn(worldState.date===history.coverage.from ? worldState.date : addDays(worldState.date,-1))) : null,
     [layers.contact, voronoiCells, worldState.regions,worldState.date]);
   const seats=useMemo(()=>layers.governmentSeats ? governmentSeats(worldState) : [],[layers.governmentSeats,worldState]);
   const activeRailwayId = layers.transport ? selectedRailwayId || hoveredRailwayId : null;
@@ -1064,7 +1057,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         viewBox={`0 0 ${DEFAULT_CHINA_PROJECTION.width} ${DEFAULT_CHINA_PROJECTION.height}`}
         preserveAspectRatio="xMidYMid meet"
         role="img"
-        aria-label="1945至1951年中国历史战略地图（WGS84地理投影）"
+        aria-label={history.coverage.from.slice(0,4)+"至"+history.coverage.until.slice(0,4)+"年中国历史战略地图（WGS84地理投影）"}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={stopDrag}

@@ -26,7 +26,6 @@ import {
 } from './geoProjection';
 
 import {railLeg} from './railNetwork';
-import { placeAt,institutionAt } from './historicalContext';
 import { chronological } from './chronology';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -221,10 +220,11 @@ function indexYear(data:HistoryDataset,events:HistoricalEvent[],year:string){
 export function computeWorldState(
   targetDate: string,
   data: HistoryDataset,
-  timelineStart = '1945-08-01',
+  timelineStart = data.references.history.coverage.from,
   projection: ProjectionConfig = DEFAULT_CHINA_PROJECTION,
   dayFraction = 0
 ): WorldState {
+  const {placeAt,institutionAt}=data.references.history;
   const frac = Number.isFinite(dayFraction) ? Math.max(0, Math.min(0.999, dayFraction)) : 0;
   const targetMs = parseDateUTC(targetDate);
   const clockMs = targetMs + frac * MS_PER_DAY;
@@ -289,7 +289,7 @@ export function computeWorldState(
         const id=prior?.railRouteId??frame.railRouteId;
         const start=prior && mode && resolveKeyframeLonLat(prior,regions);
         if(start && mode==='rail' && id){
-          const path=railLeg(data.railways,id,start,end,frame.date);
+          const path=railLeg(data.railways,id,start,end,frame.date,data.references.history);
           for(const p of path?.coords.slice(1,-1)??[])trailPoints.push(projectLonLat(p,projection));
         }else if(start && (mode==='air'||mode==='sea')){
           const a=projectLonLat(start,projection),b=projectLonLat(end,projection);
@@ -330,7 +330,7 @@ export function computeWorldState(
             let verifiedRail=false;
             if (llA && llB) {
               const rId = a.railRouteId ?? b.railRouteId;
-              const leg=segMode==='rail' && rId ? railLeg(data.railways,rId,llA,llB,targetDate) : undefined;
+              const leg=segMode==='rail' && rId ? railLeg(data.railways,rId,llA,llB,targetDate,data.references.history) : undefined;
               const railPath=leg?.coords;
               const reached:LonLat[]=[];
               curLonLat = railPath
@@ -895,6 +895,8 @@ export function computeWorldState(
   }
 
   return {
+    references:data.references,
+    railways:data.railways,
     date: targetDate,
     dayFraction: frac,
     dayIndex,

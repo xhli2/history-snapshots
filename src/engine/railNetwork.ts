@@ -1,5 +1,5 @@
 import type { LonLat, RailwayLine } from '../types/schema';
-import { corridor, segmentVisible } from './historicalContext';
+import { defaultHistory } from './historicalContext';
 import { railwayProgress } from './life';
 
 // Project onto edges, not just station vertices. A schematic anchor farther
@@ -23,7 +23,8 @@ function locate(line: RailwayLine, point: LonLat) {
 }
 
 // A geometry match indicates an axis of movement, not proof of train travel.
-export function railLeg(lines:RailwayLine[],id:string,start:LonLat,end:LonLat,date:string){
+export function railLeg(lines:RailwayLine[],id:string,start:LonLat,end:LonLat,date:string,history=defaultHistory){
+  const {corridor,segmentVisible}=history;
   const line=lines.find(l=>l.id===id);
   if(!line)return;
   const a=locate(line,start),b=locate(line,end);

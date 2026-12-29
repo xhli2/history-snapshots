@@ -580,7 +580,16 @@ export interface CharacterState {
   eventId: string;
 }
 
+export interface EraReferences {
+  history: typeof import('../engine/historicalContext').defaultHistory;
+  control: typeof import('../engine/control').defaultControl;
+  sheets: import('../engine/atlas').Sheet[];
+  provinces: HistoricalProvinceLabel[];
+}
+
 export interface WorldState {
+  references: EraReferences;
+  railways: RailwayLine[];
   date: string;
   dayFraction?: number;
   dayIndex: number;
@@ -639,6 +648,7 @@ export interface ActiveHqState {
 }
 
 export interface HistoryDataset {
+  references: EraReferences;
   factions: Faction[];
   regions: Region[];
   units: MilitaryUnit[];

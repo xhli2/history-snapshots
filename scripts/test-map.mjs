@@ -5,7 +5,7 @@ const {renderToStaticMarkup}=await import('react-dom/server')
 import assert from 'node:assert/strict'
 const server=await createServer({server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom',configFile:false,logLevel:'error'})
 try{
- const {dataset,TIMELINE_START,historicalSheets,chinaGeoJsonModern,historicalProvinces}=await server.ssrLoadModule('/src/data/index.ts')
+ const {dataset,TIMELINE_START,chinaGeoJsonModern}=await server.ssrLoadModule('/src/data/index.ts')
  const {CampaignStrength}=await server.ssrLoadModule('/src/components/CampaignStrength.tsx')
  const {Reading}=await server.ssrLoadModule('/src/components/Story.tsx')
  const strength=(id,date,reviewId='',snapshots=dataset.campaignSnapshots)=>{
@@ -35,7 +35,7 @@ try{
  const draw=(date,zoom,policy=true,focus='evt_1948_huaihai_stub',terrain=true,selectedRailwayId=null,governmentSeats=false)=>{
   const worldState=computeWorldState(date,dataset,TIMELINE_START)
   return renderToStaticMarkup(createElement(StrategyMap,{worldState,selectedRailwayId,camera:{current:null},restoredCamera:{zoom,pan:{x:0,y:0}},destination:{kind:'date',id:'',date},
-   factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,sheets:historicalSheets,historicalProvinces,railways:dataset.railways,terrain:dataset.terrain,placeNameMode:'historical',
+   factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,terrain:dataset.terrain,placeNameMode:'historical',
    layers:{policy,governmentSeats,military:true,zones:true,transport:true,terrain,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
  }
  assert.match(draw('1947-01-06',2.8,true,''),/“江南”指松花江以南/)

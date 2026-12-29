@@ -1,5 +1,4 @@
 import type { RailwayLine,WorldState } from '../types/schema';
-import {corridor} from '../engine/historicalContext';
 import {lifeEntries, type LifeEntry, type railwayProgress} from '../engine/life';
 
 interface Props {
@@ -18,7 +17,7 @@ export function RailSegments({line,world,progress,visit}:Props){
   return <div className="rail-segments">
     {line.segments.map(s=>{
       const a=world.regions[s.fromRegionId]?.pointOwner,b=world.regions[s.toRegionId]?.pointOwner;
-      const state=corridor(s.id)?'direction':s.disruption?.date===world.date?'cut':
+      const state=world.references.history.corridor(s.id)?'direction':s.disruption?.date===world.date?'cut':
         progress.segments.has(s.id)?'repair':'unknown';
       const label={direction:'方向示意',cut:'军事联系中断',repair:'有修通记录',unknown:'通行待核'}[state];
       return <div key={s.id}>

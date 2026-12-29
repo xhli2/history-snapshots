@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import {createServer} from 'vite'
 
+process.env.NODE_ENV='production'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false},appType:'custom',configFile:false,logLevel:'error',optimizeDeps:{noDiscovery:true}})
 try {
   const load=path=>server.ssrLoadModule('/src/'+path)
@@ -175,5 +176,63 @@ try {
   const gap={...segments[0],service:[{from:'1946-01-01',until:'1946-02-01'},{from:'1946-03-01',until:end}]}
   for(const date of ['1946-02-01','1946-02-02','1946-03-01','1946-02-10'])
     assert.equal(segmentVisible('test',gap,date),date==='1946-02-01'||date==='1946-03-01')
+  {
+    // A synthetic sandbox deliberately reuses a city ID, never real 1840 content.
+    const {createHistory}=await load('engine/historicalContext.ts')
+    const {createControl}=await load('engine/control.ts')
+    const {createNavigation,progressKey}=await load('engine/navigation.ts')
+    const coverage={from:input.from,until:input.until}
+    const history=createHistory({coverage,sources:{},administration:[],provinceLabels:[],polities:[],
+      institutions:[],successions:[],railwayEvidence:[],baselineRailways:[],corridors:[]})
+    const control=createControl({sides:{neutral:'待核'},records:[],seats:[],contacts:[]},history)
+    const emptyGeo={type:'FeatureCollection',features:[]}
+    const blankSheets=[{...coverage,land:emptyGeo,divisions:emptyGeo,retire:[],sources:[]}]
+    const city={...d.regions.find(r=>r.id==='beiping'),name:'测试城',historicalName:'测试城',
+      historicalShortName:'测试城',names:[],initialPointOwner:'neutral',initialSurfaceOwner:'neutral'}
+    const blank={references:{history,control,sheets:blankSheets,provinces:[]},
+      regions:[city],units:[],characters:[],hqTimelines:[],railways:[],events:[],formations:[],
+      garrisons:[],ordersOfBattle:[],campaignSnapshots:[],forceBalance:[],factions:[],terrain:{}}
+    const fixture={...coverage,dataset:blank,sheets:blankSheets,loaders:{1840:async()=>({default:{}})}}
+    assert.throws(()=>createEra({...fixture,loaders:{1945:async()=>({default:{}})}}),/分片/)
+    assert.throws(()=>createEra({...fixture,dataset:{...blank,formations:d.formations}}),/编制/)
+    assert.throws(()=>createEra({...fixture,dataset:{...blank,garrisons:d.garrisons}}),/驻军/)
+    const early=createEra(fixture)
+    const earlyNav=createNavigation(early)
+    const sample='1949-10-01'
+    await currentEra.years.load(sample)
+    const before=currentEra.state(sample)
+    assert.equal(before.regions.beiping.region.historicalShortName,'北京')
+    assert.equal(before.references.control.governmentSeats(before).length,2)
+    assert.equal(early.years.has(sample),false)
+    assert.throws(()=>early.years.read(sample),RangeError)
+    assert.throws(()=>early.years.load('1840-02-31'),RangeError)
+    assert.notEqual(earlyNav.progressKey,progressKey)
+    assert.deepEqual(earlyNav.initialDestination('?event=huaihai&stop=2&date='+sample,sample),
+      {kind:'date',id:'',date:input.from})
+    assert.equal(earlyNav.lookup('测试城',input.from)[0].title,'测试城')
+    assert.equal(earlyNav.lookup('淮海战役',input.from).length,0)
+    await early.years.load(input.from)
+    assert.equal(createEra(fixture).years.has(input.from),false)
+    const frame=early.state(input.from)
+    assert.equal(frame.dayIndex,0)
+    assert.equal(frame.regions.beiping.region.historicalShortName,'测试城')
+    assert.equal(frame.regions.beiping.activeGarrisons.length,0)
+    assert.equal(frame.references.control.governmentSeats(frame).length,0)
+    assert.equal(frame.references.history.governmentsAt(input.from).length,0)
+    assert.equal(history.railsAt(d.railways,input.from).length,0)
+    assert.equal(frame.units.length+frame.activeHqs.length+frame.activeEvents.length,0)
+    const {StrategyMap}=await load('components/StrategyMap.tsx')
+    const {createElement}=await import('react')
+    const {renderToStaticMarkup}=await import('react-dom/server')
+    const html=renderToStaticMarkup(createElement(StrategyMap,{
+      worldState:frame,camera:{current:null},destination:{kind:'date',id:'',date:input.from},
+      geoJsonModern:emptyGeo,factions:[],terrain:{rivers:[],mountains:[]},placeNameMode:'historical',
+      layers:{zones:true,military:true,governmentSeats:true,transport:true,voronoi:true,historicalProvinces:true}
+    }))
+    assert.match(html,/data-city="beiping"/)
+    assert.doesNotMatch(html,/1945至1951| data-government=|中共中央|国民政府|东北政区|津浦铁路|淮海战役/)
+    assert.deepEqual(currentEra.state(sample),before)
+    console.log('年代往返核查通过 · 独立缓存、同 ID 城点、政权、铁路、部队与分享链接')
+  }
   console.log('跨期核查通过 · 政权、机构、地名、行政区、改编链、铁路分段与倒拖')
 } finally {await server.close()}

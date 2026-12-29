@@ -1,8 +1,5 @@
 import { CampaignStrength } from './CampaignStrength';
 import {sheetAt} from '../engine/atlas';
-import {historicalSheets} from '../data';
-import {hasInfluence,sideName,controlRecord,governmentSeats} from '../engine/control';
-import {armyLabel,provinceRecord,evidence,governmentsAt,predecessors} from '../engine/historicalContext';
 import { version } from '../../package.json';
 import { stories, StoryCard } from './Story';
 import { commandAt, activeParent, formationName, formationPaths } from '../engine/command';
@@ -202,6 +199,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const factionMap = new Map(factions.map((f) => [f.id, f]));
   const eventMap = useMemo(()=>new Map(allEvents.map((e) => [e.id, e])),[allEvents]);
 
+  const {history,sheets:historicalSheets}=worldState.references;
+  const {hasInfluence,sideName,controlRecord,governmentSeats}=worldState.references.control;
+  const {armyLabel,provinceRecord,evidence,governmentsAt}=history;
   const selectedRegion = selectedRegionId ? worldState.regions[selectedRegionId] : null;
   const [chronicleOpen, setChronicleOpen] = useState<boolean>(true);
   const [demoJumpOpen, setDemoJumpOpen] = useState<boolean>(false);
@@ -717,7 +717,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <a href={record.source} target="_blank" rel="noreferrer">查阅史料 ↗</a>
               </div> : <p>点击日期，在地图上查看当时的地点和史料。</p>}
             </details>
-            <FormationTree formations={formations} date={worldState.date} />
+            <FormationTree history={history} formations={formations} date={worldState.date} />
             <section className="panel-card">
               <div className="panel-card-header">
                 <button
@@ -1161,7 +1161,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       })()}
 
                       {(evt.id === 'evt_1949_field_army_reorg' || evt.id === 'evt_1948_liaoshen' || evt.id === 'evt_1948_huaihai_stub' || evt.id === 'evt_1948_pingjin') && formations.length > 0 && (
-                        <FormationTree formations={formations} date={worldState.date} eventId={evt.id} />
+                        <FormationTree history={history} formations={formations} date={worldState.date} eventId={evt.id} />
                       )}
 
                       </>}
@@ -1499,7 +1499,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   );
 };
 
-function FormationTree({ formations, date, eventId }: {
+function FormationTree({ formations, date, eventId, history }: {
+  history: WorldState['references']['history'];
   formations: FormationRecord[];
   date: string;
   eventId?: string;
@@ -1550,8 +1551,8 @@ function FormationTree({ formations, date, eventId }: {
                     </strong>
                     <span style={{ color: '#8ea1b5', whiteSpace: 'nowrap', fontSize: 8.6 }}>{node.validFrom}{formationHistory || date>=node.validUntil ? '–'+node.validUntil : ' 起'}</span>
                   </div>
-                  {predecessors(node.id,date,formations).map(prior=>
-                    <div key={prior.id}>前身 · {formationName(prior,prior.validUntil)}　<a target="_blank" rel="noreferrer" href={evidence('army')[1]}>改编依据 ↗</a></div>)}
+                  {history.predecessors(node.id,date,formations).map(prior=>
+                    <div key={prior.id}>前身 · {formationName(prior,prior.validUntil)}　<a target="_blank" rel="noreferrer" href={history.evidence('army')[1]}>改编依据 ↗</a></div>)}
                   {node.note && (formationHistory || date >= node.validUntil || node.note.includes('待考')) && <div style={{ color: '#cfd8e3', marginTop: 1, fontSize: 8.9 }}>{formationHistory || date >= node.validUntil ? node.note : '当期建制上级待考'}</div>}
                 </div>
                 {kids.map((k, idx) => renderNode(k, depth + 1, idx === kids.length - 1))}

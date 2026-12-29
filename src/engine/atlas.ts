@@ -37,10 +37,10 @@ export function sheetAt(sheets:Sheet[],date:string){
   return sheets.find(sheet=>inPeriod(date,sheet));
 }
 
-export function divisionsAt(sheet:Sheet,date:string){
+export function divisionsAt(sheet:Sheet,date:string,visible=provinceVisible){
   return sheet.divisions.features.filter(f=>{
     if(f.properties?.layer!=='province_hist')return true;
     const id=String(f.properties.divisionId??'');
-    return !!id && provinceVisible(id,date) && !sheet.retire.includes(id);
+    return !!id && visible(id,date) && !sheet.retire.includes(id);
   });
 }

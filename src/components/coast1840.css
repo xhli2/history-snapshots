@@ -14,7 +14,9 @@
 .coast-key{position:absolute;top:10px;left:10px;padding:9px 12px;border:1px solid #72828c;background:#101e2af2;font-size:12px;border-radius:4px}
 .coast-key b{color:#ffac91}
 .coast-key span{color:#83e2d1}
-.coast aside{padding:24px 20px;background:#202e3a;overflow:auto;border-left:1px solid #4b5f68;line-height:1.75;font-size:14px}
+.coast-title{padding:18px 20px 0;border-bottom:1px solid #475560}
+.coast-scroll{min-height:0;overflow:auto;padding:0 20px 16px;scrollbar-gutter:stable}
+.coast aside{display:flex;flex-direction:column;min-height:0;background:#202e3a;overflow:hidden;border-left:1px solid #4b5f68;line-height:1.75;font-size:14px}
 .coast h1{font-size:23px;line-height:1.35;margin:9px 0 14px}
 .coast h3,.coast small{font-size:12px;letter-spacing:1px;color:#f7c675}
 .coast h3{border-top:1px solid #475560;padding-top:12px;margin:20px 0 8px}
@@ -44,7 +46,8 @@
  .coast{display:flex;flex-direction:column;overflow:auto}
  .coast header,.coast footer{gap:6px;font-size:12px;flex-wrap:wrap;padding:8px}
  .coast .sea{flex:none;height:85vw}
- .coast aside{overflow:visible;padding:12px}
+ .coast aside{overflow:visible;flex:none}
+ .coast-scroll{overflow:visible}
  .coast footer{position:sticky;bottom:0;order:1}
  .coast aside{order:2}
  .coast footer>div{min-width:120px;margin:0}

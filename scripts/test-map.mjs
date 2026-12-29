@@ -8,7 +8,7 @@ try{
  const {dataset,TIMELINE_START,chinaGeoJsonModern}=await server.ssrLoadModule('/src/data/index.ts')
  const {default:Coast,startIndex}=await server.ssrLoadModule('/src/components/Coast1840.tsx')
  const {coast,scenes,events:coastalEvents,ports}=await server.ssrLoadModule('/src/data/coast1840.ts')
- const coastHtml=initial=>renderToStaticMarkup(createElement(Coast,{initial}))
+ const coastHtml=(initial,initialScale=1)=>renderToStaticMarkup(createElement(Coast,{initial,initialScale}))
  assert.equal(startIndex('?era=1840&date=1842-08-28'),scenes.length-2)
  assert.equal(startIndex('?date=1949-10-01&event=huaihai'),0)
  assert.ok(!coast.state('1842-08-28').appliedEventIds.includes('coast-1842-08-29'))
@@ -28,6 +28,18 @@ try{
    else for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
  }
  assert.ok(!coastHtml(0).includes('data-port='))
+ for(const scale of [1,1.4,2,2.8]){
+   const end=coastHtml(9,scale)
+   for(const name of ['上海','吴淞口','江宁','镇江'])assert.ok(end.includes('>'+name+'</text>'),name+scale)
+   assert.ok(end.includes('clip-path="url(#offshore)"'))
+   assert.ok(end.indexOf('第 10 站')<end.indexOf('class="coast-scroll"'))
+   assert.ok(coastHtml(6,scale).includes('>镇海</text>'))
+   assert.ok(coastHtml(8,scale).includes('>京杭大运河</text>'))
+   assert.ok(coastHtml(4,scale).includes('data-water="pearl"'))
+   assert.ok(!end.includes('NaN'))
+ }
+ assert.ok(!coastHtml(9,1.4).includes('>清朝</text>'))
+ assert.ok(!coastHtml(9,2).includes('>黄　海</text>'))
  console.log('第一次鸦片战争样板 · 10 站、占领与签约时间锁、五口及倒拖通过')
  const {CampaignStrength}=await server.ssrLoadModule('/src/components/CampaignStrength.tsx')
  const {Reading}=await server.ssrLoadModule('/src/components/Story.tsx')

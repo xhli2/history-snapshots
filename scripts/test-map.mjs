@@ -6,6 +6,28 @@ import assert from 'node:assert/strict'
 const server=await createServer({server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom',configFile:false,logLevel:'error'})
 try{
  const {dataset,TIMELINE_START,chinaGeoJsonModern}=await server.ssrLoadModule('/src/data/index.ts')
+ const {default:Migration}=await server.ssrLoadModule('/src/components/Migration.tsx')
+ const migration=await server.ssrLoadModule('/src/data/migration.ts')
+ const migrationHtml=(initial,initialZoom=1)=>renderToStaticMarkup(createElement(Migration,{initial,initialZoom}))
+ const migrationAt=day=>migrationHtml(migration.indexAt(day))
+ assert.equal(migration.stops.length,14)
+ for(const [i,s] of migration.stops.entries()){
+   assert.equal(migration.indexAt(s.date),i)
+   assert.equal(migration.indexAt(migration.dates[i]),i)
+   if(i)assert.ok(migration.dates[i-1]<migration.dates[i])
+   for(const zoom of [1,1.4,2,2.8]){
+     const html=migrationHtml(i,zoom)
+     assert.ok(html.includes(s.title))
+     assert.doesNotMatch(html,/NaN|undefined|淮海战役|南京条约/)
+     for(const later of migration.stops.slice(i+1))assert.ok(!html.includes(later.title),later.title)
+   }
+ }
+ assert.doesNotMatch(migrationAt('1938-04-28'),/西南联大开课/)
+ assert.doesNotMatch(migrationAt('1938-08-30'),/data-road=/)
+ for(const [day,status] of [['1942-05-05','cut'],['1942-05-04','reopen'],['1940-10-17','embargo'],['1940-07-30','open']]){
+   assert.ok(migrationAt(day).includes('data-road="'+status+'"'))
+ }
+ console.log('战时迁移 · 14 站四档缩放、阶段解锁与通道回退通过')
  const {default:Coast,startIndex}=await server.ssrLoadModule('/src/components/Coast1840.tsx')
  const {coast,scenes,events:coastalEvents,ports,portStatus}=await server.ssrLoadModule('/src/data/coast1840.ts')
  const {NortheastReview}=await server.ssrLoadModule('/src/components/NortheastReview.tsx')

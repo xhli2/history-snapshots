@@ -3,7 +3,8 @@ import ReactDOM from 'react-dom/client';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
 
-const App=new URLSearchParams(window.location.search).get('era')==='1840'
+const era=new URLSearchParams(window.location.search).get('era');
+const App=era==='1937'?React.lazy(()=>import('./components/Migration')):era==='1840'
   ? React.lazy(()=>import('./components/Coast1840')) : React.lazy(()=>import('./App'));
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

@@ -144,7 +144,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const fits=(x:number,y:number,w:number,h=10)=>x-w>=left && x+w<=left+2*halfW && y-h>=top && y+h<=top+2*halfH;
   const symbol=1/Math.pow(scale,.78);
   return <main className={'coast'+(paused?' frozen':'')}>
-    <header><a href="?" title="切换至原有年代">← 1945–1951</a><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={first} onChange={e=>jump(+e.target.value)}>
+    <header><a href="?" title="切换至原有年代">← 1945–1951</a><a href="?era=1937">1937–42</a><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={first} onChange={e=>jump(+e.target.value)}>
         {chapters.map(row=><option key={row.first} value={row.first}>{row.label}</option>)}
       </select><button className="chapter-switch" onClick={()=>openPanel('north')}>东北回顾</button><button className="chapter-switch" onClick={()=>openPanel('help')}>v{version} · 说明</button><span>公历　·　{stamp}</span></header>
     <dialog className="coast-dialog" ref={dialog} aria-label={view==='north'?'东北东段对照':'数据说明'} onClose={()=>setView(undefined)}>

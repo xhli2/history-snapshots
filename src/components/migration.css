@@ -1,0 +1,13 @@
+.migration .geo-names{fill:#785f44;letter-spacing:3px}
+.migration .coast-key strong{color:#d5bfff}
+.migration .coast-scroll a{font-size:13px}
+.migration .coast-title small{color:#8eddd1}
+.migration .coast-scroll .log-entry small{font-size:11px;letter-spacing:0}
+.migration .coast-read h3{margin-top:8px}
+.migration .route-dash{stroke-dasharray:5 11}
+@media(prefers-reduced-motion:no-preference){
+ .migration .migration-pulse{animation:migration-arrive 1.5s ease-out;transform-box:fill-box;transform-origin:center}
+ .migration .route-dash{animation:migration-road 1s linear 4}
+}
+@keyframes migration-road{to{stroke-dashoffset:-16}}
+@keyframes migration-arrive{0%{transform:scale(1.85);opacity:.25}100%{transform:scale(1);opacity:1}}

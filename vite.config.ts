@@ -9,7 +9,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('coastLand.geojson?raw')) return 'coast-land';
+          if (id.includes('coastLand.geojson?raw') || id.includes('migrationRivers.json')) return 'coast-land';
           if (id.includes('.geojson?raw')) return 'boundaries';
           if (id.includes('/node_modules/')) return 'vendor';
           if (id.includes('/src/data/') && id.endsWith('.json')) {

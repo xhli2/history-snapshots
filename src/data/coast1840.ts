@@ -169,3 +169,10 @@ const dataset:HistoryDataset={references:{history,control,sheets,provinces:Objec
   terrain:{rivers:waterways,mountains:[]},formations:[],factions:[],hqTimelines:[],
   forceBalance:[],garrisons:[],ordersOfBattle:[],campaignSnapshots:[]};
 export const coast=createEra({...coverage,dataset,sheets,loaders:{}});
+
+export const chapters=[
+  {first:0,label:'1840–45 沿海与通商',years:[1841,1842,1843,1844,1845]},
+  {first:institutionStart,label:'1854–69 海关与船政',years:[1857,1860,1863,1866,1869]},
+  {first:networkStart,label:'1873–81 交通与通信',years:[1875,1877,1879,1881]},
+  {first:economyStart,label:'1890–97 产业与金融',years:[1892,1894,1896]}
+].map((row,i,rows)=>({...row,start:events[row.first].date,end:events[(rows[i+1]?.first??events.length)-1].date}));

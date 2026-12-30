@@ -4,7 +4,7 @@ import {CoastNetwork,linkLabel} from './CoastNetwork';
 import {version} from '../../package.json';
 import {NortheastReview} from './NortheastReview';
 import {useEffect,useState,useRef} from 'react';
-import {coast,events,economyStart,networkStart,institutionStart,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
+import {coast,events,chapters,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
 import {geoJsonGeometryToPath,projectLonLat} from '../engine/geoProjection';
 import type {LonLat} from '../types/schema';
 import {institutionsAt,civicAt,firstStop,smoothPath} from '../engine/civic';
@@ -47,12 +47,7 @@ export function startIndex(query:string){
   return Math.max(0,events.filter(e=>e.date<=date).length-1);
 }
 const occupationDate=events.find(event=>event.id==='coast-1841-01-26')!.date;
-const chapters=[
-  {first:0,label:'1840–45 沿海与通商',years:[1841,1842,1843,1844,1845]},
-  {first:institutionStart,label:'1854–69 海关与船政',years:[1857,1860,1863,1866,1869]},
-  {first:networkStart,label:'1873–81 交通与通信',years:[1875,1877,1879,1881]},
-  {first:economyStart,label:'1890–97 产业与金融',years:[1892,1894,1896]}
-].map((row,i,rows)=>({...row,start:events[row.first].date,end:events[(rows[i+1]?.first??events.length)-1].date}));
+
 
 export default function Coast1840({initial,initialScale=1,initialLayers}:{initial?:number;initialScale?:number;initialLayers?:Partial<typeof defaults>}){
   const [saved]=useState(()=>currentVisit('1840'));

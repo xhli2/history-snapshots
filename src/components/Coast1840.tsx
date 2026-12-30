@@ -1,3 +1,5 @@
+import {EraMenu} from './EraMenu';
+import {currentVisit,restoreLayers} from '../engine/eraVisit';
 import {CoastNetwork,linkLabel} from './CoastNetwork';
 import {version} from '../../package.json';
 import {NortheastReview} from './NortheastReview';
@@ -44,6 +46,7 @@ export function startIndex(query:string){
   if(!coast.covers(date))return 0;
   return Math.max(0,events.filter(e=>e.date<=date).length-1);
 }
+const occupationDate=events.find(event=>event.id==='coast-1841-01-26')!.date;
 const chapters=[
   {first:0,label:'1840–45 沿海与通商',years:[1841,1842,1843,1844,1845]},
   {first:institutionStart,label:'1854–69 海关与船政',years:[1857,1860,1863,1866,1869]},
@@ -52,6 +55,7 @@ const chapters=[
 ].map((row,i,rows)=>({...row,start:events[row.first].date,end:events[(rows[i+1]?.first??events.length)-1].date}));
 
 export default function Coast1840({initial,initialScale=1,initialLayers}:{initial?:number;initialScale?:number;initialLayers?:Partial<typeof defaults>}){
+  const [saved]=useState(()=>currentVisit('1840'));
   const [day,setDay]=useState(()=>{
     if(initial!=null)return events[initial].date;
     const query=window.location.search;
@@ -60,9 +64,9 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   });
   const index=events.filter(e=>e.date<=day).length-1;
   const panel=useRef<HTMLDivElement>(null);
-  const [layers,setLayers]=useState(()=>({...defaults,...initialLayers}));
+  const [layers,setLayers]=useState(()=>({...restoreLayers(defaults,saved),...initialLayers}));
   const showInstitutions=layers.institutions;
-  const [scale,zoom]=useState(initialScale);
+  const [scale,zoom]=useState(saved?.zoom??initialScale);
   const dialog=useRef<HTMLDialogElement>(null);
   const [view,setView]=useState<'north'|'help'>();
   const [resume,setResume]=useState(false);
@@ -77,7 +81,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const [clause,setClause]=useState(0);
   const [paused,setPaused]=useState(false);
   const scene=scenes[index],event=events[index];
-  const world=coast.state(day);
+  const {references}=coast.dataset;
   const stamp=day===event.date ? scene.date : day;
   const civic=scene.civic && civicAt(scene.civic,day);
   const field=layers.rights?civic?.fields[clause]:undefined;
@@ -90,7 +94,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const percent=(date:string)=>100*daysBetween(start,date)/duration+'%';
   const chapter=scene.economy?'产业与金融':scene.link?'交通与通信':building?'海关与船政':scene.trade?'五口通商':'第一次鸦片战争';
   const ledger=scene.trade?portStatus(day):[];
-  const occupied=world.appliedEventIds.includes('coast-1841-01-26');
+  const occupied=day>=occupationDate;
   const warPeriod=!scene.economy && !scene.link && !building && !scene.trade;
   const treatyPeriod=!building && (!!scene.trade || !!scene.civic);
   const showWar=warPeriod && layers.war;
@@ -125,7 +129,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   }
   useEffect(()=>{
     document.title='历史切片 · '+chapter+' · '+stamp;
-    const sync=()=>window.history.replaceState(null,'','?era=1840&date='+stamp);
+    const sync=()=>window.history.replaceState(window.history.state,'','?era=1840&date='+stamp);
     if(day===event.date){sync();return}
     const timer=window.setTimeout(sync,160);
     return ()=>window.clearTimeout(timer);
@@ -135,7 +139,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     const timer=window.setTimeout(()=>jump(index+1,true),4800);
     return ()=>window.clearTimeout(timer);
   },[playing,hold,index]);
-  const govt=world.references.history.governmentsAt(world.date)[0];
+  const govt=references.history.governmentsAt(day)[0];
   const center=projectLonLat(points[focus],frame);
   const halfW=360/scale,halfH=310/scale;
   const top=Math.min(620-2*halfH,Math.max(0,center.y-halfH));
@@ -144,7 +148,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const fits=(x:number,y:number,w:number,h=10)=>x-w>=left && x+w<=left+2*halfW && y-h>=top && y+h<=top+2*halfH;
   const symbol=1/Math.pow(scale,.78);
   return <main className={'coast'+(paused?' frozen':'')}>
-    <header><a href="?" title="切换至原有年代">← 1945–1951</a><a href="?era=1937">1937–42</a><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={first} onChange={e=>jump(+e.target.value)}>
+    <header><EraMenu era="1840" pause={()=>{if(playing){play(false);setPaused(true);setResume(true)}}} visit={()=>({query:'?era=1840&date='+stamp,zoom:scale,layers})}/><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={first} onChange={e=>jump(+e.target.value)}>
         {chapters.map(row=><option key={row.first} value={row.first}>{row.label}</option>)}
       </select><button className="chapter-switch" onClick={()=>openPanel('north')}>东北回顾</button><button className="chapter-switch" onClick={()=>openPanel('help')}>v{version} · 说明</button><span>公历　·　{stamp}</span></header>
     <dialog className="coast-dialog" ref={dialog} aria-label={view==='north'?'东北东段对照':'数据说明'} onClose={()=>setView(undefined)}>
@@ -184,7 +188,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
         {fits(268,496,18) && <text x="268" y="496" fill="#225777" textAnchor="middle" fontSize={11*symbol}>珠江</text>}
         {layers.transport && (scale>1 || scene.site==='镇江') && fits(340,231,36) &&
           <text x="366" y="231" fontSize={11*symbol} fill="#145658" textAnchor="end">京杭大运河</text>}
-        {layers.provinces && world.references.provinces.map(p=>{
+        {layers.provinces && references.provinces.map(p=>{
           const {x,y}=projectLonLat(p.lonLat,frame);
           if(!fits(x,y,19))return null;
           return <text key={p.id} x={x} y={y} textAnchor="middle" fontSize={12*symbol} fill="#725c43" letterSpacing="3">{p.name}</text>;

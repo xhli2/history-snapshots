@@ -1,3 +1,5 @@
+import {EraMenu} from './components/EraMenu';
+import {currentVisit,restoreLayers} from './engine/eraVisit';
 import { Compare,type CompareMode } from './components/Compare';
 import { Reading, stories } from './components/Story';
 import { FirstVisit } from './components/FirstVisit';
@@ -90,7 +92,8 @@ export const App: React.FC = () => {
   const [inspectorOpen, setInspectorOpen] = useState<boolean>(true);
   const [placeNameMode, setPlaceNameMode] = useState<PlaceNameMode>('historical');
   const [categoryFilter, setCategoryFilter] = useState<EventCategory | 'all'>('all');
-  const [layers, setLayers] = useState<LayerVisibility>({
+  const [savedView]=useState(()=>currentVisit('1945'));
+  const [layers, setLayers] = useState<LayerVisibility>(()=>restoreLayers({
     voronoi: true,
     contact: false,
     governmentSeats: false,
@@ -103,7 +106,7 @@ export const App: React.FC = () => {
     unitLabels: false,
     policy: true,
     historicalProvinces: true,
-  });
+  },savedView));
 
   const yearData=eventYears.read(currentDate);
   useEffect(()=>{
@@ -281,7 +284,7 @@ export const App: React.FC = () => {
   };
 
   const camera=useRef({zoom:1,pan:{x:0,y:0}});
-  const [restoredCamera,restoreCamera]=useState<typeof camera.current>();
+  const [restoredCamera,restoreCamera]=useState<typeof camera.current|undefined>(savedView?.camera);
   function snapshot(kind:'link'|'compare') {
     return {kind,currentDate,dayFraction,destination,reviewId,layers,inspectorTab,inspectorOpen,
       focusedCampaignId,selectedUnitId,selectedRegionId,selectedRailwayId,categoryFilter,
@@ -478,6 +481,9 @@ export const App: React.FC = () => {
     <div className="app-shell" data-comparing={comparison ? compareMode : undefined}>
       {comparison && pair && <Compare event={comparison} mode={compareMode} before={pair.before} after={pair.after} choose={chooseMode} exit={previous}/>}
       <Header
+        eras={<EraMenu era="1945" pause={()=>setIsPlaying(false)} visit={()=>({
+          query:new URL(address).search,layers,camera:comparison?undefined:camera.current
+        })}/>}
         tools={<Explore current={current} navigate={navigate} pause={()=>setIsPlaying(false)} />}
         currentDate={currentDate}
         placeNameMode={placeNameMode}

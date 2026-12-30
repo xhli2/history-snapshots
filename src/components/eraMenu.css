@@ -1,0 +1,13 @@
+.era-toggle,.era-menu button{color:#ffe0a2;border:1px solid #53677a;background:#243544;border-radius:5px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.era-menu{margin:auto;width:min(610px,94vw);box-sizing:border-box;background:#14212c;color:#f6efe2;border:1px solid #637588;border-radius:12px;padding:24px;font:14px/1.6 system-ui,sans-serif;box-shadow:0 14px 60px #0007}
+.era-menu::backdrop{background:#08121bbd}
+.era-menu button{float:right}
+.era-menu h2{margin:0 0 16px;font-size:20px}
+.era-menu section{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:12px;border-top:1px solid #405365}
+.era-menu section[aria-current=true]{background:#243747}
+.era-menu small{display:block;font-size:13px;color:#b9cbd8}
+.era-menu span,.era-menu strong{color:#ffd184}
+.era-menu p{margin:16px 0 8px;color:#d2dce4}
+.era-links{display:grid;text-align:right;gap:4px}
+.era-menu a{color:#91dafa;text-decoration:underline;text-underline-offset:3px}
+.era-menu a:hover,.era-toggle:hover{color:white}

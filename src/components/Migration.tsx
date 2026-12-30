@@ -1,3 +1,5 @@
+import {EraMenu} from './EraMenu';
+import {currentVisit,restoreLayers} from '../engine/eraVisit';
 import {useEffect,useRef,useState} from 'react';
 import {smoothPath} from '../engine/civic';
 import {version} from '../../package.json';
@@ -24,12 +26,13 @@ const base:Place[]=['上海','武汉','重庆','长沙','昆明'];
 const roadStatus={open:'贯通',embargo:'跨境关闭',reopen:'恢复通行',cut:'断桥中断'};
 
 export default function Migration({initial,initialZoom=1}:{initial?:number;initialZoom?:number}){
+  const [saved]=useState(()=>currentVisit('1937'));
   const [index,setIndex]=useState(()=>initial??indexAt(new URLSearchParams(window.location.search).get('date')??''));
   const [playing,play]=useState(false);
   const [paused,pause]=useState(false);
-  const [scale,zoom]=useState(initialZoom);
+  const [scale,zoom]=useState(saved?.zoom??initialZoom);
   const [city,select]=useState<Place|null>(null);
-  const [enabled,toggle]=useState({factory:true,school:true,road:true});
+  const [enabled,toggle]=useState(()=>restoreLayers({factory:true,school:true,road:true},saved));
   const panel=useRef<HTMLDivElement>(null);
   const current=stops[index];
   const past=stops.slice(0,index+1);
@@ -49,7 +52,7 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
   }
   useEffect(()=>{
     document.title='历史切片 · '+current.title+' · '+current.date;
-    window.history.replaceState(null,'','?era=1937&date='+current.date);
+    window.history.replaceState(window.history.state,'','?era=1937&date='+current.date);
   },[current]);
   useEffect(()=>{
     if(!playing)return;
@@ -61,7 +64,7 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
     panel.current?.scrollTo(0,0);
   }
   return <main className={'coast migration'+(paused?' frozen':'')}>
-    <header><a href="?">← 1945–1951</a><a href="?era=1840">1840–97</a>
+    <header><EraMenu era="1937" pause={()=>{if(playing){pause(true);play(false)}}} visit={()=>({query:'?era=1937&date='+current.date,zoom:scale,layers:enabled})}/>
       <b>历史切片　/　战时迁移与国际通道</b><small>v{version}</small><span>{current.date}</span></header>
     <section className="sea">
       <div className="coast-tools">

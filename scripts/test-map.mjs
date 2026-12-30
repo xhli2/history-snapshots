@@ -6,6 +6,15 @@ import assert from 'node:assert/strict'
 const server=await createServer({server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom',configFile:false,logLevel:'error'})
 try{
  const {dataset,TIMELINE_START,chinaGeoJsonModern}=await server.ssrLoadModule('/src/data/index.ts')
+ const {validateVisit,restoreLayers,eras}=await server.ssrLoadModule('/src/engine/eraVisit.ts')
+ for(const row of eras){
+   const query=row.start.includes('era=')?row.start+'&date='+row.years.slice(0,4):row.start
+   const visit={query,zoom:2.8,layers:{road:false,war:'false',extra:true}}
+   for(const other of eras)assert.equal(validateVisit(other.id,visit)?.query,other===row?query:undefined)
+   assert.deepEqual(restoreLayers({road:true,war:true},visit),{road:false,war:true})
+   assert.equal(validateVisit(row.id,{...visit,zoom:99})?.zoom,undefined)
+   assert.equal(validateVisit(row.id,{...visit,query:'https://example.com/'}),undefined)
+ }
  const {default:Migration}=await server.ssrLoadModule('/src/components/Migration.tsx')
  const migration=await server.ssrLoadModule('/src/data/migration.ts')
  const migrationHtml=(initial,initialZoom=1)=>renderToStaticMarkup(createElement(Migration,{initial,initialZoom}))
@@ -137,6 +146,12 @@ try{
  }
  assert.deepEqual(portStatus('1842-08-28'),[])
  const {institutionsAt}=await server.ssrLoadModule('/src/engine/civic.ts')
+ const shanghaiTrade=coastHtml(startIndex('?era=1840&date=1845-11-29'))
+ assert.match(shanghaiTrade,/上海租地章程/)
+ assert.doesNotMatch(shanghaiTrade,/大鑫钢铁厂|滇缅公路/)
+ assert.match(migrationHtml(0),/大鑫钢铁厂设备离沪/)
+ assert.doesNotMatch(migrationHtml(0),/上海租地章程|南京条约/)
+ console.log('跨年代 · 入口、图层隔离与上海同名地点回归通过')
  const {milestones}=await server.ssrLoadModule('/src/data/coast1840.ts')
  const schoolAt=day=>institutionsAt(milestones,day).find(r=>r.change.facility==='school')
  assert.equal(schoolAt('1867-12-31').change.location,'福州·马尾')

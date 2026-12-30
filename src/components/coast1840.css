@@ -11,7 +11,6 @@
 .coast-site text{paint-order:stroke;stroke:#fff2cf;stroke-width:3.6;stroke-linejoin:round}
 .coast-site:hover text,.coast-site:focus text{fill:#b1392c}
 .water{fill:#a2c1cd;font-size:15px}
-.coast-key{position:absolute;top:10px;left:10px;padding:9px 12px;border:1px solid #72828c;background:#101e2af2;font-size:12px;border-radius:4px}
 .coast-key b{color:#ffac91}
 .coast-key span{color:#83e2d1}
 .coast-title{padding:18px 20px 0;border-bottom:1px solid #475560}
@@ -49,7 +48,6 @@
  .coast footer{position:sticky;bottom:0;order:1}
  .coast aside{order:2}
  .coast footer>div{min-width:120px;margin:0}
- .coast-key{font-size:10px;top:auto;bottom:0;left:0;padding:4px}
 }
 
 .coast .coast-zoom{position:absolute;top:10px;right:10px;background:#132b3c}
@@ -69,11 +67,18 @@
 .coast .chapter-switch{font-size:13px;padding:4px 10px;color:#a2eddb}
 .coast .institutions button{grid-template-columns:32px 1fr;line-height:1.6}
 .coast .institutions small{display:block;letter-spacing:0;color:#b7ccd7}
-@media(min-width:821px){
- .sea{display:grid;grid-template-rows:auto minmax(0,1fr)}
- .coast-key{position:static;grid-row:1;justify-self:start;margin:10px 156px 0 10px}
- .sea>svg{grid-row:2}
-}
+.sea{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.sea>svg{grid-row:2}
+.coast-tools{grid-row:1;background:#102330;border-bottom:1px solid #526975;padding:6px 12px;font-size:13px}
+.coast-tools [role=group],.coast-key{display:flex;align-items:center;gap:4px 15px;flex-wrap:wrap}
+.coast-tools [role=group]{padding-right:146px;min-height:30px}
+.coast-tools label{cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.coast-tools input{margin:0;cursor:pointer}
+.coast .coast-tools button{color:#ffdb94;font-size:12px;padding:2px 6px}
+.coast-key{font-size:12px;min-height:22px}
+.coast .coast-zoom{top:5px}
+@media(max-width:980px){.coast-tools [role=group]{min-height:48px}.coast-key{min-height:38px}}
+
 
 .coast .institutions nav{display:flex;gap:5px}
 .coast .institutions nav button{display:block;text-align:center;padding:5px 1px;flex:1}

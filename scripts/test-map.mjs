@@ -24,7 +24,20 @@ try{
  assert.match(armyAt('1951-04-29'),/在京谈判/)
  assert.doesNotMatch(armyAt('1951-05-22'),/十七条协议|尚无明确绑定/)
  assert.match(armyAt('1951-05-23'),/十七条协议/)
- const coastHtml=(initial,initialScale=1)=>renderToStaticMarkup(createElement(Coast,{initial,initialScale}))
+ const coastHtml=(initial,initialScale=1,initialLayers)=>renderToStaticMarkup(createElement(Coast,{initial,initialScale,initialLayers}))
+ const mapOnly=html=>html.split('<section class="sea">')[1].split('</section>')[0]
+ const hidden={war:false,rights:false,institutions:false,transport:false,provinces:false}
+ for(const scale of [1,1.4,2,2.8]){
+   for(const i of [1,3,9,15,18,25]){
+     const html=coastHtml(i,scale,hidden)
+     const map=mapOnly(html)
+     assert.doesNotMatch(map,/data-phase=|data-opening=|data-port=|data-disputed=|data-water="canal"|>直隶<|class="advance"|class="defend"|fill="url\(#hk\)"|此前行动|金圈 本站|条约五口|运河示意/)
+     assert.ok(html.includes(scenes[i].title))
+     assert.equal(map.match(/viewBox="[^"]+"/)[0],mapOnly(coastHtml(i,scale)).match(/viewBox="[^"]+"/)[0])
+   }
+ }
+ assert.match(mapOnly(coastHtml(9,1,{war:false})),/data-port=/)
+ assert.match(mapOnly(coastHtml(9,1,{rights:false})),/class="advance"/)
  assert.equal(startIndex('?era=1840&date=1842-08-28'),8)
  assert.equal(startIndex('?date=1949-10-01&event=huaihai'),0)
  assert.ok(!coast.state('1842-08-28').appliedEventIds.includes('coast-1842-08-29'))

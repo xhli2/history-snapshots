@@ -15,6 +15,36 @@ try{
    assert.equal(validateVisit(row.id,{...visit,zoom:99})?.zoom,undefined)
    assert.equal(validateVisit(row.id,{...visit,query:'https://example.com/'}),undefined)
  }
+ const {lookupPeriod,validSelection,chapters,ruler}=await server.ssrLoadModule('/src/engine/overview.ts')
+ const {default:Overview}=await server.ssrLoadModule('/src/components/Overview.tsx')
+ const overview=initial=>renderToStaticMarkup(createElement(Overview,{initial}))
+ for(const invalid of ['1839','1952','1900-02-29','1840-00','1948-04-31','x'])assert.equal(validSelection(invalid),false)
+ for(const c of chapters)for(const p of c.points){
+   assert.ok(validSelection(p.date))
+   assert.ok(lookupPeriod(p.date).matches.includes(p))
+   assert.equal(lookupPeriod(p.day).chapter,c)
+   if(!c.daily)assert.ok(overview(p.date).includes(p.href.replace('&','&amp;')))
+ }
+ for(const year of ['1846','1871','1888','1900','1944','1951-11-02'])assert.equal(lookupPeriod(year).chapter,undefined)
+ assert.equal(lookupPeriod('1900').before.date,'1897-05-27')
+ assert.equal(lookupPeriod('1900').after.date,'1937-08-28')
+ assert.equal(lookupPeriod('1860').chapter.title,'海关与船政')
+ assert.equal(lookupPeriod('1860').matches.length,0)
+ assert.match(overview('1900'),/资料空档/)
+ assert.doesNotMatch(overview('1900'),/南京条约|惠通桥|淮海战役|大鑫钢铁厂/)
+ assert.deepEqual(lookupPeriod('1945').daily,{from:'1945-08-01',until:'1945-12-31'})
+ assert.equal(lookupPeriod('1951').daily.until,'1951-11-01')
+ for(const year of ['1840','1900','1948','1951'])for(let level=0;level<4;level++){
+   const axis=ruler(year+'-02-28',level)
+   for(let i=0;i<axis.count;i++){
+     const date=axis.at(i)
+     assert.ok(validSelection(date),date)
+     assert.equal(ruler(date,level).index,i)
+   }
+ }
+ assert.equal(ruler('1900-02',3).count,28)
+ assert.equal(ruler('1948-02',3).count,29)
+ console.log('百年通览 · 站点链接、资料空档、首尾日期与四档刻度通过')
  const {default:Migration}=await server.ssrLoadModule('/src/components/Migration.tsx')
  const migration=await server.ssrLoadModule('/src/data/migration.ts')
  const migrationHtml=(initial,initialZoom=1)=>renderToStaticMarkup(createElement(Migration,{initial,initialZoom}))

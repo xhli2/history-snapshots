@@ -1,7 +1,7 @@
 {
   "name": "history-snapshots",
   "private": true,
-  "version": "1.14.0",
+  "version": "1.15.0",
   "type": "module",
   "description": "Interactive 1945-1951 China historical animated strategy map (WGS84, radius-clamped Voronoi, terrain, clickable railways, campaign focus mode, command groups & detachments)",
   "scripts": {
@@ -13,6 +13,7 @@
     "update-map": "node scripts/update-china-geojson.mjs",
     "bench:scale": "node scripts/bench-scale.mjs",
     "bench:timeline": "node scripts/bench-timeline.mjs",
+    "index:eras": "node scripts/audit-eras.mjs --write-index",
     "audit:eras": "node scripts/audit-eras.mjs",
     "audit:history": "node scripts/audit-history.mjs",
     "audit:actions": "node scripts/audit-actions.mjs",

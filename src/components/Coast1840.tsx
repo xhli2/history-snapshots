@@ -118,9 +118,10 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   function jump(i:number,automatic=false,date=events[i].date){
     select(null);setManualClause(false);setClause(0);setPaused(false);zoom(1);panel.current?.scrollTo(0,0);
     setDay(date);
-    const stop=automatic && i<last && !!firstStop(stops,day,date,hold);
+    const atBoundary=chapters.some(row=>row.first===i+1);
+    const stop=automatic && !atBoundary && i<last && !!firstStop(stops,day,date,hold);
     setResume(stop);
-    play(automatic && i<last && !stop);
+    play(automatic && i<last && !stop && !atBoundary);
   }
   useEffect(()=>{
     document.title='历史切片 · '+chapter+' · '+stamp;
@@ -134,6 +135,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     const timer=window.setTimeout(()=>jump(index+1,true),4800);
     return ()=>window.clearTimeout(timer);
   },[playing,hold,index]);
+  const chapterEnd=chapters.some(row=>row.first===index+1);
   const govt=references.history.governmentsAt(day)[0];
   const center=projectLonLat(points[focus],frame);
   const halfW=360/scale,halfH=310/scale;
@@ -361,8 +363,8 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     </aside>
     <footer>
       <button disabled={!index} onClick={()=>jump(index-1)}>上一站</button>
-      <button className="primary" onClick={()=>{if(index===last){jump(first);play(true)}else{setResume(playing);setPaused(playing);play(!playing)}}}>{index===last?'重播':playing?'暂停':resume?'继续':'播放'}</button>
-      <button disabled={index===last} onClick={()=>jump(index+1)}>{chapters.some(row=>row.first===index+1)?'下一专题':'下一站'}</button>
+      <button className="primary" onClick={()=>{if(index===last || chapterEnd){jump(first);play(true)}else{setResume(playing);setPaused(playing);play(!playing)}}}>{index===last || chapterEnd?'重播':playing?'暂停':resume?'继续':'播放'}</button>
+      <button disabled={index===last} onClick={()=>jump(index+1)}>{chapterEnd?'下一专题':'下一站'}</button>
       <div className="coast-days" title="按日拖动，播放按节点前进。只有月份的记录在月末显示。">
         <input type="range" aria-label="推演日期" aria-valuetext={stamp} min="0" max={duration} value={daysBetween(start,day)}
           onChange={e=>jump(0,false,addDays(start,+e.target.value))}/>

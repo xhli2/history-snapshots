@@ -1,3 +1,4 @@
+import Overview from './Overview';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {eras,remember,savedVisit,type Era,type Visit} from '../engine/eraVisit';
@@ -5,6 +6,7 @@ import './eraMenu.css';
 
 export function EraMenu({era,pause,visit}:{era:Era;pause:()=>void;visit:()=>Visit}){
   const dialog=useRef<HTMLDialogElement>(null);
+  const [timeline,showTimeline]=useState(true);
   const [open,setOpen]=useState(false);
   const onPause=useRef(pause);
   useEffect(()=>{onPause.current=pause},[pause]);
@@ -14,14 +16,17 @@ export function EraMenu({era,pause,visit}:{era:Era;pause:()=>void;visit:()=>Visi
     return ()=>document.removeEventListener('visibilitychange',hide);
   },[]);
   useEffect(()=>{if(open)dialog.current?.showModal()},[open]);
+  const save=()=>{remember(era,visit());dialog.current?.close()};
   return <>
-    <button className="era-toggle" aria-haspopup="dialog" onClick={()=>{pause();setOpen(true)}}>年代切换 ▾</button>
-    {open && createPortal(<dialog className="era-menu" aria-labelledby="era-title" ref={dialog} onClose={()=>setOpen(false)}>
+    <button className="era-toggle" aria-haspopup="dialog" onClick={()=>{pause();showTimeline(true);setOpen(true)}}>百年通览 ▾</button>
+    {open && createPortal(<dialog className="era-menu" aria-labelledby={timeline?'overview-title':'era-title'} ref={dialog} onClose={()=>setOpen(false)}>
       <button onClick={()=>dialog.current?.close()}>返回地图</button>
+      <button onClick={()=>showTimeline(!timeline)}>{timeline?'年代切换 · 继续上次':'百年通览'}</button>
+      {timeline?<Overview initial={new URLSearchParams(visit().query).get('date')??''} leave={save}/>:<>
       <h2 id="era-title">选择年代</h2>
       {eras.map(row=>{
         const saved=savedVisit(row.id);
-        const save=()=>{remember(era,visit());dialog.current?.close()};
+
         return <section key={row.id} aria-current={row.id===era}>
           <div><strong>{row.years}</strong>　{row.title}<small>{row.detail}</small></div>
           {row.id===era?<span>当前</span>:<div className="era-links">
@@ -32,6 +37,7 @@ export function EraMenu({era,pause,visit}:{era:Era;pause:()=>void;visit:()=>Visi
       })}
       <p>清代分四段选录，战时专题仅收录部分节点。1898–1936 年和 1942 年 5 月专题结束后至 1945 年 7 月暂缺连续记录。</p>
       <small>切换时暂停播放。本标签页可继续上次的日期、缩放与图层。</small>
+    </>}
     </dialog>,document.body)}
   </>
 }

@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="app-header">
       <div className="header-brand">
-        <a className="brand-badge" href="?era=1840" title="切换至清代沿海、通商与机构建设专题">1840–69 ↗</a>
+        <a className="brand-badge" href="?era=1840" title="切换至清代沿海、通商、机构与交通专题">1840–81 ↗</a>
         <div className="header-title">历史切片 · 1945–1951</div>
       </div>
 

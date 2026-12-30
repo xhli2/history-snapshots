@@ -6,6 +6,11 @@ import {createControl} from '../engine/control';
 import type {HistoryDataset,LonLat,Region,HistoricalEvent} from '../types/schema';
 
 const sources={
+  steam:['香港中联办 · 伊敦轮首航','https://www.locpg.gov.cn/jsdt/2024-11/25/c_1212407943.htm'],
+  rail:['上海宝山文旅局 · 吴淞铁路','https://xxgk.shbsq.gov.cn/article.html?infoid=887606d3-3dd7-4186-a24e-bc54f4125816'],
+  firstRail:['上海红色文化资源信息平台 · 上海至江湾','https://cmp.whlyj.sh.gov.cn/CMP/tpr_view.ac?id=a9b7cb8d6a414d12bef8cc8acd85bc84'],
+  buyback:['上观新闻 · 吴淞铁路赎回','https://export.shobserver.com/toutiao/html/506144.html'],
+  wire:['常州史志 · 津沪电报线','https://fzg.changzhou.gov.cn/html/fzg/2016/NPHHOFQI_0624/30756.html'],
   land:['Natural Earth · 自然陆地轮廓','https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/'],
   customs:['上海口岸 · 近代上海海关','https://kab.sww.sh.gov.cn/xxgk/003006/003006004/20180813/b97efec8-1862-4836-b676-68fa6cee4ad1.html'],
   office:['鹿城方志 · 江海关办公（PDF）','https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2634/site/attach/0/838470b32ce04a7ebf088b5c6f41dfea.pdf#page=103'],
@@ -34,7 +39,7 @@ const sources={
   court:['故宫博物院 · 道光帝年表','https://www.dpm.org.cn/court/lineage/226239.html']
 };
 export const points={
-  北京:[116.4,39.91],大沽口:[117.72,38.97],定海:[122.1,30.02],镇海:[121.72,29.95],宁波:[121.55,29.87],
+  天津:[117.2,39.13],北京:[116.4,39.91],大沽口:[117.72,38.97],定海:[122.1,30.02],镇海:[121.72,29.95],宁波:[121.55,29.87],
   广州:[113.26,23.13],虎门:[113.62,22.78],香港岛:[114.18,22.27],厦门:[118.08,24.46],
   福州:[119.3,26.08],吴淞口:[121.5,31.39],上海:[121.49,31.23],镇江:[119.45,32.21],江宁:[118.78,32.06],
   珠江口:[113.76,22.05]
@@ -70,7 +75,10 @@ const shanghaiLease:CivicPlan<Site>={
 const customs={id:'sh-customs',name:'江海关新制',facility:'customs',location:'上海'} as const;
 const yard={id:'shipyard',name:'船政造船厂',facility:'factory',location:'福州·马尾'} as const;
 const school={id:'academy',name:'求是堂艺局',facility:'school',location:'福州城内等地'} as const;
+export type LinkState={kind:'rail';state:'partial'|'closed'|'full'|'removed'} |
+  {kind:'wire';state:'built'|'public'} | {kind:'steam';state:'voyage'};
 type Scene={
+  link?:LinkState;
   change?:InstitutionChange;
   trade?:'rules'|'open'|'disputed'|'lease';
   civic?:CivicPlan<Site>;
@@ -104,7 +112,14 @@ export const scenes:Scene[]=[
   {date:'1866-12-23',site:'福州',change:{...yard,phase:'施工'},title:'马尾船政工程动工',text:'船政工程在马尾动工。造船需要船台与机器，也需要能够读懂图纸、操作设备的人。',refs:['yard']},
   {date:'1867-01',site:'福州',change:{...school,phase:'开办'},title:'求是堂艺局开学',text:'学生先借用福州定光寺、仙塔街等处上课。此时马尾的工程仍在进行，造船与培养人才同步展开。',refs:['yard','classes']},
   {date:'1867',site:'福州',change:{...school,name:'船政学堂',phase:'迁址',location:'福州·马尾'},title:'学堂迁往马尾',text:'求是堂艺局迁入马尾，改称船政学堂。前学堂侧重制造，后学堂侧重驾驶。地方资料对迁校月份记载不一，这里只标年份。',refs:['yard','school']},
-  {date:'1869-06-10',site:'福州',change:{...yard,phase:'成果'},title:'“万年清”号下水',text:'马尾船政建造的首艘轮船“万年清”号下水。这个节点记录一艘船的下水，船厂其他工程仍在推进。',refs:['launch','yard']}
+  {date:'1869-06-10',site:'福州',change:{...yard,phase:'成果'},title:'“万年清”号下水',text:'马尾船政建造的首艘轮船“万年清”号下水。这个节点记录一艘船的下水，船厂其他工程仍在推进。',refs:['launch','yard']},
+  {date:'1873-01',site:'上海',link:{kind:'steam',state:'voyage'},title:'“伊敦”轮首航香港',text:'轮船招商局的“伊敦”轮从上海启航，驶往香港。图上只示意两港间的方向，没有还原每日船位或中途停靠。',refs:['steam']},
+  {date:'1876-07',site:'上海',link:{kind:'rail',state:'partial'},title:'上海至江湾通车',text:'吴淞铁路先在上海至江湾一段载客。资料对月初的具体通车日有不同记载，这里只标月份。',refs:['rail','firstRail']},
+  {date:'1876-08-03',site:'上海',link:{kind:'rail',state:'closed'},title:'江湾试车事故与停驶',text:'江湾以北的试车发生致死事故，清政府下令停驶。图中保留此前载客路段的位置，停驶不等于拆轨。',refs:['rail']},
+  {date:'1876-12-01',site:'上海',link:{kind:'rail',state:'full'},title:'吴淞铁路全线通车',text:'上海至江湾段恢复运行，旅客可经江湾直达吴淞。两段线路在这一天连成一条客运通道。',refs:['rail']},
+  {date:'1877-10',site:'上海',link:{kind:'rail',state:'removed'},title:'吴淞铁路赎回与拆除',text:'清政府赎回吴淞铁路，随后下令拆除。此处按赎回月份撤下运营线，具体拆轨完工日未标定。',refs:['buyback','rail']},
+  {date:'1881-12-24',site:'天津',link:{kind:'wire',state:'built'},title:'津沪电报线竣工',text:'从天津和上海两端施工的电报线全线竣工。地图用部分分局所在城市帮助定位，线路建成与公众可以发报分开记录。',refs:['wire']},
+  {date:'1881-12-28',site:'上海',link:{kind:'wire',state:'public'},title:'津沪电报开放营业',text:'津沪电报线开放收发公私电报。沿线设有紫竹林、大沽口、清江浦、济宁、镇江、苏州和上海七处分局。光点表示信息传递，不表示实际电报速度。',refs:['wire']}
 ];
 export const provinceLabels:Record<string,LonLat>={
   直隶:[115.19,38.4],山东:[118.33,36.33],江苏:[119.65,33.98],浙江:[119.45,28.26],福建:[117.64,27.12],广东:[112.8,24.57]
@@ -125,10 +140,11 @@ const regions:Region[]=Object.entries(points).map(([id,lonLat])=>({
 export const events:HistoricalEvent[]=scenes.map(s=>({
   id:'coast-'+s.date,date:s.date.length===4?s.date+'-12-31':s.date.length===7?new Date(Date.UTC(+s.date.slice(0,4),+s.date.slice(5),0)).toISOString().slice(0,10):s.date,
   datePrecision:s.date.length===4?'year':s.date.length===7?'month':'day',title:s.title,summary:s.text,regionIds:[s.site],
-  category:s.trade||s.change?'policy':s.site==='江宁'?'conference':'campaign',type:s.trade||s.change?'policy':s.site==='江宁'?'conference':'military_move',
+  category:s.trade||s.change||s.link?'policy':s.site==='江宁'?'conference':'campaign',type:s.trade||s.change||s.link?'policy':s.site==='江宁'?'conference':'military_move',
   confidence:s.trade==='disputed'?'disputed':'confirmed',sources:s.refs.map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
 }));
 export const milestones=scenes.map((scene,index)=>({...scene,index,date:events[index].date}));
+export const networkStart=scenes.findIndex(s=>s.link);
 export const institutionStart=scenes.findIndex(s=>s.change);
 // The evidence visible on this date is reconstructed on seek, including reverse seeks.
 export function portStatus(day:string){

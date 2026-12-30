@@ -1,7 +1,8 @@
+import {CoastNetwork,linkLabel} from './CoastNetwork';
 import {version} from '../../package.json';
 import {NortheastReview} from './NortheastReview';
 import {useEffect,useState,useRef} from 'react';
-import {coast,events,institutionStart,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
+import {coast,events,networkStart,institutionStart,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
 import {geoJsonGeometryToPath,projectLonLat} from '../engine/geoProjection';
 import type {LonLat} from '../types/schema';
 import {institutionsAt,civicAt,firstStop,smoothPath} from '../engine/civic';
@@ -17,12 +18,12 @@ const routes=scenes.map(s=>s.route && curve(s.route));
 // Draw the close neighbours last so the five port highlights never hide them.
 const names=(Object.keys(points) as Site[]).sort((a,b)=>Number(ports.includes(b))-Number(ports.includes(a)));
 const offsets:Record<Site,[number,number]>={
-  北京:[-14,-8],大沽口:[16,10],定海:[42,9],镇海:[-34,-9],宁波:[-29,13],广州:[-29,-10],虎门:[-34,11],
+  天津:[21,-17],北京:[-14,-8],大沽口:[16,10],定海:[42,9],镇海:[-34,-9],宁波:[-29,13],广州:[-29,-10],虎门:[-34,11],
   香港岛:[37,19],珠江口:[-23,32],厦门:[20,13],福州:[-21,-7],吴淞口:[35,-18],上海:[42,1],镇江:[-11,-26],江宁:[-24,-7]
 };
-const layerNames={war:'战事',rights:'条约权益',institutions:'机构建设',transport:'运河',provinces:'历史省名'};
+const layerNames={network:'交通通信',war:'战事',rights:'条约权益',institutions:'机构建设',transport:'运河',provinces:'历史省名'};
 type Layer=keyof typeof layerNames;
-const defaults={war:true,rights:true,institutions:true,transport:true,provinces:true};
+const defaults={network:true,war:true,rights:true,institutions:true,transport:true,provinces:true};
 const last=scenes.length-1;
 const stops=events.map((e,i)=>{
   const plan=scenes[i].civic;
@@ -35,6 +36,8 @@ export function startIndex(query:string){
   if(!coast.covers(date))return 0;
   return Math.max(0,events.filter(e=>e.date<=date).length-1);
 }
+const networkDay=events[networkStart].date;
+const buildEnd=events[networkStart-1].date;
 const tradeEnd=events[institutionStart-1].date;
 const buildStart=events[institutionStart].date;
 
@@ -43,7 +46,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     if(initial!=null)return events[initial].date;
     const query=window.location.search;
     const date=new URLSearchParams(query).get('date')??'';
-    return coast.covers(date) && date>=events[0].date && (date<=tradeEnd || date>=buildStart)?date:events[startIndex(query)].date;
+    return coast.covers(date) && date>=events[0].date && (date<=tradeEnd || (date>=buildStart && date<=buildEnd) || date>=networkDay)?date:events[startIndex(query)].date;
   });
   const index=events.filter(e=>e.date<=day).length-1;
   const panel=useRef<HTMLDivElement>(null);
@@ -69,18 +72,21 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const civic=scene.civic && civicAt(scene.civic,day);
   const field=layers.rights?civic?.fields[clause]:undefined;
   const building=!!scene.change;
-  const institutions=institutionsAt(milestones,day);
-  const start=building?buildStart:events[0].date;
-  const duration=daysBetween(start,building?coast.until:tradeEnd);
+  const institutions=building?institutionsAt(milestones,day):[];
+  const start=scene.link?networkDay:building?buildStart:events[0].date;
+  const end=scene.link?coast.until:building?buildEnd:tradeEnd;
+  const duration=daysBetween(start,end);
+  const transport=scene.link && layers.network?scene.link:undefined;
   const percent=(date:string)=>100*daysBetween(start,date)/duration+'%';
-  const chapter=building?'海关与船政':scene.trade?'五口通商':'第一次鸦片战争';
+  const chapter=scene.link?'交通与通信':building?'海关与船政':scene.trade?'五口通商':'第一次鸦片战争';
   const ledger=scene.trade?portStatus(day):[];
   const occupied=world.appliedEventIds.includes('coast-1841-01-26');
-  const warPeriod=!building && !scene.trade;
+  const warPeriod=!scene.link && !building && !scene.trade;
   const treatyPeriod=!building && (!!scene.trade || !!scene.civic);
   const showWar=warPeriod && layers.war;
   const showHK=occupied && (treatyPeriod?layers.rights:showWar);
   const activeLayers:Layer[]=['transport','provinces'];
+  if(scene.link)activeLayers.unshift('network');
   if(building)activeLayers.unshift('institutions');
   if(treatyPeriod)activeLayers.unshift('rights');
   if(warPeriod)activeLayers.unshift('war');
@@ -127,12 +133,16 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const fits=(x:number,y:number,w:number,h=10)=>x-w>=left && x+w<=left+2*halfW && y-h>=top && y+h<=top+2*halfH;
   const symbol=1/Math.pow(scale,.78);
   return <main className={'coast'+(paused?' frozen':'')}>
-    <header><a href="?" title="切换至原有年代">← 1945–1951</a><b>历史切片　/　{chapter}</b><button className="chapter-switch" onClick={()=>jump(building?0:institutionStart)}>{building?'1840–45 沿海与通商':'1854–69 机构建设'} →</button><button className="chapter-switch" onClick={()=>openPanel('north')}>东北回顾</button><button className="chapter-switch" onClick={()=>openPanel('help')}>v{version} · 说明</button><span>公历　·　{stamp}</span></header>
+    <header><a href="?" title="切换至原有年代">← 1945–1951</a><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={scene.link?networkStart:building?institutionStart:0} onChange={e=>jump(+e.target.value)}>
+        <option value={0}>1840–45 沿海与通商</option>
+        <option value={institutionStart}>1854–69 海关与船政</option>
+        <option value={networkStart}>1873–81 交通与通信</option>
+      </select><button className="chapter-switch" onClick={()=>openPanel('north')}>东北回顾</button><button className="chapter-switch" onClick={()=>openPanel('help')}>v{version} · 说明</button><span>公历　·　{stamp}</span></header>
     <dialog className="coast-dialog" ref={dialog} aria-label={view==='north'?'东北东段对照':'数据说明'} onClose={()=>setView(undefined)}>
       <button className="close-panel" onClick={()=>dialog.current?.close()}>关闭 ×</button>
       {view==='north'?<NortheastReview day={day}/>:view==='help' && <>
         <h2>历史切片 · v{version}</h2>
-        <p>清代专题选取 1840–1845 年沿海与通商、1854–1869 年海关与船政节点，空档期未连续收录。主线覆盖 1945-08-01 至 1951-11-01。</p>
+        <p>清代专题选取 1840–1845 年沿海与通商、1854–1869 年海关与船政、1873–1881 年交通通信节点，空档期未连续收录。主线覆盖 1945-08-01 至 1951-11-01。</p>
         <p>地图上方显示本阶段适用的图层。关闭图层保留右栏史料，切站后沿用选择。点选城市可回看截至当日的记录。</p>
         <p>时间轴用公历，年份等比例排列。黄点是节点，悬停可查看已解锁的标题。月、年级记录按期末显示。播放按站推进，可选择在重大节点停靠。</p>
         <p>香港岛用金色斜纹，租地用房屋图标。虚线圈表示开埠日期有异说。机构图标表示最近记录。</p>
@@ -184,7 +194,11 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           </g>:<path key={s.date} d={d} clipPath={offshore?'url(#offshore)':undefined} stroke={offshore?'#fbd5ad':'#943e26'} fill="none" strokeDasharray="4 5" strokeWidth={1.8*symbol} opacity=".62"/>;
         })}
         {civic && field?.geometry && <CivicGeometry kind={civic.kind} field={field} project={p=>projectLonLat(p,frame)} animate/>}
+        {transport && (transport.kind!=='rail' || fits(projectLonLat(points.上海,frame).x+119*symbol,projectLonLat(points.上海,frame).y+53*symbol,120*symbol,54*symbol)) && <CoastNetwork key={scene.date} link={transport} symbol={symbol}
+          animate={day===event.date} project={p=>projectLonLat(p,frame)}/>}
         {names.map(id=>{
+          if(id==='天津' && scene.link?.kind!=='wire')return null;
+          if(scene.link && !['上海','福州','广州','香港岛','北京','天津','镇江','厦门','大沽口'].includes(id))return null;
           const {x,y}=projectLonLat(points[id],frame);
           if(!fits(x,y,4*symbol,4*symbol))return null;
           if(building && !['上海','吴淞口','福州','宁波','厦门','广州','北京'].includes(id))return null;
@@ -192,12 +206,13 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           const grouped=groupedAt(id,marks.length);
           const visibleMarks=grouped?[marks.find(m=>m.date===event.date)??marks[0]]:marks;
           const markRoom=visibleMarks.length*18+6;
-          const [preferred,dy]=building && id==='福州'?[-Math.max(34,markRoom+8),-7]:offsets[id];
+          const [preferred,dy]=scene.link && id==='厦门'?[-23,11]:
+            scene.link && id==='镇江'?[-32,1]:building && id==='福州'?[-Math.max(34,markRoom+8),-7]:offsets[id];
           const width=14*id.length+5;
           const room=(dx:number)=>fits(x+(dx+Math.sign(dx)*width/2)*symbol,y+dy*symbol,width*symbol/2,9*symbol);
           const dx=room(preferred)?preferred:-preferred;
           const badge=field && (!field.effect || field.effect==='badge') && field.sites?.includes(id);
-          const highlight=focus===id && (selected!==null || (building?showInstitutions:treatyPeriod?layers.rights:showWar));
+          const highlight=focus===id && (selected!==null || (scene.link?layers.network:building?showInstitutions:treatyPeriod?layers.rights:showWar));
           const active=highlight || (field?.effect==='focus' && field.sites?.includes(id));
           const port=layers.rights?ledger.find(p=>p.site===id):undefined;
           const hk=showHK && id==='香港岛';
@@ -257,6 +272,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
             {institutions.some(m=>['筹设','施工'].includes(m.change.phase)) && <span>虚框 筹建中</span>}
             <span>金圈 本站</span>{hasGroup && <span>数字 同城机构数</span>}
           </>}
+          {transport && <span>{linkLabel(transport)}</span>}
           {layers.transport && <span>┄ 运河示意</span>}
         </div>
       </div>
@@ -270,6 +286,15 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
       <p>{scene.text}</p>
       {civic && <CivicDetails kind={civic.kind} fields={civic.fields} active={clause}
         choose={i=>{setManualClause(true);select(null);if(civic.fields[i]?.sites?.length)zoom(1);setClause(i)}}/>}
+      {scene.link && <section className="port-list">
+        <h3>{linkLabel(scene.link)}</h3>
+        <p className="note">{scene.link.kind==='rail'?'车站先后关系示意，不按实际里程缩放。':scene.link.kind==='wire'?'仅连示天津、镇江、上海，未复原沿线杆位。':'首航仅按月份记录。'} 只展示最近一次记录，空档期未逐日复原。</p>
+        {milestones.filter(m=>m.link && m.date<=day).map(m=>
+          <button key={m.date} aria-pressed={m.index===index} onClick={()=>jump(m.index)}>
+            <strong>{m.link?.kind==='rail'?'铁路':m.link?.kind==='wire'?'电报':'航运'}</strong>
+            <span>{m.title}</span><time>{scenes[m.index].date}</time>
+          </button>)}
+      </section>}
       {building && <section className="port-list institutions">
         <h3>{scene.change?.name} · 已发生</h3>
         <nav aria-label="本机构历程">
@@ -299,20 +324,20 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
         {scenes.slice(0,index+1).map((s,i)=>s.site===selected && <button className="log-entry" key={i} onClick={()=>jump(i)}>{s.date} · {s.title}</button>)}</div>}
       <h3>本节点依据</h3>
       {event.sources.map(s=><a key={s.url} title={/\.pdf/i.test(s.url??'')?'外部 PDF 文档':'外部网站'} href={s.url} target="_blank" rel="noreferrer">{s.title.slice(0,-2)}<span className="source-end">{s.title.slice(-2)} ↗</span></a>)}
-      {index>0 && <h3>此前节点 · 点击回看</h3>}
-      {scenes.slice(0,index).map((s,i)=><button className="log-entry" key={s.date} onClick={()=>jump(i)}>{s.date}　{s.title}</button>).reverse()}
+      {index>0 && !scene.link && <h3>此前节点 · 点击回看</h3>}
+      {!scene.link && scenes.slice(0,index).map((s,i)=><button className="log-entry" key={s.date} onClick={()=>jump(i)}>{s.date}　{s.title}</button>).reverse()}
       <p className="note">海岸采用现代自然地理数据作定位参考。陆地同色，不表示政权管辖范围。城点、河道与航线均为示意，未复原省界、每日船位或实际占领范围。只知年、月的记录在年末、月末显示，不代表实际发生日。</p>
       </div>
     </aside>
     <footer>
       <button disabled={!index} onClick={()=>jump(index-1)}>上一站</button>
-      <button className="primary" onClick={()=>{if(index===last){jump(institutionStart);play(true)}else{setResume(playing);setPaused(playing);play(!playing)}}}>{index===last?'重播':playing?'暂停':resume?'继续':'播放'}</button>
-      <button disabled={index===last} onClick={()=>jump(index+1)}>{index===institutionStart-1?'下一专题':'下一站'}</button>
+      <button className="primary" onClick={()=>{if(index===last){jump(networkStart);play(true)}else{setResume(playing);setPaused(playing);play(!playing)}}}>{index===last?'重播':playing?'暂停':resume?'继续':'播放'}</button>
+      <button disabled={index===last} onClick={()=>jump(index+1)}>{(index===institutionStart-1 || index===networkStart-1)?'下一专题':'下一站'}</button>
       <div className="coast-days" title="按日拖动，播放按节点前进。只有月份的记录在月末显示。">
         <input type="range" aria-label="推演日期" aria-valuetext={stamp} min="0" max={duration} value={daysBetween(start,day)}
           onChange={e=>jump(0,false,addDays(start,+e.target.value))}/>
-        <div className="years">{events.filter(e=>building?e.date>=buildStart:e.date<=tradeEnd).map(e=><i key={e.id} title={e.date<=day?scenes[events.indexOf(e)].date+' · '+e.title:'后续节点'} style={{left:percent(e.date)}}/>)}
-          <span>{start.slice(0,4)}</span>{(building?[1857,1860,1863,1866,1869]:[1841,1842,1843,1844,1845]).map(year=><span key={year} style={{left:percent(year+'-01-01')}}>{year}</span>)}
+        <div className="years">{events.filter(e=>e.date>=start && e.date<=end).map(e=><i key={e.id} title={e.date<=day?scenes[events.indexOf(e)].date+' · '+e.title:'后续节点'} style={{left:percent(e.date)}}/>)}
+          <span>{start.slice(0,4)}</span>{(scene.link?[1875,1877,1879,1881]:building?[1857,1860,1863,1866,1869]:[1841,1842,1843,1844,1845]).map(year=><span key={year} style={{left:percent(year+'-01-01')}}>{year}</span>)}
         </div>
       </div>
       <label><input type="checkbox" checked={hold} onChange={e=>setHold(e.target.checked)}/> 重大节点停靠</label>

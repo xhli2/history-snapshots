@@ -52,8 +52,15 @@ try{
    const html=coastHtml(index)
    assert.ok(html.includes(scene.title))
    if(scene.date<'1845-11-29')assert.doesNotMatch(html,/上海租地章程|data-template="rights"/)
-   else if(!scene.change)assert.match(html,/data-template="rights"/)
-   if(!scene.change)assert.doesNotMatch(html,/江海关新制|船政学堂|万年清|data-phase=/)
+   else if(!scene.change && !scene.link)assert.match(html,/data-template="rights"/)
+   if(scene.link){
+     assert.match(html,/data-network=/)
+     assert.ok(html.includes('data-network="'+scene.link.state+'"'))
+     assert.doesNotMatch(mapOnly(coastHtml(index,1,{network:false})),/data-network=|data-section=|data-phase=|此前行动/)
+     const count=scene.link.state==='full'?2:['partial','closed'].includes(scene.link.state)?1:0
+     for(const scale of [1,1.4,2,2.8])assert.equal((coastHtml(index,scale).match(/data-section=/g)||[]).length,count)
+     for(const future of scenes.slice(index+1))assert.ok(!html.includes(future.title),future.title)
+   }else if(!scene.change)assert.doesNotMatch(html,/江海关新制|船政学堂|万年清|data-phase=/)
    else {
      assert.doesNotMatch(html,/此前行动|英军进攻方向|data-opening=|data-port=/)
      const schoolVisible=evt.date>='1867-01-31'
@@ -75,7 +82,7 @@ try{
    assert.doesNotMatch(html,/中共中央|津浦铁路|淮海战役|北平/)
    if(scene.date<'1841-01-26')assert.ok(!html.includes('fill="url(#hk)"'))
    if(scene.date<'1842-08-29')assert.ok(!/南京条约|条约五口|通商口岸|data-port=/.test(html))
-   else if(!scene.trade && !scene.change)for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
+   else if(!scene.trade && !scene.change && !scene.link)for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
  }
  assert.ok(!coastHtml(0).includes('data-port='))
  assert.ok(coastHtml(0).includes('朝鲜半岛'))
@@ -110,7 +117,7 @@ try{
  const closed={date:'1870-01-01',change:{...schoolAt('1867-12-31').change,phase:'停办'}}
  assert.equal(institutionsAt([...milestones,closed],closed.date).length,2)
  assert.ok(coastHtml(17).includes('四月十五日'))
- console.log('沿海样板 · 26 站、占领与签约时间锁、五口及倒拖通过')
+ console.log('沿海样板 · 33 站、占领与签约时间锁、五口及倒拖通过')
  const {templates,civicAt,firstStop,smoothPath}=await server.ssrLoadModule('/src/engine/civic.ts')
  const {CivicDetails,CivicGeometry,CivicSite}=await server.ssrLoadModule('/src/components/Civic.tsx')
  const {nanjingTreaty}=await server.ssrLoadModule('/src/data/coast1840.ts')

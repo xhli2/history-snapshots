@@ -104,3 +104,10 @@
 .coast .years i::after{content:'';position:absolute;inset:-3px}
 .coast .years span{pointer-events:none}
 @media(max-width:1050px){.coast header{gap:6px;font-size:12px;padding:0 6px}.coast header b{display:none}.coast .chapter-switch{font-size:11px}}
+
+.chapter-select{background:#203748;color:#b2f3ed;border:1px solid #587386;border-radius:4px;padding:5px;font:inherit}
+.network-signal{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .network-signal{display:block;animation:coast-sail 3.2s linear both}
+ .network-draw{stroke-dasharray:1;animation:coast-trace 1.2s ease-out both}
+}

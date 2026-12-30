@@ -6,6 +6,11 @@ import {createControl} from '../engine/control';
 import type {HistoryDataset,LonLat,Region,HistoricalEvent} from '../types/schema';
 
 const sources={
+  ore:['湖北省文旅厅 · 大冶铁矿与汉阳铁厂','https://wlt.hubei.gov.cn/bmdt/xydt/202008/t20200803_2730162.shtml'],
+  furnace:['黄石市经信局 · 汉阳铁厂用矿','https://jxw.huangshi.gov.cn/xwdt/gzdt/202509/t20250924_1263955.html'],
+  shimonoseki:['外交部 · 马关条约签订','https://www.fmprc.gov.cn/diaoyudao/chn/flfg/gjty/201510/t20151009_8560614.htm'],
+  clauses:['黄埔军校同学会 · 马关条约第四款','https://www.huangpu.org.cn/stzl/wxzl/lswx/201209/t20120912_3072225.html'],
+  bank:['上海市民政局 · 中国通商银行','https://mzj.sh.gov.cn/lnb-wsws/20220606/5cd30b9e03a24457a3ace82866dac733.html'],
   steam:['香港中联办 · 伊敦轮首航','https://www.locpg.gov.cn/jsdt/2024-11/25/c_1212407943.htm'],
   rail:['上海宝山文旅局 · 吴淞铁路','https://xxgk.shbsq.gov.cn/article.html?infoid=887606d3-3dd7-4186-a24e-bc54f4125816'],
   firstRail:['上海红色文化资源信息平台 · 上海至江湾','https://cmp.whlyj.sh.gov.cn/CMP/tpr_view.ac?id=a9b7cb8d6a414d12bef8cc8acd85bc84'],
@@ -39,7 +44,7 @@ const sources={
   court:['故宫博物院 · 道光帝年表','https://www.dpm.org.cn/court/lineage/226239.html']
 };
 export const points={
-  天津:[117.2,39.13],北京:[116.4,39.91],大沽口:[117.72,38.97],定海:[122.1,30.02],镇海:[121.72,29.95],宁波:[121.55,29.87],
+  汉阳:[114.26,30.56],大冶铁矿:[114.91,30.2],马关:[130.94,33.96],天津:[117.2,39.13],北京:[116.4,39.91],大沽口:[117.72,38.97],定海:[122.1,30.02],镇海:[121.72,29.95],宁波:[121.55,29.87],
   广州:[113.26,23.13],虎门:[113.62,22.78],香港岛:[114.18,22.27],厦门:[118.08,24.46],
   福州:[119.3,26.08],吴淞口:[121.5,31.39],上海:[121.49,31.23],镇江:[119.45,32.21],江宁:[118.78,32.06],
   珠江口:[113.76,22.05]
@@ -61,7 +66,7 @@ export const nanjingTreaty:CivicPlan<Site>={
   fields:[
     {title:'通商 · 第二条',body:'广州、厦门、福州、宁波、上海列为通商口岸，准英国派驻领事。点亮表示条约列名，各口另有实际开埠日期。',sites:ports,effect:'ports'},
     {title:'割地 · 第三条',body:'清政府割让香港岛给英国。斜纹只标香港岛所在位置，不包括九龙和新界。',sites:['香港岛'],effect:'focus'},
-    {title:'赔款 · 第四至七条',body:'共计 2,100 万银元，包括鸦片价款 600 万、商欠 300 万和军费 1,200 万，分期支付。'},
+    {title:'赔款 · 第四至七条',body:'共计 2,100 万银元，包括鸦片价款 600 万、商欠 300 万和军费 1,200 万。第七条约定即付 600 万，1843、1844、1845 年分别应付 600 万、500 万、400 万，各年分两期。以上为条约约定，实际付讫情况另考。'},
     {title:'关税 · 第十条',body:'约定另订并公布进出口税则。具体税率未在本条列出。',sites:ports,effect:'focus'}
   ]
 };
@@ -78,6 +83,7 @@ const school={id:'academy',name:'求是堂艺局',facility:'school',location:'�
 export type LinkState={kind:'rail';state:'partial'|'closed'|'full'|'removed'} |
   {kind:'wire';state:'built'|'public'} | {kind:'steam';state:'voyage'};
 type Scene={
+  economy?:'prepare'|'smelt'|'obligation'|'bank';
   link?:LinkState;
   change?:InstitutionChange;
   trade?:'rules'|'open'|'disputed'|'lease';
@@ -104,7 +110,7 @@ export const scenes:Scene[]=[
   {date:'1844-01-01',trade:'open',site:'宁波',title:'宁波开关通商',text:'宁波开关。沿甬江向海望去，镇海位于江口，宁波城在内河一侧。',refs:['ningbo','study','estuary']},
   {date:'1844-07-03',trade:'disputed',site:'福州',title:'福州何时开埠？',text:'福州市政协刊载的地方文史资料把这一天列作开埠日。还可从海关按新税则征税、商人实际通市两方面考察。虚线圈表示日期有异说。',refs:['fuzhou']},
   {date:'1844-10',trade:'disputed',site:'福州',title:'福州按新税则开关',text:'若以海关实际采用新税则为准，有研究把福州开埠定在本月。开关征税与商人实际入市，还可分开考察。',refs:['tariff']},
-  {date:'1845-05',trade:'disputed',site:'福州',title:'福州通市时间考证',text:'公历 1845 年 5 月 20 日（农历道光二十五年四月十五日），清廷仍称福州尚未通市。研究者结合后续奏折推测，实际通市可能在公历 5 月底，确日待考。',refs:['study']},
+  {date:'1845-05',trade:'disputed',site:'福州',title:'福州通市时间考证',text:'公历 1845 年 5 月 20 日（农历道光二十五年四月十五日），清廷仍称福州尚未通市。研究者结合后续奏折推测，实际通市可能在公历 5 月底，确日待考。参见下方研究原文注（22）、（23）。',refs:['study']},
   {date:shanghaiLease.from,trade:'lease',civic:shanghaiLease,site:'上海',title:'《上海租地章程》',text:'清朝地方官与英国驻上海领事巴富尔签订章程。两年前上海已开埠，这次约定的是英国商人在哪里租地。',refs:['shanghai']},
   {date:'1854-06-29',site:'上海',change:{...customs,phase:'筹设'},title:'江海关征税协议',text:'上海道吴健彰与英、美、法三国领事达成协议，由三国人员组成关税管理委员会。这里追踪征税制度的变化，江海关本身早已存在。',refs:['customs']},
   {date:'1854-07',site:'上海',change:{...customs,phase:'开办',location:'上海·苏州河北岸'},title:'新江海关挂牌办公',text:'新江海关在苏州河北岸挂牌办公。外籍人员由此直接参与关税征收管理。',refs:['customs','office']},
@@ -119,7 +125,11 @@ export const scenes:Scene[]=[
   {date:'1876-12-01',site:'上海',link:{kind:'rail',state:'full'},title:'吴淞铁路全线通车',text:'上海至江湾段恢复运行，旅客可经江湾直达吴淞。两段线路在这一天连成一条客运通道。',refs:['rail']},
   {date:'1877-10',site:'上海',link:{kind:'rail',state:'removed'},title:'吴淞铁路赎回与拆除',text:'清政府赎回吴淞铁路，随后下令拆除。此处按赎回月份撤下运营线，具体拆轨完工日未标定。',refs:['buyback','rail']},
   {date:'1881-12-24',site:'天津',link:{kind:'wire',state:'built'},title:'津沪电报线竣工',text:'从天津和上海两端施工的电报线全线竣工。地图用部分分局所在城市帮助定位，线路建成与公众可以发报分开记录。',refs:['wire']},
-  {date:'1881-12-28',site:'上海',link:{kind:'wire',state:'public'},title:'津沪电报开放营业',text:'津沪电报线开放收发公私电报。沿线设有紫竹林、大沽口、清江浦、济宁、镇江、苏州和上海七处分局。光点表示信息传递，不表示实际电报速度。',refs:['wire']}
+  {date:'1881-12-28',site:'上海',link:{kind:'wire',state:'public'},title:'津沪电报开放营业',text:'津沪电报线开放收发公私电报。沿线设有紫竹林、大沽口、清江浦、济宁、镇江、苏州和上海七处分局。光点表示信息传递，不表示实际电报速度。',refs:['wire']},
+  {date:'1890',economy:'prepare',site:'汉阳',title:'汉阳建厂，大冶筹矿',text:'张之洞兴建汉阳铁厂，并在大冶开办铁矿，为铁厂筹备原料。两处同时标出，暂不画运矿线。',refs:['ore']},
+  {date:'1894',economy:'smelt',site:'汉阳',title:'汉阳铁厂开炉炼铁',text:'张之洞奏报开炉炼铁及采用大冶铁矿石的缘由。两地连线表示原料供应关系，无法据此推算运输路线、班次和每日产量。',refs:['furnace','ore']},
+  {date:'1895-04-17',economy:'obligation',site:'马关',title:'《马关条约》的赔款约定',text:'清政府与日本在马关（今下关）签约。第四款规定中国向日本赔偿军费。地图只标签约地点，付款地点与实际到账时间需另查。',refs:['shimonoseki','clauses']},
+  {date:'1897-05-27',economy:'bank',site:'上海',title:'中国通商银行开业',text:'中国通商银行在上海黄浦江畔开业。银行的实收资本、条约规定的赔款和海关征收的税款是三种不同的账目。',refs:['bank']}
 ];
 export const provinceLabels:Record<string,LonLat>={
   直隶:[115.19,38.4],山东:[118.33,36.33],江苏:[119.65,33.98],浙江:[119.45,28.26],福建:[117.64,27.12],广东:[112.8,24.57]
@@ -140,10 +150,11 @@ const regions:Region[]=Object.entries(points).map(([id,lonLat])=>({
 export const events:HistoricalEvent[]=scenes.map(s=>({
   id:'coast-'+s.date,date:s.date.length===4?s.date+'-12-31':s.date.length===7?new Date(Date.UTC(+s.date.slice(0,4),+s.date.slice(5),0)).toISOString().slice(0,10):s.date,
   datePrecision:s.date.length===4?'year':s.date.length===7?'month':'day',title:s.title,summary:s.text,regionIds:[s.site],
-  category:s.trade||s.change||s.link?'policy':s.site==='江宁'?'conference':'campaign',type:s.trade||s.change||s.link?'policy':s.site==='江宁'?'conference':'military_move',
+  category:s.trade||s.change||s.link||s.economy?'policy':s.site==='江宁'?'conference':'campaign',type:s.trade||s.change||s.link||s.economy?'policy':s.site==='江宁'?'conference':'military_move',
   confidence:s.trade==='disputed'?'disputed':'confirmed',sources:s.refs.map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
 }));
 export const milestones=scenes.map((scene,index)=>({...scene,index,date:events[index].date}));
+export const economyStart=scenes.findIndex(s=>s.economy);
 export const networkStart=scenes.findIndex(s=>s.link);
 export const institutionStart=scenes.findIndex(s=>s.change);
 // The evidence visible on this date is reconstructed on seek, including reverse seeks.

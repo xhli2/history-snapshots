@@ -52,8 +52,14 @@ try{
    const html=coastHtml(index)
    assert.ok(html.includes(scene.title))
    if(scene.date<'1845-11-29')assert.doesNotMatch(html,/上海租地章程|data-template="rights"/)
-   else if(!scene.change && !scene.link)assert.match(html,/data-template="rights"/)
-   if(scene.link){
+   else if(!scene.change && !scene.link && !scene.economy)assert.match(html,/data-template="rights"/)
+   if(scene.economy){
+     assert.equal(html.includes('data-supply="ore"'),scene.economy!=='prepare')
+     assert.equal(html.includes('data-schedule="1895"'),scene.economy==='obligation')
+     if(index<scenes.length-1)assert.doesNotMatch(html,/中国通商银行|350 万两/)
+     if(scene.economy==='prepare'||scene.economy==='smelt')assert.doesNotMatch(html,/马关|库平银/)
+     assert.doesNotMatch(mapOnly(coastHtml(index,1,{economy:false})),/大冶|马关|data-supply|英军进攻方向/)
+   }else if(scene.link){
      assert.match(html,/data-network=/)
      assert.ok(html.includes('data-network="'+scene.link.state+'"'))
      assert.doesNotMatch(mapOnly(coastHtml(index,1,{network:false})),/data-network=|data-section=|data-phase=|此前行动/)
@@ -82,7 +88,7 @@ try{
    assert.doesNotMatch(html,/中共中央|津浦铁路|淮海战役|北平/)
    if(scene.date<'1841-01-26')assert.ok(!html.includes('fill="url(#hk)"'))
    if(scene.date<'1842-08-29')assert.ok(!/南京条约|条约五口|通商口岸|data-port=/.test(html))
-   else if(!scene.trade && !scene.change && !scene.link)for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
+   else if(!scene.trade && !scene.change && !scene.link && !scene.economy)for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
  }
  assert.ok(!coastHtml(0).includes('data-port='))
  assert.ok(coastHtml(0).includes('朝鲜半岛'))
@@ -117,7 +123,7 @@ try{
  const closed={date:'1870-01-01',change:{...schoolAt('1867-12-31').change,phase:'停办'}}
  assert.equal(institutionsAt([...milestones,closed],closed.date).length,2)
  assert.ok(coastHtml(17).includes('四月十五日'))
- console.log('沿海样板 · 33 站、占领与签约时间锁、五口及倒拖通过')
+ console.log('沿海样板 · 37 站、占领与签约时间锁、五口及倒拖通过')
  const {templates,civicAt,firstStop,smoothPath}=await server.ssrLoadModule('/src/engine/civic.ts')
  const {CivicDetails,CivicGeometry,CivicSite}=await server.ssrLoadModule('/src/components/Civic.tsx')
  const {nanjingTreaty}=await server.ssrLoadModule('/src/data/coast1840.ts')

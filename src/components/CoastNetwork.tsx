@@ -22,7 +22,7 @@ export function CoastNetwork({link,project,symbol,animate}:{
     return <g data-network={state} transform={`translate(${x} ${y}) scale(${symbol})`}>
       <path d="M0 0L36 43H49" fill="none" stroke="#6a4a29" strokeWidth="1.6"/>
       <g transform="translate(47 26)">
-        <rect width="190" height="80" fill="#112837" stroke="#9fb8c8" rx="6"/>
+        <rect width="190" height={removed?103:80} fill="#112837" stroke="#9fb8c8" rx="6"/>
         <text x="12" y="18" fill="#ccdde2" fontSize="11">吴淞铁路 · 分段示意</text>
         {!removed && stops.slice(1).map((stop,i)=><path key={stop} data-section={stop}
           d={`M${27+68*i} 39h68`} stroke={color} strokeWidth="4" pathLength="1"
@@ -33,7 +33,7 @@ export function CoastNetwork({link,project,symbol,animate}:{
           <circle r="5" fill="#132533" stroke={color} strokeWidth="2"/>
           <text y="24" textAnchor="middle" fill={color} fontSize="13">{name}</text>
         </g>)}
-        {!full && <text x="161" y="44" textAnchor="middle" fill={color} fontSize="12">{labels[state]}</text>}
+        {!full && <text x={removed?95:161} y={removed?91:44} textAnchor="middle" fill={color} fontSize="12">{labels[state]}</text>}
       </g>
     </g>;
   }

@@ -6,6 +6,12 @@
 
 ![1948 年 11 月 16 日全国视角，地图下方为图层开关和时间轴](docs/images/overview.png)
 
+## v1.20 百年历史内容建设规划
+
+[1840–1951 建设方案](docs/CONTENT-PLAN.md) · [按批次查阅 124 个选题](docs/EVENT-CATALOG.md)
+
+先做晚清七批，保留现有六场导览。目录只供规划，当前地图版本仍为 v1.19.0。在项目根目录运行 `npm run plan:history`，打开 `history-local/generated/content-plan.html` 即可按年份、地点、主线、动画表现与进度组合筛选。离线表随时可以重新生成。
+
 ## v1.19.0 史料审核与容量验收
 
 打开[淮海战役 11 月 22 日](https://xhli2.github.io/history-snapshots/?date=1948-11-22&event=huaihai)，在右栏已结束阶段查看具体核对项与原文。退回 11 月 6 日，战果依据重新隐藏。淮海、辽沈先试行 7 项，其余阶段的资料缺口列入[复核清单](docs/HISTORY-REVIEW.md)。

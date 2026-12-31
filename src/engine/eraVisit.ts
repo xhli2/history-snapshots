@@ -4,7 +4,7 @@ export const eras = [
   {id:'1945', years:'1945–1951', title:'历史主线', detail:'逐日推演与六场战役导览', start:'?date=1945-08-01'},
 ] as const;
 export type Era = typeof eras[number]['id'];
-export type Visit = {query:string; layers:object; zoom?:number; camera?:{zoom:number;pan:{x:number;y:number}}};
+export type Visit = {query:string; layers:object; focus?:string; zoom?:number; camera?:{zoom:number;pan:{x:number;y:number}}};
 const key=(era:Era)=>'history-snapshots:visit:'+era;
 
 export function validateVisit(era:Era, value?:Visit):Visit|undefined {
@@ -14,7 +14,7 @@ export function validateVisit(era:Era, value?:Visit):Visit|undefined {
   const camera=value.camera;
   const valid=camera && camera.zoom>=1 && camera.zoom<=10 &&
     [camera.zoom,camera.pan?.x,camera.pan?.y].every(Number.isFinite);
-  return {query:'?'+params, layers:value.layers??{},
+  return {focus:typeof value.focus==='string'?value.focus:undefined,query:'?'+params, layers:value.layers??{},
     zoom:[1,1.4,2,2.8].includes(value.zoom??0)?value.zoom:undefined,camera:valid?camera:undefined};
 }
 

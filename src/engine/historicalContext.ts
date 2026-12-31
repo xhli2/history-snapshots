@@ -26,7 +26,7 @@ export function createHistory(context:Omit<typeof original,"sources"> & {sources
     if(!name && !division) return region;
     return {...region,historicalName:name?.full??region.historicalName,
       historicalShortName:name?.short??region.historicalShortName,
-      historicalProvince:division?.name??region.historicalProvince};
+      historicalProvince:division?.name??(name && name.short!==region.historicalShortName && region.historicalProvince?.includes(region.historicalShortName) ? "更名后的行政隶属待核" : region.historicalProvince)};
   }
 
   // Show predecessors only after the successor has entered the record.

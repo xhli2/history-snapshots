@@ -111,3 +111,7 @@
  .network-signal{display:block;animation:coast-sail 3.2s linear both}
  .network-draw{stroke-dasharray:1;animation:coast-trace 1.2s ease-out both}
 }
+
+.north-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.north-stages span{padding:6px 9px;background:#223846;color:#b7cfdd}
+.north-stages strong{display:block;color:#ffda96;font-size:13px}

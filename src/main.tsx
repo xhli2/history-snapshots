@@ -4,6 +4,11 @@ import ReactDOM from 'react-dom/client';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
 
+try {
+  const arrival=sessionStorage.getItem('place-arrival');
+  sessionStorage.removeItem('place-arrival');
+  if(arrival===location.search)history.replaceState({...history.state,placeReturn:true},'');
+} catch { /* Storage is optional. */ }
 const era=new URLSearchParams(window.location.search).get('era');
 prepareVisit(era==='1840'||era==='1937'?era:'1945');
 const overview=new URLSearchParams(location.search).get('overview');

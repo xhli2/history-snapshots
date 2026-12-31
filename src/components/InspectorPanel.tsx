@@ -1,3 +1,4 @@
+import {PlaceHistory} from './PlaceHistory';
 import { CampaignStrength } from './CampaignStrength';
 import {sheetAt} from '../engine/atlas';
 import { version } from '../../package.json';
@@ -335,6 +336,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   <div className="region-title-row">
                     <div className="region-name">{selectedRegion.region.historicalShortName}</div>
                   </div>
+                  <PlaceHistory key={selectedRegion.region.id+worldState.date} place={selectedRegion.region.id} day={worldState.date}/>
                   <div className="control-summary">
                     <div><i style={{background:control?.kind==='administration'?'#17756e':pointFaction?.color}}/>
                       城点驻控 <b>{control?.kind==='administration'?control.label:sideName(selectedRegion.pointOwner)}</b></div>
@@ -655,6 +657,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 return sheet && <>
                   <h4>历史政区 · {sheet.title}</h4>
                   <p>{sheet.note}</p>
+                  <p>底图依据 · {sheet.reference}。棕色虚线为项目收录的 1947 年部分省界示意，未核定完整界址。省名、界线和城点驻控分别记录。</p>
+                  {sheet.retire.includes('hp_songjiang') && <p>原松江省界已撤下，名称仍可显示。调整日期按公布口径，地方交接时间可能不同。</p>}
                   <div className="source-list">{sheet.sources.map(id=>
                     <a key={id} href={evidence(id)[1]} target="_blank" rel="noreferrer">{evidence(id)[0]} ↗</a>)}</div>
                 </>;

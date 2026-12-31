@@ -1,0 +1,6 @@
+.place-history{margin:9px 0;padding:8px;background:#192b39;border:1px solid #486072;border-radius:5px;color:#dfebf4;font-size:13px}
+.place-history summary{cursor:pointer;color:#ffdb95}
+.place-history button{cursor:pointer;margin:6px 0;background:#283f52;border:1px solid #52758c;color:white;padding:4px 8px}
+.place-history p{line-height:1.6;margin:5px 0}
+.place-history a{display:block;color:#a8e2ff;padding:6px 0;border-top:1px solid #3d5466}
+.place-return{position:fixed;left:50%;transform:translateX(-50%);bottom:126px;z-index:30;background:#132431;color:#ffe097;border:1px solid #ae8f58;padding:7px 12px;cursor:pointer;border-radius:5px}

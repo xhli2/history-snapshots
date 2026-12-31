@@ -16,8 +16,15 @@ export function EraMenu({era,pause,visit}:{era:Era;pause:()=>void;visit:()=>Visi
     return ()=>document.removeEventListener('visibilitychange',hide);
   },[]);
   useEffect(()=>{if(open)dialog.current?.showModal()},[open]);
+  useEffect(()=>{
+    const depart=()=>{pause();remember(era,visit())};
+    window.addEventListener('place-depart',depart);
+    return ()=>window.removeEventListener('place-depart',depart);
+  },[era,pause,visit]);
   const save=()=>{remember(era,visit());dialog.current?.close()};
   return <>
+    {typeof window!=='undefined' && window.history.state?.placeReturn && createPortal(
+      <button className="place-return" onClick={()=>history.back()}>← 返回原视角</button>,document.body)}
     <button className="era-toggle" aria-haspopup="dialog" onClick={()=>{pause();showTimeline(true);setOpen(true)}}>百年通览 ▾</button>
     {open && createPortal(<dialog className="era-menu" aria-labelledby={timeline?'overview-title':'era-title'} ref={dialog} onClose={()=>setOpen(false)}>
       <button onClick={()=>dialog.current?.close()}>返回地图</button>

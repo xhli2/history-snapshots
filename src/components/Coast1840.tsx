@@ -1,3 +1,4 @@
+import {PlaceHistory,initialCity,cityQuery} from './PlaceHistory';
 import {EraMenu} from './EraMenu';
 import {currentVisit,restoreLayers} from '../engine/eraVisit';
 import {CoastNetwork,linkLabel} from './CoastNetwork';
@@ -61,7 +62,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const panel=useRef<HTMLDivElement>(null);
   const [layers,setLayers]=useState(()=>({...restoreLayers(defaults,saved),...initialLayers}));
   const showInstitutions=layers.institutions;
-  const [scale,zoom]=useState(saved?.zoom??initialScale);
+  const [scale,zoom]=useState(saved?.zoom??(initialCity(scenes[index].date)?2:initialScale));
   const dialog=useRef<HTMLDialogElement>(null);
   const [view,setView]=useState<'north'|'help'>();
   const [resume,setResume]=useState(false);
@@ -101,7 +102,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   if(treatyPeriod)activeLayers.unshift('rights');
   if(warPeriod)activeLayers.unshift('war');
   const treatyPorts=field?.effect==='ports';
-  const [selected,select]=useState<Site|null>(null);
+  const [selected,select]=useState<Site|null>(()=>saved?.focus && Object.prototype.hasOwnProperty.call(points,saved.focus)?saved.focus as Site:initialCity(stamp)==='上海'?'上海':null);
   const groupedAt=(site:Site,count:number)=>count>2 || (count>1 && scale<2 && selected!==site);
   const hasGroup=institutions.some(m=>groupedAt(m.site,institutions.filter(r=>r.site===m.site).length));
   const selectedPort=ledger.find(p=>p.site===selected);
@@ -125,11 +126,11 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   }
   useEffect(()=>{
     document.title='历史切片 · '+chapter+' · '+stamp;
-    const sync=()=>window.history.replaceState(window.history.state,'','?era=1840&date='+stamp);
+    const sync=()=>window.history.replaceState(window.history.state,'','?era=1840&date='+stamp+cityQuery(selected,stamp));
     if(day===event.date){sync();return}
     const timer=window.setTimeout(sync,160);
     return ()=>window.clearTimeout(timer);
-  },[stamp,day,event.date,chapter]);
+  },[stamp,day,event.date,chapter,selected]);
   useEffect(()=>{
     if(!playing)return;
     const timer=window.setTimeout(()=>jump(index+1,true),4800);
@@ -145,7 +146,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const fits=(x:number,y:number,w:number,h=10)=>x-w>=left && x+w<=left+2*halfW && y-h>=top && y+h<=top+2*halfH;
   const symbol=1/Math.pow(scale,.78);
   return <main className={'coast'+(paused?' frozen':'')}>
-    <header><EraMenu era="1840" pause={()=>{if(playing){play(false);setPaused(true);setResume(true)}}} visit={()=>({query:'?era=1840&date='+stamp,zoom:scale,layers})}/><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={first} onChange={e=>jump(+e.target.value)}>
+    <header><EraMenu era="1840" pause={()=>{if(playing){play(false);setPaused(true);setResume(true)}}} visit={()=>({query:'?era=1840&date='+stamp+cityQuery(selected,stamp),focus:selected??undefined,zoom:scale,layers})}/><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={first} onChange={e=>jump(+e.target.value)}>
         {chapters.map(row=><option key={row.first} value={row.first}>{row.label}</option>)}
       </select><button className="chapter-switch" onClick={()=>openPanel('north')}>东北回顾</button><button className="chapter-switch" onClick={()=>openPanel('help')}>v{version} · 说明</button><span>公历　·　{stamp}</span></header>
     <dialog className="coast-dialog" ref={dialog} aria-label={view==='north'?'东北东段对照':'数据说明'} onClose={()=>setView(undefined)}>
@@ -351,7 +352,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           <time>{status==='open'?records[0].date:'—'}</time>
         </button>)}
       </section>}
-      {selected && <div className="coast-read" ref={detail}><button onClick={()=>select(null)}>关闭</button><b>{selected}</b>
+      {selected && <div className="coast-read" ref={detail}><button onClick={()=>select(null)}>关闭</button><b>{selected}</b><PlaceHistory key={selected+day} place={selected} day={day}/>
         <p>{building && institutions.some(row=>row.site===selected)?'点选本站已知的机构记录。':selectedPort?selectedPort.status==='listed'?'目前只显示条约列名。':'选择下方记录回看当时的依据。':civic?.fields.some(f=>f.effect==='ports' && f.sites?.includes(selected))?'条约列名口岸。':selected==='香港岛' && occupied?'英军于 1841 年 1 月 26 日占领香港岛。':selected==='北京'?'清廷所在地。':selected==='江宁'?'今南京。':'沿海与长江沿线参考地点。'}</p>
         {scenes.slice(0,index+1).map((s,i)=>s.site===selected && <button className="log-entry" key={i} onClick={()=>jump(i)}>{s.date} · {s.title}</button>)}</div>}
       <h3>本节点依据</h3>

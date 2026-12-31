@@ -9,6 +9,8 @@ export interface Sheet {
   land:GeoJsonFeatureCollection;
   divisions:GeoJsonFeatureCollection;
   retire:string[];
+  // Administrative geometry is independent of label lifetime.
+  lines?:ReadonlyArray<{id:string;from?:string;until?:string}>;
   focus?:{label:string;center:LonLat;zoom:number};
   reference:string;
   note:string;
@@ -37,8 +39,23 @@ export function sheetAt(sheets:Sheet[],date:string){
   return sheets.find(sheet=>inPeriod(date,sheet));
 }
 
+export function geometryDate(sheet:Sheet|undefined,date:string,labelDate:string){
+  let key=labelDate;
+  for(const line of sheet?.lines??[]){
+    if(line.from && line.from<=date && line.from>key)key=line.from;
+    if(line.until && line.until<date && line.until>=key)
+      key=new Date(Date.parse(line.until)+86400000).toISOString().slice(0,10);
+  }
+  return key;
+}
+
 export function divisionsAt(sheet:Sheet,date:string,visible=provinceVisible){
   return sheet.divisions.features.filter(f=>{
+    if(sheet.lines){
+      const id=f.properties?.divisionId;
+      return f.properties?.layer==='province_hist' && sheet.lines.some(row=>row.id===id && inPeriod(date,row)) &&
+        !sheet.retire.includes(String(id));
+    }
     if(f.properties?.layer!=='province_hist')return true;
     const id=String(f.properties.divisionId??'');
     return !!id && visible(id,date) && !sheet.retire.includes(id);

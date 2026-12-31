@@ -1,3 +1,4 @@
+import {PlaceHistory,initialCity,cityQuery} from './PlaceHistory';
 import {EraMenu} from './EraMenu';
 import {currentVisit,restoreLayers} from '../engine/eraVisit';
 import {useEffect,useRef,useState} from 'react';
@@ -5,7 +6,7 @@ import {smoothPath} from '../engine/civic';
 import {version} from '../../package.json';
 import land from '../data/coastLand.geojson?raw';
 import rivers from '../data/migrationRivers.json';
-import {indexAt,places,roadSites,sources,stops,tracks,type Place,type Track} from '../data/migration';
+import {dates,indexAt,places,roadSites,sources,stops,tracks,type Place,type Track} from '../data/migration';
 import {geoJsonGeometryToPath,lineToSvgPath,projectLonLat} from '../engine/geoProjection';
 import type {LonLat} from '../types/schema';
 import './coast1840.css';
@@ -30,8 +31,8 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
   const [index,setIndex]=useState(()=>initial??indexAt(new URLSearchParams(window.location.search).get('date')??''));
   const [playing,play]=useState(false);
   const [paused,pause]=useState(false);
-  const [scale,zoom]=useState(saved?.zoom??initialZoom);
-  const [city,select]=useState<Place|null>(null);
+  const [scale,zoom]=useState(saved?.zoom??(initialCity(stops[index].date)?2:initialZoom));
+  const [city,select]=useState<Place|null>(()=>saved?.focus && Object.prototype.hasOwnProperty.call(places,saved.focus)?saved.focus as Place:initialCity(stops[index].date));
   const [enabled,toggle]=useState(()=>restoreLayers({factory:true,school:true,road:true},saved));
   const panel=useRef<HTMLDivElement>(null);
   const current=stops[index];
@@ -52,8 +53,8 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
   }
   useEffect(()=>{
     document.title='历史切片 · '+current.title+' · '+current.date;
-    window.history.replaceState(window.history.state,'','?era=1937&date='+current.date);
-  },[current]);
+    window.history.replaceState(window.history.state,'','?era=1937&date='+current.date+cityQuery(city,current.date));
+  },[current,city]);
   useEffect(()=>{
     if(!playing)return;
     const timer=setTimeout(()=>jump(index+1,true),4800);
@@ -64,7 +65,7 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
     panel.current?.scrollTo(0,0);
   }
   return <main className={'coast migration'+(paused?' frozen':'')}>
-    <header><EraMenu era="1937" pause={()=>{if(playing){pause(true);play(false)}}} visit={()=>({query:'?era=1937&date='+current.date,zoom:scale,layers:enabled})}/>
+    <header><EraMenu era="1937" pause={()=>{if(playing){pause(true);play(false)}}} visit={()=>({query:'?era=1937&date='+current.date+cityQuery(city,current.date),focus:city??undefined,zoom:scale,layers:enabled})}/>
       <b>历史切片　/　战时迁移与国际通道</b><small>v{version}</small><span>{current.date}</span></header>
     <section className="sea">
       <div className="coast-tools">
@@ -128,7 +129,7 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
     <aside>
       <div className="coast-title"><small>第 {index+1} 站 / {stops.length}　·　{tracks[current.track]}</small><h1>{current.title}</h1></div>
       <div className="coast-scroll" ref={panel}>
-        {city && <div className="coast-read"><button onClick={()=>select(null)}>关闭</button><b>{city} · 已发生</b>
+        {city && <div className="coast-read"><button onClick={()=>select(null)}>关闭</button><b>{city} · 已发生</b><PlaceHistory key={city+index} place={city} day={dates[index]}/>
           {keys.map(k=>{
             const rows=past.filter(s=>(s.at===city || (k==='road' && roadSites.includes(city))) && s.track===k);
             if(!rows.length)return null;

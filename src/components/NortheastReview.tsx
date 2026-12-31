@@ -17,19 +17,31 @@ export const slices=[
     source:'中国边疆地理 · 勘界约记（PDF）',url:study.replace('page=103','page=104')}
 ];
 export function NortheastReview({day}:{day:string}){
-  const [index,setIndex]=useState(()=>Math.max(0,slices.filter(s=>s.date<=day).length-1));
+  const latest=Math.max(0,slices.filter(s=>s.date<=day).length-1);
+  const [review,setReview]=useState(false);
+  const [chosen,setIndex]=useState(latest);
+  const index=review?chosen:Math.min(chosen,latest);
+  const visible=review?slices:slices.slice(0,latest+1);
   const step=slices[index];
   return <>
     <h2>东北东段 · 条约与勘界</h2>
-    <nav>{slices.map((s,i)=><button key={s.date} aria-pressed={index===i} onClick={()=>setIndex(i)}>{s.date}</button>)}</nav>
+    <nav><button onClick={()=>{setReview(!review);setIndex(review?latest:slices.length-1)}}>{review?'返回历史进程':'完整回顾'}</button>
+    {visible.map((s,i)=><button key={s.date} aria-pressed={index===i} onClick={()=>setIndex(i)}>{s.date}</button>)}</nav>
+    <p>{review?'完整回顾':'截至 '+day} · 当前节点 {step.date}</p>
+    {index>0 && <div className="north-stages">
+      <span>签署<strong>{slices[index===1?1:2].date}</strong></span>
+      <span>效力<strong>{index===1?'当时未获批准':'前约获承认'}</strong></span>
+      <span>勘界<strong>{index===3?'已有勘界约记':'暂无已核记录'}</strong></span>
+      <span>实际交接<strong>逐地日期待核</strong></span>
+    </div>}
     <svg viewBox="0 0 750 595" className="north-map" role="img" aria-label={'黑龙江北岸'+step.north+'，乌苏里江以东'+step.east}>
       <rect width="750" height="595" fill="#23465a"/>
       <defs><clipPath id="northExtent"><rect width="750" height="595"/></clipPath></defs>
       <g clipPath="url(#northExtent)">
       <path d={geography.land} fill="#ded1b7"/>
       <g fill="none" stroke="#337796" strokeWidth="3" strokeLinejoin="round">
-        <path d={geography.amur}/><path d={geography.ussuri}/><path d={geography.songhua}/>
-        <path d={geography.tumen} stroke={index===3?'#a13422':'#337796'} strokeWidth={index===3?5:3}/>
+        <path d={geography.amur} strokeWidth={index===1?5:3}/><path d={geography.ussuri} strokeWidth={index===2?5:3}/><path d={geography.songhua}/>
+        <path d={geography.tumen} stroke="#337796" strokeWidth={index===3?5:3}/>
       </g>
       <g fontSize="20" fill="#20445d" textAnchor="middle" style={{paintOrder:'stroke',stroke:'#f5ecd8',strokeWidth:3}}>
         <text x="180" y="143">黑龙江</text><text x="305" y="323">松花江</text>
@@ -47,6 +59,6 @@ export function NortheastReview({day}:{day:string}){
     </svg>
     <div aria-live="polite"><h3>{step.title}</h3><p>{step.text}</p></div>
     <a href={step.url} target="_blank" rel="noreferrer">{step.source} ↗</a>
-    <p>独立回顾，关闭后保留原日期与镜头。蓝线为现代河道参考，虚线仅作引线。未复原界址、驻防或逐地交接日期。</p>
+    <p>关闭后保留原日期与镜头。加粗蓝线提示所读河流，现代水系仅供定位，虚线仅作引线。此处尚无可绘制的界线资料。未复原界址、驻防或逐地交接日期。</p>
   </>;
 }

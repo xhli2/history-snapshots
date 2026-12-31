@@ -10,7 +10,7 @@ import type { Destination } from '../engine/navigation';
 import { hotspotLabels, campaignBattles, anchoredPan, labelSpace, cityLabelMetrics, zoomPresets, assaultGlyph, mapPeriod, mapDetail, blockingSymbols, guideFrame, routeDirections, marchCues, movementStyles, focusUnitName } from '../engine/mapLayout';
 import {RailSegments} from './RailSegments';
 import {campaignGeography} from '../engine/campaignGeography';
-import {fitLand, sheetAt, divisionsAt} from '../engine/atlas';
+import {fitLand, sheetAt, divisionsAt, geometryDate} from '../engine/atlas';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CommandSymbol,
@@ -418,7 +418,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     return { outlines, provinces, hints, clipPaths };
   }, [land]);
 
-  const divisionDate=history.divisionDate(worldState.date);
+  const divisionDate=geometryDate(sheet,worldState.date,history.divisionDate(worldState.date));
   const innerHistoricalGeo = useMemo(() => {
     const dividers: { key: string; d: string; name: string; isHist: boolean }[] = [];
     const hints: { key: string; d: string }[] = [];

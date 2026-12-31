@@ -52,6 +52,34 @@ try{
     throw Error(expression+' '+await js("JSON.stringify([location.search,document.querySelector('.scrubber-input')?.outerHTML,document.querySelector('.map-svg')?.classList,document.querySelector('dialog[open]')?.innerText])"))
   }
   const base=server.resolvedUrls.local[0]
+  const go=async query=>{
+    await call('Page.navigate',{url:base+query})
+    await ready("!!document.querySelector('.version-help')")
+  }
+  const click=selector=>js("document.querySelector("+JSON.stringify(selector)+").click()")
+  await go('?era=1840&date=1842-07')
+  await ready("!!document.querySelector('footer .primary')")
+  await click('footer .primary')
+  await ready("!!document.querySelector('.hs-paper')")
+  assert.ok(await js("location.search.includes('date=1842-08-29')"))
+  await click('.hs-paper button:nth-child(2)')
+  await ready("document.querySelector('.hs-paper button:nth-child(2)').getAttribute('aria-pressed')==='true'")
+  await click('.hs-title button')
+  await ready("!!document.querySelector('.hs-window>button')")
+  await click('.hs-window>button')
+  await click('.hs-actions button:last-child')
+  await ready("!document.querySelector('.hs-window')")
+  await go('?date=1949-09-30')
+  await ready("!!document.querySelector('.timeline-controls button')")
+  await click('.timeline-controls button')
+  await ready("!!document.querySelector('.hs-hoist')")
+  assert.equal(await js('location.search'),'?date=1949-10-01')
+  await click('.hs-actions button:last-child')
+  await ready("!document.querySelector('.hs-window') && document.querySelector('.scrubber-input').getAttribute('aria-valuetext')>'1949-10-01'")
+  await go('?date=1949-10-01')
+  await ready("!!document.querySelector('.hs-window>button')")
+  assert.equal(await js("!!document.querySelector('.hs-frame')"),false)
+  console.log('条约与升旗特写 · 自动停靠、切条款、收起、重开、继续与直达通过')
   const input="document.querySelector('.scrubber-input')"
   for(const date of ['1948-11-06','1948-11-22','1948-11-06']){
     await call('Page.navigate',{url:base+'?event=evt_1948_huaihai_stub&date='+date})

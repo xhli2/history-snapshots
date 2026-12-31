@@ -115,3 +115,9 @@
 .north-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
 .north-stages span{padding:6px 9px;background:#223846;color:#b7cfdd}
 .north-stages strong{display:block;color:#ffda96;font-size:13px}
+
+.coast .silk-chart button{display:grid;width:100%;grid-template-columns:32px 1fr 52px;align-items:center;gap:8px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;margin:4px 0;padding:5px 8px}
+.silk-chart button[aria-pressed=true]{border-color:#edc077}
+.silk-chart button span{background:#14212b}
+.silk-chart button i{display:block;height:6px;background:#86d7ed}
+.silk-chart button+button i{background:#f1ac76}

@@ -1,3 +1,4 @@
+import {Spotlight,useSpotlight,ceremonyDay} from './components/Spotlight';
 import {EraMenu} from './components/EraMenu';
 import {currentVisit,restoreLayers} from './engine/eraVisit';
 import { Compare,type CompareMode } from './components/Compare';
@@ -76,6 +77,8 @@ export const App: React.FC = () => {
   const [follow, setFollow] = useState(true);
   const guideIndex = guided ? stopIndex(currentDate, stops) : 0;
   const holdUntil = useRef(0);
+  const spot=useSpotlight(currentDate);
+  const [holdCeremony,setHoldCeremony]=useState(true);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [speed, setSpeed] = useState<number>(2);
   const [smartPacing, setSmartPacing] = useState<boolean>(true);
@@ -237,6 +240,12 @@ export const App: React.FC = () => {
           frac = next === capped ? frac - 1 : 0;
           if (guided && stops.some((stop) => stop.date === next)) frac = 0;
           crossed = true;
+          if (!guided && next===ceremonyDay && holdCeremony) {
+            setIsPlaying(false);
+            if(spot.automatic)spot.show(next);
+            frac=0;
+            break;
+          }
           if (guided && next === stops[stops.length - 1].date) {
             setIsPlaying(false);
             frac = 0;
@@ -268,7 +277,7 @@ export const App: React.FC = () => {
       window.cancelAnimationFrame(raf);
       document.removeEventListener('visibilitychange', pauseHidden);
     };
-  }, [isPlaying, speed, smartPacing, KEY_CAMPAIGN_IDS, guided, guideIndex, stops,focusedCampaignId]);
+  }, [holdCeremony,spot.automatic,isPlaying, speed, smartPacing, KEY_CAMPAIGN_IDS, guided, guideIndex, stops,focusedCampaignId]);
 
   const handlePlaceNameModeChange = (mode: PlaceNameMode) => {
     setPlaceNameMode(mode);
@@ -473,6 +482,7 @@ export const App: React.FC = () => {
     setIsPlaying(true);
   }
   function togglePlay() {
+    spot.close();
     if (guided && guideIndex===stops.length-1) startGuide(activeGuide.eventId);
     else setIsPlaying(p=>!p);
   }
@@ -481,7 +491,7 @@ export const App: React.FC = () => {
     <div className="app-shell" data-comparing={comparison ? compareMode : undefined}>
       {comparison && pair && <Compare event={comparison} mode={compareMode} before={pair.before} after={pair.after} choose={chooseMode} exit={previous}/>}
       <Header
-        eras={<EraMenu era="1945" pause={()=>setIsPlaying(false)} visit={()=>({
+        eras={<EraMenu spotlight={spot} hold={{enabled:holdCeremony,change:setHoldCeremony}} era="1945" pause={()=>setIsPlaying(false)} visit={()=>({
           query:new URL(address).search,layers,camera:comparison?undefined:camera.current
         })}/>}
         tools={<Explore current={current} navigate={navigate} pause={()=>setIsPlaying(false)} />}
@@ -503,6 +513,8 @@ export const App: React.FC = () => {
       <div className="landscape-note">建议横屏查看地图，可收起右栏扩大视野。</div>
       {!guided && !isPlaying && !focusedCampaignId && <FirstVisit start={()=>startGuide('evt_1948_huaihai_stub')} />}
       <main className="app-main">
+        {!comparison && !guided && !isPlaying && currentDate===ceremonyDay &&
+          <Spotlight state={spot} day={currentDate} resume={togglePlay}/>}
         <PreviewMap ref={preview} compareBase={compareMode==='changes'?pair?.before.regions:undefined} pulse={!pair && pulse?.date===currentDate ? pulse.point : undefined} camera={camera} restoredCamera={restoredCamera}
           guide={!pair && guided ? {date:currentDate,index:guideIndex, playing:isPlaying, follow, title:activeGuide.title, stops, onFollow:setFollow, onPlay:togglePlay,
             onExit:handleExitCampaign, onStep:i=>{setIsPlaying(false); resetDayFraction(); setFollow(true); setCurrentDate(stops[i].date);}
@@ -571,7 +583,7 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      <TimelineBar onPause={()=>setIsPlaying(false)} onPreview={date=>preview.current?.(date)}
+      <TimelineBar onPause={()=>{spot.close();setIsPlaying(false)}} onPreview={date=>preview.current?.(date)}
         startDate={TIMELINE_START}
         endDate={TIMELINE_END}
         currentDate={currentDate}

@@ -231,7 +231,7 @@
 1949-09-23 | [银川（宁夏）解放](https://cpc.people.com.cn/GB/64162/64164/4416007.html) | confirmed | 1 | 0 | 1949-09-23 银川 cpc / cpc
 1949-09-25 至 1949-09-26 | [新疆和平解放](https://yjt.hunan.gov.cn/yjt/tszt/xczl/aqscdtjb/202109/t20210929_22459092.html) | confirmed | 2 | 0 | 1949-09-26 迪化 cpc / cpc
 1949-09-29 | [《中国人民政治协商会议共同纲领》通过](http://www.cppcc.gov.cn/2011/12/16/ARTI1513309181327976.shtml) | confirmed | 2 | 0 | —
-1949-10-01 至 1949-10-05 | [中华人民共和国成立（开国大典）](https://www.shac.net.cn/mgcq/) | confirmed | 3 | 0 | —
+1949-10-01 至 1949-10-05 | [中华人民共和国成立（开国大典）](https://www.szdag.gov.cn/gzdt/gzdt/content/post_1115179.html) | confirmed | 3 | 0 | —
 1949-10-14 | [广州解放](https://cpc.people.com.cn/GB/64162/64164/4416007.html) | confirmed | 1 | 1 | 1949-10-14 广州 cpc / cpc
 1949-10-20 | [解放军进驻迪化](https://www.xjpcsc.gov.cn/article/6d42f44529d3407db8a5a63fdef1bad9) | confirmed | 1 | 0 | —
 1949-10-24 至 1949-10-27 | [金门战役（古宁头战役）](https://photo.81.cn/tsjs/2019-05/15/content_9503000.htm) | confirmed | 4 | 2 | —

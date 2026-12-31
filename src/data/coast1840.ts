@@ -6,6 +6,11 @@ import {createControl} from '../engine/control';
 import type {HistoryDataset,LonLat,Region,HistoricalEvent} from '../types/schema';
 
 const sources={
+  silk:['上海社科院 · 冯志阳《由丝茶贸易看近代上海》','https://www.sass.org.cn/2025/0408/c1201a577322/page.htm'],
+  extension:['上海青浦区委党史研究室 · 青浦教案与租界扩展','https://www.shqp.gov.cn/qszb/hsyj/20241213/1221814.html'],
+  canton:['国立公共资讯图书馆 · 广州入城交涉背景','https://edata.nlpi.edu.tw/CNH/event/event.aspx?ID=0000795'],
+  press:['上海通志 · 新闻出版（PDF）','https://www.shanghai.gov.cn/shanghai/newshanghai/%E4%B8%8A%E6%B5%B7%E9%80%9A%E5%BF%97.pdf#page=435'],
+  almanac:['文汇报 · 上海早期报刊与年鉴','https://www.chinawriter.com.cn/n1/2019/1108/c419387-31443860.html'],
   ore:['湖北省文旅厅 · 大冶铁矿与汉阳铁厂','https://wlt.hubei.gov.cn/bmdt/xydt/202008/t20200803_2730162.shtml'],
   furnace:['黄石市经信局 · 汉阳铁厂用矿','https://jxw.huangshi.gov.cn/xwdt/gzdt/202509/t20250924_1263955.html'],
   shimonoseki:['外交部 · 马关条约签订','https://www.fmprc.gov.cn/diaoyudao/chn/flfg/gjty/201510/t20151009_8560614.htm'],
@@ -86,7 +91,8 @@ type Scene={
   economy?:'prepare'|'smelt'|'obligation'|'bank';
   link?:LinkState;
   change?:InstitutionChange;
-  trade?:'rules'|'open'|'disputed'|'lease';
+  supplement?:string;
+  trade?:'silk'|'access'|'press'|'rules'|'open'|'disputed'|'lease';
   civic?:CivicPlan<Site>;
   date:string; title:string; site:Site; text:string; refs:(keyof typeof sources)[];
   route?:LonLat[]; defense?:boolean; stop?:boolean;
@@ -112,6 +118,11 @@ export const scenes:Scene[]=[
   {date:'1844-10',trade:'disputed',site:'福州',title:'福州按新税则开关',text:'若以海关实际采用新税则为准，有研究把福州开埠定在本月。开关征税与商人实际入市，还可分开考察。',refs:['tariff']},
   {date:'1845-05',trade:'disputed',site:'福州',title:'福州通市时间考证',text:'公历 1845 年 5 月 20 日（农历道光二十五年四月十五日），清廷仍称福州尚未通市。研究者结合后续奏折推测，实际通市可能在公历 5 月底，确日待考。参见下方研究原文注（22）、（23）。',refs:['study']},
   {date:shanghaiLease.from,trade:'lease',civic:shanghaiLease,site:'上海',title:'《上海租地章程》',text:'清朝地方官与英国驻上海领事巴富尔签订章程。两年前上海已开埠，这次约定的是英国商人在哪里租地。',refs:['shanghai']},
+  {date:'1846',supplement:'19A',trade:'silk',site:'上海',title:'蚕丝出口重心转向上海',text:'对照连续两个贸易年度。上海更接近江浙蚕丝产区，出口商可以减少南运路程。点下方两座城市，在地图上对照位置。',refs:['silk']},
+  {date:'1847',supplement:'19B',trade:'silk',site:'广州',title:'从广州看两口蚕丝出口',text:'广州仍是通商口岸，两口的蚕丝出口量却已拉开距离。这组记录只比较蚕丝，不能由此推断茶叶或全部贸易的份额。',refs:['silk']},
+  {date:'1848-11-27',supplement:'19C',trade:'lease',site:'上海',title:'上海英租界西扩',text:'据青浦区地方党史资料，英国领事阿礼国与上海道麟桂订立协定，英租界向西扩至泥城浜。对照此前租地章程，这次变动涉及范围。只标上海城点，未复原具体界线。',refs:['extension','shanghai']},
+  {date:'1849-04',supplement:'19D',trade:'access',site:'广州',title:'通商之后，能否进入广州城？',text:'英国方面要求进入广州城，地方官员和民众抵制，官军、练勇集结。英国方面暂时搁置入城要求。此前广州已经按新例通商，口岸贸易与入城交涉须分开看。',refs:['canton']},
+  {date:'1850',supplement:'19E',trade:'press',site:'上海',title:'上海创办《北华捷报》',text:'英文报纸《北华捷报》在上海创刊。观察口岸变化，除了关册和贸易统计，还可以从报刊追踪商船与市场消息。这里只标出版城市，不推定发行范围。',refs:['press','almanac']},
   {date:'1854-06-29',site:'上海',change:{...customs,phase:'筹设'},title:'江海关征税协议',text:'上海道吴健彰与英、美、法三国领事达成协议，由三国人员组成关税管理委员会。这里追踪征税制度的变化，江海关本身早已存在。',refs:['customs']},
   {date:'1854-07',site:'上海',change:{...customs,phase:'开办',location:'上海·苏州河北岸'},title:'新江海关挂牌办公',text:'新江海关在苏州河北岸挂牌办公。外籍人员由此直接参与关税征收管理。',refs:['customs','office']},
   {date:'1866-07-14',site:'福州',change:{...yard,phase:'筹设',location:'福州'},title:'清廷批准试造轮船',text:'左宗棠提出引进机器和技术试造轮船，清廷批复。筹办需要选址、筹款和聘人，厂房尚待建设。',refs:['yard']},
@@ -154,6 +165,13 @@ export const events:HistoricalEvent[]=scenes.map(s=>({
   confidence:s.trade==='disputed'?'disputed':'confirmed',sources:s.refs.map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
 }));
 export const milestones=scenes.map((scene,index)=>({...scene,index,date:events[index].date}));
+// Keep all previously published station numbers stable.
+export const stationLabels=scenes.map((s,i)=>s.supplement??String(scenes.slice(0,i+1).filter(row=>!row.supplement).length));
+export const silkYears=[
+  {end:1845,上海:6433,广州:6787},
+  {end:1846,上海:15192,广州:3554},
+  {end:1847,上海:21176,广州:1200}
+];
 export const economyStart=scenes.findIndex(s=>s.economy);
 export const networkStart=scenes.findIndex(s=>s.link);
 export const institutionStart=scenes.findIndex(s=>s.change);
@@ -171,7 +189,7 @@ const dataset:HistoryDataset={references:{history,control,sheets,provinces:Objec
 export const coast=createEra({...coverage,dataset,sheets,loaders:{}});
 
 export const chapters=[
-  {first:0,label:'1840–45 沿海与通商',years:[1841,1842,1843,1844,1845]},
+  {first:0,label:'1840–50 沿海与通商',years:[1842,1844,1846,1848]},
   {first:institutionStart,label:'1854–69 海关与船政',years:[1857,1860,1863,1866,1869]},
   {first:networkStart,label:'1873–81 交通与通信',years:[1875,1877,1879,1881]},
   {first:economyStart,label:'1890–97 产业与金融',years:[1892,1894,1896]}

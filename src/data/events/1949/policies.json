@@ -59,15 +59,15 @@
     "type": "policy",
     "category": "policy",
     "title": "中华人民共和国成立（开国大典）",
-    "summary": "中华人民共和国中央人民政府成立典礼在北京举行，标志着新中国成立。此条作为解放战争全国胜利后的政权建立衔接节点收录。",
+    "summary": "1949年10月1日，中华人民共和国中央人民政府成立典礼在北京天安门广场举行，五星红旗升起。",
     "factionId": "cpc",
     "confidence": "confirmed",
-    "confidenceNote": "事件日期与概述依据所列史料；本记录不替代战史级作战序列核验。",
+    "confidenceNote": "升旗依据见深圳市档案馆。特写为仪式示意，未按实景比例复原。",
     "sources": [
       {
-        "title": "中国第二历史档案馆：三大战役与渡江战役资料",
-        "type": "archive",
-        "url": "https://www.shac.net.cn/mgcq/"
+        "title": "深圳市档案馆 · 五星红旗的诞生",
+        "type": "reference",
+        "url": "https://www.szdag.gov.cn/gzdt/gzdt/content/post_1115179.html"
       },
       {
         "title": "中国共产党大事记·1949年",

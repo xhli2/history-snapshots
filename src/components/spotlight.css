@@ -1,0 +1,29 @@
+.hs-window{position:absolute;bottom:114px;right:14px;z-index:8;color:#f4e2bb;font:12px/1.4 system-ui;max-width:calc(100% - 28px)}
+.hs-window.hs-coast{bottom:30px}
+.hs-coast .hs-art{height:96px}
+.hs-coast .hs-paper{padding:3px 8px}
+.hs-window.hs-left{right:auto;left:14px}
+.hs-window .hs-frame{width:280px;max-width:100%;border:1px solid #af8a50;background:#182733;border-radius:6px;overflow:hidden;box-shadow:0 6px 20px #0e182943}
+.hs-window .hs-title,.hs-window .hs-actions{display:flex;gap:5px;align-items:center;justify-content:space-between;padding:5px 8px}
+.hs-title b{letter-spacing:1px;color:#ffda90;font-size:13px}
+.hs-actions span{flex:auto;font-size:11px;color:#c6d4de}
+.hs-window button,.coast .hs-window button{font:12px/1.4 system-ui;color:#ffe3a8;background:#1a2c39;border:1px solid #997d52;padding:3px 7px;border-radius:4px;cursor:pointer}
+.hs-window button:hover{border-color:#ffd18a;background:#34495a}
+.hs-art{height:107px;background:#e7d4ac}
+.hs-art svg{display:block;width:100%;height:100%}
+.hs-paper{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px;background:linear-gradient(105deg,#d8bd8b,#f4e5bf 45%,#ddc598)}
+.coast .hs-window .hs-paper button{display:flex;flex-direction:column;background:#f9ecc755;color:#422f1b;align-items:center;border:1px solid #af9365;padding:4px;font-weight:700}
+.coast .hs-window .hs-paper button[aria-pressed=true]{background:#7a382c;color:#ffefca;border-color:#58251b}
+.hs-paper small{font-size:10px;font-weight:400}
+@media(prefers-reduced-motion:no-preference){
+ .hs-hoist{animation:hs-raise 2.6s ease-in-out both}
+ .hs-cloth{animation:hs-wave 1.2s ease-in-out 3}
+ .hs-paper button{animation:hs-ink .85s ease-out both}
+}
+@keyframes hs-raise{from{transform:translateY(60px)}to{transform:translateY(0)}}
+@keyframes hs-wave{50%{d:path("M0 0 Q8 1 15 0 T30 0 L30 20 Q22 19 15 20 T0 20Z")}}
+@keyframes hs-ink{0%{opacity:.65;transform:translateY(3px)}50%{box-shadow:inset 0 0 0 2px #aa732e}100%{opacity:1;transform:none}}
+@media(max-width:900px){.hs-window:not(.hs-coast){bottom:148px}}
+
+.coast .hs-window .hs-paper small{color:inherit}
+.hs-window a{color:#a8dfff}

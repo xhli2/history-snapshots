@@ -5,7 +5,7 @@ import {createPortal} from 'react-dom';
 import {eras,remember,savedVisit,type Era,type Visit} from '../engine/eraVisit';
 import './eraMenu.css';
 
-export function EraMenu({era,pause,visit}:{era:Era;pause:()=>void;visit:()=>Visit}){
+export function EraMenu({era,pause,visit,spotlight,hold}:{spotlight?:import('./Spotlight').SpotlightState;hold?:{enabled:boolean;change:(on:boolean)=>void};era:Era;pause:()=>void;visit:()=>Visit}){
   const help=useRef<HTMLDialogElement>(null);
   const dialog=useRef<HTMLDialogElement>(null);
   const [timeline,showTimeline]=useState(true);
@@ -33,8 +33,10 @@ export function EraMenu({era,pause,visit}:{era:Era;pause:()=>void;visit:()=>Visi
       <button onClick={()=>help.current?.close()}>关闭 ×</button>
       <h2>历史切片 · v{version}</h2>
       <p>1840–1897 清代四章、1937–1942 战时迁移与国际通道、1945–1951 历史主线。通过「百年通览」切换，灰色空档不推算历史状态。</p>
+      {hold && <p><label><input type="checkbox" checked={hold.enabled} onChange={e=>hold.change(e.target.checked)}/> 重大节点停靠 · 仅选定节点</label></p>}
+      {spotlight && <p><label><input type="checkbox" checked={spotlight.automatic} onChange={e=>spotlight.change(e.target.checked)}/> 自动弹出历史特写</label>　仅在播放停靠时弹出，手动跳转可点地图角标。</p>}
       {era==='1840'?<>
-        <p>清代专题选取 1840–1845 年沿海与通商、1854–1869 年海关与船政、1873–1881 年交通通信、1890–1897 年产业金融节点，空档期未连续收录。主线覆盖 1945-08-01 至 1951-11-01。</p>
+        <p>清代专题选取 1840–1850 年沿海通商与地方社会、1854–1869 年海关与船政、1873–1881 年交通通信、1890–1897 年产业金融节点，空档期未连续收录。主线覆盖 1945-08-01 至 1951-11-01。</p>
         <p>地图上方显示本阶段适用的图层。关闭图层保留右栏史料，切站后沿用选择。点选城市可回看截至当日的记录。</p>
         <p>时间轴用公历，年份等比例排列。黄点是节点，悬停可查看已解锁的标题。月、年级记录按期末显示。播放按站推进，可选择在重大节点停靠。</p>
         <p>香港岛用金色斜纹，租地用房屋图标。虚线圈表示开埠日期有异说。机构图标表示最近记录。</p>

@@ -1,10 +1,11 @@
+import {Spotlight,useSpotlight} from './Spotlight';
 import {PlaceHistory,initialCity,cityQuery} from './PlaceHistory';
 import {EraMenu} from './EraMenu';
 import {currentVisit,restoreLayers} from '../engine/eraVisit';
 import {CoastNetwork,linkLabel} from './CoastNetwork';
 import {NortheastReview} from './NortheastReview';
 import {useEffect,useState,useRef} from 'react';
-import {coast,events,chapters,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
+import {silkYears,stationLabels,coast,events,chapters,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
 import {geoJsonGeometryToPath,projectLonLat} from '../engine/geoProjection';
 import type {LonLat} from '../types/schema';
 import {institutionsAt,civicAt,firstStop,smoothPath} from '../engine/civic';
@@ -57,6 +58,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     const date=new URLSearchParams(query).get('date')??'';
     return coast.covers(date) && chapters.some(row=>row.start<=date && date<=row.end)?date:events[startIndex(query)].date;
   });
+  const spot=useSpotlight(day);
   const index=events.filter(e=>e.date<=day).length-1;
   const panel=useRef<HTMLDivElement>(null);
   const [layers,setLayers]=useState(()=>({...restoreLayers(defaults,saved),...initialLayers}));
@@ -87,7 +89,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const duration=daysBetween(start,end);
   const transport=scene.link && layers.network?scene.link:undefined;
   const percent=(date:string)=>100*daysBetween(start,date)/duration+'%';
-  const chapter=scene.economy?'产业与金融':scene.link?'交通与通信':building?'海关与船政':scene.trade?'五口通商':'第一次鸦片战争';
+  const chapter=scene.economy?'产业与金融':scene.link?'交通与通信':building?'海关与船政':scene.supplement?'通商与地方社会':scene.trade?'五口通商':'第一次鸦片战争';
   const ledger=scene.trade?portStatus(day):[];
   const occupied=day>=occupationDate;
   const warPeriod=!scene.economy && !scene.link && !building && !scene.trade;
@@ -120,6 +122,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     setDay(date);
     const atBoundary=chapters.some(row=>row.first===i+1);
     const stop=automatic && !atBoundary && i<last && !!firstStop(stops,day,date,hold);
+    spot.show(stop && spot.automatic && scenes[i].civic?.kind==='treaty'?date:'');
     setResume(stop);
     play(automatic && i<last && !stop && !atBoundary);
   }
@@ -134,7 +137,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     if(!playing)return;
     const timer=window.setTimeout(()=>jump(index+1,true),4800);
     return ()=>window.clearTimeout(timer);
-  },[playing,hold,index]);
+  },[playing,hold,index,spot.automatic]);
   const chapterEnd=chapters.some(row=>row.first===index+1);
   const govt=references.history.governmentsAt(day)[0];
   const center=projectLonLat(points[focus],frame);
@@ -145,7 +148,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const fits=(x:number,y:number,w:number,h=10)=>x-w>=left && x+w<=left+2*halfW && y-h>=top && y+h<=top+2*halfH;
   const symbol=1/Math.pow(scale,.78);
   return <main className={'coast'+(paused?' frozen':'')}>
-    <header><EraMenu era="1840" pause={()=>{if(playing){play(false);setPaused(true);setResume(true)}}} visit={()=>({query:'?era=1840&date='+stamp+cityQuery(selected,stamp),focus:selected??undefined,zoom:scale,layers})}/><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={first} onChange={e=>jump(+e.target.value)}>
+    <header><EraMenu spotlight={spot} era="1840" pause={()=>{if(playing){play(false);setPaused(true);setResume(true)}}} visit={()=>({query:'?era=1840&date='+stamp+cityQuery(selected,stamp),focus:selected??undefined,zoom:scale,layers})}/><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={first} onChange={e=>jump(+e.target.value)}>
         {chapters.map(row=><option key={row.first} value={row.first}>{row.label}</option>)}
       </select><button className="chapter-switch" onClick={()=>openPanel('north')}>东北回顾</button><span>公历　·　{stamp}</span></header>
     <dialog className="coast-dialog" ref={dialog} aria-label="东北东段对照" onClose={()=>setView(undefined)}>
@@ -153,6 +156,9 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
       {view==='north' && <NortheastReview day={day}/>}
     </dialog>
     <section className="sea">
+      {!playing && civic?.kind==='treaty' && day===event.date && <Spotlight state={spot} day={day} clause={clause}
+        choose={i=>{setManualClause(true);select(null);zoom(1);setClause(i);setLayers(old=>({...old,rights:true}))}}
+        resume={()=>{setPaused(false);play(true)}}/>}
       <select className="coast-zoom" aria-label="沿海地图缩放" value={scale} onChange={e=>zoom(+e.target.value)}>
         <option value="1">沿海全览 · 100%</option><option value="1.4">区域 · 140%</option>
         <option value="2">局部 · 200%</option><option value="2.8">近看 · 280%</option>
@@ -231,6 +237,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
             aria-label={id} onClick={()=>inspect(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(id)}}}>
             {room(dx) && <line x2={dx} y2={dy} stroke="#574e43" strokeWidth="1.2"/>}
             <g transform={'translate('+offset+' '+(inset?dy*16/Math.abs(dx):0)+')'}>
+            {scene.trade==='silk' && layers.rights && (id==='广州'||id==='上海') && <circle r="12" fill="none" stroke={id==='上海'?'#176582':'#9e5024'} strokeWidth="2.4" strokeDasharray="4 2"/>}
             {highlight && !marks.length && <circle r={port?.status==='disputed'?13:id==='江宁'?7:10} stroke="#ffe298" strokeWidth="3" fill="#cf8627" fillOpacity=".4"/>}
             {room(dx) && showInstitutions && visibleMarks.map(({change,date},i)=><g key={date} data-phase={change.phase}
               transform={'translate('+Math.sign(dx)*(16+18*i-offset)+' 0)'}>
@@ -274,6 +281,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           {showHK && <span>▨ 香港岛{treatyPeriod?'割让':'占领'}</span>}
           {treatyPorts && <span>● 条约五口</span>}
           {scene.trade && layers.rights && <>
+            {scene.trade==='silk' && <span>虚圈 · 蚕丝出口对照</span>}
             {ledger.some(p=>p.status==='open') && <span>● 按新例通商</span>}
             {ledger.some(p=>p.status==='listed') && <span>○ 条约列名</span>}
             {ledger.some(p=>p.status==='disputed') && <span>◌ 日期有异说</span>}
@@ -291,7 +299,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     </section>
     <aside>
       <div className="coast-title">
-      <small>第 {index+1} 站　/　{scene.date}{day!==event.date?' · 最近节点':''}</small>
+      <small>第 {stationLabels[index]} 站　/　{scene.date}{day!==event.date?' · 最近节点':''}</small>
       <h1>{scene.title}</h1>
       </div>
       <div className="coast-scroll" ref={panel}>
@@ -336,6 +344,17 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
         </button>)}
         <p className="note">点选城市或放大到 200% 可分看同城机构。专题选取部分节点，空档期沿用最近记录。图标标在城市旁，未复原厂区或校舍边界。</p>
       </section>}
+      {scene.trade==='silk' && <div className="silk-chart">
+        <h3>两口蚕丝出口 · 包</h3>
+        {silkYears.filter(row=>row.end<=Number(scene.date)).map(row=><div key={row.end}>
+          <small>{row.end-1}–{row.end} 贸易年度</small>
+          {(['上海','广州'] as const).map(city=><button key={city} aria-pressed={focus===city} onClick={()=>inspect(city)}>
+            {city}<span><i style={{width:100*row[city]/(row.上海+row.广州)+'%'}}/></span>
+            {row[city].toLocaleString('en-US')}
+          </button>)}
+        </div>)}
+        <p className="note">条长为该年度两口合计中的占比。站点按贸易年度的末年归档，不代表某一天的装运量。</p>
+      </div>}
       {scene.trade && <section className="port-list">
         <h3>五口进展 · 点选查看沿革</h3>
         {ledger.map(({site,status,records})=><button key={site} aria-pressed={focus===site}
@@ -356,10 +375,10 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     </aside>
     <footer>
       <button disabled={!index} onClick={()=>jump(index-1)}>上一站</button>
-      <button className="primary" onClick={()=>{if(index===last || chapterEnd){jump(first);play(true)}else{setResume(playing);setPaused(playing);play(!playing)}}}>{index===last || chapterEnd?'重播':playing?'暂停':resume?'继续':'播放'}</button>
+      <button className="primary" onClick={()=>{spot.close();if(index===last || chapterEnd){jump(first);play(true)}else{setResume(playing);setPaused(playing);play(!playing)}}}>{index===last || chapterEnd?'重播':playing?'暂停':resume?'继续':'播放'}</button>
       <button disabled={index===last} onClick={()=>jump(index+1)}>{chapterEnd?'下一专题':'下一站'}</button>
       <div className="coast-days" title="按日拖动，播放按节点前进。只有月份的记录在月末显示。">
-        <input type="range" aria-label="推演日期" aria-valuetext={stamp} min="0" max={duration} value={daysBetween(start,day)}
+        <input type="range" onPointerDown={spot.close} aria-label="推演日期" aria-valuetext={stamp} min="0" max={duration} value={daysBetween(start,day)}
           onChange={e=>jump(0,false,addDays(start,+e.target.value))}/>
         <div className="years">{events.filter(e=>e.date>=start && e.date<=end).map(e=><i key={e.id} title={e.date<=day?scenes[events.indexOf(e)].date+' · '+e.title:'后续节点'} style={{left:percent(e.date)}}/>)}
           <span>{start.slice(0,4)}</span>{years.map(year=><span key={year} style={{left:percent(year+'-01-01')}}>{year}</span>)}

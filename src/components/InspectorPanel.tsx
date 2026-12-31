@@ -1,3 +1,4 @@
+import {PoliticalContext} from './PoliticalContext';
 import {PlaceHistory} from './PlaceHistory';
 import { CampaignStrength } from './CampaignStrength';
 import {sheetAt} from '../engine/atlas';
@@ -339,7 +340,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   <PlaceHistory key={selectedRegion.region.id+worldState.date} place={selectedRegion.region.id} day={worldState.date}/>
                   <div className="control-summary">
                     <div><i style={{background:control?.kind==='administration'?'#17756e':pointFaction?.color}}/>
-                      城点驻控 <b>{control?.kind==='administration'?control.label:sideName(selectedRegion.pointOwner)}</b></div>
+                      城点驻控 <b>{control && (control.kind==='administration'||control.kind==='transition')?control.label:sideName(selectedRegion.pointOwner)}</b></div>
                     <div><i style={{background:hasInfluence(selectedRegion)?surfaceFaction?.color:'transparent'}}/>
                       外围影响 <b>{hasInfluence(selectedRegion)?sideName(selectedRegion.surfaceOwner):'范围待核'}</b></div>
                   </div>
@@ -352,6 +353,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   </div>}
                   {hasInfluence(selectedRegion) && selectedRegion.pointOwner!=='neutral' && selectedRegion.pointOwner!==selectedRegion.surfaceOwner &&
                     <div className="dual-label-note">城内与外围分属两方。内点表示城内驻控，外圈表示周边影响。</div>}
+                  <PoliticalContext world={worldState} regionId={selectedRegion.region.id} navigate={navigate}/>
                   <div className="toponym-box">
                     <div>
                       <span className="toponym-label">历史地名 / 今名</span>
@@ -387,7 +389,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     const garrisonFaction = factions.find((f) => f.id === mismatch.factionId);
                     return (
                       <div className="dual-label-note">
-                        城点表示驻控口径（{control?.kind==='administration'?control.label:sideName(selectedRegion.pointOwner)}），
+                        城点表示驻控口径（{control && (control.kind==='administration'||control.kind==='transition')?control.label:sideName(selectedRegion.pointOwner)}），
                         驻军表示当时番号（{garrisonFaction?.shortName ?? mismatch.factionId} · {mismatch.unitName}）。
                         两种颜色并存，分别表示驻控口径和当时番号。
                       </div>
@@ -614,7 +616,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   </span>
                 </div>
               ))}
-              <p className="control-guide">空心点表示驻控待核，青绿色点表示军管。异色外圈表示城内外分属两方，虚线外圈提示占领或攻守争夺。留白表示依据不足或超出推算范围，不代表无人区或第三方政权。</p>
+              <p className="control-guide">空心点表示驻控待核，青绿色点表示军管，金芯表示地方起义部队驻守。异色外圈表示城内外分属两方，虚线外圈提示占领或攻守争夺。留白表示依据不足或超出推算范围，不代表无人区或第三方政权。</p>
               <p className="control-guide">时间轴按可见天数等分为最多四段。智能节奏在重点战役与指定进程慢放，普通事件期间及起止前后四天常速，空档快进。</p>
               <div className="symbol-legend-row">
                 {[['■','fm_cpc_3ye'],['◆','fm_cpc_2ye'],['▲','fm_cpc_4ye']].map(([symbol,id])=>{

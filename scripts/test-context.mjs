@@ -22,6 +22,25 @@ try {
       assert.equal(controlRecord(city,date)?.label,row.label,row.region+' '+date)
     }
   }
+  {
+    const context=(date,id)=>d.references.control.politicalContext(computeWorldState(date,d,start),id)
+    const seats=date=>context(date,'guangzhou').actors.map(a=>a.moves.at(-1)?.region)
+    assert.deepEqual(seats('1949-09-30'),['guangzhou'])
+    assert.deepEqual(seats('1949-10-01'),['guangzhou','beiping'])
+    assert.deepEqual(seats('1949-10-13'),['chongqing','beiping'])
+    assert.deepEqual(seats('1949-09-30'),['guangzhou'])
+    assert.equal(context('1949-02-02','guangzhou').actors[0].offices.length,0)
+    assert.equal(context('1949-02-03','guangzhou').actors[0].offices[0].name,'教育部')
+    assert.deepEqual(seats('1949-02-03'),['nanjing'])
+    assert.equal(context('1949-09-26','dihua').past[0].date,'1949-09-25')
+    assert.equal(context('1949-09-24','dihua').past.length,0)
+    assert.equal(context('1950-02-20','kunming').past[0].date,'1949-12-09')
+    for(const o of controlRules.offices){
+      assert.ok(d.regions.some(r=>r.id===o.region))
+      assert.ok(c.polities.some(g=>g.id===o.polity && g.from<=o.date && o.date<=g.until))
+      assert.equal(new URL(o.source).protocol,'https:')
+    }
+  }
   for(const seat of controlRules.seats){
     assert.ok(c.polities.some(p=>p.id===seat.id))
     assert.ok(!!seat.timeline!==!!seat.region)

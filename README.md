@@ -6,6 +6,19 @@
 
 ![1948 年 11 月 16 日全国视角，地图下方为图层开关和时间轴](docs/images/overview.png)
 
+## v1.17.0 政权与实际驻控
+
+点选城市，打开右栏「区域 → 政权与驻控」。点「当日中枢」在同一天定位，展开「中枢位置记录」可回到以前的驻地。地图上的金芯表示当地起义部队驻守，外圈仍按原有外围影响口径显示。政治表态、政府办公地点与军队进城分别记录。
+
+| 审查入口 | 观察重点 |
+| --- | --- |
+| [广州 · 1949-02-03](https://xhli2.github.io/history-snapshots/?date=1949-02-03&region=guangzhou) | 比较教育部在广州办公和南京的中枢参考点。机关陆续迁移，参考[陈晓平的广州史研究](https://www.thepaper.cn/newsDetail_forward_4841014) |
+| [延安 · 1947-03-19](https://xhli2.github.io/history-snapshots/?date=1947-03-19&region=yanan) | 查看军事占领与行政区划分开显示 |
+| [迪化 · 1949-10-01](https://xhli2.github.io/history-snapshots/?date=1949-10-01&region=dihua) | 观察两个中枢，倒退一天复核时间锁。再对照[驻军与省政府先后通电](https://yjt.hunan.gov.cn/yjt/tszt/xczl/aqscdtjb/202109/t20210929_22459092.html)与后续进驻 |
+| [昆明 · 1949-12-09](https://xhli2.github.io/history-snapshots/?date=1949-12-09&region=kunming) | 对照起义与 1950-02-20 进驻，见[云南人大网](https://www.ynrd.gov.cn/html/2021/bainiandangshi_0817/13510.html) |
+
+本次仅在已有主线试点。城市标记不能推算整省归属。政府中枢是分期参考位置，不代表各机关同时搬迁。未补入军阀混战或抗战各政权的全国控制区。
+
 ## v1.16.5 分年代底图与历史地点
 
 在地图中点击上海或重庆，主线打开「区域」，在城市详情中展开「其他年代」。默认只列截至当前日期的精选记录。点击「完整回顾」可跨年代浏览，跳转后重新按目标日期解锁。「返回原视角」可回到来源页面。启用会话存储时可恢复本标签页的镜头。

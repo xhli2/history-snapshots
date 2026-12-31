@@ -1,0 +1,8 @@
+.political-context{margin:8px 0;padding:8px 10px;border:1px solid #516577;background:#172533;color:#ecf1f4;font-size:13px;line-height:1.55}
+.political-context summary{cursor:pointer;color:#ffd488}
+.political-context p{margin:6px 0;color:#c1d2e2;font-size:12px}
+.political-context section{padding:8px 0 4px;border-top:1px solid #405161}
+.political-context button{display:block;width:100%;padding:5px 7px;margin:5px 0;background:#25394a;border:1px solid #496077;color:#e9f1f6;text-align:left;font-size:12px;cursor:pointer}
+.political-context button:hover{border-color:#ffcf71}
+.political-context .seat-now,.political-context a{color:#a6dfff}
+.political-context a{margin-left:6px;font-size:12px}

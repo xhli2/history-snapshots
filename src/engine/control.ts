@@ -2,7 +2,7 @@ import original from '../data/control.json';
 import type {RegionState,WorldState} from '../types/schema';
 import {defaultHistory,inPeriod} from './historicalContext';
 
-export function createControl(rules:Omit<typeof original,"sides"> & {sides:Record<string,string>},history:typeof defaultHistory){
+export function createControl(rules:Omit<typeof original,"sides"|"offices"> & {offices?:typeof original.offices;sides:Record<string,string>},history:typeof defaultHistory){
   function sideName(id:string){
     return (rules.sides as Record<string,string>)[id]??'待核';
   }
@@ -34,7 +34,26 @@ export function createControl(rules:Omit<typeof original,"sides"> & {sides:Recor
         accent:seat.accent,source:g.source}];
     });
   }
-  return {history,sideName,controlRecord,hasFootprint,hasInfluence,contactsOn,governmentSeats};
+  // Offices and seats are independent of military and administrative changes.
+  function politicalContext(world:WorldState,regionId:string){
+    const date=world.date;
+    const actors=history.governmentsAt(date).map(g=>{
+      const seat=rules.seats.find(s=>s.id===g.id);
+      const hq=world.activeHqs.find(h=>h.timeline.id===seat?.timeline);
+      const moves=(hq?.timeline.stages??[]).filter(s=>s.from<=date && s.to>=g.from)
+        .filter((s,i,all)=>!i||s.regionId!==all[i-1].regionId)
+        .map(s=>({region:s.regionId,date:s.from<g.from?g.from:s.from,name:s.locationLabel}));
+      if(seat?.region && world.regions[seat.region])
+        moves.push({region:seat.region,date:g.from,name:world.regions[seat.region].region.historicalShortName});
+      return {id:g.id,name:g.name,source:history.evidence(g.source),moves,
+        offices:(rules.offices??[]).filter(o=>o.polity===g.id && o.date<=date)};
+    });
+    const past=rules.records.filter(row=>row.region===regionId && row.until<date)
+      .sort((a,b)=>b.from.localeCompare(a.from))
+      .map(({from,label,source})=>({date:from,label,source}));
+    return {actors,past};
+  }
+  return {politicalContext,history,sideName,controlRecord,hasFootprint,hasInfluence,contactsOn,governmentSeats};
 }
 
 export const defaultControl=createControl(original,defaultHistory);

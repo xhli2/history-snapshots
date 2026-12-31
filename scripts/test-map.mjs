@@ -297,6 +297,11 @@ try{
  assert.doesNotMatch(splitCity,/data-influence="(lasa|changdu|jilin|siping|datong)"|data-government=/)
  assert.match(draw('1948-09-24',1,true,''),/data-city="jinan" data-control="handover"/)
  assert.match(draw('1945-10-01',1,true,''),/data-city="harbin" data-control="administration"/)
+ for(const [city,from,until] of [['dihua','1949-09-25','1949-10-20'],['kunming','1949-12-09','1950-02-20']]){
+   const mark='data-transition="'+city+'"'
+   assert.ok(draw(from,1,true,'').includes(mark),city)
+   assert.ok(!draw(until,1,true,'').includes(mark))
+ }
  assert.match(draw('1949-10-01',1,true,'',true,null,true),/中央人民政府|中华人民共和国 · 北京/)
  const hetao=draw('1947-01-06',6,true,'')
  for(const id of ['river_yellow','river_yangtze']){

@@ -2748,6 +2748,15 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
               <circle r={21} fill="none" stroke="#ffcd5a" strokeWidth="3" strokeDasharray="15 4"/>
             </g>
           ))}
+          {layers.zones && visibleRegions.map(r=>{
+            const row=controlRecord(r,worldState.date);
+            if(row?.kind!=='transition')return null;
+            return <circle key={row.region} data-transition={row.region} cx={r.x} cy={r.y} r={3.1*labelScale}
+              fill="#ffde73" stroke="#412508" strokeWidth={labelScale} cursor="pointer"
+              onMouseDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();onSelectRegion(row.region)}}>
+              <title>{row.label} · 查看当地驻控</title>
+            </circle>;
+          })}
         </g>
       </svg>
       {supportPlan && supportVisible && <SupportFlow plan={supportPlan} playing={isPlaying} date={worldState.date}
@@ -2762,6 +2771,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
         {layers.zones && <span className="control-key">
           {factions.filter(f=>f.id!=='neutral' && visibleRegions.some(r=>!r.region.theaterOnly && r.pointOwner===f.id)).map(f=>
             <span key={f.id}><i style={{background:f.color}}/>{sideName(f.id)}</span>)}
+          {layers.zones && viewport && visibleRegions.some(r=>controlRecord(r,worldState.date)?.kind==='transition' &&
+            Math.abs(pan.x+(r.x-cxView)*zoom)<viewport.w && Math.abs(pan.y+(r.y-cyView)*zoom)<viewport.h) &&
+            <span>金芯 · 地方起义部队驻守，点选查看</span>}
           {visibleRegions.some(r=>controlRecord(r,worldState.date)?.kind==='administration') && <span>青色 · 军管</span>}
           {visibleRegions.some(r=>r.pointOwner==='neutral' && !r.region.theaterOnly && !controlRecord(r,worldState.date)) && <span>空心 · 待核</span>}
         </span>}

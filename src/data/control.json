@@ -96,6 +96,66 @@
       "label": "城点易手",
       "note": "华东野战军攻克济南，城内驻控与外围影响转为同一方。",
       "source": "https://www.81.cn/yw_208727/16252653.html"
+    },
+    {
+      "region": "dihua",
+      "from": "1949-09-25",
+      "until": "1949-09-25",
+      "point": "local",
+      "kind": "transition",
+      "label": "新疆驻军通电",
+      "note": "陶峙岳率驻军通电。此日记录驻军的政治表态，省政府另计。",
+      "source": "https://yjt.hunan.gov.cn/yjt/tszt/xczl/aqscdtjb/202109/t20210929_22459092.html"
+    },
+    {
+      "region": "dihua",
+      "from": "1949-09-26",
+      "until": "1949-10-19",
+      "point": "cpc",
+      "kind": "transition",
+      "label": "新疆起义部队",
+      "note": "包尔汉率省政府方面通电。城点颜色按军政通电后的政治归属显示，驻守者仍为当地起义部队。",
+      "source": "https://yjt.hunan.gov.cn/yjt/tszt/xczl/aqscdtjb/202109/t20210929_22459092.html"
+    },
+    {
+      "region": "dihua",
+      "from": "1949-10-20",
+      "until": "1949-10-20",
+      "point": "cpc",
+      "kind": "entry",
+      "label": "解放军进驻迪化",
+      "note": "本日记录部队到达，与此前军政通电分开。",
+      "source": "https://www.xjpcsc.gov.cn/article/6d42f44529d3407db8a5a63fdef1bad9"
+    },
+    {
+      "region": "kunming",
+      "from": "1949-12-09",
+      "until": "1950-02-19",
+      "point": "cpc",
+      "kind": "transition",
+      "label": "昆明起义部队",
+      "note": "卢汉宣布起义，接受中央人民政府领导。城市标记按政治归属显示，不能据此推算外围各县的控制。",
+      "source": "https://www.ynrd.gov.cn/html/2021/bainiandangshi_0817/13510.html"
+    },
+    {
+      "region": "kunming",
+      "from": "1950-02-20",
+      "until": "1950-02-20",
+      "point": "cpc",
+      "kind": "entry",
+      "label": "解放军进驻昆明",
+      "note": "陈赓、宋任穷率部进城。此处标记驻军变化。",
+      "source": "https://www.ynrd.gov.cn/html/2021/bainiandangshi_0817/13510.html"
+    }
+  ],
+  "offices": [
+    {
+      "polity": "roc",
+      "region": "guangzhou",
+      "date": "1949-02-03",
+      "name": "教育部",
+      "note": "教育部开始在广州办公。机关分批迁移，当日中枢位置与各部办公地点可能不同。",
+      "source": "https://www.thepaper.cn/newsDetail_forward_4841014"
     }
   ]
 }

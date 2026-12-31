@@ -543,7 +543,7 @@ export const App: React.FC = () => {
             guideCampaignId={guideCampaignId}
             person={person}
             destination={destination}
-            navigate={dest=>navigate(dest,dest.kind==='event')}
+            navigate={dest=>navigate(dest,dest.kind==='event'||dest.kind==='region')}
             activeTab={inspectorTab}
             onChangeTab={setInspectorTab}
             worldState={worldState}

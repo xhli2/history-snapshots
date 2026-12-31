@@ -1671,3 +1671,18 @@ select {
 
 .source-list a + a{display:block;margin-top:6px}
 button.support-key{color:#b6fff5;background:#142d3b;padding:2px 5px;border-radius:3px}
+
+.parallel-list{margin:7px 0 10px;border:1px solid #435566;background:#17232e;padding:6px}
+.parallel-list small{display:block;color:#b9c8d5;margin:1px 4px 6px}
+.parallel-list div+div{border-top:1px solid #314152}
+.parallel-list button{display:flex;align-items:baseline;gap:6px;text-align:left;cursor:pointer;width:100%;background:transparent;border:none;padding:5px 4px;color:#e2edf4;font-size:12px;line-height:1.5}
+.parallel-list button span{color:#a6dfff;white-space:nowrap;font-size:11px}
+.parallel-list button[aria-current=true],.parallel-list button:hover{background:#344550;color:#ffda8d}
+.parallel-list button[aria-current=true] span{color:inherit}
+.action-quiet{opacity:.73}
+.action-quiet *{animation:none!important}
+.action-accent{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .action-accent{animation:parallel-accent 3.6s ease-out infinite}
+}
+@keyframes parallel-accent{0%,42%,100%{opacity:0}10%{opacity:.85}42%{r:23px}}

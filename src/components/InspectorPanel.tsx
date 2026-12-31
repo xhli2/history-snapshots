@@ -1,3 +1,4 @@
+import {groupEvents,shortEvent} from '../engine/concurrent';
 import {PoliticalContext} from './PoliticalContext';
 import {PlaceHistory} from './PlaceHistory';
 import { CampaignStrength } from './CampaignStrength';
@@ -268,9 +269,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       : worldState.activeEvents.filter((e) => e.category === categoryFilter);
 
   const primaryId=guiding ? guideCampaignId : focusedCampaignId ?? (destination.kind==='event' ? destination.id : null);
-  const filteredActiveEvents = primaryId
-    ? [...matchingEvents].sort((a,b) => Number(b.id===primaryId)-Number(a.id===primaryId))
-    : matchingEvents;
+  const {ranked}=groupEvents(matchingEvents,worldState.date,primaryId);
+  const compact=ranked.length>1 || matchingEvents.length>1;
+  const filteredActiveEvents=compact ? ranked.slice(0,1).map(group=>group[0]) : matchingEvents;
 
   const nearby = useMemo(() => {
     const events = allEvents.filter(e=>categoryFilter === 'all' || e.category === categoryFilter);
@@ -749,7 +750,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     className="demo-jump-btn"
                     onClick={() => onJumpToDate(evt.date, evt.regionIds?.[0], undefined, 'event')}
                   >
-                    <span>{evt.milestoneLabel || evt.title}</span>
+                    <span>{shortEvent(evt,worldState.date,true)}</span>
                     <span className="demo-jump-date">{evt.date}</span>
                   </button>
                 ))}
@@ -824,7 +825,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 >
                   <span>当前活跃事件</span>
                   <span className="collapsible-meta">
-                    <span className="count-badge">事件 ({filteredActiveEvents.length})</span>
+                    <span className="count-badge">{compact?ranked.length+" 组 · "+matchingEvents.length+" 条":"事件 ("+matchingEvents.length+")"}</span>
                     <span>{activeEventsOpen ? '▾' : '▸'}</span>
                   </span>
                 </button>
@@ -845,6 +846,17 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 ))}
               </div>
 
+              {compact && <nav className="parallel-list" aria-label="同期事件">
+                <small>{guiding?'选择其他事件将退出导览':'同期事件 · 点击切换，日期不变'}</small>
+                {ranked.map(group=><div key={group[0].id}>
+                  {group.map((e,i)=><button key={e.id} type="button"
+                    aria-current={e===filteredActiveEvents[0]} disabled={guiding && e.id===guideCampaignId}
+                    onClick={()=>navigate({kind:'event',id:e.id,date:worldState.date})}>
+                    <span>{i?'↳ 关联':e===filteredActiveEvents[0]?'当前':e.date===worldState.date?'今日':'同期'}</span>
+                    {shortEvent(e,worldState.date)}
+                  </button>)}
+                </div>)}
+              </nav>}
               {filteredActiveEvents.length === 0 ? (
                 <div style={{ color: '#a9b4c2', fontSize: 11, lineHeight: 1.45 }}>
                   当前日期和筛选条件下没有正在进行的事件。
@@ -854,7 +866,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   if (guiding && evt.id !== guideCampaignId && evt.endDate && worldState.date < evt.endDate) {
                     return <article className="event-item" key={evt.id}>
                       <div className="event-meta">同期进行 · {evt.date} 起</div>
-                      <div className="event-title">{evt.title}</div>
+                      <div className="event-title">{shortEvent(evt,worldState.date)}</div>
                       <button type="button" className="related-btn"
                         onClick={()=>navigate({kind:'event',id:evt.id,date:worldState.date})}>
                         退出导览并查看完整事件
@@ -877,7 +889,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         </div>
                         <span>{evt.datePrecision === 'month' ? evt.date.slice(0,7) : evt.date}</span>
                       </div>
-                      <div className="event-title">{evt.title}</div>
+                      <div className="event-title">{shortEvent(evt,worldState.date)}</div>
                       <CampaignStrength event={evt} date={worldState.date} snapshots={campaignSnapshots}/>
                       {!guiding && evt.id===primaryId && <Topics eventId={evt.id} events={allEvents} date={worldState.date} onLifeEntry={onLifeEntry}/>}
                       {story && <StoryCard event={evt} date={worldState.date} events={allEvents}/>}
@@ -1011,7 +1023,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                               className="related-btn"
                               onClick={() => onJumpToDate(parent.date, parent.regionIds?.[0], undefined, 'event')}
                             >
-                              {parent.milestoneLabel || parent.title}
+                              {shortEvent(parent,worldState.date,true)}
                             </button>
                           </div>
                         );
@@ -1030,7 +1042,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                 className="related-btn"
                                 onClick={() => onJumpToDate(ce.date, ce.regionIds?.[0], undefined, 'event')}
                               >
-                                {ce.milestoneLabel || ce.title}
+                                {shortEvent(ce,worldState.date,true)}
                               </button>
                             ))}
                           </div>
@@ -1050,7 +1062,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                 className="related-btn"
                                 onClick={() => navigate({kind:'event',id:target.id,date:target.date})}
                               >
-                                {target.milestoneLabel || target.title}
+                                {shortEvent(target,worldState.date,true)}
                               </button>
                             );
                           })}
@@ -1179,7 +1191,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   );
                 })
               )}
-              {nearby.length > 0 && filteredActiveEvents.length <= 2 && (
+              {nearby.length > 0 && matchingEvents.length <= 2 && (
                 <nav className="nearby-events" aria-label="相邻事件">
                   <strong>此前事件</strong>
                   {nearby.map(e=>{

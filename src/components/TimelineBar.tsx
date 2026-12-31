@@ -1,3 +1,4 @@
+import {shortEvent} from '../engine/concurrent';
 import { chronological } from '../engine/chronology';
 import { timelineWindow,ticks,type RangeMode } from '../engine/timelineWindow';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -328,7 +329,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
                 onClick={() => onMilestone(m)}
                 title={`${m.date} · ${m.title}`}
               >
-                {m.milestoneLabel || m.title}
+                {shortEvent(m,currentDate,true)}
               </button>
             ) : (
               <button

@@ -2,7 +2,6 @@ import {PlaceHistory,initialCity,cityQuery} from './PlaceHistory';
 import {EraMenu} from './EraMenu';
 import {currentVisit,restoreLayers} from '../engine/eraVisit';
 import {CoastNetwork,linkLabel} from './CoastNetwork';
-import {version} from '../../package.json';
 import {NortheastReview} from './NortheastReview';
 import {useEffect,useState,useRef} from 'react';
 import {coast,events,chapters,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
@@ -64,9 +63,9 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const showInstitutions=layers.institutions;
   const [scale,zoom]=useState(saved?.zoom??(initialCity(scenes[index].date)?2:initialScale));
   const dialog=useRef<HTMLDialogElement>(null);
-  const [view,setView]=useState<'north'|'help'>();
+  const [view,setView]=useState<'north'>();
   const [resume,setResume]=useState(false);
-  function openPanel(next:'north'|'help'){
+  function openPanel(next:'north'){
     if(playing){play(false);setPaused(true);setResume(true)}
     setView(next);
     dialog.current?.showModal();
@@ -148,17 +147,10 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   return <main className={'coast'+(paused?' frozen':'')}>
     <header><EraMenu era="1840" pause={()=>{if(playing){play(false);setPaused(true);setResume(true)}}} visit={()=>({query:'?era=1840&date='+stamp+cityQuery(selected,stamp),focus:selected??undefined,zoom:scale,layers})}/><b>历史切片　/　{chapter}</b><select className="chapter-select" aria-label="清代专题" value={first} onChange={e=>jump(+e.target.value)}>
         {chapters.map(row=><option key={row.first} value={row.first}>{row.label}</option>)}
-      </select><button className="chapter-switch" onClick={()=>openPanel('north')}>东北回顾</button><button className="chapter-switch" onClick={()=>openPanel('help')}>v{version} · 说明</button><span>公历　·　{stamp}</span></header>
-    <dialog className="coast-dialog" ref={dialog} aria-label={view==='north'?'东北东段对照':'数据说明'} onClose={()=>setView(undefined)}>
+      </select><button className="chapter-switch" onClick={()=>openPanel('north')}>东北回顾</button><span>公历　·　{stamp}</span></header>
+    <dialog className="coast-dialog" ref={dialog} aria-label="东北东段对照" onClose={()=>setView(undefined)}>
       <button className="close-panel" onClick={()=>dialog.current?.close()}>关闭 ×</button>
-      {view==='north'?<NortheastReview day={day}/>:view==='help' && <>
-        <h2>历史切片 · v{version}</h2>
-        <p>清代专题选取 1840–1845 年沿海与通商、1854–1869 年海关与船政、1873–1881 年交通通信、1890–1897 年产业金融节点，空档期未连续收录。主线覆盖 1945-08-01 至 1951-11-01。</p>
-        <p>地图上方显示本阶段适用的图层。关闭图层保留右栏史料，切站后沿用选择。点选城市可回看截至当日的记录。</p>
-        <p>时间轴用公历，年份等比例排列。黄点是节点，悬停可查看已解锁的标题。月、年级记录按期末显示。播放按站推进，可选择在重大节点停靠。</p>
-        <p>香港岛用金色斜纹，租地用房屋图标。虚线圈表示开埠日期有异说。机构图标表示最近记录。</p>
-        <p>↗ 打开外部资料，PDF 为文档。自然海陆和河流取自 Natural Earth，未复原历史岸线或完整国界。</p>
-      </>}
+      {view==='north' && <NortheastReview day={day}/>}
     </dialog>
     <section className="sea">
       <select className="coast-zoom" aria-label="沿海地图缩放" value={scale} onChange={e=>zoom(+e.target.value)}>
@@ -182,7 +174,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
         </g>
         {scale===1 && <text x="572" y="151" fill="#685e4a" fontSize="12" textAnchor="middle" transform="rotate(68 572 151)">朝鲜半岛</text>}
         {scale===1 && <text x="91" y="204" fill="#79674b" fontSize="30" letterSpacing="16">{govt.name}</text>}
-        {fits(272,330,18) && <text x="272" y="334" fontSize={13*symbol} textAnchor="middle" fill="#225777">长江</text>}
+        {fits(343,331,18) && <text x="343" y="331" paintOrder="stroke" stroke="#efe2c8" strokeWidth={3*symbol} fontSize={13*symbol} textAnchor="middle" fill="#225777">长江</text>}
         {fits(268,496,18) && <text x="268" y="496" fill="#225777" textAnchor="middle" fontSize={11*symbol}>珠江</text>}
         {layers.transport && (scale>1 || scene.site==='镇江') && fits(340,231,36) &&
           <text x="366" y="231" fontSize={11*symbol} fill="#145658" textAnchor="end">京杭大运河</text>}

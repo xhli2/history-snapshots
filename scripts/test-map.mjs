@@ -281,6 +281,23 @@ try{
  assert.match(strength(hh,post.date,'',[{...post,cpc:{...post.cpc,engagedWan:null}}]),/暂缺可靠统计/)
  assert.doesNotMatch(strength(hh,post.date,'',[{...post,comparison:undefined}]),/strength-estimate/)
  const {computeWorldState}=await server.ssrLoadModule('/src/engine/timelineEngine.ts')
+ const {groupEvents,actionQueue,shortEvent}=await server.ssrLoadModule('/src/engine/concurrent.ts')
+ const parallelDay='1948-03-09'
+ const concurrent=computeWorldState(parallelDay,dataset,TIMELINE_START).activeEvents
+ const grouped=groupEvents(concurrent,parallelDay).ranked
+ assert.equal(concurrent.length,7)
+ assert.equal(grouped.length,6)
+ assert.deepEqual(groupEvents([...concurrent].reverse(),parallelDay).ranked,grouped)
+ const pair=grouped.find(list=>list.length===2)
+ const chosen=pair[1].id
+ assert.equal(groupEvents(concurrent,parallelDay,chosen).ranked[0][0].id,chosen)
+ const candidates=concurrent.map(e=>({eventId:e.id,id:e.id,date:e.date}))
+ const skipped=grouped.find(list=>list.length===1)[0].id
+ const queue=actionQueue(concurrent,candidates,parallelDay,chosen,b=>b.id!==skipped)
+ assert.equal(queue.size,3)
+ assert.equal(queue.get(chosen),1)
+ assert.ok(!queue.has(pair[0].id) && !queue.has(skipped))
+ assert.equal(shortEvent(concurrent.find(e=>e.id==='evt_1948_yichuan'),parallelDay,true),'宜川战役')
  const {StrategyMap}=await server.ssrLoadModule('/src/components/StrategyMap.tsx')
  const {SupportFlow,SupportRecord}=await server.ssrLoadModule('/src/components/SupportFlow.tsx')
  const {supportFor}=await server.ssrLoadModule('/src/engine/life.ts')
@@ -290,6 +307,7 @@ try{
    factions:dataset.factions,geoJsonModern:chinaGeoJsonModern,terrain:dataset.terrain,placeNameMode:'historical',
    layers:{policy,governmentSeats,military:true,zones:true,transport:true,terrain,voronoi:true,historicalProvinces:true},focusedCampaign:dataset.events.find(e=>e.id===focus)??null}))
  }
+ assert.doesNotMatch(draw(parallelDay,1,true,''),/★ 收复延安/)
  assert.match(draw('1947-01-06',2.8,true,''),/“江南”指松花江以南/)
  assert.doesNotMatch(draw('1949-04-21',1,true,''),/“江南”指松花江以南/)
  const splitCity=draw('1948-09-23',1,true,'')

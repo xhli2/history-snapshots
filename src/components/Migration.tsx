@@ -3,7 +3,6 @@ import {EraMenu} from './EraMenu';
 import {currentVisit,restoreLayers} from '../engine/eraVisit';
 import {useEffect,useRef,useState} from 'react';
 import {smoothPath} from '../engine/civic';
-import {version} from '../../package.json';
 import land from '../data/coastLand.geojson?raw';
 import rivers from '../data/migrationRivers.json';
 import {dates,indexAt,places,roadSites,sources,stops,tracks,type Place,type Track} from '../data/migration';
@@ -66,7 +65,7 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
   }
   return <main className={'coast migration'+(paused?' frozen':'')}>
     <header><EraMenu era="1937" pause={()=>{if(playing){pause(true);play(false)}}} visit={()=>({query:'?era=1937&date='+current.date+cityQuery(city,current.date),focus:city??undefined,zoom:scale,layers:enabled})}/>
-      <b>历史切片　/　战时迁移与国际通道</b><small>v{version}</small><span>{current.date}</span></header>
+      <b>历史切片　/　战时迁移与国际通道</b><span>{current.date}</span></header>
     <section className="sea">
       <div className="coast-tools">
         <div role="group" aria-label="历史图层">{keys.map(k=><label key={k}>
@@ -95,7 +94,7 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
             return <path key={to} d={d} stroke={blocked?'#ae3827':colors.road} strokeWidth={4*symbol}
               opacity={closed && !blocked ? .48 : 1} strokeDasharray={blocked?'3 3':undefined}/>;
           })}
-          {!closed && <path d={lineToSvgPath(roadSites.map(p=>places[p]),frame)} className="route-dash" strokeWidth={2*symbol} stroke="#fff2aa"/>}
+          {!closed && <path d={lineToSvgPath(roadSites.map(p=>places[p]),frame)} className={current.track==="road"?"route-dash":undefined} strokeDasharray="6 5" strokeWidth={2*symbol} stroke="#fff2aa"/>}
         </g>}
         {Array.from(pins).map(name=>{
           if(name==='龙陵' && scale<2)return null;
@@ -116,7 +115,7 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
             <line x2={tx} y2={ty} stroke="#635e50"/>
             {active && <circle key={index} className="migration-pulse" r="12" fill="#ffc357" stroke="#fff5c5" strokeWidth="2"/>}
             {!kinds.length && <circle r="4" fill="#646b6d" stroke="white"/>}
-            {kinds.map((k,i)=><g key={k} transform={`translate(${i*13-(kinds.length-1)*6.5} 0)`} fill={k==='road'||recent.some(s=>s?.track===k && s.at===name)?colors[k]:'#fff6e3'} stroke={k==='road'?'#fff6e3':colors[k]} strokeWidth="1.6">
+            {kinds.map((k,i)=><g key={k} data-track={k} opacity={active && k!==current.track?0.72:1} transform={`translate(${i*13-(kinds.length-1)*6.5} 0)`} fill={k==='road'||recent.some(s=>s?.track===k && s.at===name)?colors[k]:'#fff6e3'} stroke={k==='road'?'#fff6e3':colors[k]} strokeWidth="1.6">
               {k==='factory'?<rect x="-7" y="-7" width="14" height="14" rx="2"/>:<circle r={k==='school'?7:4.8}/>}
             </g>)}
             {cut && <path d="M-7 -7L7 7M-7 7L7 -7" stroke="#ac2317" strokeWidth="4"/>}

@@ -11,3 +11,8 @@
 .era-links{display:grid;text-align:right;gap:4px}
 .era-menu a{color:#91dafa;text-decoration:underline;text-underline-offset:3px}
 .era-menu a:hover,.era-toggle:hover{color:white}
+
+.era-menu .era-title-link{flex:1;text-decoration:none;color:#f5eee0;min-width:180px}
+.era-menu .era-title-link:hover{color:#ffd184;text-decoration:underline}
+.coast header .version-help,.app-header .version-help{padding:5px 7px;font-size:12px;color:#aee1fb}
+@media(max-width:1250px){.app-header .header-title{display:none}}

@@ -1,7 +1,7 @@
 {
   "name": "history-snapshots",
   "private": true,
-  "version": "1.18.0",
+  "version": "1.19.0",
   "type": "module",
   "description": "Interactive 1945-1951 China historical animated strategy map (WGS84, radius-clamped Voronoi, terrain, clickable railways, campaign focus mode, command groups & detachments)",
   "scripts": {
@@ -11,6 +11,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "update-map": "node scripts/update-china-geojson.mjs",
+    "bench:browser": "node scripts/bench-browser.mjs",
     "bench:scale": "node scripts/bench-scale.mjs",
     "bench:timeline": "node scripts/bench-timeline.mjs",
     "index:eras": "node scripts/audit-eras.mjs --write-index",

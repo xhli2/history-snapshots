@@ -903,6 +903,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       {!story && unfolding && !inTour && <details className="life-notes" key={evt.id}>
                         <summary>完整历史回顾（含后续结果）</summary>
                         <p>{evt.summary}</p>
+                        <SourcesBlock confidenceNote={evt.confidenceNote} sources={evt.sources} />
                       </details>}
                       {evt.patches.characterMove && worldState.characters
                         .filter(c => c.character.id === evt.patches.characterMove?.characterId)
@@ -948,6 +949,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       {stages && stages.length > 0 && (
                         <div className="nested-box">
                           <div className="nested-box-title">{unfolding ? '已开始的阶段' : '战役阶段'}（{stages.length}）</div>
+                          {stages.some(s=>!s.sources?.length) && <small className="stage-evidence">未单列出处的阶段仅提供战役层面参考，行军位置为示意。</small>}
                           {stages.map((st) => {
                             const ongoing = worldState.date < (st.resultDate ?? st.endDate ?? st.date);
                             const bound = [...new Set([...(st.unitIds ?? []), ...(st.targetUnitIds ?? []),
@@ -992,6 +994,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                                     <summary>已结束 · 回顾本阶段</summary>{st.summary}
                                   </details>
                                 : <div className="stage-summary">{st.summary}</div>)}
+                              {!ongoing && st.sources?.map(s=><div key={s.url} className="stage-evidence">
+                                核对项 · {s.note}　<a href={s.url} target="_blank" rel="noreferrer"
+                                  onClick={e=>e.stopPropagation()} title={s.title}>{s.author} ↗</a>
+                                {unfolding && <small>（原文含后续）</small>}
+                              </div>)}
                               {bound.length > 0 && (isStageLit || (worldState.date>=st.date && worldState.date<=(st.endDate ?? evt.endDate ?? st.date))) && (
                                 <div className="stage-records">
                                   {bound.map(id=>{
@@ -1186,7 +1193,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       </>}
                       {!story && <SourcesBlock confidence={evt.confidence}
                         confidenceNote={unfolding ? undefined : evt.confidenceNote}
-                        sources={evt.sources} />}
+                        sources={unfolding ? [] : evt.sources} />}
                     </article>
                   );
                 })

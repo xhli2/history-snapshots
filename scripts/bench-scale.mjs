@@ -20,6 +20,17 @@ try {
     const events=prepare([...extra,...dataset.events],(a,b)=>a.id.localeCompare(b.id))
     return {n,data:{...dataset,events}}
   })
+  // Visit nonadjacent years in both directions. Compare the yearly cache with a fresh full replay.
+  for(const {data,n} of cases){
+    const reference={...data,events:[...data.events]}
+    const dates=['1951-11-01','1840-01-01','1899-12-31','1900-01-01','1948-11-16','1949-01-01','1948-12-31']
+    for(const date of [...dates,...dates.reverse()]){
+      const actual=computeWorldState(date,data,start)
+      const expected=computeWorldState(date,reference,start)
+      assert.deepEqual(actual,expected,n+' 条额外事件，倒拖不一致 '+date)
+    }
+  }
+  console.log('跨年往返与逐条重放一致')
   console.log('仅测状态计算。固定现有部队和地点，每个额外事件含一条城点变化。单位 ms')
   for(const day of ['1850-01-01','1948-11-16']){
     const samples=cases.map(()=>[])

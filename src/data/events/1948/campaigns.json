@@ -144,6 +144,14 @@
     "childStages": [
       {
         "id": "stage_ls_jinzhou",
+        "sources": [
+          {
+            "title": "辽沈战役：开启解放战争战略决战序幕",
+            "url": "https://cpc.people.com.cn/n1/2022/0531/c443712-32434528.html",
+            "author": "中国共产党新闻网",
+            "note": "塔山阻援与锦州进攻的配合"
+          }
+        ],
         "date": "1948-09-12",
         "endDate": "1948-10-15",
         "title": "第一阶段：锦州攻坚与塔山阻援",
@@ -209,6 +217,14 @@
       },
       {
         "id": "stage_ls_changchun_liaoxi",
+        "sources": [
+          {
+            "title": "辽沈战役：开启解放战争战略决战序幕",
+            "url": "https://cpc.people.com.cn/n1/2022/0531/c443712-32434528.html",
+            "author": "中国共产党新闻网",
+            "note": "长春守军动向与辽西围歼的先后"
+          }
+        ],
         "date": "1948-10-16",
         "endDate": "1948-10-28",
         "title": "第二阶段：长春解放与辽西围歼",
@@ -273,6 +289,14 @@
       },
       {
         "id": "stage_ls_shenyang",
+        "sources": [
+          {
+            "title": "辽沈战役：开启解放战争战略决战序幕",
+            "url": "https://cpc.people.com.cn/n1/2022/0531/c443712-32434528.html",
+            "author": "中国共产党新闻网",
+            "note": "沈阳外围作战与守军撤离"
+          }
+        ],
         "date": "1948-10-29",
         "endDate": "1948-11-02",
         "title": "第三阶段：解放沈阳",
@@ -514,6 +538,14 @@
     "childStages": [
       {
         "id": "stage_hh_nian_zhuang",
+        "sources": [
+          {
+            "title": "淮海战役",
+            "url": "https://cpc.people.com.cn/GB/33837/2534619.html",
+            "author": "中国共产党新闻网",
+            "note": "11 月 22 日碾庄战斗结果"
+          }
+        ],
         "date": "1948-11-06",
         "endDate": "1948-11-22",
         "title": "第一阶段：围歼碾庄",
@@ -574,6 +606,14 @@
       },
       {
         "id": "stage_hh_shuangduiji",
+        "sources": [
+          {
+            "title": "淮海战役",
+            "url": "https://cpc.people.com.cn/GB/33837/2534619.html",
+            "author": "中国共产党新闻网",
+            "note": "双堆集包围与第 110 师起义"
+          }
+        ],
         "date": "1948-11-23",
         "endDate": "1948-12-15",
         "title": "第二阶段：双堆集围歼",
@@ -637,6 +677,14 @@
       },
       {
         "id": "stage_hh_cgz_encircle",
+        "sources": [
+          {
+            "title": "淮海战役",
+            "url": "https://cpc.people.com.cn/GB/33837/2534619.html",
+            "author": "中国共产党新闻网",
+            "note": "青龙集、陈官庄一带的包围态势"
+          }
+        ],
         "date": "1948-12-04",
         "endDate": "1948-12-15",
         "title": "陈官庄合围形成（围而不打）",
@@ -663,6 +711,14 @@
       },
       {
         "id": "stage_hh_chenguanzhuang",
+        "sources": [
+          {
+            "title": "淮海战役",
+            "url": "https://cpc.people.com.cn/GB/33837/2534619.html",
+            "author": "中国共产党新闻网",
+            "note": "1 月 6 日总攻与 10 日战役结束"
+          }
+        ],
         "date": "1948-12-16",
         "endDate": "1949-01-10",
         "title": "第三阶段：陈官庄决战",

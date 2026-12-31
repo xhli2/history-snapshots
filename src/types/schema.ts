@@ -425,6 +425,7 @@ export interface EventPatches {
 }
 
 export interface CampaignStage {
+  sources?: SourceCitation[];
   encircledUnitIds?: string[];
   breakoutAngle?: number;
   pursuit?: boolean;

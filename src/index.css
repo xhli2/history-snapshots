@@ -1507,7 +1507,7 @@ select {
 @media (min-width:721px) {
   .timeline-zoomed-hint .timeline-controls {
     display:grid; grid-template-columns:repeat(4,max-content); grid-template-rows:repeat(2,auto);
-    align-items:center; gap:5px 6px; max-width:none; margin-right:14px;
+    align-items:center; gap:5px 6px; max-width:none;
   }
   .timeline-zoomed-hint .timeline-national {grid-column:1; grid-row:2}
   .timeline-zoomed-hint .pacing-status {grid-column:2 / 4; grid-row:2}
@@ -1526,7 +1526,7 @@ select {
 .event-period { word-break:normal; }
 @media(min-width:721px) {
   .timeline-bar .timeline-controls {
-    display:grid; flex:0 0 258px; grid-template-columns:52px 52px 56px 80px;
+    display:grid; flex:0 0 258px; margin-right:14px; grid-template-columns:52px 52px 56px 80px;
     grid-template-rows:28px 23px; gap:4px; align-items:center;
   }
   .timeline-controls > * { min-width:0; white-space:nowrap }
@@ -1686,3 +1686,6 @@ button.support-key{color:#b6fff5;background:#142d3b;padding:2px 5px;border-radiu
   .action-accent{animation:parallel-accent 3.6s ease-out infinite}
 }
 @keyframes parallel-accent{0%,42%,100%{opacity:0}10%{opacity:.85}42%{r:23px}}
+
+.stage-evidence{display:block;font-size:11px;line-height:1.6;color:#bed0dd;margin:4px 0}
+.stage-evidence a{color:#94dcff;text-decoration:underline}

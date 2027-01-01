@@ -6,6 +6,18 @@ import {createControl} from '../engine/control';
 import type {HistoryDataset,LonLat,Region,HistoricalEvent} from '../types/schema';
 
 const sources={
+  shipping:['中山人文社科网 · 香山人与近代工商业','https://www.zsskl.gov.cn/Article/view/cateid/266/id/14933.html'],
+  village:['文史广东 · 陈启沅与继昌隆','https://www.gdwsw.gov.cn/wsgdsdjy/content/post_30311.html'],
+  militia:['湖南省文史研究馆 · 团练与湘军','https://css.hunan.gov.cn/css/tslm/hxws/wssy/201904/hxwhyj_24gdfmn/202308/t20230802_29452131.html'],
+  origins:['安徽新华学院 · 太平天国的背景与主张','https://mkszyxy.axhu.edu.cn/contents/3409/2019188755.html'],
+  reform:['刘晨 · 《资政新篇》新解读（PDF）','https://fh.pku.edu.cn/docs/2023-01/20230112203321726618.pdf'],
+  localPower:['地方督抚与军饷研究（PDF）','https://tsjyb.jsbc.edu.cn/_upload/article/files/75/69/7346c62b453cbd4126bdc45fd5a0/862f785a-70ef-4eea-8fad-5c06a0b10f22.pdf#page=2'],
+  migration:['张金林 · 江南战乱与人口迁移（PDF）','https://www.ims.sdu.edu.cn/__local/4/ED/15/AE09C342500B41A29F88FB0369C_1ED8D69D_1D5B85.pdf#page=3'],
+  defence:['福州档案 · 船政选址与海防','https://daj.fuzhou.gov.cn/zz/wszt/tslm/shqw/202403/t20240327_4799394.htm'],
+  steel:['湖北省文旅厅 · 铁路与炼铁','https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220823_4276216.shtml'],
+  supervision:['湖北省政府 · 汉阳铁厂经营沿革','https://www.hubei.gov.cn/jmct/dajm/202310/t20231010_4882735.shtml'],
+  foreignRail:['上海市民政局 · 怡和与吴淞铁路','https://mzj.sh.gov.cn/lnb-wsws/20220228/be5fc5a69c264683bed4d05447adc92f.html'],
+  manufacturing:['《马关条约》第六款 · 录文','https://zh.wikisource.org/zh-hans/马关条约'],
   jiangnan:['苏州市地方志 · 太平天国在苏州','https://dfzb.suzhou.gov.cn/dfzb/xfz/201001/fbe62a06d5374555bcc4d9b1768ca956.shtml'],
   zhongwang:['《人民日报》1961 年 12 月 10 日 · 忠王府（转录）','https://zh.wikisource.org/zh/人民日報/1961/12/10'],
   siegeCity:['《中国近代史》· 太平天国的败亡','https://szzy.7lue.cn/read/959eeaa96f97f3229a0a3141011f7c30/825d6f6b7ee5130c233633895d01804f.md'],
@@ -76,7 +88,7 @@ const sources={
   court:['故宫博物院 · 道光帝年表','https://www.dpm.org.cn/court/lineage/226239.html']
 };
 export const points={
-  苏州:[120.62,31.31],长沙:[112.98,28.2],金田:[110.12,23.59],永安:[110.52,24.2],武昌:[114.31,30.55],九江:[116,29.72],安庆:[117.05,30.5],
+  西樵:[112.97,22.95],苏州:[120.62,31.31],长沙:[112.98,28.2],金田:[110.12,23.59],永安:[110.52,24.2],武昌:[114.31,30.55],九江:[116,29.72],安庆:[117.05,30.5],
   汉阳:[114.26,30.56],大冶铁矿:[114.91,30.2],马关:[130.94,33.96],天津:[117.2,39.13],北京:[116.4,39.91],大沽口:[117.72,38.97],定海:[122.1,30.02],镇海:[121.72,29.95],宁波:[121.55,29.87],
   广州:[113.26,23.13],虎门:[113.62,22.78],香港岛:[114.18,22.27],厦门:[118.08,24.46],
   福州:[119.3,26.08],吴淞口:[121.5,31.39],上海:[121.49,31.23],镇江:[119.45,32.21],江宁:[118.78,32.06],
@@ -116,7 +128,7 @@ const school={id:'academy',name:'求是堂艺局',facility:'school',location:'�
 export type LinkState={kind:'rail';state:'partial'|'closed'|'full'|'removed'} |
   {kind:'wire';state:'built'|'public'} | {kind:'steam';state:'voyage'};
 type Scene={
-  economy?:'prepare'|'smelt'|'obligation'|'bank';
+  economy?:'prepare'|'smelt'|'transfer'|'obligation'|'bank';
   link?:LinkState;
   change?:InstitutionChange;
   supplement?:boolean;
@@ -166,7 +178,7 @@ export const scenes:Scene[]=[
   {date:'1854-06-29',site:'上海',change:{...customs,phase:'筹设'},title:'江海关征税协议',text:'上海道吴健彰与英、美、法三国领事达成协议，由三国人员组成关税管理委员会。这里追踪征税制度的变化，江海关本身早已存在。',refs:['customs']},
   {date:'1854-07',site:'上海',change:{...customs,phase:'开办',location:'上海·苏州河北岸'},title:'新江海关挂牌办公',text:'新江海关在苏州河北岸挂牌办公。外籍人员由此直接参与关税征收管理。',refs:['customs','office']},
   {date:'1854',front:'湘军',site:'长沙',title:'湘军水陆成军',text:'回看这一年，曾国藩在湖南编练的湘军已有水师和陆营。长沙是出征节点。沿湘江向北，水师可以进入长江，与陆军配合作战。',refs:['armies','strategy']},
-  {date:'1855-02',front:'上海县城',site:'上海',title:'小刀会突围',text:'在清军围攻和法军干预下，小刀会从上海县城突围，起义失败。县城重归清方管辖，上一年外籍人员参与征税的安排却延续下来。',refs:['breakout','customs']},
+  {date:'1855-02',front:'上海县城',site:'上海',title:'小刀会突围',text:'在清军围攻和法军干预下，小刀会从上海县城突围，起义失败。把视线从县城移到苏州河北岸，那里是新江海关办公的地方。',refs:['breakout','customs']},
   {date:'1856-10',front:'第二次鸦片战争',site:'广州',title:'广州再起战事',text:'英国借亚罗号事件向广州发动进攻，第二次鸦片战争爆发。此时长江流域的内战仍在持续。',refs:['second','agreements']},
   {date:'1856',front:'太平天国',site:'江宁',title:'回看这一年的天京事变',text:'这一年太平天国领导集团内部爆发激烈冲突，军政力量受到削弱。本站按年归档，不能根据站序判断它与广州战事的先后。',refs:['rise']},
   {date:'1857-12',front:'第二次鸦片战争',site:'广州',title:'英法联军进攻广州城',text:'英法联军炮击广州城。与此前的通商、入城交涉不同，此时发生了直接的军事进攻。',refs:['cityWar','agreements']},
@@ -193,6 +205,7 @@ export const scenes:Scene[]=[
   {date:'1867',site:'福州',change:{...school,name:'船政学堂',phase:'迁址',location:'福州·马尾'},title:'学堂迁往马尾',text:'求是堂艺局迁入马尾，改称船政学堂。前学堂侧重制造，后学堂侧重驾驶。地方资料对迁校月份记载不一，这里只标年份。',refs:['yard','school']},
   {date:'1869-06-10',site:'福州',change:{...yard,phase:'成果'},title:'“万年清”号下水',text:'马尾船政建造的首艘轮船“万年清”号下水。这个节点记录一艘船的下水，船厂其他工程仍在推进。',refs:['launch','yard']},
   {date:'1873-01',site:'上海',link:{kind:'steam',state:'voyage'},title:'“伊敦”轮首航香港',text:'轮船招商局的“伊敦”轮从上海启航，驶往香港。图上只示意两港间的方向，没有还原每日船位或中途停靠。',refs:['steam']},
+  {date:'1873',site:'西樵',change:{id:'silk-mill',facility:'factory',phase:'开办',name:'继昌隆缫丝厂',location:'南海简村 · 西樵一带'},title:'简村的缫丝机开动了',text:'陈启沅在南海简村开办继昌隆缫丝厂，招收附近工人，亲自传授机器缫丝技术。这里按投茧开工的年份记录，西樵只作方位参考。',refs:['village']},
   {date:'1876-07',site:'上海',link:{kind:'rail',state:'partial'},title:'上海至江湾通车',text:'吴淞铁路先在上海至江湾一段载客。资料对月初的具体通车日有不同记载，这里只标月份。',refs:['rail','firstRail']},
   {date:'1876-08-03',site:'上海',link:{kind:'rail',state:'closed'},title:'江湾试车事故与停驶',text:'江湾以北的试车发生致死事故，清政府下令停驶。图中保留此前载客路段的位置，停驶不等于拆轨。',refs:['rail']},
   {date:'1876-12-01',site:'上海',link:{kind:'rail',state:'full'},title:'吴淞铁路全线通车',text:'上海至江湾段恢复运行，旅客可经江湾直达吴淞。两段线路在这一天连成一条客运通道。',refs:['rail']},
@@ -202,11 +215,66 @@ export const scenes:Scene[]=[
   {date:'1890',economy:'prepare',site:'汉阳',title:'汉阳建厂，大冶筹矿',text:'张之洞兴建汉阳铁厂，并在大冶开办铁矿，为铁厂筹备原料。两处同时标出，暂不画运矿线。',refs:['ore']},
   {date:'1894',economy:'smelt',site:'汉阳',title:'汉阳铁厂开炉炼铁',text:'张之洞奏报开炉炼铁及采用大冶铁矿石的缘由。两地连线表示原料供应关系，无法据此推算运输路线、班次和每日产量。',refs:['furnace','ore']},
   {date:'1895-04-17',economy:'obligation',site:'马关',title:'《马关条约》的赔款约定',text:'清政府与日本在马关（今下关）签约。第四款规定中国向日本赔偿军费。地图只标签约地点，付款地点与实际到账时间需另查。',refs:['shimonoseki','clauses']},
+  {date:'1896',economy:'transfer',site:'汉阳',title:'汉阳铁厂改为官督商办',text:'铁厂经营困难，盛宣怀接办并招募商股。政府保留监督权，经营方式发生变化。厂址与此前相同。',refs:['supervision','wire']},
   {date:'1897-05-27',economy:'bank',site:'上海',title:'中国通商银行开业',text:'中国通商银行在上海黄浦江畔开业。银行的实收资本、条约规定的赔款和海关征收的税款是三种不同的账目。',refs:['bank']}
 ];
 export const provinceLabels:Record<string,LonLat>={
   直隶:[115.19,38.4],山东:[118.33,36.33],江苏:[119.65,33.98],浙江:[119.45,28.26],福建:[117.64,27.12],广东:[112.8,24.57]
 };
+// Curated reading paths. Membership means "read together", not direct causation.
+type ReadingNote={label:string;why:string;refs:Scene['refs'];more?:[string,string][]};
+const notes:Record<string,ReadingNote>={
+  '1842-08-29':{label:'条约规定',why:'英国商人可以在五处口岸通商。要看这项权利怎样落地，还要追踪章程、地方开关与实际交易。',refs:['treaty','study']},
+  '1843-07-22':{label:'执行规则',why:'条约列出地点，章程与税则再规定商船怎样报关缴税。各口岸的实际进度并不一致。',refs:['rules']},
+  '1843-11-17':{label:'地方落实',why:'对英贸易有了新的长江口通道。开埠改变了商人可选择的港口，货物走哪条路还取决于产地与运费。',refs:['study','silk']},
+  '1846':{label:'市场选择',why:'通商规定给了商人选择，江浙到上海的运距优势影响了选择。仅凭出口数字，无法拆出每项因素的作用。',refs:['silk']},
+  '1851-01':{label:'民间动员',why:'广西部分地区生计困难，地方冲突频发。洪秀全、冯云山等在桂平紫荆山区发展拜上帝会，借共同信仰和组织网络把分散的人群聚到一起。',refs:['origins','rise']},
+  '1853-03':{label:'从起义到建都',why:'起义军沿江取得一个固定的政治中心，开始面对怎样治理城市、维持供应和组织地方行政的问题。',refs:['capital','rise']},
+  '1853-09-07':{label:'地方结社',why:'上海小刀会依靠本地会党网络动员。它与太平军同样反清，不能因此就把上海县城算作天京直接管辖。',refs:['county','breakout']},
+  '1854-06-29':{label:'征税交涉',why:'县城战事打乱原有征收，临时设关又遭抵制。外籍人员参与办税出自另行交涉，不能从五口通商直接推导出来。',refs:['customs']},
+  '1852':{label:'战事进入湖南',why:'湖南各地已有乡团自保。地方士绅组织的团练与清廷常备军分属不同的募兵方式。',refs:['militia']},
+  '1854':{label:'清廷授权 · 地方募兵',why:'太平军进入湖南后，清廷命曾国藩帮办团练。他借助地方人脉募勇、筹饷，另练水陆部队。湘军由此形成，站在清廷一方。',refs:['militia','armies']},
+  '1855-02':{label:'上海小刀会留下了什么',why:'起义军失去县城，涉外征税安排却保存下来。战乱打开了制度变化的缺口，具体办法由上海道与外国领事交涉形成。',refs:['breakout','customs']},
+  '1856':{label:'权力冲突',why:'领导层内斗造成重要将领和大批人员死亡，军政指挥受到冲击。仅靠地图上的城市归属，看不出这种内部损耗。',refs:['rise']},
+  '1858-06':{label:'条约附有条件',why:'要理解条文中的限制，可以对照刚经历攻城战的九江。商船能否通行还受沿岸战局制约。',refs:['jiujiang','tientsin']},
+  '1861':{label:'实际开埠',why:'把这一步与天津签约分开看，条约提供通商依据，地方开埠才使这座内河城市成为实际通商口岸。',refs:['tradeRiver','tientsin']},
+  '1862-04-05':{label:'地方求援 · 跨省调兵',why:'李鸿章以安徽招募的营伍为骨干，又得到曾国藩调拨的部队。淮军和湘军有人员渊源，各有统领。',refs:['armies']},
+  '1864-07-19':{label:'太平天国留下了什么',why:'它把土地分配与社会公平推到政治议程上，也使清廷越来越依靠地方筹饷和募兵。前者是起义者的主张，后者是战争引起的变化。',refs:['origins','reform','localPower','migration'],more:[
+    ['土地与生活','《天朝田亩制度》设想按人口分配土地，男女都计算在内。没有证据表明这套方案在辖区普遍落实。'],
+    ['改革设想','洪仁玕在《资政新篇》中提出发展工商业和交通等主张。文本反映了对治理方式的探索，不能当作已经建成的事业。'],
+    ['谁掌握兵与饷','为对付太平军，清廷借重湘军、淮军和地方筹饷。地方督抚调兵和支配财源的能力随之增强。'],
+    ['普通人的代价','长江中下游多地反复交战。死亡、逃难和田地荒废改变了地方社会，各地人口减少也包含迁出，不能直接当作死亡数。']
+  ]},
+  '1866-07-14':{label:'官办 · 海防',why:'海防压力促使清廷寻找自造轮船的办法。左宗棠提议、清廷批准，这是官府的应对选择，条约没有指定在马尾办厂。',refs:['defence','yard']},
+  '1867-01':{label:'官办 · 人才培养',why:'造船需要能读图、制造和驾驶的人。学堂与船厂一同筹建，用教学解决技术人才短缺。',refs:['defence','classes']},
+  '1869-06-10':{label:'可以核实的成果',why:'从官府批办到船只下水，造船和培养人才在同一机构内推进。单艘下水还不足以衡量整体海防能力。',refs:['defence','launch']},
+  '1873-01':{label:'官督商办 · 航运',why:'李鸿章推动招商集股，商人参与出资和经营。航线承担运输业务，组织办法与官府直接办造船厂不同。',refs:['wire','shipping']},
+  '1873':{label:'民间出资 · 家族经营',why:'陈启沅从越南返乡筹办，兄长从海外汇来资金。家族的经商网络把资金与技术带回了广东产丝区。',refs:['village']},
+  '1876-07':{label:'外商投资',why:'以英商怡和洋行为首的公司购地筑路。上海已经开埠，并不意味着商人自动取得修筑铁路的许可。',refs:['foreignRail','rail']},
+  '1881-12-24':{label:'官员倡办',why:'李鸿章委派盛宣怀筹办电报事务。先建成线路，再讨论谁能使用通信服务。',refs:['wire']},
+  '1890':{label:'官办 · 铁路用材',why:'筹建芦汉铁路需要钢铁。湖广总督张之洞推动本地炼铁，把大冶的矿石和汉阳的冶炼联系起来。',refs:['steel','supervision']},
+  '1894':{label:'官办 · 投产',why:'铁路用材需求推动建厂，铁矿供应使开炉成为可能。能炼出铁与能长期盈利是两个问题。',refs:['steel','furnace']},
+  '1895-04-17':{label:'条约权利与本地工业',why:'第六款允许日本臣民在中国通商口岸从事制造。汉阳铁厂此前已经开炉，继昌隆也早已开工。这项权利不能解释它们的创办。',refs:['manufacturing','furnace','village']},
+  '1896':{label:'经营调整',why:'官办企业遇到经营困难后引入商股。这里有接办和筹资记录，不能只因发生在签约之后就归因于条约。',refs:['wire','supervision']}
+};
+const paths=[
+  ['五口通商','1842-08-29','1843-07-22','1843-11-17','1846','1847'],
+  ['太平天国','1851-01','1853-03','1853','1856','1860-06','1864-07-19'],
+  ['地方募兵','1852','1854','1858-05-19','1861-09','1862-04-05','1862-05','1863','1864-07-19'],
+  ['上海城与关','1853-09-07','1854-06-29','1854-07','1855-02'],
+  ['长江通商','1858-06','1859-06','1860-10-24','1860-10','1861'],
+  ['船政','1866-07-14','1866-12-23','1867-01','1867','1869-06-10'],
+  ['实业对照','1869-06-10','1873-01','1873','1876-07','1890','1894','1895-04-17','1896']
+];
+export const readingPaths=paths.map(([name,...dates])=>({name,steps:dates.map(date=>scenes.findIndex(row=>row.date===date))}));
+export function readingAt(index:number){
+  const note=notes[scenes[index].date];
+  const links=readingPaths.flatMap(({name,steps})=>{
+    const pos=steps.indexOf(index);
+    return pos<0?[]:[{name,first:steps[0],next:steps[pos+1]}];
+  });
+  return {note,links};
+}
 const coverage={from:'1840-06-01',until:scenes[scenes.length-1].date};
 const history=createHistory({coverage,sources,administration:[],institutions:[],provinceLabels:[],successions:[],
   railwayEvidence:[],corridors:[],baselineRailways:[],polities:[{...coverage,id:'qing',name:'清朝',source:'court',note:'清代沿海专题'},{id:'taiping',name:'太平天国',from:'1851-12-31',until:'1864-07-18',source:'rise',note:'政权并存示意，仅记录至失去都城前'}]});
@@ -224,7 +292,7 @@ export const events:HistoricalEvent[]=scenes.map(s=>({
   id:'coast-'+s.date,date:s.date.length===4?s.date+'-12-31':s.date.length===7?new Date(Date.UTC(+s.date.slice(0,4),+s.date.slice(5),0)).toISOString().slice(0,10):s.date,
   datePrecision:s.date.length===4?'year':s.date.length===7?'month':'day',title:s.title,summary:s.text,regionIds:[s.site],
   category:s.treatyStep||s.trade||s.change||s.link||s.economy?'policy':s.site==='江宁'?'conference':'campaign',type:s.treatyStep||s.trade||s.change||s.link||s.economy?'policy':s.site==='江宁'?'conference':'military_move',
-  confidence:s.trade==='disputed'?'disputed':'confirmed',sources:s.refs.map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
+  confidence:s.trade==='disputed'?'disputed':'confirmed',sources:[...new Set([...s.refs,...(notes[s.date]?.refs??[])])].map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
 }));
 export const milestones=scenes.map((scene,index)=>({...scene,index,date:events[index].date}));
 // The latest dated record on each thread is a link back, never a claim of ongoing control.
@@ -282,6 +350,6 @@ export const coast=createEra({...coverage,dataset,sheets,loaders:{}});
 export const chapters=[
   {first:0,label:'1840–50 沿海与通商',years:[1842,1844,1846,1848]},
   {first:scenes.findIndex(s=>s.front),label:'1851–69 内外战事与洋务',years:[1854,1857,1860,1863,1866]},
-  {first:networkStart,label:'1873–81 交通与通信',years:[1875,1877,1879,1881]},
+  {first:networkStart,label:'1873–81 实业与交通',years:[1875,1877,1879,1881]},
   {first:economyStart,label:'1890–97 产业与金融',years:[1892,1894,1896]}
 ].map((row,i,rows)=>({...row,start:events[row.first].date,end:events[(rows[i+1]?.first??events.length)-1].date}));

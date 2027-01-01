@@ -6,7 +6,7 @@ import {currentVisit,restoreLayers} from '../engine/eraVisit';
 import {CoastNetwork,linkLabel} from './CoastNetwork';
 import {NortheastReview} from './NortheastReview';
 import {useEffect,useState,useRef} from 'react';
-import {riverContext,river,silkYears,stationLabels,coast,events,chapters,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
+import {readingAt,riverContext,river,silkYears,stationLabels,coast,events,chapters,milestones,points,portStatus,ports,scenes,type Site} from '../data/coast1840';
 import {geoJsonGeometryToPath,projectLonLat} from '../engine/geoProjection';
 import type {LonLat} from '../types/schema';
 import {institutionsAt,civicAt,firstStop,smoothPath} from '../engine/civic';
@@ -27,7 +27,7 @@ const routes=scenes.map(s=>s.route && curve(s.route));
 // Draw the close neighbours last so the five port highlights never hide them.
 const names=(Object.keys(points) as Site[]).sort((a,b)=>Number(ports.includes(b))-Number(ports.includes(a)));
 const offsets:Record<Site,[number,number]>={
-  苏州:[-8,34],长沙:[-19,12],金田:[-22,15],永安:[-17,-12],武昌:[-20,-12],九江:[1,27],安庆:[5,-23],
+  西樵:[-45,27],苏州:[-8,34],长沙:[-19,12],金田:[-22,15],永安:[-17,-12],武昌:[-20,-12],九江:[1,27],安庆:[5,-23],
   汉阳:[-27,14],大冶铁矿:[18,27],马关:[-30,-19],天津:[21,-17],北京:[-14,-8],大沽口:[16,10],定海:[42,9],镇海:[-34,-9],宁波:[-29,13],广州:[-29,-10],虎门:[-34,11],
   香港岛:[37,19],珠江口:[-23,32],厦门:[20,13],福州:[-21,-7],吴淞口:[35,-18],上海:[42,1],镇江:[-11,-26],江宁:[-24,-7]
 };
@@ -96,7 +96,10 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const duration=daysBetween(start,end);
   const transport=scene.link && layers.network?scene.link:undefined;
   const percent=(date:string)=>100*daysBetween(start,date)/duration+'%';
-  const chapter=scene.front??(scene.economy?'产业与金融':scene.link?'交通与通信':building?'海关与船政':scene.supplement?'通商与地方社会':scene.trade?'五口通商':'第一次鸦片战争');
+  const mill=scene.change?.id==='silk-mill';
+  const {note,links}=readingAt(index);
+  const [origin,remember]=useState<{index:number;day:string;scale:number;selected:Site|null;clause:number}>();
+  const chapter=mill?'民间实业':scene.front??(scene.economy?'产业与金融':scene.link?'交通与通信':building?'海关与船政':scene.supplement?'通商与地方社会':scene.trade?'五口通商':'第一次鸦片战争');
   const ledger=scene.trade?portStatus(day):[];
   const occupied=day>=occupationDate;
   const context=riverContext(index);
@@ -126,7 +129,12 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     play(false);
   }
   const focus=selected??scene.site;
-  function jump(i:number,automatic=false,date=events[i].date){
+  function follow(i:number){
+    if(!origin)remember({index,day,scale,selected,clause});
+    jump(i,false,events[i].date,true);
+  }
+  function jump(i:number,automatic=false,date=events[i].date,following=false){
+    if(!following)remember(undefined);
     select(null);setManualClause(false);setClause(0);setPaused(false);sheetZoom.choose(1);panel.current?.scrollTo(0,0);
     setDay(date);
     const atBoundary=chapters.some(row=>row.first===i+1);
@@ -238,6 +246,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           animate={day===event.date} project={p=>projectLonLat(p,frame)}/>}
         {economy && economy!=='prepare' && <OreSupply symbol={symbol} animate={economy==='smelt' && day===event.date}/>}
         {names.map(id=>{
+          if(id==='西樵' && !mill)return null;
           if(id==='苏州' && day<'1860-06-30')return null;
           if(frontPoints.includes(id) && !scene.front)return null;
           if(scene.front && !linked.includes(id) && ![...frontPoints,'北京','江宁','大沽口','天津','广州','上海'].includes(id))return null;
@@ -249,12 +258,12 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           if(scene.link && !['上海','福州','广州','香港岛','北京','天津','镇江','厦门','大沽口'].includes(id))return null;
           const {x,y}=projectLonLat(points[id],frame);
           if(!fits(x,y,4*symbol,4*symbol))return null;
-          if(building && !(dual && id==='江宁') && !['上海','吴淞口','福州','宁波','厦门','广州','北京'].includes(id))return null;
+          if(building && id!=='西樵' && !(dual && id==='江宁') && !['上海','吴淞口','福州','宁波','厦门','广州','北京'].includes(id))return null;
           const marks=institutions.filter(row=>row.site===id);
           const grouped=groupedAt(id,marks.length);
           const visibleMarks=grouped?[marks.find(m=>m.date===event.date)??marks[0]]:marks;
           const markRoom=visibleMarks.length*18+6;
-          const [preferred,dy]=conflict && id==='镇江'?[27,-19]:conflict && id==='江宁'?[-14,-21]:conflict && id==='天津'?[-18,14]:scene.link && id==='厦门'?[-23,11]:
+          const [preferred,dy]=mill && id==='广州'?[37,8]:conflict && id==='镇江'?[27,-19]:conflict && id==='江宁'?[-14,-21]:conflict && id==='天津'?[-18,14]:scene.link && id==='厦门'?[-23,11]:
             scene.link && id==='镇江'?[-32,1]:building && id==='福州'?[-Math.max(34,markRoom+8),-7]:offsets[id];
           const width=14*id.length+5;
           const room=(dx:number)=>fits(x+(dx+Math.sign(dx)*width/2)*symbol,y+dy*symbol,width*symbol/2,9*symbol);
@@ -344,7 +353,24 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
       <h1>{scene.title}</h1>
       </div>
       <div className="coast-scroll" ref={panel}>
+      {origin && <button className="path-back" onClick={()=>{
+        jump(origin.index,false,origin.day);
+        sheetZoom.choose(origin.scale);select(origin.selected);setClause(origin.clause);setManualClause(true);
+      }}>← 返回出发站</button>}
       <p>{scene.text}</p>
+      {(note || links.length>0) && <section key={index} className="reading-path" aria-label="来龙去脉">
+        {note && <><strong>{note.label}</strong><p>{note.why}</p>
+          {note.more && <details onToggle={e=>{if(e.currentTarget.open && playing){play(false);setResume(true);setPaused(true)}}}>
+            <summary>展开主张、实际影响与代价</summary>
+            {note.more.map(([title,body])=><div key={title}><b>{title}</b><p>{body}</p></div>)}
+          </details>}
+        </>}
+        {links.map(link=><nav key={link.name} aria-label={link.name}>
+          <span>{link.name}</span>
+          {link.first!==index && <button onClick={()=>follow(link.first)}>回看起点</button>}
+          {link.next!=null && <button onClick={()=>follow(link.next)}>沿线看下一步 →</button>}
+        </nav>)}
+      </section>}
       {context && <section className="river-context">
         <b>大势 · {context.phase[1]}</b>
         <p>{context.phase[2]}</p>

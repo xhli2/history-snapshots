@@ -140,3 +140,6 @@
 .reading-path nav span{font-size:12px;color:#bbcfdb;margin-right:auto}
 .coast .reading-path button,.coast .path-back{font-size:12px;padding:4px 6px;color:#ffe4ac}
 .coast .path-back{margin-top:10px}
+
+.river-toggle{display:flex;gap:6px;margin:8px 0}
+.coast .river-toggle button:first-child,.coast .river-toggle button{float:none;font-size:13px;padding:5px 8px}

@@ -26,14 +26,20 @@ function direction(date:string,axis:Site[]){
 const routes=scenes.map(s=>s.route && curve(s.route));
 // Draw the close neighbours last so the five port highlights never hide them.
 const names=(Object.keys(points) as Site[]).sort((a,b)=>Number(ports.includes(b))-Number(ports.includes(a)));
+const northernSites:Site[]=['铜瓦厢','济阳','永城','雉河集','曹州','许州','茌平','扬州'];
+// Reference corridors, not dated channel surveys or an inundation polygon.
+const southChannel=curve([points.铜瓦厢,[115.6,34.55],[116.4,34.44],[117.18,34.27],[117.94,34.01],[118.32,33.95],[119.03,33.6],[119.65,33.81],[120.29,34.01]]);
+const northChannel=curve([points.铜瓦厢,[115.2,35.25],[115.64,35.54],[116.03,36.12],[116.48,36.43],[116.98,36.72],points.济阳,[117.75,37.22],[118.26,37.5],[118.65,37.86],[118.91,38.1]]);
+const canalNorth=curve([[119.02,33.59],[118.17,34.16],[117.67,34.45],[117.14,34.84],[116.59,35.42],[116.03,36.12],[115.98,36.45],[116.35,37.45],[116.82,38.31],points.天津]);
 const offsets:Record<Site,[number,number]>={
+  铜瓦厢:[-22,-13],济阳:[-25,-22],扬州:[28,-17],永城:[30,-24],雉河集:[-26,10],曹州:[-26,-12],许州:[-20,19],茌平:[-23,-22],
   西樵:[-45,27],苏州:[-8,34],长沙:[-19,12],金田:[-22,15],永安:[-17,-12],武昌:[-20,-12],九江:[1,27],安庆:[5,-23],
   汉阳:[-27,14],大冶铁矿:[18,27],马关:[-30,-19],天津:[21,-17],北京:[-14,-8],大沽口:[16,10],定海:[42,9],镇海:[-34,-9],宁波:[-29,13],广州:[-29,-10],虎门:[-34,11],
   香港岛:[37,19],珠江口:[-23,32],厦门:[20,13],福州:[-21,-7],吴淞口:[35,-18],上海:[42,1],镇江:[-11,-26],江宁:[-24,-7]
 };
-const layerNames={economy:'产业金融',network:'交通通信',war:'战事',rights:'条约权益',institutions:'机构建设',transport:'运河',provinces:'历史省名'};
+const layerNames={yellow:'黄河',funding:'筹饷',economy:'产业金融',network:'交通通信',war:'战事',rights:'条约权益',institutions:'机构建设',transport:'运河',provinces:'历史省名'};
 type Layer=keyof typeof layerNames;
-const defaults={economy:true,network:true,war:true,rights:true,institutions:true,transport:true,provinces:true};
+const defaults={yellow:true,funding:true,economy:true,network:true,war:true,rights:true,institutions:true,transport:true,provinces:true};
 function OreSupply({symbol,animate}:{symbol:number;animate:boolean}){
   const a=projectLonLat(points.大冶铁矿,frame), b=projectLonLat(points.汉阳,frame);
   const d='M'+a.x+' '+a.y+'q'+(16*symbol)+' '+(-39*symbol)+' '+(b.x-a.x)+' '+(b.y-a.y);
@@ -104,11 +110,19 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const occupied=day>=occupationDate;
   const context=riverContext(index);
   const diplomatic=(!!scene.treatyStep && scene.site!=='大沽口') || scene.date==='1860-10';
-  const warPeriod=!diplomatic && !scene.economy && !scene.link && !building && !scene.trade;
+  const flood=scene.front==='黄河改道';
+  const finance=scene.front==='战争财政';
+  const northern=scene.front==='捻军'||flood;
+  const shifted=day>='1855-08-01';
+  const [formerOnly,compareRiver]=useState(false);
+  const former=formerOnly && flood;
+  const warPeriod=!finance && !flood && !diplomatic && !scene.economy && !scene.link && !building && !scene.trade;
   const treatyPeriod=diplomatic || !building && (!!scene.trade || !!scene.civic);
   const showWar=warPeriod && layers.war;
   const showHK=!scene.front && occupied && (treatyPeriod?layers.rights:showWar);
   const activeLayers:Layer[]=['transport','provinces'];
+  if(northern)activeLayers.unshift('yellow');
+  if(finance||scene.date==='1853')activeLayers.unshift('funding');
   if(scene.economy)activeLayers.unshift('economy');
   if(scene.link)activeLayers.unshift('network');
   if(building)activeLayers.unshift('institutions');
@@ -134,6 +148,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
     jump(i,false,events[i].date,true);
   }
   function jump(i:number,automatic=false,date=events[i].date,following=false){
+    compareRiver(false);
     if(!following)remember(undefined);
     select(null);setManualClause(false);setClause(0);setPaused(false);sheetZoom.choose(1);panel.current?.scrollTo(0,0);
     setDay(date);
@@ -159,10 +174,11 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
   const govt=references.history.governmentsAt(day)[0];
   const dual=day>='1853-03-31' && day<'1864-07-19';
   const conflict=!!context;
-  const linked=scene.related??[];
-  const showLinked=diplomatic?layers.rights:showWar;
+  const linked=scene.date==='1853' && !layers.funding?[]:scene.related??[];
+  const showLinked=flood?layers.yellow:finance||scene.date==='1853'?layers.funding:diplomatic?layers.rights:showWar;
   const siteName=(id:Site)=>dual && id==='江宁'?'天京':id;
   const frontPoints:Site[]=['苏州','长沙','金田','永安','武昌','九江','安庆'];
+  const splitPoint=projectLonLat(points.许州,frame);
   const north=projectLonLat(points.江宁,frame);
   const center=projectLonLat(points[focus],frame);
   const halfW=360/scale,halfH=310/scale;
@@ -199,7 +215,15 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
         <path d={land} fill="#dbd0b5" stroke="#867b67" strokeWidth="1.2" fillRule="evenodd"/>
         {waters.filter(r=>layers.transport || r.id!=='canal').map(r=><path key={r.id} data-water={r.id} d={r.path} fill="none" stroke={r.id==='canal'?'#226b70':'#4988a6'}
           strokeWidth={(r.id==='yangtze'?3.6:2)*symbol} strokeDasharray={r.id==='canal'?'4 2':undefined} strokeLinecap="round"/>)}
+        {northern && layers.transport && <path d={canalNorth} fill="none" stroke="#226b70" strokeWidth={2*symbol} strokeDasharray="4 3"/>}
+        {northern && layers.yellow && <g fill="none" strokeLinecap="round" pointerEvents="none">
+          {(!shifted || flood || former) && <path data-yellow="south" d={southChannel} stroke={shifted&&!former?'#806449':'#186396'}
+            strokeWidth={3*symbol} strokeDasharray={shifted&&!former?'5 4':undefined}/>}
+          {shifted && !former && <path data-yellow="north" d={northChannel} stroke="#186396" strokeWidth={3.2*symbol}
+            pathLength="1" className={flood && day===event.date?'network-draw':undefined}/>}
+        </g>}
         <g className="water" textAnchor="middle">
+          {northern && fits(402,119,16) && <text x="402" y="119" fontSize={12*symbol}>渤海</text>}
           {([[439,226,'黄　海'],[532,395,'东　海'],[397,599,'南　海']] as const).map(([x,y,label])=>
             fits(x,y,26) && <text key={label} x={x} y={y}>{label}</text>)}
         </g>
@@ -207,10 +231,11 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
         {scale===1 && !conflict && <text x="91" y="204" fill="#79674b" fontSize="30" letterSpacing="16">{govt.name}</text>}
         {!conflict && fits(343,331,18) && <text x="343" y="331" paintOrder="stroke" stroke="#efe2c8" strokeWidth={3*symbol} fontSize={13*symbol} textAnchor="middle" fill="#225777">长江</text>}
         {fits(268,496,18) && <text x="268" y="496" fill="#225777" textAnchor="middle" fontSize={11*symbol}>珠江</text>}
-        {layers.transport && (scale>1 || scene.site==='镇江') && fits(340,231,36) &&
+        {!northern && layers.transport && (scale>1 || scene.site==='镇江') && fits(340,231,36) &&
           <text x="366" y="231" fontSize={11*symbol} fill="#145658" textAnchor="end">京杭大运河</text>}
         {layers.provinces && references.provinces.map(p=>{
           const {x,y}=projectLonLat(p.lonLat,frame);
+          if(northern && (p.name==='山东'||p.name==='江苏'))return null;
           if(conflict && (p.name==='直隶'||p.name==='广东'))return null;
           if(!fits(x,y,19))return null;
           return <text key={p.id} x={x} y={y} textAnchor="middle" fontSize={12*symbol} fill="#725c43" letterSpacing="3">{p.name}</text>;
@@ -221,6 +246,13 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
             d={direction(scenes[row.index].date,axis)} stroke="#683121" strokeWidth={2.4*symbol}
             strokeDasharray={4*symbol+' '+3*symbol} opacity=".8" markerEnd="url(#head)"/>))}
           {scene.axes?.map((axis,i)=><path key={i} d={direction(scene.date,axis)} pathLength="1" className="network-draw" markerEnd="url(#head)"/>)}
+          {scene.date==='1866' && <g transform={'translate('+splitPoint.x+' '+splitPoint.y+')'} data-split-nian="true">
+            <path d="M-5 0 Q-45 -4 -82 -6" markerEnd="url(#head)" pathLength="1" className="network-draw"/>
+            <path d="M5 0 Q36 5 65 18" markerEnd="url(#head)" pathLength="1" className="network-draw"/>
+            <g stroke="#f6e9cf" strokeWidth="3" paintOrder="stroke" fill="#85331c" textAnchor="middle" fontSize={13*symbol}>
+              <text x="-67" y="-17">西捻</text><text x="47" y="-5">东捻</text>
+            </g>
+          </g>}
           {scene.date==='1853' && <g transform={'translate('+north.x+' '+north.y+')'}>
             <path d="M-3 -6 Q-18 -41 -43 -72" markerEnd="url(#head)" pathLength="1" className="network-draw"/>
             <text x="-54" y="-84" stroke="#f6e9cf" strokeWidth="3" paintOrder="stroke" fill="#85331c" fontSize={13*symbol}>北伐</text>
@@ -246,10 +278,12 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           animate={day===event.date} project={p=>projectLonLat(p,frame)}/>}
         {economy && economy!=='prepare' && <OreSupply symbol={symbol} animate={economy==='smelt' && day===event.date}/>}
         {names.map(id=>{
+          if(northern && ['大沽口','金田','永安','广州','苏州'].includes(id))return null;
           if(id==='西樵' && !mill)return null;
           if(id==='苏州' && day<'1860-06-30')return null;
           if(frontPoints.includes(id) && !scene.front)return null;
-          if(scene.front && !linked.includes(id) && ![...frontPoints,'北京','江宁','大沽口','天津','广州','上海'].includes(id))return null;
+          if(northernSites.includes(id) && scene.site!==id && !linked.includes(id))return null;
+          if(scene.front && scene.site!==id && !linked.includes(id) && ![...frontPoints,'北京','江宁','大沽口','天津','广州','上海'].includes(id))return null;
           if(!scene.economy && ['汉阳','大冶铁矿','马关'].includes(id))return null;
           if(scene.economy && !['上海','广州','香港岛','福州','北京','江宁','汉阳','大冶铁矿','马关'].includes(id))return null;
           if(id==='马关' && (!economy || !['obligation','bank'].includes(economy)))return null;
@@ -269,7 +303,7 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           const room=(dx:number)=>fits(x+(dx+Math.sign(dx)*width/2)*symbol,y+dy*symbol,width*symbol/2,9*symbol);
           const dx=room(preferred)?preferred:-preferred;
           const badge=field && (!field.effect || field.effect==='badge') && field.sites?.includes(id);
-          const highlight=focus===id && (selected!==null || (scene.economy?layers.economy:scene.link?layers.network:building?showInstitutions:treatyPeriod?layers.rights:showWar));
+          const highlight=focus===id && (selected!==null || (flood?layers.yellow:finance?layers.funding:scene.economy?layers.economy:scene.link?layers.network:building?showInstitutions:treatyPeriod?layers.rights:showWar));
           const active=highlight || (field?.effect==='focus' && field.sites?.includes(id));
           const port=layers.rights?ledger.find(p=>p.site===id):undefined;
           const hk=showHK && id==='香港岛';
@@ -278,12 +312,12 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           const offset=inset?Math.sign(dx)*16:0;
           return <g key={id} transform={'translate('+x+' '+y+') scale('+symbol+')'} className="coast-site" role="button" tabIndex={0}
             aria-label={siteName(id)} onClick={()=>inspect(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(id)}}}>
-            {showLinked && linked.includes(id) && <circle data-reference={id} r={id==='镇江'?6:11} fill="none" stroke="#0b6968" strokeWidth="2.5" strokeDasharray="4 3"/>}
+            {showLinked && linked.includes(id) && <circle data-reference={id} r={id==='镇江'||id==='雉河集'?6:11} fill="none" stroke="#0b6968" strokeWidth="2.5" strokeDasharray="4 3"/>}
             {dual && (id==='北京'||id==='江宁') && <circle data-seat={siteName(id)} r="9" fill="none" stroke={id==='北京'?'#425987':'#9a3a21'} strokeWidth="2.5"/>}
             {room(dx) && <line x2={dx} y2={dy} stroke="#574e43" strokeWidth="1.2"/>}
             <g transform={'translate('+offset+' '+(inset?dy*16/Math.abs(dx):0)+')'}>
             {scene.trade==='silk' && layers.rights && (id==='广州'||id==='上海') && <circle r="12" fill="none" stroke={id==='上海'?'#176582':'#9e5024'} strokeWidth="2.4" strokeDasharray="4 2"/>}
-            {highlight && !marks.length && <circle r={port?.status==='disputed'?13:id==='江宁'?7:10} stroke="#ffe298" strokeWidth="3" fill="#cf8627" fillOpacity=".4"/>}
+            {highlight && !marks.length && <circle r={port?.status==='disputed'?13:id==='江宁'?7:id==='永城'?5:10} stroke="#ffe298" strokeWidth="3" fill="#cf8627" fillOpacity=".4"/>}
             {room(dx) && showInstitutions && visibleMarks.map(({change,date},i)=><g key={date} data-phase={change.phase}
               transform={'translate('+Math.sign(dx)*(16+18*i-offset)+' 0)'}>
               <title>{grouped?marks.map(m=>m.change.name).join('、'):change.name+' · '+change.phase}</title>
@@ -322,6 +356,8 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
           {activeLayers.some(key=>!layers[key]) && <button onClick={()=>setLayers(defaults)}>恢复全部</button>}
         </div>
         <div className="coast-key" aria-label="当前图例">
+          {northern && layers.yellow && <span>{!shifted||former?'黄河 · 夺淮入黄海':flood?'黄河 · 蓝线北徙方向，褐虚线故道':'黄河 · 北徙后大势'}</span>}
+          {showWar && scene.date==='1866' && <span>箭头 · 分兵方向</span>}
           {showLinked && linked.length>0 && <span>青色虚圈 · 对照地点</span>}
           {dual && <span>◎ 清朝 · 北京　◎ 太平天国 · 天京</span>}
           {showWar && scene.front && !scene.axes && ['长沙','安庆','大沽口','广州'].includes(scene.site) && <span>虚圈 · 战事地点</span>}
@@ -358,6 +394,20 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
         sheetZoom.choose(origin.scale);select(origin.selected);setClause(origin.clause);setManualClause(true);
       }}>← 返回出发站</button>}
       <p>{scene.text}</p>
+      {flood && <div className="coast-read">
+        <strong>黄河下游 · 流向对照</strong>
+        <nav className="river-toggle">{['决口前','北徙与故道'].map((label,i)=>
+          <button key={label} aria-pressed={layers.yellow && former===(i===0)} onClick={()=>{
+            if(playing){play(false);setResume(true)}
+            setLayers(old=>({...old,yellow:true}));compareRiver(i===0);
+          }}>{label}</button>)}</nav>
+        <small>概略流向，不推画逐日河岸和淹没区。切换不改变日期。</small>
+      </div>}
+      {(finance || scene.date==='1853') && layers.funding && <div className="coast-read">
+        <strong>扬州附近 · 早期筹饷</strong>
+        <p>米行捐厘 → 地方设局收取 → 江北大营军饷</p>
+        <small>厘金向内地商货征收，与上海口岸关税分开记账。未推算金额和运输线。</small>
+      </div>}
       {(note || links.length>0) && <section key={index} className="reading-path" aria-label="来龙去脉">
         {note && <><strong>{note.label}</strong><p>{note.why}</p>
           {note.more && <details onToggle={e=>{if(e.currentTarget.open && playing){play(false);setResume(true);setPaused(true)}}}>
@@ -376,13 +426,13 @@ export default function Coast1840({initial,initialScale=1,initialLayers}:{initia
         <p>{context.phase[2]}</p>
         {scene.axes && <small>箭头只示方向，不代表每日位置。</small>}
         {scene.front==='边界交涉' && <button onClick={()=>openPanel('north')}>对照东北东段条约地图</button>}
-        {context.treaty.length>0 && <nav aria-label="条约与通商回看">
+        {!northern && !finance && context.treaty.length>0 && <nav aria-label="条约与通商回看">
           {context.treaty.map(row=><button key={row.index} aria-current={row.index===index?'step':undefined}
             title={scenes[row.index].date+' · '+row.title} onClick={()=>jump(row.index)}>{row.treatyStep}</button>)}
         </nav>}
         {context.latest.length>0 && <>
           <small>各线最近记录 · 点击回到当时</small>
-          {context.latest.map(([track,row])=><button className="river-track" key={track} onClick={()=>jump(row.index)}>
+          {context.latest.slice(0,northern||finance?3:context.latest.length).map(([track,row])=><button className="river-track" key={track} onClick={()=>jump(row.index)}>
             <strong>{track}</strong><span>{scenes[row.index].date} · {row.title}</span>
           </button>)}
         </>}

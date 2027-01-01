@@ -15,7 +15,7 @@ export function validateVisit(era:Era, value?:Visit):Visit|undefined {
   const valid=camera && camera.zoom>=1 && camera.zoom<=10 &&
     [camera.zoom,camera.pan?.x,camera.pan?.y].every(Number.isFinite);
   return {focus:typeof value.focus==='string'?value.focus:undefined,query:'?'+params, layers:value.layers??{},
-    zoom:[1,1.4,2,2.8].includes(value.zoom??0)?value.zoom:undefined,camera:valid?camera:undefined};
+    zoom:typeof value.zoom==="number" && value.zoom>=1 && value.zoom<=6?value.zoom:undefined,camera:valid?camera:undefined};
 }
 
 export function savedVisit(era:Era){

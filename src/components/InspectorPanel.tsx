@@ -929,7 +929,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                               onClick={() => onEnterCampaign(evt.id)}
                               style={{ width: '100%', justifyContent: 'center' }}
                             >
-                              🎯 进入战役（{evt.theaterLabel || '战区模式'}）
+                              🎯 进入战役 · {evt.theaterLabel || '战区模式'}
                             </button>
                           )}
                         </div>

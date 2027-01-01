@@ -68,7 +68,11 @@ export function cityLabelMetrics(characters:number,minor:boolean,major:boolean,f
   return {font,badge,halfWidth:Math.ceil((characters*font+badge)/2)+3};
 }
 
-export function mapDetail(zoom:number) {
+type Detail='全国'|'区域'|'战区'|'战术';
+export function mapDetail(zoom:number,previous?:Detail):Detail {
+  if(previous==='区域' && zoom>=1.41 && zoom<1.45)return previous;
+  if(previous==='战区' && zoom>=2.45 && zoom<2.5)return previous;
+  if(previous==='战术' && zoom>=3.94 && zoom<4)return previous;
   return zoom < 1.45 ? '全国' : zoom < 2.5 ? '区域' : zoom < 4 ? '战区' : '战术';
 }
 

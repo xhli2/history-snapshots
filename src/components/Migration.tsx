@@ -1,3 +1,4 @@
+import {useSheetZoom} from './mapGesture';
 import {PlaceHistory,initialCity,cityQuery} from './PlaceHistory';
 import {EraMenu} from './EraMenu';
 import {currentVisit,restoreLayers} from '../engine/eraVisit';
@@ -40,8 +41,8 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
   const focus=city??current.at;
   const center=point(focus);
   const width=900/scale,height=540/scale;
-  const left=Math.max(0,Math.min(900-width,center.x-width/2));
-  const top=Math.max(0,Math.min(540-height,center.y-height/2));
+  const sheetZoom=useSheetZoom(scale,zoom,900,540,Math.max(0,Math.min(900-width,center.x-width/2)),Math.max(0,Math.min(540-height,center.y-height/2)),index+':'+focus);
+  const {left,top}=sheetZoom;
   const symbol=scale**-.8;
   const showRoad=road && enabled.road;
   const closed=road==='embargo'||road==='cut';
@@ -74,10 +75,11 @@ export default function Migration({initial,initialZoom=1}:{initial?:number;initi
         <div className="coast-key">{enabled.factory && <b>■ 设备</b>}{enabled.school && <span>● 师生</span>}
           {showRoad && <strong>滇缅公路 · {roadStatus[road]}</strong>}<span>金圈 本站　空心 早期节点　灰点 地理参考</span></div>
       </div>
-      <select className="coast-zoom" aria-label="专题地图缩放" value={scale} onChange={e=>zoom(+e.target.value)}>
+      <select className="coast-zoom" aria-label="专题地图缩放" value={scale} onChange={e=>sheetZoom.choose(+e.target.value)}>
+        {![1,1.4,2,2.8].includes(scale) && <option disabled value={scale}>当前 · {Math.round(scale*100)}%</option>}
         {[1,1.4,2,2.8].map(n=><option key={n} value={n}>{n===1?'全览':'局部'} · {Math.round(n*100)}%</option>)}
       </select>
-      <svg viewBox={[left,top,width,height].join(' ')} role="group" aria-label="长江流域与西南通道">
+      <svg ref={sheetZoom.ref} viewBox={[left,top,width,height].join(' ')} role="group" aria-label="长江流域与西南通道">
         <defs><pattern id="mesh" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="#83acb9" opacity=".15"/></pattern></defs>
         <rect width="900" height="540" fill="url(#mesh)"/>
         <path d={outline} fill="#dfd3ba" stroke="#86795f" fillRule="evenodd"/>

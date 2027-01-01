@@ -34,6 +34,7 @@ export function createEra({from,until,dataset,sheets,loaders}:EraInput){
     if(!covers(date))throw new RangeError('当前年代尚未覆盖该日期');
   }
   const years={
+    failure:cache.failure,isFailed:cache.isFailed,retry:cache.retry,
     has:(date:string)=>covers(date) && cache.has(date),
     load(date:string){checkDate(date);return cache.load(date)},
     read(date:string){checkDate(date);return cache.read(date)}

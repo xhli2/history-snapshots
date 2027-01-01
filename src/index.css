@@ -1689,3 +1689,7 @@ button.support-key{color:#b6fff5;background:#142d3b;padding:2px 5px;border-radiu
 
 .stage-evidence{display:block;font-size:11px;line-height:1.6;color:#bed0dd;margin:4px 0}
 .stage-evidence a{color:#94dcff;text-decoration:underline}
+
+.year-retry{position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:100;background:#1b2c39;color:#ffdf99;border:1px solid #dcad63;padding:12px}.year-retry button{margin-left:8px;cursor:pointer}
+
+.map-svg,.sea>svg{touch-action:none}

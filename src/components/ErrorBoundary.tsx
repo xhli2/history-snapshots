@@ -1,5 +1,5 @@
 import React from 'react';
-import {YearLoadError} from '../engine/yearStore';
+import {YearLoadError,reloadMissingChunk} from '../engine/yearStore';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -32,6 +32,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
+    if(error instanceof YearLoadError)reloadMissingChunk(error);
     console.error('[history-snapshots ErrorBoundary]', error, info);
   }
 
@@ -87,7 +88,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
                 const date=this.state.yearDate;
                 const query=new URLSearchParams(location.search);
                 if(!date || query.get('date')===date || (query.has('event') && query.has('stop')))window.location.reload();
-                else location.assign('?date='+date);
+                else {query.set('date',date);location.assign('?'+query+location.hash)}
               }}
               style={{
                 backgroundColor: '#2f6aa3',

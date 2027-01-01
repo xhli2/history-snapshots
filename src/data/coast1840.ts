@@ -6,6 +6,18 @@ import {createControl} from '../engine/control';
 import type {HistoryDataset,LonLat,Region,HistoricalEvent} from '../types/schema';
 
 const sources={
+  changsha:['福州市政协 · 长沙战事','https://zx.fuzhou.gov.cn/zz/ywjx/ywjx/202509/t20250915_5078203.htm'],
+  anqing:['湖南省纪委监委 · 湘军与安庆','https://www.sxfj.gov.cn/gong_zuo_dong_tai/yao_wen/10978204.shtml'],
+  siege:['湖南省纪委监委 · 胡林翼与安庆围攻','https://www.sxfj.gov.cn/gong_zuo_dong_tai/tu_pian_xin_wen/10982052.shtml'],
+  rise:['广州市越秀区 · 洪秀全生平','https://www.beijinglu.yuexiu.gov.cn/bjl/sj_bjl/lydl_bjl_sj/ls_bjl_sj/gfrw_bjl_sj/20181120/detail-210007.shtml'],
+  capital:['南京党史资料 · 金田起义与定都天京（PDF）','https://dsb.nanjing.gov.cn/gzdt/202004/P020200430463977316134.pdf#page=12'],
+  riverMarch:['无锡市司法局 · 晚清地方史料','https://wxsfj.wuxi.gov.cn/wxpf/doc/2022/02/15/3600050.shtml'],
+  west:['北京大学 · 西征与长江中游','https://www.bimba.pku.edu.cn/dpsbs/xzsq/dsgd/442552.htm'],
+  fall:['盐田档案史志 · 天京陷落','https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735461.html'],
+  second:['益阳市民政局 · 第二次鸦片战争','https://www.yiyang.gov.cn/mzj/2248/38591/content_1850389.html'],
+  cityWar:['中山大学 · 广州城战事','https://www.sysu.edu.cn/news/info/2171/624051.htm'],
+  fort:['天津历史资料 · 大沽口炮台','https://www.tjjw.gov.cn/lswh/2020/05/02/detail_2020050233636.html'],
+  agreements:['第二次鸦片战争与条约签订（PDF）','https://sz.ncbcjxau.edu.cn/uploadfile/3/Attachment/d268921652.pdf#page=3'],
   silk:['上海社科院 · 冯志阳《由丝茶贸易看近代上海》','https://www.sass.org.cn/2025/0408/c1201a577322/page.htm'],
   extension:['上海青浦区委党史研究室 · 青浦教案与租界扩展','https://www.shqp.gov.cn/qszb/hsyj/20241213/1221814.html'],
   canton:['国立公共资讯图书馆 · 广州入城交涉背景','https://edata.nlpi.edu.tw/CNH/event/event.aspx?ID=0000795'],
@@ -49,6 +61,7 @@ const sources={
   court:['故宫博物院 · 道光帝年表','https://www.dpm.org.cn/court/lineage/226239.html']
 };
 export const points={
+  长沙:[112.98,28.2],金田:[110.12,23.59],永安:[110.52,24.2],武昌:[114.31,30.55],九江:[116,29.72],安庆:[117.05,30.5],
   汉阳:[114.26,30.56],大冶铁矿:[114.91,30.2],马关:[130.94,33.96],天津:[117.2,39.13],北京:[116.4,39.91],大沽口:[117.72,38.97],定海:[122.1,30.02],镇海:[121.72,29.95],宁波:[121.55,29.87],
   广州:[113.26,23.13],虎门:[113.62,22.78],香港岛:[114.18,22.27],厦门:[118.08,24.46],
   福州:[119.3,26.08],吴淞口:[121.5,31.39],上海:[121.49,31.23],镇江:[119.45,32.21],江宁:[118.78,32.06],
@@ -91,7 +104,9 @@ type Scene={
   economy?:'prepare'|'smelt'|'obligation'|'bank';
   link?:LinkState;
   change?:InstitutionChange;
-  supplement?:string;
+  supplement?:boolean;
+  front?:'太平天国'|'第二次鸦片战争';
+  axes?:Site[][];
   trade?:'silk'|'access'|'press'|'rules'|'open'|'disputed'|'lease';
   civic?:CivicPlan<Site>;
   date:string; title:string; site:Site; text:string; refs:(keyof typeof sources)[];
@@ -118,13 +133,29 @@ export const scenes:Scene[]=[
   {date:'1844-10',trade:'disputed',site:'福州',title:'福州按新税则开关',text:'若以海关实际采用新税则为准，有研究把福州开埠定在本月。开关征税与商人实际入市，还可分开考察。',refs:['tariff']},
   {date:'1845-05',trade:'disputed',site:'福州',title:'福州通市时间考证',text:'公历 1845 年 5 月 20 日（农历道光二十五年四月十五日），清廷仍称福州尚未通市。研究者结合后续奏折推测，实际通市可能在公历 5 月底，确日待考。参见下方研究原文注（22）、（23）。',refs:['study']},
   {date:shanghaiLease.from,trade:'lease',civic:shanghaiLease,site:'上海',title:'《上海租地章程》',text:'清朝地方官与英国驻上海领事巴富尔签订章程。两年前上海已开埠，这次约定的是英国商人在哪里租地。',refs:['shanghai']},
-  {date:'1846',supplement:'19A',trade:'silk',site:'上海',title:'蚕丝出口重心转向上海',text:'对照连续两个贸易年度。上海更接近江浙蚕丝产区，出口商可以减少南运路程。点下方两座城市，在地图上对照位置。',refs:['silk']},
-  {date:'1847',supplement:'19B',trade:'silk',site:'广州',title:'从广州看两口蚕丝出口',text:'广州仍是通商口岸，两口的蚕丝出口量却已拉开距离。这组记录只比较蚕丝，不能由此推断茶叶或全部贸易的份额。',refs:['silk']},
-  {date:'1848-11-27',supplement:'19C',trade:'lease',site:'上海',title:'上海英租界西扩',text:'据青浦区地方党史资料，英国领事阿礼国与上海道麟桂订立协定，英租界向西扩至泥城浜。对照此前租地章程，这次变动涉及范围。只标上海城点，未复原具体界线。',refs:['extension','shanghai']},
-  {date:'1849-04',supplement:'19D',trade:'access',site:'广州',title:'通商之后，能否进入广州城？',text:'英国方面要求进入广州城，地方官员和民众抵制，官军、练勇集结。英国方面暂时搁置入城要求。此前广州已经按新例通商，口岸贸易与入城交涉须分开看。',refs:['canton']},
-  {date:'1850',supplement:'19E',trade:'press',site:'上海',title:'上海创办《北华捷报》',text:'英文报纸《北华捷报》在上海创刊。观察口岸变化，除了关册和贸易统计，还可以从报刊追踪商船与市场消息。这里只标出版城市，不推定发行范围。',refs:['press','almanac']},
+  {date:'1846',supplement:true,trade:'silk',site:'上海',title:'蚕丝出口重心转向上海',text:'对照连续两个贸易年度。上海更接近江浙蚕丝产区，出口商可以减少南运路程。点下方两座城市，在地图上对照位置。',refs:['silk']},
+  {date:'1847',supplement:true,trade:'silk',site:'广州',title:'从广州看两口蚕丝出口',text:'广州仍是通商口岸，两口的蚕丝出口量却已拉开距离。这组记录只比较蚕丝，不能由此推断茶叶或全部贸易的份额。',refs:['silk']},
+  {date:'1848-11-27',supplement:true,trade:'lease',site:'上海',title:'上海英租界西扩',text:'据青浦区地方党史资料，英国领事阿礼国与上海道麟桂订立协定，英租界向西扩至泥城浜。对照此前租地章程，这次变动涉及范围。只标上海城点，未复原具体界线。',refs:['extension','shanghai']},
+  {date:'1849-04',supplement:true,trade:'access',site:'广州',title:'通商就能进广州城吗？',text:'英国方面要求进入广州城，地方官员和民众抵制，官军、练勇集结。英国方面暂时搁置入城要求。此前广州已经按新例通商，口岸贸易与入城交涉须分开看。',refs:['canton']},
+  {date:'1850',supplement:true,trade:'press',site:'上海',title:'上海创办《北华捷报》',text:'英文报纸《北华捷报》在上海创刊。观察口岸变化，除了关册和贸易统计，还可以从报刊追踪商船与市场消息。这里只标出版城市，不推定发行范围。',refs:['press','almanac']},
+  {date:'1851-01',front:'太平天国',site:'金田',title:'金田起义',text:'洪秀全等在广西桂平金田村起事。沿广西向北看，最初的队伍还远离长江。',refs:['capital','rise']},
+  {date:'1851',front:'太平天国',site:'永安',title:'太平军占领永安',text:'太平军进入永安州（今广西蒙山），在这里封王、整顿军政。图上两点表示起事地与驻留地。',axes:[['金田','永安']],refs:['rise']},
+  {date:'1852',front:'太平天国',site:'长沙',title:'永安突围与长沙战事',text:'太平军从永安突围，经广西北部进入湖南，进攻长沙。标记表示发生战事，不据此将城市改作太平军驻地。',axes:[['永安','长沙']],refs:['riverMarch','changsha']},
+  {date:'1853-01',front:'太平天国',site:'武昌',title:'经湖南进抵武昌',text:'1852 年太平军突围离开永安，转入湖南，次年攻克武昌。箭头只表示跨省方向，途中曾经过桂林等地。',axes:[['长沙','武昌']],refs:['riverMarch','rise']},
+  {date:'1853-03',front:'太平天国',site:'江宁',title:'顺江东下，定都天京',text:'太平军沿长江东下，占领江宁，改称天京并定都。清廷仍以北京为都。两个中枢并存，不能据此划出双方的控制边界。',axes:[['武昌','九江','安庆','江宁']],refs:['capital','riverMarch','rise']},
+  {date:'1853',front:'太平天国',site:'江宁',title:'北伐与西征分向展开',text:'定都后，太平军分兵北伐与西征。北伐指向华北，西征军沿长江上溯，争夺安庆、九江。两支队伍的方向和任务不同。',axes:[['江宁','安庆','九江']],refs:['rise','west']},
   {date:'1854-06-29',site:'上海',change:{...customs,phase:'筹设'},title:'江海关征税协议',text:'上海道吴健彰与英、美、法三国领事达成协议，由三国人员组成关税管理委员会。这里追踪征税制度的变化，江海关本身早已存在。',refs:['customs']},
   {date:'1854-07',site:'上海',change:{...customs,phase:'开办',location:'上海·苏州河北岸'},title:'新江海关挂牌办公',text:'新江海关在苏州河北岸挂牌办公。外籍人员由此直接参与关税征收管理。',refs:['customs','office']},
+  {date:'1856-10',front:'第二次鸦片战争',site:'广州',title:'广州再起战事',text:'英国借亚罗号事件向广州发动进攻，第二次鸦片战争爆发。此时长江流域的内战仍在持续。',refs:['second','agreements']},
+  {date:'1856',front:'太平天国',site:'江宁',title:'回看这一年的天京事变',text:'这一年太平天国领导集团内部爆发激烈冲突，军政力量受到削弱。本站按年归档，不能根据站序判断它与广州战事的先后。',refs:['rise']},
+  {date:'1857-12',front:'第二次鸦片战争',site:'广州',title:'英法联军进攻广州城',text:'英法联军炮击广州城。与此前的通商、入城交涉不同，此时发生了直接的军事进攻。',refs:['cityWar','agreements']},
+  {date:'1858-05',front:'第二次鸦片战争',site:'大沽口',title:'大沽口炮台失守',text:'英法联军攻陷大沽口炮台。大沽口扼守海河入海处，从这里沿海河可达天津。',refs:['fort','agreements']},
+  {date:'1858-06',front:'第二次鸦片战争',site:'天津',title:'天津签约',text:'清政府在天津分别与俄、美、英、法签约。各约内容不同，签约与后来换约分开记录。',axes:[['大沽口','天津']],refs:['agreements','second']},
+  {date:'1859-06',front:'第二次鸦片战争',site:'大沽口',title:'大沽口再战',text:'换约交涉期间，英法舰队强攻大沽口，遭守军反击。这一战与上一年的炮台失守是两次不同的交战。',refs:['fort']},
+  {date:'1860-08',front:'第二次鸦片战争',site:'大沽口',title:'英法联军再入天津方向',text:'英法联军再次进攻，大沽口炮台失守，联军进入天津。图示为战事扩展方向，未复原具体登陆路线。',axes:[['大沽口','天津']],refs:['fort','agreements']},
+  {date:'1860-10',front:'第二次鸦片战争',site:'北京',title:'北京战事与换约',text:'英法联军进占北京，焚毁圆明园。清政府同英、法交换《天津条约》批准书，并分别签订《北京条约》。首都标记不表示当日驻军。',axes:[['天津','北京']],refs:['second','agreements']},
+  {date:'1861-09',front:'太平天国',site:'安庆',title:'湘军攻占安庆',text:'湘军围攻安庆，并阻击前来解围的太平军。安庆陷落后发生屠杀。沿江向下游看，安庆与天京之间的联系受到直接影响。',refs:['siege','anqing']},
+  {date:'1864-07-19',front:'太平天国',site:'江宁',title:'天京陷落',text:'湘军攻入天京，太平天国失去都城。此处撤下天京中枢标记，不把其他地方的余部活动一并结束。',refs:['fall','capital']},
   {date:'1866-07-14',site:'福州',change:{...yard,phase:'筹设',location:'福州'},title:'清廷批准试造轮船',text:'左宗棠提出引进机器和技术试造轮船，清廷批复。筹办需要选址、筹款和聘人，厂房尚待建设。',refs:['yard']},
   {date:'1866-12-23',site:'福州',change:{...yard,phase:'施工'},title:'马尾船政工程动工',text:'船政工程在马尾动工。造船需要船台与机器，也需要能够读懂图纸、操作设备的人。',refs:['yard']},
   {date:'1867-01',site:'福州',change:{...school,phase:'开办'},title:'求是堂艺局开学',text:'学生先借用福州定光寺、仙塔街等处上课。此时马尾的工程仍在进行，造船与培养人才同步展开。',refs:['yard','classes']},
@@ -147,7 +178,7 @@ export const provinceLabels:Record<string,LonLat>={
 };
 const coverage={from:'1840-06-01',until:scenes[scenes.length-1].date};
 const history=createHistory({coverage,sources,administration:[],institutions:[],provinceLabels:[],successions:[],
-  railwayEvidence:[],corridors:[],baselineRailways:[],polities:[{...coverage,id:'qing',name:'清朝',source:'court',note:'清代沿海专题'}]});
+  railwayEvidence:[],corridors:[],baselineRailways:[],polities:[{...coverage,id:'qing',name:'清朝',source:'court',note:'清代沿海专题'},{id:'taiping',name:'太平天国',from:'1851-12-31',until:'1864-07-18',source:'rise',note:'政权并存示意，仅记录至失去都城前'}]});
 const control=createControl({sides:{qing:'清军',britain:'英军'},contacts:[],records:[],seats:[]},history);
 // Only geographic land and water. Never use administrative polygons as coastlines.
 const land=JSON.parse(raw);
@@ -165,8 +196,7 @@ export const events:HistoricalEvent[]=scenes.map(s=>({
   confidence:s.trade==='disputed'?'disputed':'confirmed',sources:s.refs.map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
 }));
 export const milestones=scenes.map((scene,index)=>({...scene,index,date:events[index].date}));
-// Keep all previously published station numbers stable.
-export const stationLabels=scenes.map((s,i)=>s.supplement??String(scenes.slice(0,i+1).filter(row=>!row.supplement).length));
+export const stationLabels=scenes.map((_,i)=>String(i+1));
 export const silkYears=[
   {end:1845,上海:6433,广州:6787},
   {end:1846,上海:15192,广州:3554},
@@ -190,7 +220,7 @@ export const coast=createEra({...coverage,dataset,sheets,loaders:{}});
 
 export const chapters=[
   {first:0,label:'1840–50 沿海与通商',years:[1842,1844,1846,1848]},
-  {first:institutionStart,label:'1854–69 海关与船政',years:[1857,1860,1863,1866,1869]},
+  {first:scenes.findIndex(s=>s.front),label:'1851–69 内外战事与洋务',years:[1854,1857,1860,1863,1866]},
   {first:networkStart,label:'1873–81 交通与通信',years:[1875,1877,1879,1881]},
   {first:economyStart,label:'1890–97 产业与金融',years:[1892,1894,1896]}
 ].map((row,i,rows)=>({...row,start:events[row.first].date,end:events[(rows[i+1]?.first??events.length)-1].date}));

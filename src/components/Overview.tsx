@@ -31,7 +31,7 @@ export default function Overview({initial,leave}:Props){
   const hint=hover && lookupPeriod(hover);
   return <div className="century">
     <div className="century-head">
-      <div><small>历史切片　/　1840 — 1951</small><h2 id="overview-title">百年通览</h2></div>
+      <div><small>历史切片　/　1840–1951</small><h2 id="overview-title">百年通览</h2></div>
       {leave?<a href={href} target="_blank" rel="noreferrer">单独打开 ↗</a>:<a href="?">返回主线</a>}
     </div>
     <div className="century-tools">
@@ -85,7 +85,7 @@ export default function Overview({initial,leave}:Props){
     <div className="century-grid">{chapters.map(c=>
       <button key={c.title} aria-pressed={chapter===c} onClick={()=>{setLevel(0);select(c.first.date.slice(0,4))}}>
         <small>{c.first.date.slice(0,4)}–{c.last.date.slice(0,4)}　{c.daily?'逐日':c.points.length+' 站'}</small>
-        {c.title}
+        {c.title}{(c.daily||c.first.date==='1840-06') && <small>◇ 含历史特写</small>}
       </button>)}</div>
     <small>拖动定位，点击日期进入地图。专题按站选录，只有年或月的记录按期末排序。空档内不推算历史状态。</small>
   </div>

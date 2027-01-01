@@ -102,8 +102,8 @@ export function Spotlight({state,day,resume,clause,choose}:Props){
               </button>)}
           </div>:<Flag/>}
         </div>
-        <div className="hs-actions"><span>{treaty?'点条款联动地图':<a href="https://www.szdag.gov.cn/gzdt/gzdt/content/post_1115179.html" target="_blank" rel="noreferrer">升旗依据 ↗</a>} · 已暂停</span>
-          <button onClick={()=>replay(t=>t+1)}>重播</button><button onClick={()=>{state.close();resume()}}>继续 ▶</button>
+        <div className="hs-actions"><span>{treaty?'条款联动':<a href="https://www.szdag.gov.cn/gzdt/gzdt/content/post_1115179.html" target="_blank" rel="noreferrer">升旗依据 ↗</a>} · 已暂停</span>
+          <button onClick={()=>replay(t=>t+1)}>重播特写</button><button onClick={()=>{state.close();resume()}}>继续主线</button>
         </div>
       </div>}
   </div>,host);

@@ -1,3 +1,4 @@
+import {reloadMissingChunk} from './engine/yearStore';
 import {Spotlight,useSpotlight,ceremonyDay} from './components/Spotlight';
 import {EraMenu} from './components/EraMenu';
 import {currentVisit,restoreLayers} from './engine/eraVisit';
@@ -111,6 +112,7 @@ export const App: React.FC = () => {
     historicalProvinces: true,
   },savedView));
 
+  const [blocked,block]=useState('');
   const yearData=eventYears.read(currentDate);
   useEffect(()=>{
     if(isPlaying && currentDate.slice(5)>='12-25' && currentEra.covers(addDays(currentDate,7)))eventYears.load(addDays(currentDate,7));
@@ -235,6 +237,14 @@ export const App: React.FC = () => {
           const capped = proposed > TIMELINE_END ? TIMELINE_END : proposed;
           const boundary = playback.next(prev, capped);
           const next = guided ? guideNext(prev, boundary, stops) : boundary;
+          const failure=eventYears.failure(next);
+          if(failure){
+            frac=0;
+            setIsPlaying(false);
+            block(next);
+            reloadMissingChunk(failure);
+            break;
+          }
           if(eventYears.load(next)){frac=0.999;break;}
           date = next;
           frac = next === capped ? frac - 1 : 0;
@@ -490,6 +500,14 @@ export const App: React.FC = () => {
   return (
     <div className="app-shell" data-comparing={comparison ? compareMode : undefined}>
       {comparison && pair && <Compare event={comparison} mode={compareMode} before={pair.before} after={pair.after} choose={chooseMode} exit={previous}/>}
+      {blocked && <div role="alert" className="year-retry">
+        {blocked.slice(0,4)} 年资料加载失败，已停在 {currentDate}。
+        <button onClick={async()=>{
+          await eventYears.retry(blocked);
+          if(eventYears.has(blocked)){block('');setIsPlaying(true)}
+        }}>重试并继续</button>
+        <button onClick={()=>block('')}>保持暂停</button>
+      </div>}
       <Header
         eras={<EraMenu spotlight={spot} hold={{enabled:holdCeremony,change:setHoldCeremony}} era="1945" pause={()=>setIsPlaying(false)} visit={()=>({
           query:new URL(address).search,layers,camera:comparison?undefined:camera.current

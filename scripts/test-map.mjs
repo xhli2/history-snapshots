@@ -25,11 +25,11 @@ try{
    assert.equal(lookupPeriod(p.day).chapter,c)
    if(!c.daily)assert.ok(overview(p.date).includes(p.href.replace('&','&amp;')))
  }
- for(const year of ['1851','1871','1888','1900','1944','1951-11-02'])assert.equal(lookupPeriod(year).chapter,undefined)
+ for(const year of ['1871','1888','1900','1944','1951-11-02'])assert.equal(lookupPeriod(year).chapter,undefined)
  assert.equal(lookupPeriod('1900').before.date,'1897-05-27')
  assert.equal(lookupPeriod('1900').after.date,'1937-08-28')
- assert.equal(lookupPeriod('1860').chapter.title,'海关与船政')
- assert.equal(lookupPeriod('1860').matches.length,0)
+ assert.equal(lookupPeriod('1860').chapter.title,'内外战事与洋务')
+ assert.equal(lookupPeriod('1860').matches.length,2)
  assert.match(overview('1900'),/资料空档/)
  assert.doesNotMatch(overview('1900'),/南京条约|惠通桥|淮海战役|大鑫钢铁厂/)
  assert.deepEqual(lookupPeriod('1945').daily,{from:'1945-08-01',until:'1945-12-31'})
@@ -177,7 +177,7 @@ try{
    assert.doesNotMatch(html,/中共中央|津浦铁路|淮海战役|北平/)
    if(scene.date<'1841-01-26')assert.ok(!html.includes('fill="url(#hk)"'))
    if(scene.date<'1842-08-29')assert.ok(!/南京条约|条约五口|通商口岸|data-port=/.test(html))
-   else if(!scene.trade && !scene.change && !scene.link && !scene.economy)for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
+   else if(!scene.front && !scene.trade && !scene.change && !scene.link && !scene.economy)for(const port of ports)assert.ok(html.includes('data-port="'+port+'"'))
  }
  assert.ok(!coastHtml(0).includes('data-port='))
  assert.ok(coastHtml(0).includes('朝鲜半岛'))
@@ -205,10 +205,10 @@ try{
  assert.deepEqual(portStatus('1842-08-28'),[])
  const {institutionsAt}=await server.ssrLoadModule('/src/engine/civic.ts')
  const {stationLabels}=await server.ssrLoadModule('/src/data/coast1840.ts')
- assert.equal(stationLabels.length,42)
- assert.equal(new Set(stationLabels).size,42)
- assert.equal(stationLabels[startIndex('?date=1854-06-29')],'20')
- assert.equal(stationLabels.at(-1),'37')
+ assert.equal(stationLabels.length,58)
+ assert.equal(new Set(stationLabels).size,58)
+ assert.equal(stationLabels[startIndex('?date=1846')],'20')
+ assert.equal(stationLabels.at(-1),'58')
  assert.equal(lookupPeriod('1846').chapter.title,'沿海与通商')
  const silkAt=year=>coastHtml(startIndex('?date='+year))
  assert.match(silkAt('1846'),/15,192/)
@@ -217,6 +217,12 @@ try{
  assert.match(silkAt('1848-11-27'),/泥城浜/)
  assert.doesNotMatch(silkAt('1849-04'),/北华捷报/)
  assert.match(silkAt('1850'),/北华捷报/)
+ assert.equal(stationLabels[startIndex('?date=1850')],'24')
+ assert.doesNotMatch(silkAt('1853-01'),/data-seat=|天京陷落/)
+ assert.match(silkAt('1853-03'),/data-seat="天京"/)
+ assert.match(silkAt('1853'),/北伐与西征/)
+ assert.match(silkAt('1859-06'),/data-front="第二次鸦片战争"/)
+ assert.doesNotMatch(silkAt('1864-07-19'),/data-seat=/)
  const shanghaiTrade=coastHtml(startIndex('?era=1840&date=1845-11-29'))
  assert.match(shanghaiTrade,/上海租地章程/)
  assert.doesNotMatch(shanghaiTrade,/大鑫钢铁厂|滇缅公路/)
@@ -231,7 +237,7 @@ try{
  const closed={date:'1870-01-01',change:{...schoolAt('1867-12-31').change,phase:'停办'}}
  assert.equal(institutionsAt([...milestones,closed],closed.date).length,2)
  assert.ok(coastHtml(17).includes('四月十五日'))
- console.log('沿海样板 · 42 站、占领与签约时间锁、五口及倒拖通过')
+ console.log('沿海样板 · 58 站、占领与签约时间锁、五口及倒拖通过')
  const {templates,civicAt,firstStop,smoothPath}=await server.ssrLoadModule('/src/engine/civic.ts')
  const {CivicDetails,CivicGeometry,CivicSite}=await server.ssrLoadModule('/src/components/Civic.tsx')
  const {nanjingTreaty}=await server.ssrLoadModule('/src/data/coast1840.ts')
@@ -384,6 +390,11 @@ try{
  const {mapDetail}=await server.ssrLoadModule('/src/engine/mapLayout.ts')
  const {projectStory}=await server.ssrLoadModule('/src/engine/locks.mjs')
  const {stories}=await server.ssrLoadModule('/src/components/Story.tsx')
+ for(const [near,away,lower,upper] of [[1.44,1.4,'全国','区域'],[2.49,2.44,'区域','战区'],[3.99,3.93,'战区','战术']]){
+   assert.equal(mapDetail(near,lower),lower)
+   assert.equal(mapDetail(near,upper),upper)
+   assert.equal(mapDetail(away,upper),lower)
+ }
  const tiers=[[1,'全国'],[1.69,'区域'],[2.8,'战区'],[4.2,'战术']]
  let frames=0
  for(const {eventId,stops} of GUIDES){

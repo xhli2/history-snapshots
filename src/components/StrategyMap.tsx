@@ -1,3 +1,4 @@
+import {useMapGesture} from './mapGesture';
 import {actionQueue,shortEvent} from '../engine/concurrent';
 import { activeParent } from '../engine/command';
 import { railwayEntry, supportDirections, totals } from '../engine/support';
@@ -377,7 +378,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     observer.observe(svg);
     return () => observer.disconnect();
   }, []);
-  const detail = mapDetail(zoom);
+  const previousDetail=useRef(mapDetail(zoom));
+  const detail = guide?.follow || zoomPresets.includes(zoom) ? mapDetail(zoom) : mapDetail(zoom,previousDetail.current);
+  useEffect(()=>{previousDetail.current=detail},[detail]);
   const mapBattles = useMemo(()=>campaignBattles(worldState.activeStageBattles,focusedCampaign?.id),
     [worldState.activeStageBattles,focusedCampaign?.id]);
   const preferred=focusedCampaign?.id??(destination.kind==='event'?destination.id:undefined);
@@ -729,12 +732,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     }
   };
 
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    const matrix = mapSvg.current?.getScreenCTM();
-    if (!matrix || !e.deltaY || !(e.target instanceof SVGElement)) return;
-    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
-    adjustZoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, { x: pt.x - cxView, y: pt.y - cyView });
-  };
+  useMapGesture(mapSvg,(factor,pt)=>adjustZoom(factor,{x:pt.x-cxView,y:pt.y-cyView}));
 
   const handleMouseDown = (e: React.MouseEvent<SVGSVGElement>) => {
     if (e.button !== 0) return;
@@ -783,7 +781,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (!matrix?.a || !matrix.d) return;
       const inverse=matrix.inverse();
       const rect=svg.getBoundingClientRect();
-      setViewport({w:Math.max(0,rect.width/2-6)/matrix.a,h:Math.max(0,rect.height/2-6)/matrix.d});
+      setViewport({w:Math.max(0,rect.width/2-15)/matrix.a,h:Math.max(0,rect.height/2-16)/matrix.d});
       setOverlayBoxes(panels.map(panel=>{
         const rect=panel.getBoundingClientRect();
         const center=new DOMPoint(rect.left+rect.width/2,rect.top+rect.height/2).matrixTransform(inverse);
@@ -927,7 +925,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       const side = u.actionTrail.kind === 'march' ? -1 : 1;
       const w = Math.max(26, mapUnitName(u).length * 4.5 + 5);
       const dx = side*(w+16);
-      const offset = place(u,w,8,[[dx,0],[dx,-19],[dx,19],[-dx,0],[-dx,-19],[-dx,19],[0,-24],[0,24],[dx,-36],[dx,36],[-dx,-36],[-dx,36],[dx,53],[-dx,53]]);
+      const offset = place(u,w,8,[[dx,0],[dx,-19],[dx,19],[-dx,0],[-dx,-19],[-dx,19],[0,-24],[0,24],[dx,-36],[dx,36],[-dx,-36],[-dx,36],[dx,53],[-dx,53],[dx,-56],[-dx,-56],[0,-60]]);
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
     // Focused main formations survive the zero-opacity frame at a keyframe boundary.
@@ -988,7 +986,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
       if (!(stop?.units.includes(u.unit.id) && zoom>=4) && !layers.unitLabels && u.unit.id !== selectedUnitId && (detail === '全国' || !u.introLabelOpacity)) continue;
       const w = Math.max(26, mapUnitName(u).length * 4.5 + 5);
       const [x,y] = u.unit.labelOffset ?? [0,-20];
-      const offset = place(u,w,8,[[x*0.6,y],[0,-21],[0,21],[w+13,0],[-w-13,0],[0,-31],[0,31]]);
+      const offset = place(u,w,8,[[x*0.6,y],[0,-21],[0,21],[w+13,0],[-w-13,0],[0,-31],[0,31],[-w-17,-32],[w+17,-32],[0,-47],[-w-17,-54],[w+17,-54],[0,-67]]);
       if (offset) unitOffsets.set(u.unit.id,offset);
     }
     if (zoom < 2.2) {
@@ -1059,7 +1057,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
     placeNameMode === 'historical' ? rs.region.historicalShortName : rs.region.modernShortName;
 
   return (
-    <div className="map-viewport" onWheel={handleWheel}>
+    <div className="map-viewport">
       <svg
         ref={mapSvg}
         className={isPlaying ? 'map-svg' : 'map-svg paused'}
@@ -2219,7 +2217,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                     <g transform={`translate(${us.x}, ${us.y}) scale(${labelScale * resScale})`}
                       opacity={stageDim<1 && !isUnitSelected && !isHovered ? 0 : (isResolvedExit || isEliminating ? resOpacity : 1)}
                       pointerEvents="none">
-                      {(us.actionTrail || focusUnitName(us,focusedCampaign?.id,zoom,worldState.date)) && offset && <line x2={ulx} y2={uly} stroke={accentBorder} strokeWidth={1.2} pointerEvents="none"/>}
+                      {(Math.abs(uly)>38 || us.actionTrail || focusUnitName(us,focusedCampaign?.id,zoom,worldState.date)) && offset && <line x2={ulx} y2={uly} stroke={accentBorder} strokeWidth={1.2} pointerEvents="none"/>}
                       {(offset || isHovered || isUnitSelected) && labelOpacity > 0.04 && (
                         <g
                           data-unit-label={us.unit.id} transform={`translate(${ulx}, ${uly})`}

@@ -5,7 +5,7 @@ type Details=Partial<Pick<HistoricalEvent,'confidenceNote'|'resolutions'|'childS
 export type YearLoaders=Record<string,()=>Promise<{default:Record<string,Details>}>>;
 
 export class YearLoadError extends Error {
-  constructor(readonly date:string){
+  constructor(readonly date:string,readonly original?:unknown){
     super('无法载入 '+date.slice(0,4)+' 年的事件资料。请检查网络后重试。');
   }
 }
@@ -15,7 +15,7 @@ export class YearLoadError extends Error {
 export function yearStore(base:HistoryDataset,loaders:YearLoaders){
   const ready=new Map<string,HistoryDataset>();
   const pending=new Map<string,Promise<void>>();
-  const failed=new Set<string>();
+  const failed=new Map<string,unknown>();
   function load(date:string){
     const year=date.slice(0,4);
     if(!loaders[year]||ready.has(year)||failed.has(year))return;
@@ -30,14 +30,14 @@ export function yearStore(base:HistoryDataset,loaders:YearLoaders){
       });
       ready.set(year,{...base,events:prepare(events,(a,b)=>a.id.localeCompare(b.id))});
       if(ready.size>4)ready.delete(ready.keys().next().value!);
-    }).catch(()=>{failed.add(year)}).finally(()=>pending.delete(year));
+    }).catch(error=>{failed.set(year,error)}).finally(()=>pending.delete(year));
     pending.set(year,task);
     return task;
   }
   function read(date:string){
     const year=date.slice(0,4);
     if(!loaders[year])return base;
-    if(failed.has(year))throw new YearLoadError(date);
+    if(failed.has(year))throw new YearLoadError(date,failed.get(year));
     const value=ready.get(year);
     if(value){
       ready.delete(year);
@@ -46,5 +46,27 @@ export function yearStore(base:HistoryDataset,loaders:YearLoaders){
     }
     throw load(date);
   }
-  return {read,load,has:(date:string)=>!loaders[date.slice(0,4)]||ready.has(date.slice(0,4))};
+  function retry(date:string){
+    failed.delete(date.slice(0,4));
+    return load(date);
+  }
+  function failure(date:string){
+    const year=date.slice(0,4);
+    return failed.has(year)?new YearLoadError(date,failed.get(year)):undefined;
+  }
+  return {read,load,retry,failure,isFailed:(date:string)=>failed.has(date.slice(0,4)),has:(date:string)=>!loaders[date.slice(0,4)]||ready.has(date.slice(0,4))};
+}
+
+export function reloadMissingChunk(error:YearLoadError){
+  if(!(error.original instanceof Error) || !/Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(error.original.message))return;
+  if(!navigator.onLine)return;
+  try{
+    const key='history:reload:'+error.date.slice(0,4);
+    if(sessionStorage.getItem(key))return;
+    sessionStorage.setItem(key,'1');
+    const url=new URL(location.href);
+    if(!url.searchParams.has('stop'))url.searchParams.set('date',error.date);
+    history.replaceState(history.state,'',url);
+    location.reload();
+  }catch{/* storage unavailable: leave retry to the reader */}
 }

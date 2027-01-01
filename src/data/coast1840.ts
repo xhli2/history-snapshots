@@ -6,6 +6,21 @@ import {createControl} from '../engine/control';
 import type {HistoryDataset,LonLat,Region,HistoricalEvent} from '../types/schema';
 
 const sources={
+  jiangnan:['苏州市地方志 · 太平天国在苏州','https://dfzb.suzhou.gov.cn/dfzb/xfz/201001/fbe62a06d5374555bcc4d9b1768ca956.shtml'],
+  zhongwang:['《人民日报》1961 年 12 月 10 日 · 忠王府（转录）','https://zh.wikisource.org/zh/人民日報/1961/12/10'],
+  siegeCity:['《中国近代史》· 太平天国的败亡','https://szzy.7lue.cn/read/959eeaa96f97f3229a0a3141011f7c30/825d6f6b7ee5130c233633895d01804f.md'],
+  border:['盐田档案 · 中俄北京条约','https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11734550.html'],
+  borderText:['北京大学 · 中俄北京条约录文','https://www.russiancenter.pku.edu.cn/yjcg/kywj/50110russiancenter257940.html'],
+  county:['上海社科院 · 县城与文庙','https://www.sass.org.cn/2024/0909/c1201a573174/page.htm'],
+  breakout:['人大清史所 · 小刀会与外军干预','https://iqh.ruc.edu.cn/old/jsmmhsymjjpyj/mmzjymmhs/59181d810499485db60a4b84fb7a0a37.htm'],
+  armies:['文史广东 · 湘军与淮军','https://www.gdwsw.gov.cn/shsy/content/post_21995.html'],
+  strategy:['中国文化研究院 · 清军沿江战略','https://chiculture.org.hk/sc/photo-story/1189'],
+  jiujiang:['北京文博 · 九江战事考证（PDF）','https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/743728617/2025081116370297647.pdf#page=131'],
+  tradeRiver:['九江市政府驻深办 · 九江开埠','https://szfzsb.jiujiang.gov.cn/ftrq_233/jjts/202301/t20230116_5912533.html'],
+  suzhou:['苏州工业园区档案 · 苏州围城','https://www.sipac.gov.cn/szdaglzx/yqfzktzz/202102/b9e0dd014ef242a0b8de7c9f0e5a37c3.shtml'],
+  tientsin:['《中英天津条约》第十款 · 录文','https://zh.wikisource.org/zh/中英天津條約'],
+  peking:['《中英北京条约》第四、六款 · 录文','https://zh.wikisource.org/zh-hans/中英北京條約'],
+  exchange:['欧阳哲生 · 庚申之变','https://www.aisixiang.com/data/136512.html'],
   changsha:['福州市政协 · 长沙战事','https://zx.fuzhou.gov.cn/zz/ywjx/ywjx/202509/t20250915_5078203.htm'],
   anqing:['湖南省纪委监委 · 湘军与安庆','https://www.sxfj.gov.cn/gong_zuo_dong_tai/yao_wen/10978204.shtml'],
   siege:['湖南省纪委监委 · 胡林翼与安庆围攻','https://www.sxfj.gov.cn/gong_zuo_dong_tai/tu_pian_xin_wen/10982052.shtml'],
@@ -61,7 +76,7 @@ const sources={
   court:['故宫博物院 · 道光帝年表','https://www.dpm.org.cn/court/lineage/226239.html']
 };
 export const points={
-  长沙:[112.98,28.2],金田:[110.12,23.59],永安:[110.52,24.2],武昌:[114.31,30.55],九江:[116,29.72],安庆:[117.05,30.5],
+  苏州:[120.62,31.31],长沙:[112.98,28.2],金田:[110.12,23.59],永安:[110.52,24.2],武昌:[114.31,30.55],九江:[116,29.72],安庆:[117.05,30.5],
   汉阳:[114.26,30.56],大冶铁矿:[114.91,30.2],马关:[130.94,33.96],天津:[117.2,39.13],北京:[116.4,39.91],大沽口:[117.72,38.97],定海:[122.1,30.02],镇海:[121.72,29.95],宁波:[121.55,29.87],
   广州:[113.26,23.13],虎门:[113.62,22.78],香港岛:[114.18,22.27],厦门:[118.08,24.46],
   福州:[119.3,26.08],吴淞口:[121.5,31.39],上海:[121.49,31.23],镇江:[119.45,32.21],江宁:[118.78,32.06],
@@ -105,7 +120,10 @@ type Scene={
   link?:LinkState;
   change?:InstitutionChange;
   supplement?:boolean;
-  front?:'太平天国'|'第二次鸦片战争';
+  front?:'太平天国'|'第二次鸦片战争'|'上海县城'|'湘军'|'淮军'|'沿江通商'|'边界交涉';
+  treatyStep?:string;
+  related?:Site[];
+  recall?:string[];
   axes?:Site[][];
   trade?:'silk'|'access'|'press'|'rules'|'open'|'disputed'|'lease';
   civic?:CivicPlan<Site>;
@@ -143,19 +161,32 @@ export const scenes:Scene[]=[
   {date:'1852',front:'太平天国',site:'长沙',title:'永安突围与长沙战事',text:'太平军从永安突围，经广西北部进入湖南，进攻长沙。标记表示发生战事，不据此将城市改作太平军驻地。',axes:[['永安','长沙']],refs:['riverMarch','changsha']},
   {date:'1853-01',front:'太平天国',site:'武昌',title:'经湖南进抵武昌',text:'1852 年太平军突围离开永安，转入湖南，次年攻克武昌。箭头只表示跨省方向，途中曾经过桂林等地。',axes:[['长沙','武昌']],refs:['riverMarch','rise']},
   {date:'1853-03',front:'太平天国',site:'江宁',title:'顺江东下，定都天京',text:'太平军沿长江东下，占领江宁，改称天京并定都。清廷仍以北京为都。两个中枢并存，不能据此划出双方的控制边界。',axes:[['武昌','九江','安庆','江宁']],refs:['capital','riverMarch','rise']},
-  {date:'1853',front:'太平天国',site:'江宁',title:'北伐与西征分向展开',text:'定都后，太平军分兵北伐与西征。北伐指向华北，西征军沿长江上溯，争夺安庆、九江。两支队伍的方向和任务不同。',axes:[['江宁','安庆','九江']],refs:['rise','west']},
+  {date:'1853-09-07',front:'上海县城',site:'上海',title:'小刀会占领上海县城',text:'刘丽川等率小刀会占领县城，以文庙为据点。江海关原有征税秩序受阻，上海道尝试另设临时海关。县城、租界与海关各有其管辖关系，不能把整个口岸涂成一色。',refs:['county','customs']},
+  {date:'1853',front:'太平天国',site:'江宁',title:'北伐与西征分向展开',text:'回看这一年，太平军定都后已分兵北伐与西征。北伐指向华北，西征军沿长江上溯，争夺安庆、九江。两支队伍的方向和任务不同。',axes:[['江宁','安庆','九江']],refs:['rise','west']},
   {date:'1854-06-29',site:'上海',change:{...customs,phase:'筹设'},title:'江海关征税协议',text:'上海道吴健彰与英、美、法三国领事达成协议，由三国人员组成关税管理委员会。这里追踪征税制度的变化，江海关本身早已存在。',refs:['customs']},
   {date:'1854-07',site:'上海',change:{...customs,phase:'开办',location:'上海·苏州河北岸'},title:'新江海关挂牌办公',text:'新江海关在苏州河北岸挂牌办公。外籍人员由此直接参与关税征收管理。',refs:['customs','office']},
+  {date:'1854',front:'湘军',site:'长沙',title:'湘军水陆成军',text:'回看这一年，曾国藩在湖南编练的湘军已有水师和陆营。长沙是出征节点。沿湘江向北，水师可以进入长江，与陆军配合作战。',refs:['armies','strategy']},
+  {date:'1855-02',front:'上海县城',site:'上海',title:'小刀会突围',text:'在清军围攻和法军干预下，小刀会从上海县城突围，起义失败。县城重归清方管辖，上一年外籍人员参与征税的安排却延续下来。',refs:['breakout','customs']},
   {date:'1856-10',front:'第二次鸦片战争',site:'广州',title:'广州再起战事',text:'英国借亚罗号事件向广州发动进攻，第二次鸦片战争爆发。此时长江流域的内战仍在持续。',refs:['second','agreements']},
   {date:'1856',front:'太平天国',site:'江宁',title:'回看这一年的天京事变',text:'这一年太平天国领导集团内部爆发激烈冲突，军政力量受到削弱。本站按年归档，不能根据站序判断它与广州战事的先后。',refs:['rise']},
   {date:'1857-12',front:'第二次鸦片战争',site:'广州',title:'英法联军进攻广州城',text:'英法联军炮击广州城。与此前的通商、入城交涉不同，此时发生了直接的军事进攻。',refs:['cityWar','agreements']},
-  {date:'1858-05',front:'第二次鸦片战争',site:'大沽口',title:'大沽口炮台失守',text:'英法联军攻陷大沽口炮台。大沽口扼守海河入海处，从这里沿海河可达天津。',refs:['fort','agreements']},
-  {date:'1858-06',front:'第二次鸦片战争',site:'天津',title:'天津签约',text:'清政府在天津分别与俄、美、英、法签约。各约内容不同，签约与后来换约分开记录。',axes:[['大沽口','天津']],refs:['agreements','second']},
-  {date:'1859-06',front:'第二次鸦片战争',site:'大沽口',title:'大沽口再战',text:'换约交涉期间，英法舰队强攻大沽口，遭守军反击。这一战与上一年的炮台失守是两次不同的交战。',refs:['fort']},
+  {date:'1858-05-19',front:'湘军',site:'九江',title:'湘军攻破九江',text:'太平军长期扼守九江。湘军破城后发生屠杀。从九江顺江东下，安庆位于通往天京的江段上。',related:['安庆','江宁'],refs:['jiujiang','strategy']},
+  {date:'1858-05',front:'第二次鸦片战争',site:'大沽口',title:'大沽口炮台失守',text:'同月再看北方，英法联军攻陷大沽口炮台。大沽口扼守海河入海处，从这里沿海河可达天津。',refs:['fort','agreements']},
+  {date:'1858-06',front:'第二次鸦片战争',site:'天津',title:'四国分别签订《天津条约》',treatyStep:'天津签约',text:'清政府与俄、美、英、法分别订约。以中英条约第十款为例，镇江约定一年后开埠，其余沿江口岸须待地方平靖后再议。此时不能把沿江各城都标为已开埠。',related:['镇江'],refs:['tientsin','agreements']},
+  {date:'1859-06',treatyStep:'英法换约受阻',front:'第二次鸦片战争',site:'大沽口',title:'大沽口再战',text:'换约交涉期间，英法舰队强攻大沽口，遭守军反击。这一战与上一年的炮台失守是两次不同的交战。',refs:['fort']},
+  {date:'1860-06',front:'太平天国',site:'苏州',title:'太平军东进苏州',text:'太平军再次击破清军江南大营后，李秀成率军攻占苏州。苏州位于天京与上海之间，成为太平军向上海方向行动的重要据点。',axes:[['江宁','苏州']],refs:['jiangnan','zhongwang']},
   {date:'1860-08',front:'第二次鸦片战争',site:'大沽口',title:'英法联军再入天津方向',text:'英法联军再次进攻，大沽口炮台失守，联军进入天津。图示为战事扩展方向，未复原具体登陆路线。',axes:[['大沽口','天津']],refs:['fort','agreements']},
-  {date:'1860-10',front:'第二次鸦片战争',site:'北京',title:'北京战事与换约',text:'英法联军进占北京，焚毁圆明园。清政府同英、法交换《天津条约》批准书，并分别签订《北京条约》。首都标记不表示当日驻军。',axes:[['天津','北京']],refs:['second','agreements']},
-  {date:'1861-09',front:'太平天国',site:'安庆',title:'湘军攻占安庆',text:'湘军围攻安庆，并阻击前来解围的太平军。安庆陷落后发生屠杀。沿江向下游看，安庆与天京之间的联系受到直接影响。',refs:['siege','anqing']},
-  {date:'1864-07-19',front:'太平天国',site:'江宁',title:'天京陷落',text:'湘军攻入天京，太平天国失去都城。此处撤下天京中枢标记，不把其他地方的余部活动一并结束。',refs:['fall','capital']},
+  {date:'1860-10-18',front:'第二次鸦片战争',site:'北京',title:'战事从大沽延至北京',text:'英法联军进占北京。继劫掠圆明园之后，英军于这一天开始大规模焚毁园林。',axes:[['天津','北京']],refs:['exchange','second']},
+  {date:'1860-10-24',front:'第二次鸦片战争',site:'北京',title:'中英换约并签订续约',treatyStep:'中英换约及续约',text:'双方交换《中英天津条约》批准书，另签《中英北京条约》。第四款增开天津，第六款涉及割让九龙半岛南部。地图只点出天津，不据条文推画界线。',related:['天津'],refs:['peking','exchange','agreements']},
+  {date:'1860-10-25',front:'第二次鸦片战争',site:'北京',title:'中法换约并签订续约',treatyStep:'中法换约及续约',text:'清政府与法国交换两年前在天津签订的条约批准书，另订《中法北京条约》。两天内完成的是英、法两组手续，不能据此推定其他国家也在此时换约。',related:['天津'],refs:['exchange','agreements']},
+  {date:'1860-10',front:'第二次鸦片战争',site:'天津',title:'回看京津，沿江战事仍在继续',text:'天津先是签约地，又成为中英续约列明的通商口岸。把视线移回长江，清军与太平军仍在争夺安庆。京津谈判解决不了江上各处的通航问题。',related:['北京','安庆'],refs:['peking','tientsin','siege']},
+  {date:'1860-11-14',front:'边界交涉',site:'北京',title:'中俄另订《北京条约》',treatyStep:'中俄定约',text:'中俄条约与上月英、法两份续约分属不同交涉。仅看东段，乌苏里江以东原列共管的地区划归俄国。条约文字、实地勘界与交接各有时间。',refs:['border','borderText']},
+  {date:'1861-09',front:'湘军',related:['九江','江宁'],site:'安庆',title:'湘军攻占安庆',text:'湘军围攻安庆，并阻击前来解围的太平军。安庆陷落后发生屠杀。沿江向下游看，安庆与天京之间的联系受到直接影响。',refs:['siege','anqing']},
+  {date:'1861',front:'沿江通商',site:'九江',title:'九江开埠，条款落到江岸',treatyStep:'九江开埠',text:'回看这一年，九江成为通商口岸。同一座城市，攻占与开埠相隔数年。这里按年记载，不据站序推断开埠与安庆战事的月日先后。',refs:['tradeRiver','tientsin']},
+  {date:'1862-04-05',front:'淮军',site:'上海',title:'首批淮军从安庆赴沪',text:'上海官绅赴安庆求援。曾国藩调兵支持李鸿章组建淮军，首批部队这天乘轮船出发。湘军向天京推进，淮军则增援上海。箭头终点表示目的地。',axes:[['安庆','上海']],refs:['armies','strategy']},
+  {date:'1862-05',recall:['1862-04-05'],front:'湘军',site:'江宁',title:'湘军进抵天京城外',text:'曾国荃率湘军沿江东下，在天京城南雨花台扎营。对照上月从安庆赴沪的淮军，同一出发地分出围攻都城和增援口岸两个方向。',axes:[['安庆','江宁']],related:['上海'],refs:['siegeCity','armies']},
+  {date:'1863',recall:['1862-05'],front:'淮军',site:'苏州',title:'从上海向苏州推进',text:'淮军与常胜军协同攻取苏州，太平军在苏南失去重要据点。沿江的湘军和由上海向西推进的淮军，从不同方向压缩了太平军的活动空间。',axes:[['上海','苏州']],refs:['armies','suzhou','strategy']},
+  {date:'1864-07-19',recall:['1862-05','1863'],front:'太平天国',related:['安庆','苏州'],site:'江宁',title:'天京陷落',text:'湘军攻入天京，太平天国失去都城。此处撤下天京中枢标记，不把其他地方的余部活动一并结束。',refs:['fall','capital']},
   {date:'1866-07-14',site:'福州',change:{...yard,phase:'筹设',location:'福州'},title:'清廷批准试造轮船',text:'左宗棠提出引进机器和技术试造轮船，清廷批复。筹办需要选址、筹款和聘人，厂房尚待建设。',refs:['yard']},
   {date:'1866-12-23',site:'福州',change:{...yard,phase:'施工'},title:'马尾船政工程动工',text:'船政工程在马尾动工。造船需要船台与机器，也需要能够读懂图纸、操作设备的人。',refs:['yard']},
   {date:'1867-01',site:'福州',change:{...school,phase:'开办'},title:'求是堂艺局开学',text:'学生先借用福州定光寺、仙塔街等处上课。此时马尾的工程仍在进行，造船与培养人才同步展开。',refs:['yard','classes']},
@@ -192,10 +223,40 @@ const regions:Region[]=Object.entries(points).map(([id,lonLat])=>({
 export const events:HistoricalEvent[]=scenes.map(s=>({
   id:'coast-'+s.date,date:s.date.length===4?s.date+'-12-31':s.date.length===7?new Date(Date.UTC(+s.date.slice(0,4),+s.date.slice(5),0)).toISOString().slice(0,10):s.date,
   datePrecision:s.date.length===4?'year':s.date.length===7?'month':'day',title:s.title,summary:s.text,regionIds:[s.site],
-  category:s.trade||s.change||s.link||s.economy?'policy':s.site==='江宁'?'conference':'campaign',type:s.trade||s.change||s.link||s.economy?'policy':s.site==='江宁'?'conference':'military_move',
+  category:s.treatyStep||s.trade||s.change||s.link||s.economy?'policy':s.site==='江宁'?'conference':'campaign',type:s.treatyStep||s.trade||s.change||s.link||s.economy?'policy':s.site==='江宁'?'conference':'military_move',
   confidence:s.trade==='disputed'?'disputed':'confirmed',sources:s.refs.map(key=>({title:(['estuary','canal','pearl'].includes(key)?'地理参考 · ':'')+sources[key][0],url:sources[key][1]})),patches:{}
 }));
 export const milestones=scenes.map((scene,index)=>({...scene,index,date:events[index].date}));
+// The latest dated record on each thread is a link back, never a claim of ongoing control.
+const phases=[
+  ['1851-01','从广西起事','广西北部与湖南相邻。沿途攻城、驻留与建立政权要分开看。'],
+  ['1853-03','江上与海口','天京成为太平天国中枢。向西是长江中游，向东经镇江可达上海港。'],
+  ['1853-09-07','县城与口岸','上海县城易手影响海关征税。沿江的太平军与上海小刀会分开追踪。'],
+  ['1854','沿江争夺','湘军从湖南出兵，太平军从天京向西展开。双方在长江中游争夺水陆通道。'],
+  ['1856-10','内战与对外战事','广州战事再起时，长江内战尚未结束。清廷同时面对沿海防务与内地战局。'],
+  ['1858-06','条约遇上战线','湘军已攻破九江，天京仍是太平天国的都城。长江上不同江段的局势，直接关系到通商条件。'],
+  ['1860-06','江南与京津','太平军向苏南发展时，英法与清廷的换约争端仍未解决。上海的防务也牵动着下游各地。'],
+  ['1860-10-24','京津与长江','北京换约之际，沿江战局仍未明朗。留意安庆与天京之间的水路。'],
+  ['1861-09','战线向下游推移','从九江到安庆，湘军沿江东进。天京失去上游的重要屏障。'],
+  ['1862-04-05','两路趋向江南','安庆从战场变成调兵的出发地。天京与上海之间的苏州，仍是太平军的重要据点。'],
+  ['1863','苏南战局逆转','三年前太平军从天京向东进入苏州，如今淮军从上海向西推进。天京与苏南的联系受到打击。'],
+  ['1864-07-19','回看长江十余年','太平军顺江建都，湘军从上游东进，淮军从上海向苏南推进。沿岸的通商与征税制度也在这些年改变。']
+] as const;
+export function riverContext(index:number){
+  const current=scenes[index];
+  if(!current.front && current.change?.id!=='sh-customs')return;
+  const rows=milestones.slice(0,index+1);
+  const phase=phases.filter(([stamp])=>rows.some(row=>scenes[row.index].date===stamp)).pop()!;
+  const latest=new Map<string,typeof milestones[number]>();
+  for(const row of rows){
+    const track=row.change?.id==='sh-customs'||row.front==='上海县城'?'上海城与关':
+      row.front==='第二次鸦片战争'?'外战交涉':
+      row.front;
+    if(track)latest.set(track,row);
+  }
+  return {phase,prior:rows.slice(0,-1).filter(row=>current.recall?.includes(scenes[row.index].date)),latest:[...latest].filter(([,row])=>row.index!==index && !row.treatyStep).reverse(),
+    treaty:rows.filter(row=>row.treatyStep)};
+}
 export const stationLabels=scenes.map((_,i)=>String(i+1));
 export const silkYears=[
   {end:1845,上海:6433,广州:6787},

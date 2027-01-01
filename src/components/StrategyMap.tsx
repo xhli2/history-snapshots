@@ -1075,9 +1075,9 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
           <pattern id="retroGrid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.045)" strokeWidth="1" />
           </pattern>
-          <pattern id="landBase" width="8" height="8" patternUnits="userSpaceOnUse">
-            <rect width="8" height="8" fill="#dfd5be" />
-            <rect width="2" height="2" fill="rgba(120,108,85,0.06)" />
+          <pattern id="landBase" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform={'scale('+1/Math.sqrt(zoom)+')'}>
+            <rect width="8" height="8" fill="#d9dbd9" />
+            {layers.voronoi && <circle cx="4" cy="4" r="0.85" fill="#55646a" opacity=".22"/>}
           </pattern>
           <clipPath id="chinaMainlandClip">
             {baseGeo.clipPaths.map((d, i) => (
@@ -1770,7 +1770,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
                           cy={rs.y}
                           r={dotR}
                           fill={isSelected ? '#5a503f' : isHovered ? '#4a5562' : '#586068'}
-                          stroke="#dfd5be"
+                          stroke="#d9dbd9"
                           strokeWidth={0.7 * labelScale}
                         />
                       </>
@@ -2775,7 +2775,7 @@ export const StrategyMap: React.FC<StrategyMapProps> = ({
 
           {!atFull && !zoomPresets.includes(zoom) && <option value={zoom} disabled>{detail} · {guide?.follow ? "跟随" : "当前"} {Math.round(zoom*100)}%</option>}
           {zoomPresets.map(z=><option key={z} value={z}>{z===6?'战术细看':mapDetail(z)} · {Math.round(z*100)}%</option>)}
-        </select> {area && <button className="support-key" onClick={()=>chooseZoom("area")}>定位{area.label}</button>} · {layers.voronoi ? '色块为影响范围示意' : '城点按驻控着色'}</span>
+        </select> {area && <button className="support-key" onClick={()=>chooseZoom("area")}>定位{area.label}</button>} · {layers.voronoi ? '色块示意影响范围 · 灰底未推算' : '城点按驻控着色'}</span>
         {layers.zones && <span className="control-key">
           {factions.filter(f=>f.id!=='neutral' && visibleRegions.some(r=>!r.region.theaterOnly && r.pointOwner===f.id)).map(f=>
             <span key={f.id}><i style={{background:f.color}}/>{sideName(f.id)}</span>)}

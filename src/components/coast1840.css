@@ -121,3 +121,13 @@
 .silk-chart button span{background:#14212b}
 .silk-chart button i{display:block;height:6px;background:#86d7ed}
 .silk-chart button+button i{background:#f1ac76}
+
+.river-context{background:#152531;border-left:3px solid #c89c57;padding:10px 12px;margin:12px 0}
+.river-context b{color:#ffd591}
+.river-context p{margin:4px 0 8px}
+.river-context small{display:block;color:#bbcfdb;margin:6px 0}
+.river-context nav{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+.coast .river-context button{font-size:12px;padding:4px 6px;line-height:1.5}
+.coast .river-context button[aria-current]{border-color:#ffc66c;color:#ffdc9c}
+.coast .river-track{display:grid;grid-template-columns:5.5em 1fr;text-align:left;width:100%;margin-top:4px;text-wrap:pretty}
+.river-track strong{color:#a8dadb}
